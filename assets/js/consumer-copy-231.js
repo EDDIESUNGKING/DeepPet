@@ -21,7 +21,7 @@
  [/\b(?:simulated|demo|illustrative|presentation) (?:waveforms?|signals?|sensor readings|minute readings|health readings)\b/gi,'Generated records (not device readings)'],
  [/\b(?:simulated|synthetic)\b/gi,'generated'],
  [/\billustrative schedule\b/gi,'Unconfirmed schedule'],
- [/\b(?:demonstrations?|demos?|illustrative)\b/gi,'preview'],
+ [/\b(?:demonstrations?|demos?)\b/gi,'preview'],
  [/\bsimulations?\b/gi,'local preview'],
  [/예시 데이터 포함|(?:데모|예시|샘플|모의|시뮬레이션)\s*(?:데이터|자료|기록|측정값|수치)/g,'실측이 아닌 기록'],
  [/모의 결제 완료/g,'결제 없는 절차 완료'],[/모의 결제 확인/g,'결제 없는 절차 확인'],
@@ -29,7 +29,7 @@
  ];
  function clean(value){let s=String(value);for(const [a,b] of rules){const replacement=typeof state!=='undefined'&&state.lang==='zh'?b.replaceAll('非實測紀錄','非实测记录').replaceAll('非實測','非实测').replaceAll('預覽','预览').replaceAll('功能預覽','功能预览'):b;s=s.replace(a,replacement);}return s;}
  // Preserve explicit source notices and actual user-entered values; only visible UI copy is processed.
- const excluded='script,style,textarea,input,[contenteditable=true],.pet-name,.dp-pet-name';
+ const excluded='script,style,textarea,input,[contenteditable=true],.pet-name,.dp-pet-name,[data-user-text]';
  function text(n){if(n.parentElement&&!n.parentElement.closest(excluded)){const v=clean(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v;}}
  function attrs(e){if(e.closest('script,style,[contenteditable=true],.pet-name,.dp-pet-name'))return;for(const a of ['title','aria-label','alt','placeholder']){const v=e.getAttribute(a);if(v!==null){const x=clean(v);if(x!==v)e.setAttribute(a,x);}}}
  function walk(n){if(n.nodeType===3){text(n);return;}if(n.nodeType!==1||n.closest(excluded))return;attrs(n);const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);let t;while(t=w.nextNode())text(t);for(const e of n.querySelectorAll('[title],[aria-label],[alt],[placeholder]'))attrs(e);}

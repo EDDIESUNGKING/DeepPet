@@ -26,5 +26,5 @@ function compact(){
    if(guide&&title){title.after(guide);card.classList.add('dp217-child');}
  }
 }
-const old=render;render=function(...args){const r=old.apply(this,args);try{compact();}catch(e){console.error('V10.221 layout',e);}return r;};render(false);
+const old=render;render=function(...args){const r=old.apply(this,args);try{compact();}catch(e){console.error('V10.221 layout',e);}return r;};if(!window.__dpBooting)render(false);
 })();

@@ -7,9 +7,9 @@
  const name=k=>L(...(N[k]||[k,k,k]));
  const fmt=v=>finite(v)?String(Math.round(v*10)/10):'N/A';
  const tier=s=>!finite(s)?'unknown':s<60?'high':s<80?'medium':s<90?'low':'healthy';
- const levels={high:['高風險','High risk','고위험'],medium:['中風險','Moderate risk','중위험'],low:['低風險','Low risk','저위험'],healthy:['健康','Healthy range','건강 범위'],unknown:['資料不足','Insufficient data','자료 부족']};
+ const levels={high:['高風險','High risk','고위험'],medium:['中度風險','Moderate risk','중간 위험'],low:['輕度風險','Mild risk','경미한 위험'],healthy:['健康','Healthy range','건강 범위'],unknown:['資料不足','Insufficient data','자료 부족']};
  const urgency=s=>!finite(s)?'unknown':s<20?'immediate':s<40?'prompt':s<60?'priority':s<80?'improve':s<90?'watch':'maintain';
- const urgencyWords={immediate:['立即處理','Immediate action','즉시 조치'],prompt:['儘快處理','Prompt action','신속한 조치'],priority:['優先處理','Priority review','우선 조치'],improve:['需要改善','Needs improvement','개선 필요'],watch:['建議關注','Monitor','관찰 권장'],maintain:['繼續保持','Maintain','현 상태 유지']};
+ const urgencyWords={immediate:['立即處理','Immediate action','즉시 조치'],prompt:['儘快處理','Prompt action','신속한 조치'],priority:['優先處理','Priority action','우선 조치'],improve:['需要改善','Needs improvement','개선 필요'],watch:['建議關注','Monitor','관찰 권장'],maintain:['繼續保持','Maintain','현 상태 유지']};
  const labelFor=s=>L(...levels[tier(s)])+(finite(s)?' · '+L(...urgencyWords[urgency(s)]):'');
  const urgentActions={
  cardio:[['立即停止額外活動，確認呼吸、心跳及精神反應。','Stop extra activity now; check breathing, pulse and responsiveness.','즉시 추가 활동을 멈추고 호흡·심박·반응을 확인하세요.'],['儘快核對最低分的心肺指標，在安靜時複核，若仍異常請今天聯絡獸醫。','Promptly recheck the lowest cardio indicators at rest; contact a vet today if still abnormal.','가장 낮은 심폐 지표를 안정 시 신속히 재확인하고 이상이 지속되면 오늘 수의사에게 연락하세요.'],['優先調整活動與休息，查看最低分項及異常時段。','Prioritize activity/rest balance and review the lowest indicators and abnormal times.','활동과 휴식의 균형을 우선 조정하고 낮은 항목과 이상 시간대를 확인하세요.']],
@@ -112,5 +112,5 @@
   for(const el of $$('.app-build-version',app))el.textContent='DeepPet · Version 10.217';root.DeepPetBuildVersion='10.217';
  }
  const previous=render;render=function(...args){const out=previous.apply(this,args);try{deep();modelOrder();namesAndSources();}catch(e){console.error('DeepPet V10.216 guidance',e);}return out;};
- root.DeepPetGuidance216=Object.freeze({describe,tier,scope,urgency,labelFor});render(false);
+ root.DeepPetGuidance216=Object.freeze({describe,tier,scope,urgency,labelFor});if(!window.__dpBooting)render(false);
 })(window);

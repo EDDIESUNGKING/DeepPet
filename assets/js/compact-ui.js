@@ -223,9 +223,7 @@
     body.append(p);
     // V10.139: users already know the entire task card is clickable.
     // Retain severity; remove "tap / click for causes" in all locales.
-    if(sub)sub.textContent=s.tier>=3?lang('高度警戒','High alert','높은 경계','高度警戒'):
-     s.tier===2?lang('中風險','Moderate risk','중위험','中リスク'):
-     lang('今日提醒','Today’s reminder','오늘 알림','今日の通知');
+    if(sub)sub.textContent=window.DeepPetGuidance216?.labelFor(s.score)||lang('今日提醒','Today’s reminder','오늘 알림','今日の通知');
    }else if(body){
     const first=body.querySelector('p')?.textContent||'';
     body.replaceChildren();const p=document.createElement('p');p.className='dp127-home-reason';p.textContent=first.slice(0,120);body.append(p);

@@ -701,11 +701,7 @@
   const markup=previousActionCard(item);
   if(item?.type!=='deep'||!finite(item.score))return markup;
   const score=item.score;
-  const status=score<20?L('極端高風險 · 立即停止負荷、休息並檢查','Extreme high risk · stop exertion and check now','극단적 고위험 · 운동 중단 및 즉시 확인','極端な高リスク · 運動中止・直ちに確認'):
-   score<60?L('高度警戒 · 高風險，現在就核對異常','High alert · high risk, check now','높은 경계 · 고위험, 지금 확인','高度警戒・高リスク、今すぐ確認'):
-   score<80?L('中風險 · 需要重視及追蹤','Moderate risk · follow up closely','중위험 · 주의 깊게 추적','中リスク · 注意して経過観察'):
-   score<90?L('低風險 · 留意下次變化','Low risk · watch next reading','저위험 · 다음 변화 관찰','低リスク · 次の変化を確認'):
-   L('今日量測觀察','Today’s measurement review','오늘 측정 검토','本日の測定確認');
+  const status=window.DeepPetGuidance216?.labelFor(score)||L('今日量測觀察','Today’s measurement review','오늘 측정 검토','本日の測定確認');
   return markup.replace(/(<div class="ai-suggestion-sub">)[\s\S]*?(<\/div>)/,(_,open,close)=>open+status+close);
  };
  const prevRender=render;
