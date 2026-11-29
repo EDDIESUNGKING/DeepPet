@@ -298,7 +298,7 @@ const touchDay=date=>dayRevisions.set(date,(dayRevisions.get(date)||0)+1);
 function dayScores(d){
  refreshDates();const U0=root.DeepPetUnifiedDeep,sourceAnchor=U0.storedAnchor(usesFixture(d)?'synthetic:0':'lafa-real');
  const prefix=dates.filter(x=>x<=d).map(x=>[x,inDay(x).length,inputHRV.filter(r=>r.date===x).length,dayRevisions.get(x)||0]);
- const cacheKey=JSON.stringify([d,prefix,d>=today()?'open-day':'closed-day',sourceAnchor?.lastDate<d?sourceAnchor:null,scoreProfileFingerprint(profileForLafa()),root.DeepPetMiloWaveQC?.version??'pending']);
+ const cacheKey=JSON.stringify([U0.version,d,prefix,d>=today()?'open-day':'closed-day',sourceAnchor?.lastDate<d?sourceAnchor:null,scoreProfileFingerprint(profileForLafa()),root.DeepPetMiloWaveQC?.version??'pending']);
  const cached=unifiedDayCache.get(d);if(cached?.key===cacheKey)return cached.value;
  const cacheValue=v=>{unifiedDayCache.delete(d);unifiedDayCache.set(d,{key:cacheKey,value:v});while(unifiedDayCache.size>64)unifiedDayCache.delete(unifiedDayCache.keys().next().value);return v;};
  // Exact offline results may be reused ONLY while the bundled data, physical

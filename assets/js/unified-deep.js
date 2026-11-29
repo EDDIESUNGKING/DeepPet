@@ -108,12 +108,12 @@ function waveformAlerts(date,a,ref){const out=[],streak=new Map(),incidents=new 
  if(v<=c-deltaLow)rules.push({id:kind+'-moderate-low',kind,type:'low',value:v,reference:c,need:240,source:'waveform-context-review'});
  if(key==='rr'&&v>30)rules.push({id:'resp-30',kind,type:'high',value:v,reference:30,need:ref.breed?.respiratoryAttention?180:300,source:'resting-respiratory-review'});
  if(key==='rr'&&v>=40)rules.push({id:'resp-40',kind,type:'high',value:v,reference:30,need:120,source:'resting-respiratory-review'});
- }const active=new Set(rules.map(x=>x.id)),directions=new Set(rules.map(x=>x.kind+'|'+x.type));for(const id of streak.keys())if(!active.has(id))streak.delete(id);for(const id of incidents.keys())if(!directions.has(id))incidents.delete(id);
+ }const active=new Set(rules.map(x=>x.id)),directions=new Set(rules.map(x=>x.kind+'|'+x.type));for(const id of streak.keys())if(!active.has(id))streak.delete(id);for(const [id,incident] of incidents){if(directions.has(id)){incident.clear=0;}else{incident.clear=(incident.clear||0)+1;if(incident.clear>=30)incidents.delete(id);}}
  for(const rule of rules){let q=streak.get(rule.id);if(!q){q={start:sec,n:0};streak.set(rule.id,q);}q.n++;q.available=Math.max(q.available??0,available);if(q.n<rule.need)continue;
  // Prefer the independent extreme confirmation when the current evidence is already extreme.
  // A lower-priority timer may resume if the extreme subsides before confirmation.
  if(rule.source!=='activity-independent-extreme-review'&&rules.some(x=>x.kind===rule.kind&&x.type===rule.type&&x.source==='activity-independent-extreme-review'))continue;
- const direction=rule.kind+'|'+rule.type,priority=rule.source==='activity-independent-extreme-review'?4:rule.source==='waveform-severe-review'?3:rule.id==='resp-40'?2:1,previous=incidents.get(direction);if(previous&&previous.priority>=priority)continue;const confirmed=Math.max(sec,Math.ceil(q.available)-1);if(confirmed>=86400)continue;incidents.set(direction,{priority});
+ const direction=rule.kind+'|'+rule.type,priority=rule.source==='activity-independent-extreme-review'?4:rule.source==='waveform-severe-review'?3:rule.id==='resp-40'?2:1,previous=incidents.get(direction);if(previous&&previous.priority>=priority)continue;const confirmed=Math.max(sec,Math.ceil(q.available)-1);if(confirmed>=86400)continue;incidents.set(direction,{priority,clear:0});
  const event={date,kind:rule.kind,type:rule.type,minute:Math.floor(confirmed/60),second:confirmed%60,localSecond:confirmed,startSecond:q.start,evidenceEndSecond:sec,secondsConfirmed:q.n,value:+rule.value.toFixed(1),reference:+rule.reference.toFixed(1),relative:Math.abs(rule.value-rule.reference)/rule.reference,source:rule.source,escalated:!!previous,level:'high',durationClass:rule.need>=120?'sustained':'sudden',baselinePhase:ref.ready?'personalized':'provisional',baselineDays:ref.validPriorDays??0};
  // One event per overlapping same-direction incident; later confirmation must not replace its original timestamp.
  out.push(event);
@@ -414,25 +414,33 @@ function refreshHome(m){
  if(m.details)m.details.rhythm={load:loadFit===null?null:100-loadFit,loadFit,method:'rest-context-heart-and-breath-level-fit'};
  if(m.weights)m.weights.rhythm={...rhythm,score:s.rhythm};
  const rs=steps.find(x=>x.metric==='rhythm'),rstep={metric:'rhythm',inputs:rp,weights:W.rhythm,used:rhythm.used,score:s.rhythm,method:'calm-beat-regularity-and-low-physiological-load'};if(rs)Object.assign(rs,rstep);else steps.push(rstep);
- if(m.linkAudit)m.linkAudit.homeVersion='10.225-audit';
+ if(m.linkAudit)m.linkAudit.homeVersion='10.232-audit';
  return m;
 }
+// Rebuild directional derivatives from independent rest evidence, not from already capped scores.
 function enforceLinked(m){
- if(!m?.scores)return m;if(m.linkAudit?.directionalVersion==='10.225')return refreshHome(m);
- const s=m.scores, complete=m.evidence?.complete||{}, steps=m.linkAudit?.steps||[], changes=[...(m.linkAudit?.directionalChanges||[])];
+ if(!m?.scores)return m;const s=m.scores,complete=m.evidence?.complete||{},steps=m.linkAudit?.steps||[],changes=[];
  const ceiling=v=>v<20?59:v<40?79:v<60?89:100;
- const cap=(key,inputs)=>{if(!F(s[key])||complete[key]!==true)return;const eligible=inputs.filter(k=>complete[k]===true&&F(s[k]));if(!eligible.length)return;const max=Math.min(...eligible.map(k=>ceiling(s[k])));if(s[key]>max){changes.push({metric:key,from:s[key],to:max,inputs:Object.fromEntries(eligible.map(k=>[k,s[k]])),rule:'directional-wellness-ceiling'});s[key]=max;}};
- const update=(k)=>{const t=steps.find(x=>x.metric===k);if(t)t.score=s[k];if(m.weights?.[k])m.weights[k].score=s[k];};
- const beforeSleep=s.sleep;cap('sleep',['heart','breath']);
- // Rest-specific ceiling, only on adequately observed rest. Engineering policy, not diagnosis.
+ const record=(metric,from,to,inputs,rule)=>{if(from!==to)changes.push({metric,from,to,inputs,rule});};
+ const update=(key,inputs,w)=>{const t=steps.find(x=>x.metric===key);if(t){t.inputs=inputs;t.used=w.used;t.score=s[key];}if(m.weights?.[key])Object.assign(m.weights[key],w,{score:s[key]});};
+ const rawRest=m.rest?.unrestrictedScore??m.rest?.score;
  const restInputs={};for(const k of ['all','night','day']){const z=m.rest?.[k];if(z?.qualified===true&&F(z.restSeconds)&&z.restSeconds>=1800&&F(z.qualityScore)&&z.qualityScore>=0&&z.qualityScore<=100)restInputs[k]=z.qualityScore;}
- if(complete.sleep===true&&F(s.sleep)&&Object.keys(restInputs).length){const limit=Math.min(...Object.values(restInputs).map(ceiling));if(s.sleep>limit){changes.push({metric:'sleep',from:s.sleep,to:limit,inputs:restInputs,rule:'observed-rest-quality-ceiling'});s.sleep=limit;}}
- if(s.sleep!==beforeSleep&&m.rest){m.rest.unrestrictedScore??=beforeSleep;m.rest.score=s.sleep;}
- const e=steps.find(x=>x.metric==='energy');if(e&&s.sleep!==beforeSleep&&F(s.energy)&&F(e.inputs.sleep)){const prev=s.energy;e.inputs.sleep=Math.min(e.inputs.sleep,s.sleep);const w=weight(e.inputs,W.energy,['motion','cardio','sleep'],true);if(F(w.score)){s.energy=Math.min(prev,w.score);if(s.energy!==prev)changes.push({metric:'energy',from:prev,to:s.energy,inputs:{sleep:s.sleep},rule:'linked-rest-recalculation'});if(m.weights?.energy)Object.assign(m.weights.energy,w,{score:s.energy});}if(m.details?.energy){m.details.energy.sleep=s.sleep;m.details.energy.sleepForEnergy=e.inputs.sleep;}}
- cap('energy',['sleep','cardio']);update('energy');
- const ar=steps.find(x=>x.metric==='activityRecovery');if(ar&&F(s.activityRecovery)&&F(s.energy)&&ar.inputs.energy!==s.energy){const prev=s.activityRecovery;ar.inputs.energy=s.energy;const w=weight(ar.inputs,W.activityRecovery,['energy','calm'],true);if(F(w.score)){s.activityRecovery=Math.min(prev,w.score);if(s.activityRecovery!==prev)changes.push({metric:'activityRecovery',from:prev,to:s.activityRecovery,inputs:{energy:s.energy},rule:'linked-energy-recalculation'});if(m.weights?.activityRecovery)Object.assign(m.weights.activityRecovery,w,{score:s.activityRecovery});}}
- cap('activityRecovery',['energy','recovery','calm']);update('activityRecovery');
- if(m.linkAudit){m.linkAudit.directionalVersion='10.225';m.linkAudit.directionalChanges=changes;const flags=m.linkAudit.flags;if(Array.isArray(flags)){for(const [k,f] of [['sleep','rest-load'],['energy','energy-load']])if(F(s[k])&&s[k]<80&&!flags.includes(f))flags.push(f);}}
+ // Daytime activity does not independently cap sleep. Only adequately observed rest evidence does.
+ if(complete.sleep===true&&F(rawRest)&&Object.keys(restInputs).length){const limit=Math.min(...Object.values(restInputs).map(ceiling));s.sleep=Math.min(rawRest,limit);m.rest.unrestrictedScore=rawRest;m.rest.score=s.sleep;record('sleep',rawRest,s.sleep,restInputs,'observed-rest-quality-ceiling');}
+ // If the original archive lacks the independent observations, retain its existing score;
+ // do not infer good sleep from missing evidence. Never repair it from another day.
+ const e=steps.find(x=>x.metric==='energy');
+ if(e&&complete.energy===true&&F(s.sleep)&&F(s.cardio)&&F(e.inputs?.motion)){
+  const fatigue=m.details?.energy?.fatigueRest;
+  const sleepForEnergy=F(fatigue)?round(.80*s.sleep+.20*Math.min(s.sleep,fatigue)):s.sleep;
+  const inputs={motion:e.inputs.motion,cardio:s.cardio,sleep:sleepForEnergy};const w=weight(inputs,W.energy,['motion','cardio','sleep'],true);
+  // One weak-component guard (inside weight) and one maximum severity ceiling, not chained subtractive penalties.
+  s.energy=F(w.score)?Math.min(w.score,ceiling(s.sleep),ceiling(s.cardio)):null;record('energy',w.score,s.energy,inputs,'single-directional-ceiling');update('energy',inputs,w);
+  if(m.details?.energy){m.details.energy.sleep=s.sleep;m.details.energy.sleepForEnergy=sleepForEnergy;}
+ }
+ const ar=steps.find(x=>x.metric==='activityRecovery');
+ if(ar&&complete.activityRecovery===true&&[s.energy,s.recovery,s.calm].every(F)){const inputs={energy:s.energy,recovery:s.recovery,calm:s.calm},w=weight(inputs,W.activityRecovery,['energy','calm'],true);s.activityRecovery=Math.min(w.score,...Object.values(inputs).map(ceiling));record('activityRecovery',w.score,s.activityRecovery,inputs,'single-directional-ceiling');update('activityRecovery',inputs,w);}
+ if(m.linkAudit){m.linkAudit.directionalVersion='10.232';m.linkAudit.directionalChanges=changes;const flags=m.linkAudit.flags;if(Array.isArray(flags)){for(const [k,f] of [['sleep','rest-load'],['energy','energy-load']]){const i=flags.indexOf(f);if(F(s[k])&&s[k]<80){if(i<0)flags.push(f);}else if(i>=0)flags.splice(i,1);}}}
  if(m.evidence?.observedScores&&F(s.activityRecovery))m.evidence.observedScores.activityRecovery=s.activityRecovery;
  return refreshHome(m);
 }
@@ -502,5 +510,5 @@ function period(days,n,key,asOf=null){
  const full=scored.filter(x=>x.evidence?.complete?.[key]===true),partial=scored.filter(x=>x.evidence?.complete?.[key]===false),unknown=scored.length-full.length-partial.length;
  const qualified=n===1?scored:full,observed=scored.map(x=>(x.scores??x)[key]),values=qualified.map(x=>(x.scores??x)[key]),minimumDays=Math.max(1,Math.ceil(n*.5));
  return {score:values.length>=minimumDays?round(mean(values)):null,observedMean:observed.length?round(mean(observed)):null,minimumDays,worstScore:values.length?Math.min(...values):null,lowDays:values.filter(v=>v<60).length,below80Days:values.filter(v=>v<80).length,qualifiedDays:values.length,qualifiedDates:qualified.map(x=>x.date),asOf:latest,sourceMode:mode,ownerConflict,excludedSourceConflictDates:[...conflicted].sort(),scoredDays:scored.length,fullEvidenceDays:full.length,partialEvidenceDays:partial.length,unknownEvidenceDays:unknown,requiredDays:n,estimatedDays:['recovery','activityRecovery'].includes(key)?full.filter(x=>x.evidence?.complete?.recoveryExact!==true).length:0,complete:full.length===n&&scored.length===n};}
-root.DeepPetUnifiedDeep=Object.freeze({version:'10.225-audit',ageOnDate,profileAtDate,anniversary,validBirthDate,refreshHome,enforceLinked,storedAnchor,restoreAnchor,sourceKind,periodOwner,breedProfile,hrvEvidence,personalHrv,recoveryReference,weights:W,scoreDay,waveformAlerts,hrvBoundToObservation,group,lifeStage,reference,baselineEligible:(a,p)=>Array.isArray(a)&&!!baselineDay(a,group(p)),bandScore,vitalFit,vitalScore,contextVitals,fromSeries,fromRows,rest,recovery,period,dateAdd});
+root.DeepPetUnifiedDeep=Object.freeze({version:'10.232-audit',ageOnDate,profileAtDate,anniversary,validBirthDate,refreshHome,enforceLinked,storedAnchor,restoreAnchor,sourceKind,periodOwner,breedProfile,hrvEvidence,personalHrv,recoveryReference,weights:W,scoreDay,waveformAlerts,hrvBoundToObservation,group,lifeStage,reference,baselineEligible:(a,p)=>Array.isArray(a)&&!!baselineDay(a,group(p)),bandScore,vitalFit,vitalScore,contextVitals,fromSeries,fromRows,rest,recovery,period,dateAdd});
 })(typeof window==='undefined'?globalThis:window);

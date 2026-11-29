@@ -1966,7 +1966,8 @@ function dateAdd(d,n){const x=new Date(d);x.setDate(x.getDate()+n);return x;}
 function iso(d){const x=new Date(d.getTime()-d.getTimezoneOffset()*60000);return x.toISOString().slice(0,10);}
 function dpFullDate(date){const s=typeof date==='string'?date:iso(date);if(!/^\d{4}-\d{2}-\d{2}$/.test(s))return s;const [y,m,d]=s.split('-');return state.lang==='en'?`${m}/${d}/${y}`:state.lang==='ko'?`${y}.${m}.${d}`:state.lang==='ja'?`${y}/${m}/${d}`:`${y}/${m}/${d}`;}
 function fmtDate(d,short=false){return new Intl.DateTimeFormat((state.lang==='zht')?'zh-TW':(state.lang==='zh')?'zh-CN':state.lang==='ko'?'ko-KR':state.lang==='ja'?'ja-JP':'en-US',{month:'short',day:'numeric',...(short?{}:{year:'numeric'})}).format(d);}
-function dayDiff(target){const a=new Date(`${target}T12:00:00`),b=localDate();return Math.round((a-new Date(b.getFullYear(),b.getMonth(),b.getDate(),12))/86400000);}
+function dpCivilDateAdd(date,n){if(typeof date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isInteger(n))return null;const x=Date.parse(date+'T12:00:00Z');if(!Number.isFinite(x)||new Date(x).toISOString().slice(0,10)!==date)return null;return new Date(x+n*86400000).toISOString().slice(0,10);}
+function dayDiff(target){const a=dpCivilDateAdd(target,0),b=iso(localDate());return a===null?NaN:Math.round((Date.parse(a+'T12:00:00Z')-Date.parse(b+'T12:00:00Z'))/86400000);}
 const initial={petExtras:[],fencePolygon:[],fenceDraft:[],geoFencesByPet:{},geoPositionsByPet:{},geoAlertsByPet:{},gpsDeviceOwner:null,tourStep:0,carePlans:{},behaviorLogs:{},behaviorKind:'activity',behaviorState:'yes',focusExpanded:false,vetDays:7,petOverrides:{},settings:{notifyMed:true,notifyVax:true,notifyHealth:true,notifyFence:true},gardenWaves:0,gardenFollow:[],foodLogsByDay:{},tab:'home',detail:null,dog:0,lang:'zht',deepType:0,range:1,deepSelectedDate:null,connected:false,deviceType:null,connectedName:'',connectedId:'',pairType:null,pairStage:0,pairSelected:'',shopCart:[],shopSelection:'bt',shopPlan:'yearly',subscriptionActive:false,gardenSelected:null,gardenMode:'map',deviceSearchCount:0,activeReport:0,gardenVisible:false,connectSearch:'',gardenMessages:{},familyPermissions:{},connectStage:0,connectChoice:'bt',garden:false,gardenMode:'map',gpsEnabled:false,geofenceEnabled:false,baselineDaysByPet:{},signalQualityByPet:{},showAllRec:false,foodLog:{},foodTarget:{},foodDensity:360,foodDensities:{},mealItems:{},meds:[{id:'m1',name:'Omega-3',time:'09:00',status:'pending'},{id:'m2',name:'Joint Support',time:'20:00',status:'pending'}],notes:[],vax:[],reportUploads:[],modal:'',chartPoint:-1};
 let stored={};try{stored=JSON.parse((localStorage.getItem('deeppet-investor-v213-local')||localStorage.getItem('deeppet-investor-v213-local'))||'{}')||{};}catch{}
 // Keep the exact value this tab opened. Another tab must not silently replace
@@ -2981,7 +2982,7 @@ function dpMedHasExplicitSchedule(m){if(!m)return false;if(m.sample===true)retur
  ['顆','包','mL','滴'].includes(m.unit)&&Number.isInteger(Number(m.days))&&Number(m.days)>=1&&Number(m.days)<=365&&
  dpCareDate(m.startDate,true)&&times.length>0&&times.length<=3&&times.every(time=>!!time&&dpOptionalAppointmentTime(time))&&new Set(times).size===times.length;
 }
-function dpMedDue(date=iso(localDate())){const key=String(state.dog),history=state.medHistoryByPet?.[key]||[];return dpMedicationSchedules().filter(m=>!m.paused&&dpMedHasExplicitSchedule(m)&&(!m.startDate||date>=m.startDate)&&(!m.days||date<=iso(dateAdd(new Date((m.startDate||date)+'T12:00:00'),Number(m.days)-1)))).flatMap(m=>{const times=Array.isArray(m.times)&&m.times.length?m.times:(m.time?[m.time]:[]);return times.map((time,slot)=>{
+function dpMedDue(date=iso(localDate())){const key=String(state.dog),history=state.medHistoryByPet?.[key]||[];return dpMedicationSchedules().filter(m=>!m.paused&&dpMedHasExplicitSchedule(m)&&(!m.startDate||date>=m.startDate)&&(!m.days||date<=dpCivilDateAdd(m.startDate||date,Number(m.days)-1))).flatMap(m=>{const times=Array.isArray(m.times)&&m.times.length?m.times:(m.time?[m.time]:[]);return times.map((time,slot)=>{
  // Slot order can change when the owner edits a plan. A confirmed 08:00 dose
  // must not silently turn into a confirmed 20:00 dose after reordering or
  // replacing the times. Legacy history without a time still uses its slot.
@@ -2990,7 +2991,7 @@ function dpMedDue(date=iso(localDate())){const key=String(state.dog),history=sta
 function dpMedMark(id,slot,status){const med=dpMedicationSchedules().find(m=>m.id===id);if(!dpMedHasExplicitSchedule(med)||med.paused||!['pending','taken','skipped'].includes(status))return false;
  const key=String(state.dog),date=iso(localDate()),times=Array.isArray(med.times)&&med.times.length?med.times:(med.time?[med.time]:[]);
  // A stale control cannot confirm a future, expired or paused prescription.
- if((med.startDate&&date<med.startDate)||(med.startDate&&med.days&&date>iso(dateAdd(new Date(med.startDate+'T12:00:00'),Number(med.days)-1))))return false;
+ if((med.startDate&&date<med.startDate)||(med.startDate&&med.days&&date>dpCivilDateAdd(med.startDate,Number(med.days)-1)))return false;
  if(!Number.isInteger(slot)||slot<0||slot>=times.length)return false;
  return dpCareCommit([['medHistoryByPet',key]],()=>{state.medHistoryByPet??={};state.medHistoryByPet[key]??=[];const hist=state.medHistoryByPet[key];
  // Update the currently displayed time, not an unrelated historical dose
@@ -6387,7 +6388,7 @@ function dpUpcomingCareItems(){
  // days should also appear in upcoming care, once per scheduled dose slot,
  // not thirty duplicate copies for the same recurring plan.
  for(let offset=1;offset<=30;offset++){
-  const date=iso(dateAdd(localDate(),offset));
+  const date=dpCivilDateAdd(today,offset);
   for(const m of dpMedDue(date).filter(x=>x.status==='pending')){
    const key=String(m.id)+'::'+String(m.slot);
    if(seenPlans.has(key))continue;seenPlans.add(key);

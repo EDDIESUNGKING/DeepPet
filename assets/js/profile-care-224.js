@@ -24,7 +24,7 @@
    {id:'vax',offset:3,page:'vaccines',icon:'vaccine',title:L('下次疫苗接種安排','下次疫苗接种安排','Upcoming vaccination visit','다음 예방접종 일정'),time:'10:30'},
    {id:'exam',offset:7,page:'reports',icon:'report',title:L('下次定期體檢安排','下次定期体检安排','Upcoming routine checkup','다음 정기검진 일정'),time:'14:00'},
    {id:'exam-followup',offset:12,page:'reports',icon:'report',title:L('體檢結果回顧安排','体检结果回顾安排','Review checkup results','검진 결과 확인 일정'),time:'11:00'}];
-  return rec.map(r=>{let date=U.dateAdd(base,r.offset);while(date<day)date=U.dateAdd(date,30);return {...r,date,type:'preview-care',priority:5,detail:dpFullDate(date)+' · '+r.time+' · '+L('範例行程，非實際預約或醫囑','示例行程，非实际预约或医嘱','Illustrative schedule, not a booking or prescription','예시 일정이며 실제 예약 또는 처방이 아닙니다.'),source:'synthetic-care-scenario'};}).sort((a,b)=>a.date.localeCompare(b.date));
+  return rec.map(r=>{const date=U.dateAdd(base,r.offset);return {...r,date,type:'preview-care',priority:5,detail:dpFullDate(date)+' · '+r.time+' · '+L('範例行程，非實際預約或醫囑','示例行程，非实际预约或医嘱','Illustrative schedule, not a booking or prescription','예시 일정이며 실제 예약 또는 처방이 아닙니다.'),source:'synthetic-care-scenario'};}).filter(r=>r.date>=day).sort((a,b)=>a.date.localeCompare(b.date));
  }
  const oldToday=dpTodayCareItems,oldUpcoming=dpUpcomingCareItems;
  // Advance planning tasks are not overdue medication or medical emergencies.
