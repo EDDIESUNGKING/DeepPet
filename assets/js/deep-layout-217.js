@@ -18,7 +18,7 @@ function compact(){
    const parent=head.parentElement, key=['cardio','sleep','activityRecovery'][Number(state.deepType)];const guidance=Q(parent,`:scope > [data-dp215-metric="${key}"]`);if(guidance)head.after(guidance);
    // Centre the existing headline in the energy overview, without inventing new content.
    if(key==='activityRecovery'){
-     let sub=Q(head,'.dp901-period-notes,.dp901-overall-desc');if(!sub){sub=document.createElement('p');sub.className='dp217-energy-caption';sub.textContent=({zht:'綜合精力、活動後恢復及放鬆與平穩度。',zh:'综合精力、活动后恢复及放松与平稳度。',en:'Overall energy, post-activity recovery and calmness.',ko:'활력, 활동 후 회복 및 안정도를 종합합니다.'})[state.lang]||'Overall energy, post-activity recovery and calmness.';title.after(sub);}sub.classList.add('dp217-energy-caption');}
+     let sub=Q(head,'.dp901-period-notes,.dp901-overall-desc');if(!sub){sub=document.createElement('p');sub.className='dp217-energy-caption';sub.textContent=({zht:'綜合精力、活動後恢復及放鬆與平穩度。',zh:'综合精力、活动后恢复及放松与平稳度。',en:'Overall energy, post-activity recovery and calmness.',ko:'활력, 활동 후 회복 및 안정도를 종합합니다.'})[state.lang]||'Overall energy, post-activity recovery and calmness.';title.after(sub);}sub.classList.add('dp217-energy-caption');if(guidance&&guidance.dataset.score==='')sub.textContent=({zht:'綜合精力、活動後恢復及放鬆與平穩度。',zh:'综合精力、活动后恢复及放松与平稳度。',en:'Overall energy, post-activity recovery and calmness.',ko:'활력, 활동 후 회복 및 안정도를 종합합니다.'})[state.lang]||'Overall energy, post-activity recovery and calmness.';}
  }
  for(const card of A(deep,'.dp903-metric-card,.dp901-metric-card')){
    const copy=Q(card,'.dp903-metric-left,.dp901-card-copy'),score=Q(card,rail);if(!copy||!score)continue;

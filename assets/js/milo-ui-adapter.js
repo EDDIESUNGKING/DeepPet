@@ -13,11 +13,9 @@
  dpUsesRealMeasurements=function(idx=state.dog){if(Number(idx)===0&&state.tab==='health'&&isMilo())return false;return originalReal(idx);};
  currentDog=function(){const pet=originalDog();if(isMilo()&&state.tab==='health'){pet.dpFixtureInvalidated=false;pet.dpOwnerReal=false;}return pet;};
  dpPruneOwnerShowcaseRecords=function(idx=state.dog){if(Number(idx)===0)return false;return originalPrune(idx);};
- let manualDate=false,lastSelected=-1;
- const previousChosen=deepChosenDate;
- function selectedDay(){return /^\d{4}-\d{2}-\d{2}$/.test(state.deepSelectedDate||'')?state.deepSelectedDate:lastDay;}
- deepChosenDate=function(){return isMilo()&&state.tab==='deep'&&Number(state.range)===1?selectedDay():previousChosen();};
- function prepare(){if(!isMilo()){lastSelected=state.dog;return;}if(lastSelected!==0&&!manualDate&&state.tab==='deep'&&Number(state.range)===1)state.deepSelectedDate=lastDay;lastSelected=0;}
+ // Shared date navigation: never move a user's current date to an old recording when selecting LAFA.
+ const prepare=()=>{};
+ const selectedDay=()=>deepChosenDate();
  const originalRender=render;
  render=function(reset=false){prepare();originalRender(reset);try{decorate();}catch(err){console.error('Milo verified readings',err);}};
  function add(el,tag,css,content,prepend=false){if(!el)return;const node=document.createElement(tag);node.className=css;node.innerHTML=content;if(prepend)el.prepend(node);else el.append(node);return node;}
@@ -58,7 +56,7 @@
    const p=$('.dp901-overall-desc',main);
    if(p)p.textContent=T('本次缺少經驗證的動靜與活動停止時間，無法評估精力、兩分鐘恢復及放鬆狀態。','Verified motion and post-exercise start times were not captured; energy and recovery remain unavailable.','活動量・運動終了時刻の検証データがありません。','검증된 활동량과 운동 종료 시점이 없습니다.');
   }
-  const date=$('#deepDayDate',main);if(date){date.min=engine.firstDate;date.max=typeof iso==='function'&&typeof localDate==='function'?iso(localDate()):lastDay;if(n===1)date.value=selectedDay();}
+  const date=$('#deepDayDate',main);if(date){const bounds=deepDateBounds();date.min=bounds.min;date.max=bounds.max;if(n===1)date.value=selectedDay();}
  }
  const median=v=>{if(!v.length)return null;const a=[...v].sort((x,y)=>x-y),i=a.length>>1;return a.length%2?a[i]:(a[i-1]+a[i])/2;};
  function xyPlot(vals,kind,windowTitle,selected=null){
@@ -127,7 +125,7 @@
  function decorate(){if(!isMilo())return;document.querySelectorAll('.app-main .dp130-sync').forEach(node=>node.remove());if(state.tab==='deep'&&state.detail==='dp90-waveform')return;else if(state.tab==='deep')mainDeep();
   // Crucial: Home is never decorated. There is NO recent-live-heart-rate row.
  }
- document.addEventListener('change',event=>{if(isMilo()&&state.tab==='deep'&&event.target?.id==='deepDayDate')manualDate=true;},true);
+
  document.addEventListener('click',event=>{const b=event.target?.closest?.('[data-action="milo-event-pick"]');if(!b||!isMilo())return;event.stopImmediatePropagation();event.preventDefault();state.dpMiloEventPick=Number(b.dataset.index)||0;render(false);},true);
  if(!window.__dpBooting&&document.getElementById('app'))try{render(false);}catch(err){console.error('Milo initial render',err);}
  root.DeepPetMiloUIAdapter=Object.freeze({version:'10.139-canonical-ui-evidence',date:lastDay,source:'PetHealth recorded B0 sensor readings',noMedicalScoresWithoutProvenance:true});

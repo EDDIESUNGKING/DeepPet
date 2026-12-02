@@ -85,6 +85,10 @@ function cardio(rootEl,n,d){const main=$('.dp903-overview',rootEl);if(!main)retu
  for(const key of ['heart','breath','hrv','stable']){
   const card=$(`[data-dp903-metric="${key}"]`,main);if(!card)continue;
   const val=calc.period(d,n,key);paintCol($('.dp903-score-col',card),val,'#cf6684');
+  // The earlier raw-SDK header may summarize measured dates even when the score
+  // selects sample data, or when the period has insufficient qualified dates.
+  // The period guidance and detail view retain the traceable physical readings.
+  if(n>1&&['heart','breath'].includes(key))for(const el of $$('.milo-verified-value',card))el.remove();
   note($('.dp903-metric-left',card),val,{periodLocked:n>1&&val.level==='locked'?val:null});
   const text=$('.dp903-metric-left>p:not(.dp-observation-note)',card);
   if(!text)continue;

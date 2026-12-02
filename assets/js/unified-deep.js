@@ -497,18 +497,26 @@ function period(days,n,key,asOf=null){
  const input=(Array.isArray(days)?days:[]).filter(x=>validDate(x?.date));
  const latest=asOf===null?input.map(x=>x.date).sort().at(-1):validDate(asOf)?asOf:null;
  const window=latest?input.filter(x=>x.date<=latest&&x.date>=dateAdd(latest,1-n)):[];
- // A current period never rolls backwards to an older measurement date.
- // A synthetic day and an actual recorded day are not one longitudinal population.
- const source=sourceKind;const owners=new Set(window.map(periodOwner).filter(v=>v!==null));const ownerConflict=owners.has('conflict')||owners.size>1||owners.size===1&&window.some(x=>periodOwner(x)===null);
- const measured=window.filter(x=>source(x)&&(x.evidence?.coverage>0||Object.values(x.scores??{}).some(v=>F(v)&&v>=0&&v<=100)));
- const newest=measured.map(x=>x.date).sort().at(-1),kinds=new Set(measured.filter(x=>x.date===newest).map(source));
- const mode=kinds.size===1&&!kinds.has('conflict')?[...kinds][0]:null;
- const dateSources=new Map();for(const x of measured){if(!dateSources.has(x.date))dateSources.set(x.date,new Set());dateSources.get(x.date).add(source(x));}const conflicted=new Set([...dateSources].filter(([,v])=>v.size>1||v.has('conflict')).map(([d])=>d));
- const groups=new Map();for(const x of window){if(ownerConflict||kinds.size>1||kinds.has('conflict')||conflicted.has(x.date)||mode&&source(x)!==mode)continue;const v=(x.scores??x)[key];if(!groups.has(x.date))groups.set(x.date,[]);if(F(v)&&v>=0&&v<=100)groups.get(x.date).push(x);}
- const scored=[];for(const [d,rows] of groups){if(!rows.length)continue;const full=rows.filter(x=>x.evidence?.complete?.[key]===true),use=full.length?full:rows;if(use.every(x=>(x.scores??x)[key]===(use[0].scores??use[0])[key]))scored.push(use[0]);}
+ const source=sourceKind, owners=new Set(window.map(periodOwner).filter(v=>v!==null));
+ const ownerConflict=owners.has('conflict')||owners.size>1||owners.size===1&&window.some(x=>periodOwner(x)===null);
+ const model=x=>x.unified??x, scores=x=>model(x).scores??model(x), evidence=x=>model(x).evidence;
+ const invalid=new Set(window.filter(x=>x.unified&&(x.unified.date!==x.date||x.scores&&Object.keys(x.scores).some(k=>!Object.is(x.scores[k],x.unified.scores?.[k])))).map(x=>x.date));
+ const measured=window.filter(x=>source(x)&&(evidence(x)?.coverage>0||Object.values(scores(x)).some(v=>F(v)&&v>=0&&v<=100)));
+ const dateSources=new Map();for(const x of measured){if(!dateSources.has(x.date))dateSources.set(x.date,new Set());dateSources.get(x.date).add(source(x));}
+ const conflicted=new Set([...dateSources].filter(([,v])=>v.size>1||v.has('conflict')).map(([d])=>d));
+ const clean=measured.filter(x=>!conflicted.has(x.date)&&!invalid.has(x.date));
+ // Prefer actual measurements across the selected window; never combine them with demonstration days.
+ const mode=clean.some(x=>source(x)==='real')?'real':clean.some(x=>source(x)==='synthetic')?'synthetic':null;
+ const groups=new Map();for(const x of window){if(ownerConflict||invalid.has(x.date)||conflicted.has(x.date)||source(x)==='conflict'||(mode&&source(x)!==mode)||(!mode&&source(x)))continue;const v=scores(x)[key];if(!groups.has(x.date))groups.set(x.date,[]);if(F(v)&&v>=0&&v<=100)groups.get(x.date).push(x);}
+ const scored=[];for(const [d,rows] of groups){if(!rows.length)continue;const full=rows.filter(x=>evidence(x)?.complete?.[key]===true),use=full.length?full:rows;if(use.every(x=>scores(x)[key]===scores(use[0])[key]))scored.push(use[0]);}
  scored.sort((a,b)=>a.date.localeCompare(b.date));
- const full=scored.filter(x=>x.evidence?.complete?.[key]===true),partial=scored.filter(x=>x.evidence?.complete?.[key]===false),unknown=scored.length-full.length-partial.length;
- const qualified=n===1?scored:full,observed=scored.map(x=>(x.scores??x)[key]),values=qualified.map(x=>(x.scores??x)[key]),minimumDays=Math.max(1,Math.ceil(n*.5));
- return {score:values.length>=minimumDays?round(mean(values)):null,observedMean:observed.length?round(mean(observed)):null,minimumDays,worstScore:values.length?Math.min(...values):null,lowDays:values.filter(v=>v<60).length,below80Days:values.filter(v=>v<80).length,qualifiedDays:values.length,qualifiedDates:qualified.map(x=>x.date),asOf:latest,sourceMode:mode,ownerConflict,excludedSourceConflictDates:[...conflicted].sort(),scoredDays:scored.length,fullEvidenceDays:full.length,partialEvidenceDays:partial.length,unknownEvidenceDays:unknown,requiredDays:n,estimatedDays:['recovery','activityRecovery'].includes(key)?full.filter(x=>x.evidence?.complete?.recoveryExact!==true).length:0,complete:full.length===n&&scored.length===n};}
+ const full=scored.filter(x=>evidence(x)?.complete?.[key]===true),partial=scored.filter(x=>evidence(x)?.complete?.[key]===false),unknown=scored.length-full.length-partial.length;
+ const qualified=n===1?scored:full,observed=scored.map(x=>scores(x)[key]),values=qualified.map(x=>scores(x)[key]),minimumDays=Math.max(1,Math.ceil(n*.5));
+ const result={score:values.length>=minimumDays?round(mean(values)):null,observedMean:observed.length?round(mean(observed)):null,minimumDays,worstScore:values.length?Math.min(...values):null,lowDays:values.filter(v=>v<60).length,below80Days:values.filter(v=>v<80).length,qualifiedDays:values.length,qualifiedDates:qualified.map(x=>x.date),asOf:latest,sourceMode:mode,ownerConflict,excludedSourceConflictDates:[...conflicted].sort(),excludedInvalidDates:[...invalid].sort(),scoredDays:scored.length,observedDates:scored.map(x=>x.date),fullEvidenceDays:full.length,partialEvidenceDays:partial.length,unknownEvidenceDays:unknown,requiredDays:n,estimatedDays:['recovery','activityRecovery'].includes(key)?full.filter(x=>evidence(x)?.complete?.recoveryExact!==true).length:0,complete:full.length===n&&scored.length===n};
+ // Internal explanations must use exactly the records selected by the numeric reducer.
+ Object.defineProperty(result,'qualifiedRecords',{value:qualified,enumerable:false});
+ const sourceDays={real:0,synthetic:0};for(const k of ['real','synthetic'])sourceDays[k]=new Set(clean.filter(x=>!ownerConflict&&source(x)===k).map(x=>x.date)).size;
+ result.sourceDays=sourceDays;return result;
+}
 root.DeepPetUnifiedDeep=Object.freeze({version:'10.232-audit',ageOnDate,profileAtDate,anniversary,validBirthDate,refreshHome,enforceLinked,storedAnchor,restoreAnchor,sourceKind,periodOwner,breedProfile,hrvEvidence,personalHrv,recoveryReference,weights:W,scoreDay,waveformAlerts,hrvBoundToObservation,group,lifeStage,reference,baselineEligible:(a,p)=>Array.isArray(a)&&!!baselineDay(a,group(p)),bandScore,vitalFit,vitalScore,contextVitals,fromSeries,fromRows,rest,recovery,period,dateAdd});
 })(typeof window==='undefined'?globalThis:window);

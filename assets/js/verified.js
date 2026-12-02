@@ -3504,15 +3504,15 @@ function dpQuietRespDatum(row){
  return data;
 }
 function dpQuietRespModel(days=state.range){
- const history=demoRecords(state.dog),idx=days===1?Math.max(0,history.findIndex(r=>r.date===deepChosenDate())):history.length-1;
- const range=days===1?1:Math.min(days,history.length);
- const rows=history.map((row,i)=>({...row,idx:i})).slice(Math.max(0,idx-range+1),idx+1)
+ const history=demoRecords(state.dog),end=state.tab==='deep'?deepChosenDate():iso(localDate()),idx=history.findIndex(r=>r.date===end),add=window.DeepPetUnifiedDeep.dateAdd;
+ const range=Math.max(1,days);
+ const rows=history.map((row,i)=>({...row,idx:i})).filter(r=>r.date>=add(end,1-range)&&r.date<=end)
   .filter(r=>validDaySample(r,r.idx).valid).map(dpQuietRespDatum).filter(x=>x&&Number.isFinite(x.value));
- const reference=history.map((row,i)=>({...row,idx:i})).slice(Math.max(0,idx-14),idx)
+ const reference=history.map((row,i)=>({...row,idx:i})).filter(r=>r.date>=add(end,-14)&&r.date<end)
   .filter(r=>validDaySample(r,r.idx).valid).map(dpQuietRespDatum).filter(x=>x&&Number.isFinite(x.value));
  const avg=arr=>arr.length?arr.reduce((a,b)=>a+b.value,0)/arr.length:null;
  const baseline=reference.length>=7?avg(reference):null;
- const recent=history.map((row,i)=>({...row,idx:i})).slice(Math.max(0,idx-2),idx+1)
+ const recent=history.map((row,i)=>({...row,idx:i})).filter(r=>r.date>=add(end,-2)&&r.date<=end)
   .filter(r=>validDaySample(r,r.idx).valid).map(dpQuietRespDatum).filter(x=>x&&Number.isFinite(x.value));
  const latest=recent.at(-1),above=baseline!==null&&recent.filter(x=>x.value>=baseline+Math.max(3,baseline*.15)).length;
  const rising=recent.length>=3&&recent.every((x,i)=>i===0||x.value>=recent[i-1].value+.5);
@@ -3522,11 +3522,11 @@ function dpQuietRespModel(days=state.range){
 // Owner pets receive only SDK-derived low-motion respiratory aggregates. The
 // minute-by-minute showroom generator must never become an owner's trend chart.
 function dpVerifiedQuietRespPanel(days=state.range){
- const today=iso(localDate()),cutoff=iso(dateAdd(localDate(),-(Math.max(1,days)-1))),chosen=days===1?deepChosenDate():null;
+ const today=state.tab==='deep'?deepChosenDate():iso(localDate()),cutoff=window.DeepPetUnifiedDeep.dateAdd(today,1-Math.max(1,days)),chosen=days===1?today:null;
  const all=(window.DeepPetSignalScoring?.getFeatures?.(state.dog)||[])
   .filter(x=>x&&x.date<=today&&x.quality?.restQuality===true&&x.quality?.respValid===true&&x.quietBreathRate!==null&&Number.isFinite(x.quietBreathRate))
   .sort((a,b)=>a.date.localeCompare(b.date));
- const inRange=all.filter(x=>days===1?x.date===chosen:x.date>=cutoff),recent=all.filter(x=>x.date<today&&x.date>=iso(dateAdd(localDate(),-14)));
+ const inRange=all.filter(x=>days===1?x.date===chosen:x.date>=cutoff),recent=all.filter(x=>x.date<today&&x.date>=window.DeepPetUnifiedDeep.dateAdd(today,-14));
  const mean=x=>x.length?x.reduce((sum,r)=>sum+r.quietBreathRate,0)/x.length:null;
  const value=mean(inRange),baseline=recent.length>=7?mean(recent):null;
  const say=(tw,en,ja,ko)=>state.lang==='zh'?toSimplified(tw):state.lang==='zht'?toTraditional(tw):state.lang==='ja'?ja:state.lang==='ko'?ko:en;
@@ -3899,7 +3899,7 @@ function qualityForDay(index,dogIndex=state.dog){
 function signalQuality(){return qualityForDay(29)}
 function qualityMessage(){const q=signalQuality();if(q.valid)return '';return label3('今日無有效分數：','No valid score today: ','오늘 유효한 점수가 없습니다: ')+q.reasons.map(qualityIssueName).join('、')+label3('。請先調整貼合、等活動停止後重新量測。','. Check collar fit and retry during a quiet period.','。착용을 확인하고 안정 시 다시 측정하세요.')}
 function qualityInline(){const q=signalQuality();return q.valid?'':`<div class="signal-quality-warning">${vicon('activity',18)}<span>${qualityMessage()}</span><button data-action="baseline-detail">${label3('查看原因','Details','자세히')}</button></div>`;}
-function validDaySample(record,index){return qualityForDay(index)}
+function validDaySample(record,index){if(!record||!Number.isInteger(index)||index<0||index>=30||record.date!==iso(dateAdd(localDate(),index-29)))return {valid:false,reasons:['no_record']};return qualityForDay(index)}
 function qualityAuditCard(){const q=signalQuality(),lim=q.limits,present=v=>v!==null&&v!==undefined&&Number.isFinite(Number(v)),rows=[
  {key:'duration',name:label3('有效量測時長','Recording duration','유효 측정 시간'),now:present(q.durationMin)?Number(q.durationMin).toFixed(1)+' min':'N/A',need:'≥ '+lim.durationMin+' min',pass:present(q.durationMin)?q.durationMin>=lim.durationMin:null},
  {key:'contact',name:label3('波形貼合估計','Estimated signal coupling','파형 접촉 추정'),now:present(q.contactPct)?Math.round(q.contactPct*100)+'%':'N/A',need:'≥ '+Math.round(lim.contactMin*100)+'%',pass:present(q.contactPct)?q.contactPct>=lim.contactMin:null},
@@ -4689,7 +4689,7 @@ function dpTodayActionClickAttrs(item){
  return item.type==='deep'?`data-action="today-open" data-page="deep" data-index="${item.index}"`:item.type==='chat'?`data-action="today-open" data-page="chat" data-chat="${esc(item.chatId)}"`:`data-action="today-open" data-page="${esc(item.page)}"${item.type==='report'&&item.reportKey?` data-report-key="${esc(item.reportKey)}"`:''}`;
 }
 function dpTodayActionCard(item){
- const maxReasons=Number.isFinite(item.score)?item.score<20?6:item.score<60?5:item.score<80?3:2:3;
+ const maxReasons=state.tab==='home'&&state.detail==='today-all'?Infinity:Number.isFinite(item.score)?item.score<20?6:item.score<60?5:item.score<80?3:2:3;
  const reason=item.type==='deep'?[...new Set((item.lines||[]).slice(1))].slice(0,maxReasons).map(x=>`<p>${esc(x)}</p>`).join(''):`<p>${esc(item.detail)}</p>`;
  const isCoreDeep=item.type==='deep'&&/^deep-[012]$/.test(String(item.id));
  return `<button class="ai-suggestion-card dp-today-action dp-today-${item.type}" ${dpTodayActionClickAttrs(item)}><div class="ai-suggestion-top"><div class="ai-suggestion-icon">${vicon(item.icon,18)}</div><div class="grow"><div class="ai-suggestion-title">${esc(item.title)}</div><div class="ai-suggestion-sub">${item.type==='deep'?(isCoreDeep?label3('今天這項分數需要留意','This score needs attention today','오늘 점수 확인 필요'):label3('有一段變化值得回看','Review this change','변화 확인 필요')):item.type==='chat'?label3('今日未讀留言','Unread today','오늘 안 읽은 메시지'):label3('今天需要處理','Action for today','오늘 처리할 일')}</div></div>${vicon('chev',17)}</div><div class="ai-suggestion-body">${reason}</div></button>`;
@@ -4711,7 +4711,7 @@ function focusCard(){
  if(!all.length)return `<section class="focus-feature focus-watch dp-today-focus dp1001-empty-todos"><div class="row spread"><span class="focus-eyebrow">${vicon('spark',17)} ${title}</span><span class="focus-count">0 ${label3('項','items','건')}</span></div><p>${label3('今天尚無待辦事項','No to-dos for today','오늘 할 일이 없습니다')}</p></section>`;
  const urgentCount=all.filter(x=>x?.type==='deep'&&Number.isFinite(x.score)&&x.score<30).length;
  const shown=Math.min(all.length,urgentCount>=4?Math.min(7,urgentCount):3);
- return `<section class="focus-feature focus-watch dp-today-focus"><div class="row spread"><span class="focus-eyebrow">${vicon('spark',17)} ${title}</span><span class="focus-count">${all.length} ${label3('項',all.length===1?'item':'items','건')}</span></div><div class="dp-today-list">${all.slice(0,shown).map(dpTodayActionCard).join('')}</div>${all.length>shown?`<button type="button" class="dp-today-more-button" data-action="today-more-open">${label3('More · 查看全部','More · View all','More · 모두 보기')} ${vicon('chev',17)}</button>`:''}</section>`;
+ return `<section class="focus-feature focus-watch dp-today-focus"><div class="row spread"><span class="focus-eyebrow">${vicon('spark',17)} ${title}</span><span class="focus-count">${all.length} ${label3('項',all.length===1?'item':'items','건')}</span></div><div class="dp-today-list">${all.slice(0,shown).map(dpTodayActionCard).join('')}</div>${all.length>shown?`<button type="button" class="dp-today-more-button" data-action="today-more-open">${label3('查看全部','View all','모두 보기')} ${vicon('chev',17)}</button>`:''}</section>`;
 }
 
 // V8.18: one episode per pet, a complete fourteen-day care/medication/physiology timeline.
@@ -4966,7 +4966,7 @@ function heartFeatureArt(){return `<div class="feature-premium-scene"><img src="
 // V5.2: zero-profile and free-care pathways have NO generated wearable data.
 // The placeholders intentionally never call demoRecords, score or biological-age estimates.
 function newVisitorHero(){return `<section class="home-hero-poster blank-home-hero"><div class="blank-hero-orbit orbit-one"></div><div class="blank-hero-orbit orbit-two"></div><div class="blank-hero-center"><div class="blank-hero-emblem">${vicon('plus',40)}</div><span>${label3('DeepPet · 從這裡開始','DeepPet · Start here','DeepPet · 여기서 시작')}</span><h1>${label3('還沒有寵物資料','Your pet story starts here','아직 반려동물 정보가 없어요')}</h1><p>${label3('先建立健康檔案，不需要先買項圈。','Create a care profile first—no collar required.','목걸이 없이도 건강 프로필부터 시작하세요.')}</p></div></section>`;}
-function emptyIntroCard(){return `<section class="card empty-intro-card"><span class="empty-section-eyebrow">01 · ${label3('第一次使用','First time here','처음 사용')}</span><h2>${label3('先從認識你的寵物開始','Start with your pet','반려동물 정보부터 시작')}</h2><p>${label3('只要填寫狗或貓、品種、年齡和體重，就能開始整理適合生命階段的日常健康紀錄。','Add species, breed, age and weight to start age-appropriate health records.','동물 종류, 품종, 나이, 체중을 입력해 건강 기록을 시작하세요.')}</p><button class="cta full" data-action="pet-add">${vicon('plus',17)} ${label3('建立我的寵物健康檔案','Create a free pet profile','무료 건강 프로필 만들기')}</button><button class="empty-secondary-action" data-action="demo-gallery">${label3('另行查看示範寵物（不會加入我的資料）','Explore sample pets (not added to my profile)','サンプルのペットを見る（マイデータには追加しません）')}</button></section>`;}
+function emptyIntroCard(){return `<section class="card empty-intro-card"><span class="empty-section-eyebrow">01 · ${label3('第一次使用','First time here','처음 사용')}</span><h2>${label3('先從認識你的寵物開始','Start with your pet','반려동물 정보부터 시작')}</h2><p>${label3('只要填寫狗或貓、品種、年齡和體重，就能開始整理適合生命階段的日常健康紀錄。','Add species, breed, age and weight to start age-appropriate health records.','동물 종류, 품종, 나이, 체중을 입력해 건강 기록을 시작하세요.')}</p><button class="cta full" data-action="pet-add">${vicon('plus',17)} ${label3('建立我的寵物健康檔案','Create a free pet profile','무료 건강 프로필 만들기')}</button><button class="empty-secondary-action" data-action="demo-gallery">${label3('另行查看示範寵物（不會加入我的資料）','Explore sample pets (not added to my profile)','예시 반려동물 둘러보기(내 프로필에 추가되지 않음)')}</button></section>`;}
 function emptyHealthPreview(){return `<section class="card empty-care-preview"><div class="row spread"><div><span class="empty-section-eyebrow">02 · ${label3('免費健康管理','Free health management','무료 건강 관리')}</span><h2>${label3('沒買項圈，也可以開始照顧','Care starts before a collar','목걸이 없이도 시작할 수 있어요')}</h2></div><span class="empty-care-icon">${vicon('heart',20)}</span></div><div class="empty-care-modules">${[['food',label3('飲食與體重','Food & weight','식사·체중')],['vaccine',label3('疫苗與預防','Vaccines & prevention','예방접종')],['med',label3('用藥與健康記錄','Medication & records','복약·건강기록')],['report',label3('體檢與回診','Exams & follow-ups','검진·재진')]].map(([icon,title])=>`<div class="empty-care-module"><span>${vicon(icon==='vaccine'?'vaccine':icon==='report'?'report':icon,20)}</span><b>${title}</b></div>`).join('')}</div><p>${label3('建立檔案後才開始保存記錄；目前沒有寵物，因此沒有任何預設飲食、疫苗或檢查結果。','Records start only after a pet is added. No fake food, vaccine or exam history is created.','반려동물 등록 전에는 가상의 식사·예방접종·검사 기록을 만들지 않습니다.')}</p><button class="empty-secondary-action" data-action="empty-open-health">${label3('看看健康頁如何開始','See the care setup','건강 관리 시작 보기')} ${vicon('chev',16)}</button></section>`;}
 function emptyWearableCard(){return `<section class="card empty-collar-card"><div class="row gap12"><div class="empty-collar-icon">${vicon('activity',23)}</div><div class="grow"><span class="empty-section-eyebrow">03 · ${label3('搭配項圈，增加生理監測','Add sensing with a collar','목걸이로 건강 모니터링')}</span><h3>${label3('想了解心跳、呼吸和休息趨勢？','Want heartbeat, breathing and rest trends?','심박·호흡·휴식 추세가 궁금하신가요?')}</h3></div></div><p>${label3('4G + GPS 項圈提供健康監測、定位與遠端連線；未連線仍可查看歷史資料。','4G + GPS provides health sensing and remote location; history remains available offline.','4G + GPS는 건강 측정과 원격 위치 확인을 지원합니다. 연결 없이도 기록을 볼 수 있습니다.')}</p><button class="cta full" data-action="device-find">${label3('連接項圈 · 搜尋附近設備','Connect collar · Find devices','목걸이 연결 · 기기 찾기')}</button></section>`;}
 function dp924TourEntry(){return `<button type="button" class="card dp924-tour-entry" data-action="tour-open"><span class="dp924-tour-icon">▶</span><span class="dp924-tour-copy"><small>${label3('第一步 · 60 秒認識 DeepPet','Start here · 60 seconds','첫 단계 · DeepPet 60초 알아보기')}</small><strong>${label3('60 秒了解這個 APP 能為寵物做什麼','Discover what DeepPet can do in 60 seconds','60초 동안 DeepPet 소개')}</strong><em>${label3('健康分析、免費記錄與項圈監測，一次看懂','Health insights, health records and collar sensing','건강 분석·무료 관리·목걸이 측정')}</em></span><span class="dp924-tour-arrow">›</span></button>`;}
@@ -5042,7 +5042,7 @@ function freeCareHomeView(){const d=currentDog();return `<div class="app-pad hom
 function freeCareHealthView(){return healthView();}
 function oldFreeCareHealthViewUnused(){const d=currentDog();return `<div class="app-pad free-care-page">${homePetStrip()}${bigHeader(t('health'))}<section class="card free-stage-card"><div class="row spread"><strong>${esc(d.name)} · ${label3('生命階段健康管理','Life-stage care','생애 단계 돌봄')}</strong><span class="pill purple">${label3('免費','Free','무료')}</span></div><p>${careStageDescription(d)}</p><small>${label3('依物種、年齡和體型提供預防性健康管理方向；並非診斷。','Preventive advice by species, age and size; not a diagnosis.','종류, 나이, 크기에 따른 예방 관리 안내입니다.')}</small></section><h2 class="section-title free-care-section-title">${label3('新增健康記錄','Add a health record','건강 기록 추가')}</h2>${freeCareActions()}<h2 class="section-title free-care-section-title">${label3('我的健康管理時間線','My care timeline','돌봄 타임라인')}</h2><section class="card">${freeCareRows()}</section>${emptyWearableCard()}<div class="footer-space"></div></div>`;}
 function freeCareDeepView(){const d=currentDog();return `<div class="app-pad free-care-page">${homePetStrip()}${bigHeader(t('deep'))}<section class="card empty-deep-card"><div class="empty-deep-logo">${vicon('activity',35)}</div><h2>${label3('尚未連接項圈','No collar connected','목걸이 미연결')}</h2><p>${esc(label3(`${d.name} 已建立免費健康檔案，但沒有感測器資料；不顯示心率、呼吸、HRV、AI 生理年齡或 14 天基準。`,`${d.name} has a free care profile but no sensor data. Heart rate, breathing, HRV, biological age and 14-day baseline are not available.`,`${d.name}은 무료 프로필만 있어 센서 분석을 사용할 수 없습니다.`))}</p><button class="cta full" data-action="empty-collar-guide">${label3('了解如何啟用監測','Explore sensor monitoring','모니터링 알아보기')}</button><button class="empty-secondary-action" data-action="free-open-health">${label3('回到健康管理','Open health management','건강 관리로 이동')} ${vicon('chev',16)}</button></section><div class="footer-space"></div></div>`;}
-function dpFirstTimeSteps(){return `<section class="card dp-onboarding-steps"><h3>${label3('首次設定進度','First-time setup','初期設定')}</h3><div class="dp-onboard-row"><span class="dp-step-check">✓</span><b>${label3('① 寵物檔案已建立','① Pet profile complete','① ペット情報登録済み')}</b></div><div class="dp-onboard-row"><span class="dp-step-wait">2</span><b>${label3('② 連接項圈','② Connect a collar','② 首輪を接続')}</b></div><p>${label3('可以先開始健康紀錄；要啟用心率、呼吸與14天個體基準，請連接項圈。','Health records are available now. Pair a collar to enable heart, breathing and the 14-day sensor baseline.','健康記録は先に開始できます。心拍・呼吸・14日間の基準には首輪の接続が必要です。')}</p><button class="cta full" data-action="device-find">${label3('搜尋並連接項圈','Find and pair collar','首輪を検索・接続')}</button></section>`;}
+function dpFirstTimeSteps(){return `<section class="card dp-onboarding-steps"><h3>${label3('首次設定進度','First-time setup','초기 설정 진행 상황')}</h3><div class="dp-onboard-row"><span class="dp-step-check">✓</span><b>${label3('① 寵物檔案已建立','① Pet profile complete','① 반려동물 프로필 등록 완료')}</b></div><div class="dp-onboard-row"><span class="dp-step-wait">2</span><b>${label3('② 連接項圈','② Connect a collar','② 목걸이 연결')}</b></div><p>${label3('可以先開始健康紀錄；要啟用心率、呼吸與14天個體基準，請連接項圈。','Health records are available now. Pair a collar to enable heart, breathing and the 14-day sensor baseline.','건강 기록은 먼저 시작할 수 있습니다. 심박수, 호흡수와 14일 개인 기준을 사용하려면 목걸이를 연결하세요.')}</p><button class="cta full" data-action="device-find">${label3('搜尋並連接項圈','Find and pair collar','목걸이 검색 및 연결')}</button></section>`;}
 function freeCareMeView(){const d=currentDog();return `<div class="app-pad free-care-page">${homePetStrip()}${bigHeader(t('me'))}<section class="card profile-hero"><div class="pet-profile"><button type="button" class="pet-avatar-tap" data-action="avatar-change" aria-label="${label3('更換寵物照片','Change pet photo','반려동물 사진 변경')}"><img src="${esc(dp58FaceAsset(state.dog,d))}" class="pet-avatar" alt="${esc(d.name)}"/><span class="pet-avatar-camera">${vicon('camera',13)}</span></button><div class="grow"><div class="pet-name">${esc(d.name)}</div><div class="pet-caption">${breedText(d)} · ${d.age} ${t('years')} · ${d.weight} kg</div><div class="device-identity">${label3('免費健康檔案 · 未配對項圈','Free care profile · No collar','무료 건강 프로필 · 기기 없음')}</div><div class="dp-profile-id">ID · ${esc(dpCurrentPetId())}</div></div><button type="button" class="dp-profile-social-plus" data-action="dp-friend-menu" aria-label="${label3('新增好友與 QR Code','Add friends and QR code','친구 추가 및 QR 코드')}">${vicon('plus',22)}</button></div><div class="profile-actions"><button data-action="pet-switch">${vicon('users',16)} ${t('managePets')}</button><button data-action="edit-pet">${vicon('edit',16)} ${label3('編輯資料','Edit profile','프로필 편집')}</button><button data-action="avatar-change">${vicon('camera',16)} ${label3('更換頭像','Change photo','사진 변경')}</button></div></section>${dpFirstTimeSteps()}<section class="card flat care-menu">${panel(vicon('globe',19),t('language'),label3('切換介面語言','Change language','언어 변경'),'language-detail')}${panel(vicon('shield',19),t('privacy'),label3('查看資料與權限說明','View privacy details','정보 보호 안내'),'privacy-detail')}</section><div class="footer-space"></div></div>`;}
 function freeRecordModal(){const items=[['food',label3('飲食記錄','Feeding','식사 기록')],['weight',label3('體重記錄','Weight','체중 기록')],['vaccines',label3('疫苗記錄','Vaccine','예방접종')],['med',label3('用藥記錄','Medication','복약')],['report',label3('體檢記錄','Checkup','건강검진')],['notes',label3('健康管理備註','Care note','돌봄 메모')]];const kind=state.freeRecordKind||'notes',title=items.find(x=>x[0]===kind)?.[1]||items[5][1];return `<p class="notices">${label3('這是手動健康記錄，不會自動產生心率或疾病判斷。','Manual care entry; it does not invent sensor readings or medical conclusions.','수동 기록이며 센서 데이터나 진단을 생성하지 않습니다.')}</p><label class="form-label">${label3('日期','Date','날짜')}</label><input class="form-control" type="date" id="freeRecordDate" value="${iso(localDate())}" max="${iso(localDate())}"/><label class="form-label">${label3('記錄項目','Record title','기록 제목')}</label><input class="form-control" id="freeRecordTitle" maxlength="60" value="${esc(title)}"/><label class="form-label">${label3('內容／量測值（由主人填寫）','Details (entered by owner)','내용 (직접 입력)')}</label><textarea class="form-control" id="freeRecordNotes" maxlength="500" rows="4" placeholder="${label3('例如：今天食慾正常；或填寫實際體重、接種名稱與日期。','e.g., appetite as usual, actual weight, vaccine name and date.','예: 식욕, 실제 체중, 예방접종 기록')}"></textarea><div class="sp16"></div><button class="cta full" data-action="free-save-record">${label3('保存健康記錄','Save health record','건강 기록 저장')}</button>`;}
 
@@ -5775,13 +5775,13 @@ function dpHrvHelp(){
  const L=(tw,cn,en,ja,ko)=>state.lang==='ko'?(ko||en):state.lang==='en'?en:state.lang==='ja'?ja:state.lang==='zh'?cn:tw;
  const b=baselineProfile(),period=Number(state.range)||1,features=globalThis.DeepPetSignalScoring?.getFeatures?.(state.dog)||[];
  const owner=typeof dpUsesRealMeasurements==='function'&&dpUsesRealMeasurements();
- const selected=period===1?deepChosenDate():null;
+ const selected=deepChosenDate();
  // One dated, quality-controlled PAIR is one observation. Neither absent
  // channel may become an invented zero or be averaged across another date.
  const paired=features.filter(f=>f?.date&&f.quality?.hrvValid===true&&
   Number.isFinite(f.rmssd)&&f.rmssd>0&&f.rmssd<500&&Number.isFinite(f.sdnn)&&f.sdnn>0&&f.sdnn<500&&
   (!owner||['verified_beat_timestamps','sdk_quality_gated_metric','sdk-verified','beat-timestamps'].includes(f.quality?.hrvProvenance))&&
-  (period===1?f.date===selected:(f.date>=iso(dateAdd(localDate(),1-period))&&f.date<=iso(localDate())))).sort((a,c)=>a.date.localeCompare(c.date));
+  (period===1?f.date===selected:(f.date>=window.DeepPetUnifiedDeep.dateAdd(selected,1-period)&&f.date<=selected))).sort((a,c)=>a.date.localeCompare(c.date));
  // Multiple quality-eligible sessions on one date are one calendar day in a
  // multi-day trend. Average within the date first; do not count that date
  // twice or let it outweigh another date with a single session.
@@ -5813,19 +5813,20 @@ function dpHrvHelp(){
  return `<div class="dp-hrv-explained"><div class="dp-hrv-comparison"><span><b>RMSSD</b><small>${explain('rmssd',b?.rm)}</small></span><span><b>SDNN</b><small>${explain('sdnn',b?.sd)}</small></span></div><p>${L(`僅納入 ${relevant.length} 天有品質依據的同日 RMSSD／SDNN 配對值；比較相同休息情境與測量時長。`,`仅纳入 ${relevant.length} 天有质量依据的同日 RMSSD／SDNN 配对值；比较相同休息情境与测量时长。`,`Uses ${relevant.length} day(s) with both quality-eligible HRV values; compare like-for-like resting conditions and recording durations.`,`品質条件を満たす同日RMSSD／SDNNの ${relevant.length} 日分のみ使用。安静状態と測定時間を揃えて比較します。`,`품질 조건을 충족하는 같은 날짜의 RMSSD·SDNN 쌍 ${relevant.length}일만 사용합니다. 휴식 상태와 측정 시간을 맞춰 비교합니다.`)}</p><details class="dp-plain-help dp-hrv-help"><summary>${L('HRV 高低應怎麼看？','HRV 高低应怎么看？','How should I interpret HRV?','HRVの高低はどう見ればよい？','HRV의 높고 낮음을 어떻게 해석하나요?')}</summary><p><b>RMSSD</b> — ${dpHrvPlain('rmssd')}</p><p><b>SDNN</b> — ${dpHrvPlain('sdnn')}</p><p>${dpHrvPlain('mood')}</p><p>${L('個體±10%只是趨勢顯示帶，不是犬貓疾病診斷門檻。','个体±10%只是趋势显示带，不是犬猫疾病诊断门槛。','The ±10% pet-specific comparison band is a display convention, not a veterinary diagnostic cutoff.','個体差±10%は表示上の比較帯であり、診断基準ではありません。','개체별 ±10% 범위는 추세 비교를 위한 표시 기준이며, 질병 진단 기준이 아닙니다.')}</p><p>${reference}</p></details></div>`;
 }
 function dpDateInsight(kind=0,period=state.range){
- const rec=demoRecords(state.dog),date=period===1?deepChosenDate():rec.at(-1)?.date,idx=rec.findIndex(x=>x.date===date),curr=rec[idx];let prior=rec[idx-1];if(!curr)return '';
+ const rec=demoRecords(state.dog),date=deepChosenDate(),idx=rec.findIndex(x=>x.date===date),curr=rec[idx];let prior=rec[idx-1];if(!curr)return '';
  // “Previous day” means the adjacent calendar date, not merely the
  // preceding array entry; a missing day cannot be silently skipped.
  if(prior&&(!validDaySample(prior,idx-1).valid||prior.date!==iso(dateAdd(new Date(date+'T12:00:00'),-1))))prior=null;
  const name=kind===0?label3('心肺變化','Heart & breathing','심폐 변화'):kind===1?label3('休息變化','Rest changes','휴식 변화'):label3('活動變化','Activity changes','활동 변화');
  const delta=(a,b)=>Math.round((a-b)*10)/10;
  if(period===1){if(!prior)return `<div class="dp-change-summary"><b>${name}</b><p>${label3('前一自然日沒有可比較的有效紀錄，請先查看當日數據。','No eligible reading on the immediately preceding calendar day; review this day’s data.','바로 전날의 유효 기록이 없어 오늘의 자료를 먼저 확인하세요.')}</p></div>`;
+ if(!validDaySample(curr,idx).valid||!(kind===0?[curr.heart,prior.heart,curr.breath,prior.breath]:kind===1?[curr.sleep,prior.sleep]:[curr.activity,prior.activity]).every(Number.isFinite))return '';
  let line='';if(kind===0){const h=delta(curr.heart,prior.heart),r=delta(curr.breath,prior.breath);if(Math.abs(h)<1&&Math.abs(r)<1)line=label3('心率與呼吸與前一天相近，沒有明顯變化。','Heart rate and breathing were similar to the previous day.','심박과 호흡이 전날과 비슷해요.');else line=label3(`相較前一天，平均心率${h>=0?'增加':'減少'} ${Math.abs(h)} bpm，呼吸${r>=0?'加快':'減慢'} ${Math.abs(r)} 次／分。請搭配當時的活動和安靜狀態看。`,`Compared with the previous day: heart rate ${h>=0?'+':''}${h} bpm, breathing ${r>=0?'+':''}${r}/min. Check activity context.`,`전날 대비 심박 ${h>=0?'+':''}${h}, 호흡 ${r>=0?'+':''}${r}/분.`);}else if(kind===1){const a=nightRestHours(idx),b=nightRestHours(idx-1),v=delta(a,b);line=label3(`${Math.abs(v)<.08?'和前一晚休息時間相近':`比前一晚${v>0?'多':'少'}休息 ${Math.floor(Math.abs(v))} 小時 ${Math.round((Math.abs(v)%1)*60)} 分`}。${Math.abs(v)<.5?'這屬於小幅變化，仍可比較醒來次數。':v>0?'休息較久，但不代表越久越好，還要看中斷與這隻寵物平常的範圍。':'休息較短，建議查看清醒時間是否增加。'}`,`Compared with previous night: ${Math.round(Math.abs(v)*60)} minutes ${v>=0?'more':'less'} rest. More is not always better; review interruptions.`,`전날 밤 대비 휴식 시간 ${Math.round(Math.abs(v)*60)}분 ${v>=0?'증가':'감소'}.`);}else{const a=minuteDemoSeries('activityIntensity',date).filter(v=>v>=35).length,b=minuteDemoSeries('activityIntensity',prior.date).filter(v=>v>=35).length,v=a-b;line=label3(`今天的活動時間比前一天${v>=0?'多':'少'} ${Math.abs(v)} 分鐘。再看看精神與活動後恢復是否一致。`,`Activity time was ${Math.abs(v)} minutes ${v>=0?'longer':'shorter'} than the previous day. Compare energy and recovery.`,`전날보다 활동 시간이 ${Math.abs(v)}분 ${v>=0?'늘었어요':'줄었어요'}.`);}return `<div class="dp-change-summary"><b>${label3('與前一天比較','Compared with previous day','전날과 비교')}</b><p>${line}</p></div>`;
  }
  const rows=dayRowsWithIndex(period).filter(x=>validDaySample(x,x.idx).valid);
  // Divide the SELECTED CALENDAR PERIOD, not the list of observed rows.
  // Otherwise a missing day shifts an early date into the “later half”.
- const laterStart=iso(dateAdd(localDate(),1-Math.ceil(period/2))),a=rows.filter(row=>row.date<laterStart),b=rows.filter(row=>row.date>=laterStart);
+ const laterStart=window.DeepPetUnifiedDeep.dateAdd(date,1-Math.ceil(period/2)),a=rows.filter(row=>row.date<laterStart),b=rows.filter(row=>row.date>=laterStart);
  if(a.length<1||b.length<1)return `<div class="dp-change-summary"><b>${name}</b><p>${label3('前半段或後半段沒有可比較的有效日期，先查看已有數值。','One calendar half has no eligible date for comparison.','전반 또는 후반에 비교할 수 있는 유효 날짜가 없습니다.')}</p></div>`;
  const avg=(arr,key)=>{const available=arr.map(row=>row[key]).filter(value=>typeof value==='number'&&Number.isFinite(value));return available.length?available.reduce((sum,value)=>sum+value,0)/available.length:null;};
  const key=kind===0?'heart':kind===1?'sleep':'activity',firstMean=avg(a,key),lastMean=avg(b,key);
@@ -5878,7 +5879,7 @@ function cardioStandalone(snap,cp){
  <section class="card cardio-section cardio-hrv"><div class="cardio-heading"><div><span class="cardio-eyebrow">03 / HRV</span><h2>${daily?label3('今日心搏變異','Today’s HRV','오늘의 HRV'):label3('心搏變異趨勢','HRV trends','HRV 추세')}</h2></div></div>${hrvTrend}${dpHrvHelp()}</section>${daily?dpHeartBreathOverlay(deepChosenDate()):''}`;
 }
 function dpPeriodMean(kind,days,fallback){const pts=deepTimePoints(kind,days);return pts.length?pts.reduce((s,p)=>s+p.v,0)/pts.length:fallback;}
-function dpPeriodScore(category,days,d){const records=dayRowsWithIndex(days).filter(x=>validDaySample(x,x.idx).valid);if(!records.length)return null;const vals=records.map(r=>{const v=dpOwnerDayScores(r,true);return category===0?v.heart:category===1?v.sleep:v.energyActivity}).filter(v=>v!==null&&v!==undefined&&Number.isFinite(Number(v)));return vals.length?dpOwnerQualityValue(vals.reduce((a,b)=>a+Number(b),0)/vals.length):null;}
+function dpPeriodScore(category,days,d){const k=['cardio','sleep','activityRecovery'][category];return k?window.DeepPetUnifiedDeep.period(window.DeepPetSignalScoring?.getDaily?.(state.dog)||[],Number(days),k,deepChosenDate()).score:null;}
 function dpPeriodNightMax(days){const rows=dayRowsWithIndex(days).filter(x=>validDaySample(x,x.idx).valid);return rows.length?Math.max(...rows.map(x=>nightRestHours(x.idx))):0;}
 function dpPeriodActiveMinutes(days){const rows=dayRowsWithIndex(days).filter(x=>validDaySample(x,x.idx).valid);return rows.length?rows.reduce((sum,x)=>sum+(window.DeepPetLazyData?.aggregate(state.dog,x.date)?.activeMinutes??minuteDemoSeries('activityIntensity',x.date).filter(v=>v>=35).length),0)/rows.length:0;}
 function dpPeriodRecoveryAvg(days){const rows=dayRowsWithIndex(days).filter(x=>validDaySample(x,x.idx).valid);return rows.length?rows.reduce((s,x)=>s+Number(x.recovery||0),0)/rows.length:0;}
@@ -5886,20 +5887,19 @@ function dpPeriodRecoveryAvg(days){const rows=dayRowsWithIndex(days).filter(x=>v
 // Older dates use their own timestamped per-day data; never fall back to today's card.
 function deepDateRows(){return demoRecords(state.dog).map((record,idx)=>({...record,idx}));}
 function deepDateBounds(){const rows=deepDateRows();return {min:rows[0]?.date||iso(localDate()),max:rows.at(-1)?.date||iso(localDate())};}
-function deepChosenDate(){const {min,max}=deepDateBounds(),v=String(state.deepSelectedDate||max);return /^\d{4}-\d{2}-\d{2}$/.test(v)&&v>=min&&v<=max?v:max;}
+function deepChosenDate(){const {min,max}=deepDateBounds(),v=String(state.deepSelectedDate||max);return /^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v+'T12:00:00Z'))&&new Date(v+'T12:00:00Z').toISOString().slice(0,10)===v&&v>=min&&v<=max?v:max;}
 function deepDayRows(){const date=deepChosenDate();return deepDateRows().filter(x=>x.date===date);}
 function deepDayIsPast(){return state.range===1&&deepChosenDate()!==iso(localDate());}
 function deepDatePicker(){
  const {min,max}=deepDateBounds(),date=deepChosenDate(),idx=deepDateRows().findIndex(r=>r.date===date),isDay=state.range===1;
- if(!isDay)return `<div class="deep-date-compact"><span>${label3('期間','Period','기간')} · ${dpFullDate(iso(dateAdd(localDate(),1-state.range)))} – ${dpFullDate(max)}</span><button class="deep-date-link" data-action="deep-select-day">${vicon('calendar',14)} ${label3('查看指定日期','Choose a day','날짜 지정')}</button></div>`;
+ if(!isDay)return `<div class="deep-date-compact"><span>${label3('期間','Period','기간')} · ${dpFullDate(window.DeepPetUnifiedDeep.dateAdd(date,1-state.range))} – ${dpFullDate(date)}</span><button class="deep-date-link" data-action="deep-select-day">${vicon('calendar',14)} ${label3('查看指定日期','Choose a day','날짜 지정')}</button></div>`;
  return `<div class="deep-day-picker" aria-label="${label3('選擇單日日期','Choose a single day','하루 날짜 선택')}"><div class="deep-day-picker-top"><b>${label3('選擇單日','Select a day','날짜 선택')}</b><span>${dpFullDate(date)}</span></div><div class="deep-day-picker-actions"><button class="deep-day-arrow" data-action="deep-day-step" data-delta="-1" aria-label="${label3('前一天','Previous day','이전 날짜')}" ${idx<=0?'disabled':''}>‹</button><input type="date" id="deepDayDate" aria-label="${label3('選擇日期','Choose date','날짜 선택')}" class="deep-date-input" value="${date}" min="${min}" max="${max}"/><button class="deep-day-arrow" data-action="deep-day-step" data-delta="1" aria-label="${label3('後一天','Next day','다음 날짜')}" ${idx>=deepDateRows().length-1?'disabled':''}>${vicon('chev',18)}</button><button class="deep-date-shortcut ${date===iso(dateAdd(localDate(),-1))?'chosen':''}" data-action="deep-day-jump" data-days="-1">${label3('昨天','Yesterday','어제')}</button><button class="deep-date-shortcut ${date===max?'chosen':''}" data-action="deep-day-jump" data-days="0">${label3('今天','Today','오늘')}</button></div></div>`;
 }
 function deepSelectedScore(cat,row){
  // A dated Deep score must use the same measurement-derived domain score
  // as Home and the 7D/30D period charts; never use dogs[].score.
- const s=window.DeepPetSignalScoring?.getDaily(state.dog)?.find(x=>x?.date===row?.date)?.scores;
- const value=cat===0?s?.cardio:cat===1?s?.sleep:s?.activityRecovery;
- return Number.isFinite(value)?value:null;
+ const key=['cardio','sleep','activityRecovery'][cat];
+ return key&&row?.date?window.DeepPetUnifiedDeep.period(window.DeepPetSignalScoring?.getDaily?.(state.dog)||[],1,key,row.date).score:null;
 }
 function deepHistoricalDayView(n,cp,labels){
  const row=deepDayRows()[0],date=deepChosenDate(),valid=row&&validDaySample(row,row.idx).valid;
@@ -6138,7 +6138,7 @@ function dpOwnerPeriodMetricChart(rows,key,color,customValues=null,displayUnit='
  // For 7-/30-day views the horizontal slots represent calendar dates, not
  // just the days with a measurement. A missing day must retain its position.
  const byDate=new Map(rows.map((row,i)=>[row.date,values[i]]));
- const chartRows=[7,30].includes(Number(state.range))?dayRowsWithIndex(Number(state.range)):rows;
+ const chartRows=[7,30].includes(Number(state.range))?Array.from({length:Number(state.range)},(_,i)=>({date:window.DeepPetUnifiedDeep.dateAdd(deepChosenDate(),i-Number(state.range)+1)})):rows;
  const points=chartRows.map((row,i)=>{const value=byDate.get(row.date);
   return {i,value:Number(value),row,present:value!==null&&value!==undefined&&value!==''};
  }).filter(o=>o.present&&Number.isFinite(o.value)&&o.row);
@@ -6323,9 +6323,9 @@ function dp164PeriodEnd(){return deepChosenDate();}
 function dp1029PeriodSource(days){
  const real=dpUsesRealMeasurements(),pet=state.dog,end=dp164PeriodEnd(),A=window.DeepPetUnifiedDeep;
  if(![7,30].includes(Number(days))||!A||state.emptyPreview===true)return {records:[],real,end};
- const start=A.dateAdd(end,1-Number(days)),byDate=new Map(),duplicates=new Set();
- for(const r of window.DeepPetSignalScoring?.getDaily?.(pet)||[]){
-  if(!r?.unified||typeof r.date!=='string'||r.date<start||r.date>end)continue;
+ const start=A.dateAdd(end,1-Number(days)),byDate=new Map(),duplicates=new Set(),all=window.DeepPetSignalScoring?.getDaily?.(pet)||[],scope=A.period(all,Number(days),'heart',end);
+ for(const r of all){
+  if(!r?.unified||typeof r.date!=='string'||r.date<start||r.date>end||scope.ownerConflict||scope.excludedSourceConflictDates.includes(r.date)||scope.excludedInvalidDates.includes(r.date)||scope.sourceMode&&A.sourceKind(r)!==scope.sourceMode)continue;
   if(byDate.has(r.date))duplicates.add(r.date);else byDate.set(r.date,r);
  }
  const number=x=>typeof x==='number'&&Number.isFinite(x)?x:null;
@@ -7366,7 +7366,7 @@ function onAction(target){const action=target.dataset.action;if(!action)return;
   if(!persist()){state.petExtras.pop();break;}
   dpResetPetTransient();state.dog=dogs.length+state.petExtras.length-1;state.emptyPreview=false;dpLoadDevice(state.dog);dpLoadPrivacy(state.dog);dpLoadPetWorkspace(state.dog);state.tab='me';state.detail=null;state.firstRunStep='photo';closeModal();render(true);persist();openModal('avatar-choice');toast(label3('基本資料已儲存，請再上傳真實寵物照片才可連接項圈','Profile saved. Upload a real pet photo before pairing.','프로필을 저장했습니다. 연결 전에 반려동물 사진을 업로드하세요.'));break;
  }
- case 'demo-gallery':state.demoGallery=true;render(true);persist();toast(label3('已顯示展示用寵物，可點選體驗','Sample pets are available to explore','サンプルのペットを表示しました'));break;
+ case 'demo-gallery':state.demoGallery=true;render(true);persist();toast(label3('已顯示展示用寵物，可點選體驗','Sample pets are available to explore','둘러볼 수 있는 예시 반려동물을 표시했습니다'));break;
  case 'select-blank':if(state.emptyPreview&&state.tab==='home'&&!state.detail){if(state.modal)closeModal();break;}dpActivateBlank();state.tab='home';render(true);break;
  case 'heart-blank':dp58BlankHeartSetup();break;
  case 'pet-switch':openModal('pet-switch');break;
@@ -8200,17 +8200,24 @@ function nightAverages(row){
  if(Number.isFinite(x.heart)&&Number.isFinite(x.breath)){nightCache.set(key,x);while(nightCache.size>60)nightCache.delete(nightCache.keys().next().value);}return x;
 }
 function nightCompare(row){
- const now=nightAverages(row),rows=demoRecords(state.dog),previous=[];
- for(let i=Math.max(0,row.idx-7);i<row.idx;i++)if(validDaySample(rows[i],i).valid)previous.push(nightAverages(rows[i]));
- const out={};for(const k of ['heart','breath']){const base=avg(previous.map(x=>x[k]).filter(x=>x!==null));out[k]={now:now[k],base,rel:base!==null&&now[k]!==null?(now[k]-base)/base:null}}
+ const U=window.DeepPetUnifiedDeep, C=window.DeepPetContext238, rows=window.DeepPetSignalScoring?.getDaily?.(state.dog)||[];
+ const model=x=>x?.unified||x, current=rows.filter(x=>x?.date===row.date);
+ const out={heart:{now:null,base:null,rel:null},breath:{now:null,base:null,rel:null}};
+ if(current.length!==1||!U||!C)return out;
+ const m=model(current[0]),source=U.sourceKind(current[0]),owner=U.periodOwner(current[0]);
+ if(!['real','synthetic'].includes(source)||!owner||owner==='conflict')return out;
+ const by=new Map();for(const r of rows){if(r.date>=row.date||r.date<U.dateAdd(row.date,-14)||U.sourceKind(r)!==source||U.periodOwner(r)!==owner)continue;if(!by.has(r.date))by.set(r.date,[]);by.get(r.date).push(r);}
+ const prior=[...by.values()].filter(v=>v.length===1).map(v=>C.validBins(model(v[0]))), now=C.validBins(m);
+ for(const k of ['heart','breath']){const pairs=[];for(const [i,b] of now){if(!Number.isFinite(b[k])||b[k]<=0)continue;const past=prior.map(a=>a.get(i)?.[k]).filter(v=>Number.isFinite(v)&&v>0);if(past.length>=7)pairs.push([b[k],avg(past)]);}
+ if(pairs.length>=4){const v=avg(pairs.map(x=>x[0])),base=avg(pairs.map(x=>x[1]));out[k]={now:v,base,rel:base>0?(v-base)/base:null};}}
  return out;
 }
 function restLink(row,sleepScore){
  const cmp=nightCompare(row),heart=cmp.heart,breath=cmp.breath;
  const alert=(Math.abs(heart.rel??0)>=.15)||(Math.abs(breath.rel??0)>=.20),lowSleep=sleepScore<80;
- const info=[['heart',heart,'bpm'],['breath',breath,L('次／分','次/分','breaths/min','회/분')]].map(([k,v,unit])=>v.rel===null?null:L(`${k==='heart'?'夜間心跳':'夜間呼吸'}平均 ${fmt(v.now,1)} ${unit}，比近期夜間平均${v.rel>=0?'高':'低'} ${fmt(Math.abs(v.rel*100),0)}%`,`${k==='heart'?'夜间心跳':'夜间呼吸'}平均 ${fmt(v.now,1)} ${unit}，比近期夜间平均${v.rel>=0?'高':'低'} ${fmt(Math.abs(v.rel*100),0)}%`,`${k==='heart'?'Nighttime heart rate':'Nighttime breathing'} ${fmt(v.now,1)} ${unit}, ${fmt(Math.abs(v.rel*100),0)}% ${v.rel>=0?'above':'below'} its recent night mean`,`${k==='heart'?'야간 심박':'야간 호흡'} ${fmt(v.now,1)} ${unit}, 최근 야간 평균보다 ${fmt(Math.abs(v.rel*100),0)}% ${v.rel>=0?'높음':'낮음'}`)).filter(Boolean);
+ const info=[['heart',heart,'bpm'],['breath',breath,L('次／分','次/分','breaths/min','회/분')]].map(([k,v,unit])=>v.rel===null||Math.round(Math.abs(v.rel*100))===0?null:L(`${k==='heart'?'夜間心跳':'夜間呼吸'}平均 ${fmt(v.now,1)} ${unit}，比近期夜間平均${v.rel>=0?'高':'低'} ${fmt(Math.abs(v.rel*100),0)}%`,`${k==='heart'?'夜间心跳':'夜间呼吸'}平均 ${fmt(v.now,1)} ${unit}，比近期夜间平均${v.rel>=0?'高':'低'} ${fmt(Math.abs(v.rel*100),0)}%`,`${k==='heart'?'Nighttime heart rate':'Nighttime breathing'} ${fmt(v.now,1)} ${unit}, ${fmt(Math.abs(v.rel*100),0)}% ${v.rel>=0?'above':'below'} its recent night mean`,`${k==='heart'?'야간 심박':'야간 호흡'} ${fmt(v.now,1)} ${unit}, 최근 야간 평균보다 ${fmt(Math.abs(v.rel*100),0)}% ${v.rel>=0?'높음':'낮음'}`)).filter(Boolean);
  const headline=lowSleep&&alert?L('休息變化與夜間心肺變化同時出現','休息变化与夜间心肺变化同时出现','Rest and nighttime vital changes occurred together','휴식 변화와 야간 심폐 변화가 함께 나타남'):lowSleep?L('夜間休息需要留意，心肺原因尚不能確認','夜间休息需要留意，心肺原因尚不能确认','Rest needs attention; no cardiac or breathing cause established','휴식 관찰 필요; 심폐 원인 확인 불가'):L('夜間休息與心肺趨勢觀察','夜间休息与心肺趋势观察','Rest and nighttime heart/breathing','야간 휴식과 심폐 추세');
- return `<section class="card dp71-card dp71-night-link"><div class="dp71-mainhead"><div><h3>${L('夜間心肺 × 睡眠觀察','夜间心肺 × 睡眠观察','Overnight heart–breathing × rest','야간 심폐 × 휴식 관찰')}</h3><p>${headline}</p></div><span class="dp71-risk ${lowSleep&&alert?'medium':'normal'}">${lowSleep&&alert?L('共同留意','共同留意','Review together','함께 확인'):L('觀察','观察','Observe','관찰')}</span></div>${info.length?`<div class="dp71-night-facts">${info.map(x=>`<p>${x}</p>`).join('')}</div>`:`<p>${L('可比較的夜間數據不足，先持續累積有效監測。','可比较的夜间数据不足，先持续积累有效监测。','Not enough comparable nighttime readings yet.','비교 가능한 야간 기록이 부족합니다.')}</p>`}<p class="dp71-night-next">${lowSleep&&alert?L('請回看休息中斷、環境溫度、喘氣與活動，若同時有呼吸費力或精神異常，聯絡獸醫。','请回看休息中断、环境温度、喘气与活动，若同时有呼吸费力或精神异常，联系兽医。','Review awakenings, heat, panting and movement. Seek veterinary advice if breathing appears labored or behavior changes.','야간 중단·더위·헐떡임·움직임을 확인하고 호흡이 힘들어 보이면 수의사와 상의하세요.'):L('這是同時段變化提示，不能證明心跳或呼吸造成休息中斷。','这是同时段变化提示，不能证明心跳或呼吸造成休息中断。','Co-occurrence is not proof that heart or breathing changes caused interrupted rest.','동시 변화만으로 심박·호흡이 휴식 중단의 원인이라고 단정할 수 없습니다.')}</p></section>`;
+ return `<section class="card dp71-card dp71-night-link"><div class="dp71-mainhead"><div><h3>${L('夜間心肺 × 睡眠觀察','夜间心肺 × 睡眠观察','Overnight heart–breathing × rest','야간 심폐 × 휴식 관찰')}</h3><p>${headline}</p></div><span class="dp71-risk ${lowSleep&&alert?'medium':'normal'}">${lowSleep&&alert?L('共同留意','共同留意','Review together','함께 확인'):L('觀察','观察','Observe','관찰')}</span></div>${info.length?`<div class="dp71-night-facts">${info.map(x=>`<p>${x}</p>`).join('')}</div>`:heart.rel!==null||breath.rel!==null?`<p>${L('可比較的夜間數據未見明顯變化。','可比较的夜间数据未见明显变化。','Comparable nighttime readings show no clear change.','비교 가능한 야간 기록에서 뚜렷한 변화가 없습니다.')}</p>`:`<p>${L('可比較的夜間數據不足，先持續累積有效監測。','可比较的夜间数据不足，先持续积累有效监测。','Not enough comparable nighttime readings yet.','비교 가능한 야간 기록이 부족합니다.')}</p>`}<p class="dp71-night-next">${lowSleep&&alert?L('請回看休息中斷、環境溫度、喘氣與活動，若同時有呼吸費力或精神異常，聯絡獸醫。','请回看休息中断、环境温度、喘气与活动，若同时有呼吸费力或精神异常，联系兽医。','Review awakenings, heat, panting and movement. Seek veterinary advice if breathing appears labored or behavior changes.','야간 중단·더위·헐떡임·움직임을 확인하고 호흡이 힘들어 보이면 수의사와 상의하세요.'):L('這是同時段變化提示，不能證明心跳或呼吸造成休息中斷。','这是同时段变化提示，不能证明心跳或呼吸造成休息中断。','Co-occurrence is not proof that heart or breathing changes caused interrupted rest.','동시 변화만으로 심박·호흡이 휴식 중단의 원인이라고 단정할 수 없습니다.')}</p></section>`;
 }
 function periodNightLink(rows,days){const flagged=rows.filter(r=>dpOwnerDayScores(r).sleep<80&&(dp66VitalGrade(r,'heart')>=1||dp66VitalGrade(r,'breath')>=1));const dates=flagged.slice(-3).map(r=>r.date).join(' · ');return `<section class="card dp71-card dp71-night-link"><h3>${L('睡眠與心肺的共同變化','睡眠与心肺的共同变化','Rest with heart/breathing changes','휴식과 심폐 변화')}</h3><p>${L(`${days} 天內有 ${flagged.length} 天同時出現休息評分較低及心肺變化提示。`,`近 ${days} 天有 ${flagged.length} 天同时出现休息评分较低及心肺变化提示。`,`During ${days} days, ${flagged.length} days had both a lower rest score and a heart/breathing review cue.`,`최근 ${days}일 중 휴식 저하와 심폐 변화가 함께 나타난 날은 ${flagged.length}일입니다.`)} ${dates}</p><small>${L('這是同期間交叉比對，不代表兩者互為因果。','这是同期间交叉比对，不代表两者互为因果。','A cross-check for the period, not evidence of causation.','같은 기간의 비교이며 인과관계를 뜻하지 않습니다.')}</small></section>`;}
 function energyMood(score,calm){
@@ -8340,26 +8347,9 @@ deepView=function(){
  // joining adjacent *available* points would make missing sensor days look valid.
  const previousMetricChart=dpOwnerPeriodMetricChart;
  dpOwnerPeriodMetricChart=function(rows,key,color,customValues=null,displayUnit=''){
-   if(!rows?.length)return previousMetricChart(rows,key,color,customValues,displayUnit);
-   const values=customValues||rows.map(r=>Number(r[key]));
-   const points=values.map((v,i)=>({value:Number(v),row:rows[i]})).filter(p=>p.row&&Number.isFinite(p.value));
-   const dayMs=86400000,epochs=points.map(p=>Date.parse(p.row.date+'T00:00:00Z'));
-   if(points.length<2||epochs.some(x=>!Number.isFinite(x)))return previousMetricChart(rows,key,color,customValues,displayUnit);
-   const hasGap=epochs.some((value,i)=>i>0&&value-epochs[i-1]>dayMs*1.5);
-   if(!hasGap)return previousMetricChart(rows,key,color,customValues,displayUnit);
-   const W=350,H=172,left=39,right=9,top=14,bottom=35;
-   const begin=epochs[0],end=epochs.at(-1),dur=Math.max(dayMs,end-begin);
-   const vals=points.map(p=>p.value),low=Math.min(...vals),high=Math.max(...vals),spread=Math.max(2,high-low),min=low-spread*.2,max=high+spread*.2;
-   const x=ms=>left+(W-left-right)*(ms-begin)/dur;
-   const y=v=>top+(max-v)/(max-min)*(H-top-bottom);
-   const coords=points.map((p,i)=>({x:x(epochs[i]),y:y(p.value),date:p.row.date,value:p.value}));
-   let path='',prev=null;
-   for(const c of coords){path+=(prev&&Date.parse(c.date+'T00:00:00Z')-Date.parse(prev.date+'T00:00:00Z')<=dayMs*1.5?' L ':' M ')+c.x.toFixed(1)+' '+c.y.toFixed(1);prev=c;}
-   const every=Math.max(1,Math.ceil(points.length/7)),ticks=coords.filter((_,i)=>i%every===0||i===coords.length-1);
-   const axis=[0,.5,1].map(p=>{const yy=top+p*(H-top-bottom);return `<line x1="${left}" x2="${W-right}" y1="${yy}" y2="${yy}" stroke="#e4e9f1"/><text x="${left-5}" y="${yy+3}" text-anchor="end" font-size="9" fill="#758299">${(max-(max-min)*p).toFixed(key==='sleep'?1:0)}</text>`;}).join('');
-   const marks=ticks.map((p,i)=>`<text x="${p.x.toFixed(1)}" y="${H-7}" font-size="9" text-anchor="${i===0?'start':i===ticks.length-1?'end':'middle'}" fill="#758299">${p.date.slice(5).replace('-','/')}</text>`).join('');
-   const svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${key} daily trend with missing days left unconnected">${axis}<path d="${path}" fill="none" stroke="${color}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>${coords.map(p=>`<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="3" fill="${color}"><title>${p.date}: ${p.value}</title></circle>`).join('')}${marks}</svg>`;
-   return `<div class="dp-owner-chart-box dp-vital-trend dp872-gapped-chart">${svg}<small class="dp872-chart-warning">${L('部分日期沒有有效記錄，曲線已斷開，不推算缺少的數值。','部分日期没有有效记录，曲线已断开，不推算缺少的数值。','Missing valid days leave breaks in this chart; no values are invented.','유효 기록이 없는 날은 선을 연결하지 않습니다.')}</small></div>`;
+   // The native chart already preserves the calendar slots, units, and inspector.
+   // A separate legacy gap renderer discarded the inspector and could use out-of-range data.
+   return previousMetricChart(rows,key,color,customValues,displayUnit);
  };
 
  // Keep translated on-screen labels tied to their real app version. Underlying
@@ -10278,7 +10268,9 @@ function inspectChart(svg,metric,date,start,end,unit){
 function panelTitle(n,title){return `<div class="dp905-section-title"><span>${n}</span><h3>${title}</h3></div>`;}
 function detailBack(label=''){return `<header class="dp-independent-head"><button data-action="dp905-detail-back" aria-label="${label3('返回','Back','뒤로')}">←</button><b>${label}</b></header>`;}
 function calendar(rows,metric,unmeasured=false){
- const list=rows.map(row=>({row,score:unmeasured?null:dayScore(row,metric)}));
+ const n=Number(state.range),end=deepChosenDate(),byDate=new Map(rows.map(r=>[r.date,r]));
+ const dated=[7,30].includes(n)?Array.from({length:n},(_,i)=>{const date=window.DeepPetUnifiedDeep.dateAdd(end,i-n+1);return byDate.get(date)||{date,idx:-1};}):rows;
+ const list=dated.map(row=>({row,score:unmeasured?null:dayScore(row,metric)}));
  const flagged=unmeasured?null:['heart','breath'].includes(metric)?list.filter(x=>!!dp911EventFor(x.row.date,metric)).length:list.filter(x=>x.score!==null&&x.score<90).length;
  const wd=state.lang==='ko'?['월','화','수','목','금','토','일']:['zh','zht'].includes(state.lang)?['一','二','三','四','五','六','日']:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
  const first=list[0]?.row.date,weekday=first?((new Date(first+'T12:00:00').getDay()+6)%7):0;
@@ -10293,7 +10285,7 @@ function calendar(rows,metric,unmeasured=false){
 function wavePeriod(){
  const range=[7,30].includes(Number(state.range))?Number(state.range):7,metric=state.dp90WaveKind==='breath'?'breath':'heart';
  if(window.DeepPetCanonicalUI1094?.unmeasured?.()){
-  const rows=Array.from({length:range},(_,i)=>({date:iso(dateAdd(localDate(),i-range+1)),idx:-1}));
+  const rows=Array.from({length:range},(_,i)=>({date:window.DeepPetUnifiedDeep.dateAdd(deepChosenDate(),i-range+1),idx:-1}));
   const notice=T('目前沒有有效監測記錄；可選擇日期查看相同結構的空白詳細頁。','目前没有有效监测记录；可选择日期查看同结构的空白详情。','No valid recordings yet. Select a date to open the same detail layout with empty values.','유효한 기록이 없습니다. 날짜별 빈 상세 페이지를 확인할 수 있습니다.','有効記録はまだありません。日付別の空欄詳細を表示します。');
   return `<div class="app-pad dp905-page dp905-wave-period">${detailBack(metricLabel(metric)+' · '+range+T('天','天',' days','일','日'))}<section class="card dp905-period-lead"><h2>${range} ${T('天數據總覽','天数据总览','day overview','일 요약','日間の概要')}</h2><p>${notice}</p></section>${calendar(rows,metric,true)}</div>`;
  }
@@ -10324,7 +10316,7 @@ function sleepPeriod(cp,days){
 // V10.95: no-data periods use the SAME measured sleep summary/calendar
 // component classes and controls, with date-only rows that cannot carry data.
 function unmeasuredSleepPeriod(days){
- const rows=Array.from({length:days},(_,i)=>({date:iso(dateAdd(localDate(),i-days+1)),idx:-1}));
+ const rows=Array.from({length:days},(_,i)=>({date:window.DeepPetUnifiedDeep.dateAdd(deepChosenDate(),i-days+1),idx:-1}));
  const label=T('睡眠情況','睡眠情况','Sleep & rest','수면','睡眠');
  const notice=T('尚無有效睡眠與休息紀錄，這裡將顯示相同的期間分析。','尚无有效睡眠与休息记录，这里将显示相同的期间分析。','No valid sleep or rest readings yet. The same period analysis will appear here.','아직 유효한 수면·휴식 기록이 없습니다.','有効な睡眠・休息記録はまだありません。');
  const period=T(`最近 ${days} 天有效記錄 N/A 晚；平均休息 N/A，平均每晚中斷 N/A 次。`,`最近 ${days} 天有效记录 N/A 晚；平均休息 N/A，平均每晚中断 N/A 次。`,`Valid nights: N/A/${days}; average rest N/A, mean interruptions N/A.`,`최근 ${days}일 유효 수면 기록 N/A, 평균 휴식 N/A.`,`直近${days}日間の有効記録 N/A、平均休息 N/A。`);
@@ -10373,7 +10365,7 @@ dpOwnerPeriodDetail=function(kind,cp,days){
 function energyCalendarPage(){
  const range=[7,30].includes(Number(state.range))?Number(state.range):7;
  if(window.DeepPetCanonicalUI1094?.unmeasured?.()){
-  const rows=Array.from({length:range},(_,i)=>({date:iso(dateAdd(localDate(),i-range+1)),idx:-1}));
+  const rows=Array.from({length:range},(_,i)=>({date:window.DeepPetUnifiedDeep.dateAdd(deepChosenDate(),i-range+1),idx:-1}));
   const notice=T('尚無有效精力紀錄，保留相同的逐日分數與日曆入口。','暂无有效精力记录，保留相同的每日分数和日历入口。','No valid energy readings yet; the daily chart and calendar stay in the same positions.','유효한 활력 기록이 없습니다.','有効な活力記録がありません。');
   return `<div class="app-pad dp905-page dp908-energy-calendar-page">${detailBack(T('精力情況','精力情况','Energy status','활력','活力')+' · '+range+T('天','天',' days','일','日'))}<section class="card dp905-energy-calendar"><h3>${T('期間精力分數趨勢','期间精力分数趋势','Period energy scores','기간 활력','期間の活力')}</h3><p>${notice}</p><div class="dp908-daily-inspector" role="group"><div class="dp936-chart-na">N/A</div><div class="dp908-chart-readout">${notice}</div></div></section>${calendar(rows,'energy',true)}</div>`;
  }
@@ -11785,17 +11777,17 @@ function calendarWindow(results,range,asOfDate=null){
 }
 function periodScores(results,range,asOfDate=null){
  const n=Math.max(1,Math.min(365,Math.trunc(Number(range)||1)));
+ const canonical=Array.isArray(results)&&results.some(r=>r?.unified)&&globalThis.DeepPetUnifiedDeep;
+ const keys=Object.keys(weights).concat(['physiol']),out={},metricValidDays={};
+ if(canonical){const observed=new Set();let base;
+  for(const k of keys){const r=canonical.period(results,n,k,asOfDate);if(k==='physiol')base=r;metricValidDays[k]=r.qualifiedDays;out[k]=r.score;for(const d of r.observedDates)observed.add(d);}
+  return {days:n,validDays:base.qualifiedDays,observedDays:observed.size,minQualifiedDays:base.minimumDays,metricValidDays,rangeStart:base.asOf?canonical.dateAdd(base.asOf,1-n):null,rangeEnd:base.asOf??null,scores:out,reason:base.ownerConflict?'mixed_pet_identity':null};}
  const ownerConflict=mixedOwners(results);
  const xs=calendarWindow(results,n,asOfDate);
  const last=strictDate927(asOfDate)?asOfDate:xs.at(-1)?.date,anchor=last?Date.parse(last+'T12:00:00Z'):null;
  const safeScore=x=>finite(x)&&x>=0&&x<=100;
- // One good day inside a 30-day chart must not be presented as a precise
- // 30-day mean. Require >=50% qualified days PER metric, not simply one
- // general 'wear day' or a completely different metric's history.
  const required=n>=7?Math.ceil(n*.5):1;
- const keys=Object.keys(weights).concat(['physiol']),out={},metricValidDays={};
- for(const k of keys){const vals=xs.map(x=>x?.scores?.[k]).filter(safeScore);
-  metricValidDays[k]=vals.length;out[k]=vals.length>=required?score(mean(vals)):null;}
+ for(const k of keys){const vals=xs.map(x=>x?.scores?.[k]).filter(safeScore);metricValidDays[k]=vals.length;out[k]=vals.length>=required?score(mean(vals)):null;}
  return {days:n,validDays:xs.filter(x=>safeScore(x?.scores?.physiol)).length,observedDays:xs.length,
   minQualifiedDays:required,metricValidDays,rangeStart:last?new Date(anchor-(n-1)*86400000).toISOString().slice(0,10):null,
   rangeEnd:last||null,scores:out,reason:ownerConflict?'mixed_pet_identity':null};}
@@ -12781,7 +12773,7 @@ dpOwnerDayScores=function(row,withRecovery=false){
 const oldVital=dpOwnerVitalScore;
 dpOwnerVitalScore=function(row,kind){const v=forRow(row)?.scores?.[kind];return Number.isFinite(v)?v:null;};
 dpHeartComposite=function(row){return forRow(row)?.scores?.cardio??null;};
-dpOwnerPeriodHeartScore=function(rows){return window.DeepPetUnifiedDeep.period(rows.map(row=>{const r=forRow(row);return r?.unified??r;}),Number(state.range||1),'cardio',deepChosenDate()).score;};
+dpOwnerPeriodHeartScore=function(rows){return window.DeepPetUnifiedDeep.period(window.DeepPetSignalScoring.getDaily(state.dog),Number(state.range||1),'cardio',deepChosenDate()).score;};
 const oldRhythm=rhythmData;
 window.__dpCanonicalRhythmActive=true;
 rhythmData=function(){
@@ -12882,15 +12874,14 @@ const F=v=>v===null||v===undefined||!Number.isFinite(Number(v))?null:Math.round(
 const avg=xs=>{const a=xs.filter(v=>v!==null&&Number.isFinite(v));return a.length?Math.round(a.reduce((s,v)=>s+v,0)/a.length):null;};
 function sFor(key){
  const all=data();const range=Number(state.range||1),end=deepChosenDate();
- const subset=range===1?[all.find(x=>x?.date===end)||null]:window.DeepPetBCG.calendarWindow(all,range,end);
- return window.DeepPetUnifiedDeep.period(subset.map(x=>x?.unified??x),range,key,end).score;
+ return window.DeepPetUnifiedDeep.period(all,range,key,end).score;
 }
 function meterHTML(value){
  return value===null?'<div class="dp903-no-score">—</div>':dpDeepDottedScore(value,scoreScheme(value).color);
 }
 function replaceScore(node,value){
  if(!node)return;
- const status=value===null?(state.lang==='en'?'Insufficient data':'資料不足'):scoreLabel(value),ring=meterHTML(value);
+ const status=scoreLabel(value),ring=meterHTML(value);
  const container=node.closest('.dp903-score-col,.dp901-score-col,.dp903-overview,.dp-owner-status-heading')||node;
  const oldRing=node.querySelector('.dp-status-score,.dp-dotted-meter,.dp-uniform-dotted,.dp903-no-score,.dp90-unavailable')||node;
  if(oldRing===node)node.innerHTML=ring+`<span class="dp903-grade">${status}</span>`;
@@ -12929,9 +12920,9 @@ function syncDeep(){
 function syncHome(){
  const root=document.querySelector('#app');if(!root)return;
  // The newest recorded day can be yesterday: never reuse it as today's score.
- const today=data().find(x=>x?.date===iso(localDate()))?.scores||null;
+ const all=data(),end=iso(localDate());
  for(const [selector,k] of [['.dp-health-lane','physiol'],['.dp-rhythm-lane','rhythm']]){
-  const button=root.querySelector(selector);if(!button)continue;const value=F(today?.[k]);
+  const button=root.querySelector(selector);if(!button)continue;const value=window.DeepPetUnifiedDeep.period(all,1,k,end).score;
   const meter=button.querySelector('.dp-lane-meter');if(meter)meter.innerHTML=dpDotScore(value,k==='rhythm'?'rhythm':'health');
   button.style.setProperty('--score-color',value===null?'#aab0bc':scoreScheme(value).color);
  }
@@ -12950,7 +12941,7 @@ if(!window.__dpBooting)setTimeout(()=>{try{render(false);}catch(e){console.error
  'use strict';
  const api=()=>window.DeepPetSignalScoring;
  if(!api())return;
- const LANG={zh:{hi:'資料不足',proxy:'目前還無法確認心跳記錄是否足夠準確，因此暫時不顯示 RMSSD／SDNN 結果。'},zht:{hi:'資料不足',proxy:'目前還無法確認心跳記錄是否足夠準確，因此暫時不顯示 RMSSD／SDNN 結果。'},en:{hi:'Insufficient data',proxy:'Heartbeat timing has not been confirmed accurate enough, so RMSSD / SDNN results are not shown yet.'},ko:{hi:'자료 부족',proxy:'심장 박동 시점이 충분히 정확한지 확인되지 않아 RMSSD / SDNN 결과를 아직 표시하지 않습니다.'},ja:{hi:'データ不足',proxy:'心拍の記録が十分正確か確認できないため、RMSSD／SDNN の結果はまだ表示しません。'}};
+ const LANG={zh:{hi:'数据不足',proxy:'目前还无法确认心跳记录是否足够准确，因此暂时不显示 RMSSD／SDNN 结果。'},zht:{hi:'資料不足',proxy:'目前還無法確認心跳記錄是否足夠準確，因此暫時不顯示 RMSSD／SDNN 結果。'},en:{hi:'Insufficient data',proxy:'Heartbeat timing has not been confirmed accurate enough, so RMSSD / SDNN results are not shown yet.'},ko:{hi:'자료 부족',proxy:'심장 박동 시점이 충분히 정확한지 확인되지 않아 RMSSD / SDNN 결과를 아직 표시하지 않습니다.'},ja:{hi:'データ不足',proxy:'心拍の記録が十分正確か確認できないため、RMSSD／SDNN の結果はまだ表示しません。'}};
  function decorate(){
   const root=document.getElementById('app');if(!root)return;
   const lbl=LANG[state.lang]||LANG.en,cur=api().getDaily(state.dog),range=Number(state.range||1);
@@ -13166,10 +13157,10 @@ function selected(){
  const all=api()?.getDaily(state.dog)||[];const length=Number(state.range||1);
  // 7/30-day panels always mean the latest calendar window. A previously
  // selected historical ONE-day date must not shift only this adapter backward.
- const days=length===1?[all.find(x=>x?.date===deepChosenDate())||null]:window.DeepPetBCG.calendarWindow(all,length,deepChosenDate());
+ const end=deepChosenDate(),start=window.DeepPetUnifiedDeep.dateAdd(end,1-length);const days=all.filter(x=>x?.date>=start&&x.date<=end);
  return {all,days:days.filter(Boolean),range:length,features:api()?.getFeatures(state.dog)||[]};
 }
-function periodResult(days,key){return window.DeepPetUnifiedDeep.period(days.map(x=>x?.unified??x),Number(state.range||1),key,deepChosenDate());}
+function periodResult(days,key){return window.DeepPetUnifiedDeep.period(days,Number(state.range||1),key,deepChosenDate());}
 function value(days,key){return periodResult(days,key).score;}
 function readout(days,key){const stat=periodResult(days,key),n=stat.score;return {score:n,label:grade(n),days:stat.qualifiedDays,qualifiedDates:stat.qualifiedDates};}
 function scoreWithCoverage(days,key){return ''; /* Internal validity handled by scoreDay; show only results. */}
@@ -13181,7 +13172,7 @@ function explain(key,ctx){
  if(!valid(r.score))return loss();
  switch(key){
  case 'heart':return lead+' '+text('依相同活動狀態下的心率與個體歷史作加權比較；這不是心電圖診斷。','Weighted comparison of heart-rate trends at similar activity levels against this pet’s history. Not an ECG diagnosis.','심박 추세와 개체 기준 비교','活動状態を揃えた心拍傾向との比較です。');
- case 'breath':return lead+' '+text('依安靜呼吸、呼吸波動及持續變化加權；需確認活動與配戴品質。','Weighted from quiet-time respiratory rate, variability and persistence; review movement and signal quality.','安静時呼吸と変動を比較します。','安静時呼吸と変動を比較します。');
+ case 'breath':return lead+' '+text('依安靜呼吸、呼吸波動及持續變化加權；需確認活動與配戴品質。','Weighted from quiet-time respiratory rate, variability and persistence; review movement and signal quality.','안정 시 호흡과 변동을 비교합니다.','安静時呼吸と変動を比較します。');
  case 'hrv':{
   if(!days.some(x=>valid(x?.scores?.hrv)))return loss();
   const featuresByDate=new Map(features.filter(x=>x?.date).map(x=>[x.date,x]));
@@ -14674,6 +14665,7 @@ function tourContentV939(){
  const start=root.querySelector('.dp-intro-start-zone');
  let current=0,gesture=null,lock=false;
  const app=document.getElementById('app');
+ function introCopy(){const lang=(typeof state!=='undefined'&&state.lang)||window.__dpBootLang||'en';return ({zht:['開始使用','DeepPet 無法完成啟動','部分程式或儲存資料未能正確載入。請重新載入頁面。','重新載入'],zh:['开始使用','DeepPet 无法完成启动','部分程序或存储数据未能正确加载。请重新加载页面。','重新加载'],en:['Get started','DeepPet could not start','Some resources or saved data could not load. Please reload the page.','Reload'],ko:['시작하기','DeepPet을 시작할 수 없습니다','일부 리소스 또는 저장된 데이터를 불러오지 못했습니다. 페이지를 다시 불러오세요.','다시 불러오기']}[lang]||['Get started','DeepPet could not start','Some resources or saved data could not load. Please reload the page.','Reload']);}
  document.body.classList.add('dp-intro-active');
  if(app)app.setAttribute('inert','');
  function layout(){
@@ -14693,7 +14685,7 @@ function tourContentV939(){
   rail.style.transform=`translate3d(-${current*100}%,0,0)`;
   start.hidden=current!==4;
   const currentImage=slides[current]?.querySelector('img');
-  const updateFallback=()=>{if(!root.isConnected||slides[current]?.querySelector('img')!==currentImage)return;const failed=currentImage?.complete&&!currentImage.naturalWidth;start.classList.toggle('dp-intro-fallback-visible',!!failed);start.textContent=failed?'Get Start':'';dots.forEach((dot,i)=>{dot.classList.toggle('dp-intro-fallback-visible',!!failed);dot.textContent=failed?String(i+1):'';});};
+  const updateFallback=()=>{if(!root.isConnected||slides[current]?.querySelector('img')!==currentImage)return;const failed=currentImage?.complete&&!currentImage.naturalWidth;start.classList.toggle('dp-intro-fallback-visible',!!failed);start.textContent=failed?introCopy()[0]:'';dots.forEach((dot,i)=>{dot.classList.toggle('dp-intro-fallback-visible',!!failed);dot.textContent=failed?String(i+1):'';});};
   if(currentImage){if(!currentImage.complete){currentImage.addEventListener('error',updateFallback,{once:true});currentImage.addEventListener('load',updateFallback,{once:true});}updateFallback();}
   slides.forEach((slide,i)=>slide.setAttribute('aria-hidden',i===current?'false':'true'));
   dots.forEach((dot,i)=>dot.setAttribute('aria-current',i===current?'step':'false'));
@@ -14711,7 +14703,7 @@ function tourContentV939(){
   // Never dismiss the introduction into a silent blank screen.
   const ready=!!app?.querySelector('.app-main') && (app.innerText||'').trim().length>35;
   if(!ready && app){
-   app.innerHTML='<div class="dp-boot-error" role="alert" style="padding:60px 25px;color:#413568;text-align:center;line-height:1.8"><h2>DeepPet 无法完成启动</h2><p>部分程式或储存资料未能正确载入。请重新载入页面。</p><button type="button" style="background:#6856ce;border:0;color:white;border-radius:12px;padding:13px 20px;font-weight:bold" onclick="location.reload()">重新载入 / Retry</button></div>';
+   app.innerHTML='<div class="dp-boot-error" role="alert" style="padding:60px 25px;color:#413568;text-align:center;line-height:1.8"><h2>'+introCopy()[1]+'</h2><p>'+introCopy()[2]+'</p><button type="button" style="background:#6856ce;border:0;color:white;border-radius:12px;padding:13px 20px;font-weight:bold" onclick="location.reload()">'+introCopy()[3]+'</button></div>';
   }
   document.body.classList.remove('dp-intro-active');
   root.remove();
@@ -19646,7 +19638,7 @@ return {version:'9.95',strictDate,ownerValid,realQuality,kindOf,admitted,scoreCh
   const rows=sourceRows();
   const valid=rows.filter(r=>r.dp1040Real||typeof validDaySample!=='function'||validDaySample(r,r.idx)?.valid===true);
   if(Number(state.range)===1){const chosen=typeof deepChosenDate==='function'?deepChosenDate():state.deepSelectedDate||iso(localDate());return valid.filter(r=>r.date===chosen);}
-  const last=iso(localDate()),start=iso(dateAdd(localDate(),1-(Number(state.range)||7)));
+  const last=deepChosenDate(),start=window.DeepPetUnifiedDeep.dateAdd(last,1-(Number(state.range)||7));
   return valid.filter(r=>r.date>=start&&r.date<=last);
  }
  function keyFor(group){

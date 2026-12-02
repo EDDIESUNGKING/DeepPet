@@ -30,8 +30,9 @@
  function clean(value){let s=String(value);for(const [a,b] of rules){const replacement=typeof state!=='undefined'&&state.lang==='zh'?b.replaceAll('非實測紀錄','非实测记录').replaceAll('非實測','非实测').replaceAll('預覽','预览').replaceAll('功能預覽','功能预览'):b;s=s.replace(a,replacement);}return s;}
  // Preserve explicit source notices and actual user-entered values; only visible UI copy is processed.
  const excluded='script,style,textarea,input,[contenteditable=true],.pet-name,.dp-pet-name,[data-user-text]';
- function text(n){if(n.parentElement&&!n.parentElement.closest(excluded)){const v=clean(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v;}}
- function attrs(e){if(e.closest('script,style,[contenteditable=true],.pet-name,.dp-pet-name'))return;for(const a of ['title','aria-label','alt','placeholder']){const v=e.getAttribute(a);if(v!==null){const x=clean(v);if(x!==v)e.setAttribute(a,x);}}}
+ function preserved(v){return typeof window.DeepPetPresentationPreservesOwnerTextV1089==='function'&&window.DeepPetPresentationPreservesOwnerTextV1089(v);}
+ function text(n){if(n.parentElement&&!n.parentElement.closest(excluded)&&!preserved(n.nodeValue)){const v=clean(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v;}}
+ function attrs(e){if(e.closest('script,style,[contenteditable=true],.pet-name,.dp-pet-name'))return;for(const a of ['title','aria-label','alt','placeholder']){const v=e.getAttribute(a);if(v!==null&&!preserved(v)){const x=clean(v);if(x!==v)e.setAttribute(a,x);}}}
  function walk(n){if(n.nodeType===3){text(n);return;}if(n.nodeType!==1||n.closest(excluded))return;attrs(n);const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);let t;while(t=w.nextNode())text(t);for(const e of n.querySelectorAll('[title],[aria-label],[alt],[placeholder]'))attrs(e);}
  function refresh(){for(const e of document.querySelectorAll('#app,#overlay-root,#dp-story-panel,#dp-intro-root'))walk(e);}
  if(typeof render==='function'){const prev=render;render=function(...args){const r=prev.apply(this,args);refresh();return r;};}

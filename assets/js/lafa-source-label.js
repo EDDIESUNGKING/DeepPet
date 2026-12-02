@@ -3,7 +3,7 @@
 render=function(){const ret=prior.apply(this,arguments);try{
  if(state.dog!==0||state.tab!=='deep'||state.emptyPreview)return ret;
  const main=document.querySelector('.app-main');if(!main)return ret;
- const date=state.detail==='dp90-waveform'?state.dp90WaveDate:state.detail==='dp905-sleep-day'?state.dp905ChosenDate:state.detail==='dp905-energy-day'?(state.dp905ChosenDate||state.dp936EnergyDate):state.deepSelectedDate;
+ const date=state.detail==='dp90-waveform'?state.dp90WaveDate:state.detail==='dp905-sleep-day'?state.dp905ChosenDate:state.detail==='dp905-energy-day'?(state.dp905ChosenDate||state.dp936EnergyDate):deepChosenDate();
  const day=date,n=Number(state.range)||1,period=n>1&&!state.detail;
  // Historical raw-vs-summary evidence is rendered synchronously by the final
  // wrapper, so observers cannot silently replace the end-of-day explanation.

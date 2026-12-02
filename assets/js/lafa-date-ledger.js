@@ -14,7 +14,7 @@ function calendarShell(kind,range,end){
  const blank='<span class="dp905-cal-empty" aria-hidden="true"></span>'.repeat((new Date(dates[0]+'T12:00:00Z').getUTCDay()+6)%7);
  const cells=dates.map(d=>`<button class="dp905-cal-day dp908-solid-day none" data-action="dp905-date-open" data-kind="${kind}" data-date="${d}" data-score="" title="${d}" aria-label="${d}"><small>${d.slice(5,7)}/${d.slice(8)}</small><strong>${d.slice(8)}</strong><span class="dp908-day-mark" aria-hidden="true">—</span></button>`).join('');
  const legend=[['normal',L('健康','Healthy','健康','건강')],['light',L('低風險','Mild','低リスク','낮은 위험')],['medium',L('中風險','Moderate','中リスク','중간 위험')],['high',L('高風險','Risk','高リスク','높은 위험')]].map(([k,v])=>`<span><i class="${k}"></i>${v}</span>`).join('');
- return `<section class="card dp905-calendar-panel dp908-calendar-panel"><div class="dp905-cal-head"><h3>${L('逐日查看','Daily review','日別確認','일별 확인')}</h3><small>N/A</small></div><p class="dp905-cal-help"></p><div class="dp905-calendar"><div class="dp905-weekdays">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(w=>`<span>${w}</span>`).join('')}</div><div class="dp905-calendar-grid">${blank}${cells}</div></div><div class="dp905-calendar-legend dp908-four-legend">${legend}</div><p class="dp905-sim-note"></p></section>`;
+ return `<section class="card dp905-calendar-panel dp908-calendar-panel"><div class="dp905-cal-head"><h3>${L('逐日查看','Daily review','日別確認','일별 확인')}</h3><small>N/A</small></div><p class="dp905-cal-help"></p><div class="dp905-calendar"><div class="dp905-weekdays">${(state.lang==='ko'?['월','화','수','목','금','토','일']:['zh','zht'].includes(state.lang)?['一','二','三','四','五','六','日']:['Mon','Tue','Wed','Thu','Fri','Sat','Sun']).map(w=>`<span>${w}</span>`).join('')}</div><div class="dp905-calendar-grid">${blank}${cells}</div></div><div class="dp905-calendar-legend dp908-four-legend">${legend}</div><p class="dp905-sim-note"></p></section>`;
 }
 root.DeepPetLafaCalendarShell=calendarShell;
 const color=v=>v>=90?'normal':v>=80?'light':v>=60?'medium':'high';
@@ -29,7 +29,7 @@ function realAt(date,metric){if(!/^\d{4}-\d{2}-\d{2}$/.test(date||''))return nul
 // Map weekly/monthly calendar dates to the exact date in the user-selected row.
 function calendar(page){const cells=$$('[data-action="dp905-date-open"][data-date]',page);
  if(!cells.length)return;
- const anchor=state.deepSelectedDate;
+ const anchor=typeof deepChosenDate==='function'?deepChosenDate():state.deepSelectedDate;
  if([7,30].includes(Number(state.range))&&/^\d{4}-\d{2}-\d{2}$/.test(anchor||'')){
   const end=new Date(anchor+'T12:00:00Z').getTime();
   cells.forEach((el,i)=>{const day=new Date(end-(cells.length-1-i)*86400000).toISOString().slice(0,10);el.dataset.date=day;const num=$(':scope>strong',el);if(num)num.textContent=day.slice(8);});
@@ -48,42 +48,23 @@ function calendar(page){const cells=$$('[data-action="dp905-date-open"][data-dat
   const badge=finite(s)?s+'/100':(raw?L('有波形資料，分數待核對','Waveform evidence, score not qualified','波形あり、スコア未確定','파형 있음, 점수 미확정'):L('無資料','No data','データなし','데이터 없음'));
   if(raw&&!finite(s))el.classList.add('dp-lafa-measured-no-score');else el.classList.remove('dp-lafa-measured-no-score');
   el.title=day+' · '+badge;el.setAttribute('aria-label',day+' · '+badge);
+  if(['cardio','activityRecovery'].includes(kind)&&typeof deepDateBounds==='function'){const bounds=deepDateBounds();el.disabled=day<bounds.min||day>bounds.max;if(el.disabled)el.title+=' · '+L('超出可選日期','Outside selectable dates','選択可能範囲外','선택 가능 날짜 밖');}
   // Remove the original gallery event marker; only recorded events may be shown.
   $$('.dp911-calendar-flag',el).forEach(n=>n.remove());
  }
  const area=cells[0].closest('.dp905-calendar-panel');if(area){
-  const head=$('.dp905-cal-head small',area);if(head)head.textContent=L(`${withData} 天有量測紀錄（共 ${cells.length} 天）`,`${withData} recorded days of ${cells.length}`,`${cells.length}日中${withData}日に記録あり`,`${cells.length}일 중 ${withData}일 기록 있음`);
+  const head=$('.dp905-cal-head small',area);if(head)head.textContent=L(`${withData} 天有紀錄（含示例；共 ${cells.length} 天）`,`${withData} recorded days (including samples) of ${cells.length}`,`${cells.length}日中${withData}日に記録あり`,`${cells.length}일 중 ${withData}일 기록 있음 (예시 포함)`);
   const note=$('.dp905-cal-help',area);if(note)note.textContent=L('只按該日的資料顯示分數；空白日期不沿用其他日期。點選日期查看詳情。','Scores only for the exact recorded date. Empty days are not backfilled. Select a date to inspect.','各日の記録のみで評価します。日付を選択して詳細を確認できます。','해당 날짜의 기록으로만 평가합니다. 날짜를 선택하여 상세 내용을 확인하세요.');
   const sim=$('.dp905-sim-note',area);if(sim)sim.textContent=L('每一天的分數、圖表和詳細數據採用同一日期的資料。','Each day uses its own source for score, chart and detail.','スコア・グラフ・詳細は同じ日付のデータを使用します。','점수, 그래프 및 상세 정보는 같은 날짜의 데이터를 사용합니다.');
  }
 }
-function chronology(){const current=/^\d{4}-\d{2}-\d{2}$/.test(state.deepSelectedDate||'')?state.deepSelectedDate:((typeof iso==='function'&&typeof localDate==='function')?iso(localDate()):String(calc.dates.at(-1)));
- const n=Number(state.range);if(![7,30].includes(n))return;
- // Preserve existing charts, inspector cards and native dimensions; replace only
- // plotted values and hover provenance, NEVER a fixture-derived curve.
- $$('.app-main .dp-vital-trend .dp-chart-inspector').forEach(ins=>{
-  const svg=$('svg',ins);if(!svg)return;
-  const raw=(ins.getAttribute('aria-label')||svg.getAttribute('aria-label')||'').toLowerCase();
-  const metric=/hrv/.test(raw)?'hrv':/rhythm|stable/.test(raw)?'stable':/breath|respirat/.test(raw)?'breath':/heart|rate/.test(raw)?'heart':/recover/.test(raw)?'recovery':/calm|rest/.test(raw)?'calm':/activ|energy/.test(raw)?'energy':state.deepType===0?'cardio':'activityRecovery';
-  const start=new Date(current+'T12:00:00Z').getTime(),dates=Array.from({length:n},(_,i)=>new Date(start-(n-1-i)*86400000).toISOString().slice(0,10));
-  const values=dates.map(d=>realAt(d,metric)?.score??null);
-  const W=350,H=166,lf=38,rt=346,top=12,bt=133;let last=null,paths=[],dots=[];
-  const x=i=>lf+(rt-lf)*i/Math.max(1,n-1),y=v=>bt-(bt-top)*v/100;
-  values.forEach((v,i)=>{if(!finite(v)){last=null;return;}const X=x(i).toFixed(2),Y=y(v).toFixed(2);
-   paths.push((last===i-1?'L':'M')+X+' '+Y);last=i;
-   dots.push(`<circle data-lafa-date="${dates[i]}" data-lafa-metric="${metric}" cx="${X}" cy="${Y}" r="4.3" fill="${state.deepType===0?'#cf6684':'#4387dc'}" tabindex="0" role="button"><title>${dates[i]} · ${v}/100</title></circle>`);
-  });
-  const guides=[0,50,100].map(v=>`<line x1="${lf}" y1="${y(v)}" x2="${rt}" y2="${y(v)}" stroke="#e9eaf0"/><text x="${lf-5}" y="${y(v)+4}" text-anchor="end" font-size="10" fill="#8790a3">${v}</text>`).join('');
-  const at=[0,Math.floor((n-1)/2),n-1].map((i,j)=>`<text x="${x(i)}" y="159" font-size="9.5" fill="#8590a1" text-anchor="${j===0?'start':j===2?'end':'middle'}">${dates[i].slice(5).replace('-','/')}</text>`).join('');
-  svg.innerHTML=guides+(paths.length?`<path d="${paths.join(' ')}" stroke="${state.deepType===0?'#cf6684':'#4387dc'}" stroke-width="2.5" fill="none"/>${dots.join('')}`:`<text x="192" y="72" text-anchor="middle" fill="#89919d" font-size="13">N/A</text>`)+at;
-  svg.dataset.lafaLedger=metric;ins.removeAttribute('data-inspector-id');
-  const read=$('.dp-chart-current',ins);if(read)read.textContent=values.filter(finite).length?L(`${values.filter(finite).length} 條有資料日期`,`${values.filter(finite).length} recorded dates`,`${values.filter(finite).length}日分の記録`,`${values.filter(finite).length}일 기록`):'N/A';
- });
-}
+// Native charts retain their explicit metric, unit, dated values and inspector registry.
+// Never infer a metric from translated text or substitute a score for a physical measurement.
+function chronology(){}
 function periodSummary(){if(![7,30].includes(Number(state.range)))return;
- const d=/^\d{4}-\d{2}-\d{2}$/.test(state.deepSelectedDate||'')?state.deepSelectedDate:((typeof iso==='function'&&typeof localDate==='function')?iso(localDate()):calc.dates.at(-1));
+ const d=deepChosenDate();
  const n=Number(state.range),metric=state.deepType===0?'cardio':state.deepType===1?'sleep':'activityRecovery';
- const period=calc.period(d,n,metric),cnt=period.qualifiedDays;
+ const period=calc.period(d,n,metric),cnt=period.scoredDays;
  const quality=$('.app-main .dp-range-quality');if(quality)quality.textContent=L(`有分數 ${cnt}/${n} 日；達觀測門檻 ${period.fullEvidenceDays} 日。`,`Scored ${cnt}/${n} days; ${period.fullEvidenceDays} meet coverage criteria.`,`得点あり ${cnt}/${n}日、観測基準を満たす日 ${period.fullEvidenceDays}日。`,`점수 있음 ${cnt}/${n}일, 관측 기준 충족 ${period.fullEvidenceDays}일.`);
  const periodNotice=$('.app-main .dp905-sleep-summary .dp905-sleep-head p');if(periodNotice)periodNotice.textContent=L(`有分數 ${cnt}/${n} 日；達觀測門檻 ${period.fullEvidenceDays} 日；期間分數須通過有效日門檻。`,`Scored ${cnt}/${n} days; ${period.fullEvidenceDays} meet coverage criteria; period score requires sufficient eligible days.`,`得点あり ${cnt}/${n}日、観測基準を満たす日 ${period.fullEvidenceDays}日。期間スコアには十分な有効日数が必要です。`,`점수 있음 ${cnt}/${n}일, 관측 기준 충족 ${period.fullEvidenceDays}일. 기간 점수에는 충분한 유효 일수가 필요합니다.`);
 }
@@ -94,11 +75,11 @@ function ensurePeriodCalendar(){
  if(state.detail||![7,30].includes(Number(state.range))||state.deepType===1)return;
  const main=$('.app-main .dp-owner-deep');if(!main||$('.dp905-calendar-panel',main)||typeof deepView!=='function')return;
  const kind=state.deepType===0?'cardio':'activityRecovery';
- main.insertAdjacentHTML('beforeend',calendarShell(kind,Number(state.range),state.deepSelectedDate));
+ main.insertAdjacentHTML('beforeend',calendarShell(kind,Number(state.range),deepChosenDate()));
 }
 function validContext(){
  if(!isLafa()||state.tab!=='deep')return;
- const day=state.detail==='dp90-waveform'?(state.dp90WaveDate||state.deepSelectedDate):state.detail==='dp905-sleep-day'?(state.dp905ChosenDate||state.deepSelectedDate):state.detail==='dp905-energy-day'?(state.dp936EnergyDate||state.dp905ChosenDate||state.deepSelectedDate):state.deepSelectedDate;
+ const day=state.detail==='dp90-waveform'?(state.dp90WaveDate||state.deepSelectedDate):state.detail==='dp905-sleep-day'?(state.dp905ChosenDate||state.deepSelectedDate):state.detail==='dp905-energy-day'?(state.dp936EnergyDate||state.dp905ChosenDate||state.deepSelectedDate):deepChosenDate();
  if(!state.detail&&Number(state.range)===1&&/^\d{4}-\d{2}-\d{2}$/.test(day||'')){
   // The same day ledger governs the explanation, not just the numeric ring.
   if(state.deepType===2){
@@ -122,7 +103,7 @@ function validContext(){
   }
  }
  ensurePeriodCalendar();
- calendar($('.app-main'));
+ for(const panel of $$('.app-main .dp905-calendar-panel'))calendar(panel);
  if(!state.detail){
   if(Number(state.range)===1){$$('.app-main .dp-observation-grade').forEach(el=>{
    const wrap=el.closest('.dp903-score-col,.dp901-score-col,.dp-observation-scored');
