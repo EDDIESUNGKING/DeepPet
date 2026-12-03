@@ -14070,9 +14070,9 @@ function evaluate(records=[], report=null, pet={}, ageEngine=null, asOfDate=null
  const anchorRows=exactDate(asOfDate)?all.filter(x=>x.date<=asOfDate):all;
  // A new, genuine partial observation can change the source of the current period without itself qualifying for a complete health score.
  const observed=inWindow.filter(x=>x&&exactDate(x.date)&&(!exactDate(asOfDate)||x.date<=asOfDate)&&!ownerConflict(x)&&(!target||identity(x)===target)&&((x.source==='owner-A2-B0-SDK'&&x.dataProvenance==='owner-A2-B0-SDK'&&x.unified?.date===x.date&&valid(x.unified?.evidence?.coverage)&&x.unified.evidence.coverage>0&&x.unified.evidence.coverage<=1)||(x.source==='20hz-waveform'&&valid(x.quality?.observedSeconds)&&x.quality.observedSeconds>0&&x.quality.observedSeconds<=86400&&x.quality.signalValid===true&&x.quality.wearValid===true)||(['sdk-demo-fixture','minute-demo-no-interbeat'].includes(x.source)&&['synthetic-demo-fixture','synthetic-extreme-showcase-v973','synthetic-measurement-derived-v10115'].includes(x.dataProvenance)&&x.unified?.date===x.date&&valid(x.unified?.evidence?.coverage)&&x.unified.evidence.coverage>0&&x.unified.evidence.coverage<=1&&x.quality?.signalValid!==false&&x.quality?.wearValid!==false)));
- const modeRows=[...anchorRows,...observed,...inWindow.filter(x=>conflictDates.has(x.date))],lastModeDate=modeRows.map(x=>x.date).sort().at(-1),modes=new Set(modeRows.filter(x=>x.date===lastModeDate).map(sourceKind));
+ const modeRows=[...anchorRows,...observed,...inWindow.filter(x=>conflictDates.has(x.date))],lastModeDate=asOfDate||modeRows.map(x=>x.date).sort().at(-1),periodMode=globalThis.DeepPetUnifiedDeep.period(inWindow,30,'physiol',lastModeDate),modes=new Set(periodMode.sourceMode&&!periodMode.ownerConflict?[periodMode.sourceMode]:[]);
  const dateSources=new Map();for(const x of modeRows){if(!dateSources.has(x.date))dateSources.set(x.date,new Set());dateSources.get(x.date).add(sourceKind(x));}const sourceConflicts=new Set([...dateSources].filter(([,v])=>v.size>1||v.has('conflict')).map(([d])=>d));
- const canonical=canonicalDays(modes.size===1&&!modes.has('conflict')?anchorRows.filter(x=>sourceKind(x)===[...modes][0]&&!sourceConflicts.has(x.date)):[]),distinct=canonical.days;canonical.excluded=[...new Set([...canonical.excluded,...sourceConflicts])].sort();
+ const canonical=canonicalDays(modes.size===1&&!modes.has('conflict')?anchorRows.filter(x=>sourceKind(x)===[...modes][0]&&!sourceConflicts.has(x.date)&&!periodMode.excludedInvalidDates.includes(x.date)&&!periodMode.excludedSourceConflictDates.includes(x.date)):[]),distinct=canonical.days;canonical.excluded=[...new Set([...canonical.excluded,...sourceConflicts])].sort();
  if(!distinct.length)return {available:false,reason:canonical.excluded.length?'ambiguous_daily_evidence':'no_sensor_days',date:null,score:null,ageYears:null,ageAvailable:false,
   actualAge:valid(pet?.age)?pet.age:null,reportWeight:0,days:0,stale:false,lastObservedDate:null,grade:'unavailable',excludedAmbiguousDays:canonical.excluded};
  const latest=exactDate(asOfDate)?asOfDate:(lastModeDate||null);
@@ -14154,7 +14154,7 @@ return {version:'10.226',evaluate,labCalibration,ageFromScore,triage};
   const pet={...base,...(state.petOverrides?.[index]||{})};
   const records=typeof root.dp914ReportRecords==='function'?root.dp914ReportRecords(index):[];
   const exam=root.DeepPetLabEvidence?.assess(records,{...pet,petId:String(index)},asOf)||null;
-  return root.DeepPetWellness925.evaluate(days,exam,petData(pet,index),(age,_,r)=>root.DeepPetBCG?.biologicalAge(age,[],r),asOf,{allowProvisional:index===0});
+  const result=root.DeepPetWellness925.evaluate(days,exam,petData(pet,index),(age,_,r)=>root.DeepPetBCG?.biologicalAge(age,[],r),asOf,{allowProvisional:index===0});return {...result,dp245SourceText:root.DeepPetDepth245?.sourceText(root.DeepPetUnifiedDeep.period(days,30,'physiol',asOf),state.lang)||''};
  };
  const color=s=>!finite(s)?'#94a3b8':s>=90?'#249c70':s>=80?'#3c91cc':s>=60?'#e89a32':'#de5b65';
  const grade=s=>!finite(s)?t('尚無長期結果','Long-term result pending','장기 결과 없음','長期結果を準備中'):s>=90?t('健康','Healthy','양호','良好'):s>=80?t('低風險','Mild','낮은 위험','軽度'):s>=60?t('中風險','Moderate','보통 위험','中程度'):t('需要留意','Needs attention','주의 필요','要注意');
@@ -14184,11 +14184,12 @@ return {version:'10.226',evaluate,labCalibration,ageFromScore,triage};
    }).join('');
    return `<div class="dp928-ring" role="img" aria-label="${h(t('整體健康評分','Overall wellness score','전체 점수','総合スコア'))}: ${scoreText(v)}"><svg viewBox="0 0 136 136" aria-hidden="true">${dots}</svg><span class="dp928-ring-center" style="color:${c}">${scoreText(v)}<small>${finite(v)?'/100':''}</small></span></div>`;
  }
- const modelNote=m=>m.provisional?t(`初步估計 · 近30天內有 ${m.days} 個有效合成波形日；非實測長期結果。`,`Preliminary estimate · ${m.days} valid generated-waveform days in the last 30 days; not a measured long-term result.`,`초기 추정 · 최근 30일 중 유효 생성 파형 ${m.days}일, 실측 장기 결과 아님.`,`暫定推定 · 直近30日中の有効生成波形 ${m.days}日`):m.stale&&m.lastObservedDate?t(`最近一次有效監測：${m.lastObservedDate}。近期沒有新資料。`,`Last valid reading: ${m.lastObservedDate}. No recent data.`,`최근 측정: ${m.lastObservedDate}`,`最終測定：${m.lastObservedDate}`):!m.available?t('累積有效監測後顯示長期結果','Long-term results appear after sufficient monitoring','측정이 쌓이면 결과가 나타납니다','記録が増えると結果を表示'):
+ const legacyModelNote=m=>m.provisional?t(`初步估計 · 近30天內有 ${m.days} 個有效合成波形日；非實測長期結果。`,`Preliminary estimate · ${m.days} valid generated-waveform days in the last 30 days; not a measured long-term result.`,`초기 추정 · 최근 30일 중 유효 생성 파형 ${m.days}일, 실측 장기 결과 아님.`,`暫定推定 · 直近30日中の有効生成波形 ${m.days}日`):m.stale&&m.lastObservedDate?t(`最近一次有效監測：${m.lastObservedDate}。近期沒有新資料。`,`Last valid reading: ${m.lastObservedDate}. No recent data.`,`최근 측정: ${m.lastObservedDate}`,`最終測定：${m.lastObservedDate}`):!m.available?t('累積有效監測後顯示長期結果','Long-term results appear after sufficient monitoring','측정이 쌓이면 결과가 나타납니다','記録が増えると結果を表示'):
   t('這是最近 30 天的整體評分，不是今天的分數；今天的異常請看首頁提醒。',
    'This reflects the last 30 days, not just today. Check Home for today’s alerts.',
    '최근 30일 전체 점수이며 오늘 점수는 아닙니다. 오늘의 이상은 홈 알림을 확인하세요.',
    '直近30日間の総合点で、今日だけの点数ではありません。今日の異常はホームの通知をご確認ください。');
+ const modelNote=m=>[legacyModelNote(m),m.dp245SourceText].filter(Boolean).join(' ');
  function sharedModelCard(m,detailMode=false){
    return `<${detailMode?'div':'button'} class="card dp928-model-card ${detailMode?'dp928-in-detail':''}" ${detailMode?'':'type="button" data-action="dp925-wellness-open"'}>
     <div class="dp928-model-head"><span class="dp928-model-symbol">✦</span><span class="dp928-model-title"><b>${detailMode?t('近三十天身體健康數據分析','Analysis of Body Health Data over the Last 30 Days','최근 30일 신체 건강 데이터 분석','過去30日間の健康データ分析'):title()}</b><small>${t('最近 30 天','Last 30 days','최근 30일','直近30日')}</small></span>${detailMode?'':'<span class="dp928-model-arrow">›</span>'}</div>
@@ -14214,9 +14215,9 @@ return {version:'10.226',evaluate,labCalibration,ageFromScore,triage};
      // trend curves have exactly inverse directions (no day-to-day age drift).
      return root.DeepPetWellness925.evaluate(rows,exam,{petId:String(index),age:currentAge,birthDate:pet.birthDate,weight:pet.weight,species:pet.species,breed:pet.breed,adultWeightKg:pet.adultWeightKg},null,date,{allowProvisional:index===0});
    };
-   const gallery=index>=0&&index<dogs.length&&typeof dpUsesRealMeasurements==='function'&&!dpUsesRealMeasurements(index)&&!pet.dpFixtureInvalidated;
-   return recent.map(r=>{
-     const observed=compute(list.filter(x=>x.date<=r.date),r.date);
+   const stat=root.DeepPetUnifiedDeep.period(all,30,'physiol',today);const gallery=stat.sourceMode==='synthetic'&&index>=0&&index<dogs.length&&typeof dpUsesRealMeasurements==='function'&&!dpUsesRealMeasurements(index)&&!pet.dpFixtureInvalidated;
+   return recent.filter(r=>!stat.ownerConflict&&root.DeepPetUnifiedDeep.sourceKind(r)===stat.sourceMode&&!stat.excludedInvalidDates.includes(r.date)&&!stat.excludedSourceConflictDates.includes(r.date)).map(r=>{
+     const observed=compute(all.filter(x=>x?.date<=r.date),r.date);
      if(!gallery)return {date:r.date,...observed};
      // The 30-day summary is a long-term average and can correctly stay
      // almost flat. The CHART is explicitly the per-day wellness signal;

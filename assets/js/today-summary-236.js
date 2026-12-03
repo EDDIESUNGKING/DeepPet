@@ -27,6 +27,7 @@
  if(deeper.some(f=>f.id.startsWith("rest-"))){const i=out.findIndex(f=>f.id==="rest-change");if(i>=0)out.splice(i,1);}out.push(...deeper);
  if(extra.some(f=>f.id==='persistent-breath')){const i=out.findIndex(f=>f.id==='quiet-breath');if(i>=0)out.splice(i,1);}
  if(out.some(f=>f.id==='matched-recovery')){for(const f of extra.filter(f=>!['activity-heart','slow-heart-recovery'].includes(f.id)))out.push(f);}else out.push(...extra);
+ if(source==='real'){const more=(root.DeepPetDepth245?.appFind(m,history)||[]).map(f=>root.DeepPetDepth245.localize(f,state.lang)).filter(Boolean);out.push(...more);}
  out.sort((a,b)=>b.rank-a.rank);return {m,source,out};}
  function summarize(all,key,today){const g=root.DeepPetGuidance216,{m,source,out}=findings(all,today),eligible=g.scope(all,key,1,today),score=eligible.stat.score,result={score,risk:g.tier(score),lines:[],source};const relevant=out.filter(x=>x.targets.includes(key));if(relevant.length&&result.risk!=='high')result.risk='medium';
  const children=domains[key]||[key],qualified=m?children.filter(k=>m.evidence?.complete?.[k]===true&&finite(m.scores?.[k])&&m.scores[k]>=0&&m.scores[k]<=100):[];
