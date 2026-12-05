@@ -295,46 +295,55 @@ function restObservation24(d){
 // V10.142 real-source adapter: the only daily numerical calculation is the shared model.
 const unifiedDayCache=new Map(),dayRevisions=new Map();
 const touchDay=date=>dayRevisions.set(date,(dayRevisions.get(date)||0)+1);
-function dayScores(d){
- refreshDates();const U0=root.DeepPetUnifiedDeep,sourceAnchor=U0.storedAnchor(usesFixture(d)?'synthetic:0':'lafa-real');
- const prefix=dates.filter(x=>x<=d).map(x=>[x,inDay(x).length,inputHRV.filter(r=>r.date===x).length,dayRevisions.get(x)||0]);
- const cacheKey=JSON.stringify([U0.version,d,prefix,d>=today()?'open-day':'closed-day',sourceAnchor?.lastDate<d?sourceAnchor:null,scoreProfileFingerprint(profileForLafa()),root.DeepPetMiloWaveQC?.version??'pending']);
- const cached=unifiedDayCache.get(d);if(cached?.key===cacheKey)return cached.value;
- const cacheValue=v=>{unifiedDayCache.delete(d);unifiedDayCache.set(d,{key:cacheKey,value:v});while(unifiedDayCache.size>64)unifiedDayCache.delete(unifiedDayCache.keys().next().value);return v;};
- // Exact offline results may be reused ONLY while the bundled data, physical
- // profile, stored baseline anchors and owner journal still match the inputs.
- // SDK/HRV updates or profile changes bypass the snapshot and use the same engine.
- const snapshot=root.DeepPetLafaPrecomputed;
- // Future dates use their own date-seeded waveforms; never replay a snapshot.
-
- if(snapshot?.matchesSource?.()&&today()>=snapshot.date&&!rows.some(r=>r.source==='sdk'&&r.day<=d)&&!inputHRV.some(r=>r.date<=d)&&root.DeepPetMiloWaveQC?.version===snapshot.qc.version&&scoreProfileFingerprint(profileForLafa())===scoreProfileFingerprint(snapshot.scoreProfile)){
-  let anchorsMatch=false;try{anchorsMatch=root.localStorage.getItem('dp-initial-anchor-v1:lafa-real')===snapshot.rawAnchor&&root.localStorage.getItem('dp-initial-anchor-v1:synthetic:0')===snapshot.fixtureAnchor;}catch{}
-  if(anchorsMatch){const pre=snapshot.day(d);if(pre)return cacheValue(pre);}
- }
-
- const U=root.DeepPetUnifiedDeep,inputs=new Map();
- const synthetic=usesFixture(d);
- const get=date=>{if(!inputs.has(date))inputs.set(date,synthetic?(usesFixture(date)?U.fromSeries(date,root.DeepPetLafaWave23.capture(date)):U.fromSeries(date,{})):U.fromRows(date,usesFixture(date)?[]:inDay(date)));return inputs.get(date);};
- const verified=latestQualifiedHRV(d,{mode:'historical'}),estimate=root.DeepPetMiloWaveQC?.lastConnectedHRV?.[d];
- const q=ownerWaveHrvForDay(d,get(d));
- const inferred=estimate&&estimate.measurementDate===d?{rmssd:estimate.rmssdMs,sdnn:estimate.sdnnMs,confidence:estimate.qualified?1:estimate.signalConfidence,qualified:estimate.qualified===true,regularity:estimate.regularity??null,nvgr:estimate.nvgr,minutes:estimate.minutes,validMinutes:estimate.validMinutes,excludedMinutes:estimate.excludedMinutes,segmented:estimate.segmented,source:estimate.source,start:estimate.start,end:estimate.end}:null;
- const selectedHrv=synthetic?root.DeepPetLafaWave23.hrv(d):q;
- const profile=profileForLafa(),priorDates=synthetic?Array.from({length:29},(_,i)=>U.dateAdd(d,i-29)).filter(date=>usesFixture(date)):dates.filter(date=>!usesFixture(date));
- const model=synthetic?root.DeepPetRawGallery143.scoreDay(0,d,priorDates,profile):U.scoreDay({date:d,profile,get,priorDates,anchorKey:"lafa-real",hrv:selectedHrv,getHrv:date=>{if(usesFixture(date))return null;return ownerWaveHrvForDay(date,get(date));}});
+function fixtureView259(date,rows,capture,model){
+ const heart=rows.map(r=>r.hr),breath=rows.map(r=>r.rr),activity=rows.map(r=>r.motion),pairs=[];
+ for(let i=1;i<1440;i++)if(Number.isFinite(activity[i])&&Number.isFinite(activity[i-1])&&activity[i]>=0&&activity[i-1]>=0&&activity[i]<24&&activity[i-1]<24&&Number.isFinite(heart[i])&&Number.isFinite(heart[i-1])&&heart[i]>0&&heart[i-1]>0)pairs.push(Math.abs(heart[i]-heart[i-1]));
+ return {version:259,date,heart,breath,activity,motion:capture.activity.filter(v=>v>=45).length/1440,quiet:pairs.length>=35?pairs.reduce((s,v)=>s+v,0)/pairs.length:null,alerts:root.DeepPetUnifiedDeep.waveformAlerts(date,rows,model.ref).sort((a,b)=>a.minute-b.minute||(a.second??0)-(b.second??0))};
+}
+function buildDayValue(d,synthetic,get,model,selectedHrv,q,inferred,estimate){
  model.petId="0";model.dataProvenance=synthetic?root.DeepPetLafaWave23.source:"owner-A2-B0-SDK";
  const a=get(d),valid=a.filter(sampleGood),motion=valid.filter(x=>finite(x.motion)&&x.motion>=0&&x.motion<119&&x.motionSeconds>0).map(x=>({...x,seconds:x.motionSeconds,...(Array.isArray(x.validOffsets)?{secondOffsets:x.validOffsets}:{})})),quiet=motion.filter(x=>x.motion<=25),r=model.rest;
  const v={date:d,dataProvenance:model.dataProvenance,unified:model,baseline:model.ref,linkAudit:model.linkAudit,vitals:{...model.vitals,coverageMin:model.observedMinutes,latestWindowMin:observed(quiet)?.observedMin||0},evidence:observed(valid),night:observed(r.timeline),activity:observed(motion)};
  for(const key of ['heart','breath','cardio','stable','sleep','energy','recovery','calm','activityRecovery','hrv']){
   const records=['heart','breath','cardio','calm'].includes(key)?quiet:['energy','activityRecovery','recovery'].includes(key)?motion:[];
   v[key]=pack(model.scores[key],records,'V10.199 shared three-channel model','shared-observation',{details:model.details[key]||{},notFull:key==='sleep'?r.partial:!model.weights[key]?.complete});
-  if(model.weights[key])Object.assign(v[key],model.weights[key],{notFull:!model.weights[key].complete});if(model.evidence?.complete&&key in model.evidence.complete)v[key].notFull=!model.evidence.complete[key];
+  if(model.weights[key])Object.assign(v[key],model.weights[key],{score:model.scores[key],notFull:!model.weights[key].complete});if(model.evidence?.complete&&key in model.evidence.complete)v[key].notFull=!model.evidence.complete[key];
  }
  v.sleep={...v.sleep,level:'rest-estimate-24h',nightHours:r.night.hours,dayHours:r.day.hours,quietHours24:r.restHours,nightScore:r.night.score,dayScore:r.day.score,partialNight:r.partial,nightInterruptions:r.all.interruptions,details:{night:r.night,day:r.day,timeline:r.timeline},coverage:observed(r.timeline)};
  const selected=selectedHrv,coverage=selected?{start:selected.start,end:selected.end,observedMin:selected.validMinutes??selected.minutes,nominalMin:selected.minutes,segmented:!!selected.segmented,segments:selected.segmented?[]:[{start:selected.start,end:selected.end,observedMin:selected.minutes}]}:null;
  v.hrv={...(synthetic?{mode:'historical',lastRecordedAt:selected?.end,nvgr:selected?.nvgr,source:root.DeepPetLafaWave23.source}:selected===q&&q?{measurementDate:d,mode:'historical',lastRecordedAt:q.end,source:q.source,nvgr:q.nvgr,regularity:q.regularity}:v.hrv),score:model.scores.hrv,researchIndex:model.candidateHrvScore??(!synthetic&&inferred?.qualified!==true&&finite(estimate?.researchScore)?estimate.researchScore:null),level:synthetic?'synthetic-waveform-derived':selected===q&&q?'hrv-engineering-index':inferred?'bcg-prototype-estimate':'no-data',unverified:!model.hrvVerified,estimateIncluded:model.estimatedHrv,minutes:model.hrv?.minutes,rmssd:model.hrv?.rmssd??null,sdnn:model.hrv?.sdnn??null,coverage};
  const ev=model.details.recovery.events;v.recovery={...v.recovery,events:ev,primary:model.details.recovery.primary,medianDropBpm:model.details.recovery.drop,maxDropBpm:ev.length?Math.max(...ev.map(e=>e.drop)):null,recoveryDown:ev.filter(e=>e.drop>0).length,exerciseConfirmed:false,rawCandidateIndex:model.scores.recovery};
  v.stable={...v.stable,trueBeatBased:finite(model.scores.stable),estimateIncluded:model.estimatedHrv,coverage:model.hrvAccepted?coverage:null};
- return cacheValue(v);
+ if(synthetic)v.fixtureView=fixtureView259(d,a,root.DeepPetLafaWave23.capture(d),model);
+ return v;
+}
+function dayCacheKey(d){
+ refreshDates();const U0=root.DeepPetUnifiedDeep,sourceAnchor=U0.storedAnchor(usesFixture(d)?'synthetic:0':'lafa-real');
+ const prefix=dates.filter(x=>x<=d).map(x=>[x,inDay(x).length,inputHRV.filter(r=>r.date===x).length,dayRevisions.get(x)||0]);
+ return JSON.stringify([U0.version,d,prefix,d>=today()?'open-day':'closed-day',sourceAnchor?.lastDate<d?sourceAnchor:null,scoreProfileFingerprint(profileForLafa()),root.DeepPetMiloWaveQC?.version??'pending']);
+}
+const fixtureViewByModel259=new WeakMap();
+function viewFor(model,date){const v=model&&fixtureViewByModel259.get(model);return v?.date===date?v:null;}
+function dayScores(d){
+ const cacheKey=dayCacheKey(d);
+ const cached=unifiedDayCache.get(d);if(cached?.key===cacheKey)return cached.value;
+ const cacheValue=v=>{if(v.fixtureView)fixtureViewByModel259.set(v.unified,v.fixtureView);unifiedDayCache.delete(d);unifiedDayCache.set(d,{key:dayCacheKey(d),value:v});while(unifiedDayCache.size>64)unifiedDayCache.delete(unifiedDayCache.keys().next().value);return v;};
+ // Exact offline results may be reused ONLY while the bundled data, physical
+ // profile, stored baseline anchors and owner journal still match the inputs.
+ // SDK/HRV updates or profile changes bypass the snapshot and use the same engine.
+ const snapshot=root.DeepPetLafaPrecomputed,profile=profileForLafa();
+ if(snapshotAvailable(d,profile)){const pre=snapshot.day(d);if(pre)return cacheValue(pre);}
+ const synthetic=usesFixture(d),priorDates=synthetic?fixturePrior(d):dates.filter(date=>!usesFixture(date));
+ if(synthetic){const prepared=root.DeepPetLafaPersistent256?.readValue(d,profile,priorDates)??root.DeepPetLafaFixtureCache255?.readValue(d,profile,priorDates);if(prepared)return cacheValue(prepared);}
+
+ const U=root.DeepPetUnifiedDeep,inputs=new Map();
+ const get=date=>{if(!inputs.has(date))inputs.set(date,synthetic?(usesFixture(date)?U.fromSeries(date,root.DeepPetLafaWave23.capture(date)):U.fromSeries(date,{})):U.fromRows(date,usesFixture(date)?[]:inDay(date)));return inputs.get(date);};
+ const verified=latestQualifiedHRV(d,{mode:'historical'}),estimate=root.DeepPetMiloWaveQC?.lastConnectedHRV?.[d];
+ const q=ownerWaveHrvForDay(d,get(d));
+ const inferred=estimate&&estimate.measurementDate===d?{rmssd:estimate.rmssdMs,sdnn:estimate.sdnnMs,confidence:estimate.qualified?1:estimate.signalConfidence,qualified:estimate.qualified===true,regularity:estimate.regularity??null,nvgr:estimate.nvgr,minutes:estimate.minutes,validMinutes:estimate.validMinutes,excludedMinutes:estimate.excludedMinutes,segmented:estimate.segmented,source:estimate.source,start:estimate.start,end:estimate.end}:null;
+ const selectedHrv=synthetic?root.DeepPetLafaWave23.hrv(d):q;
+ const model=synthetic?(root.DeepPetLafaFixtureCache255?.read(d,profile,priorDates)??(root.DeepPetLafaPersistent256?root.DeepPetLafaPersistent256.get(d,profile,priorDates,()=>root.DeepPetRawGallery143.scoreDay(0,d,priorDates,profile)):root.DeepPetRawGallery143.scoreDay(0,d,priorDates,profile))):U.scoreDay({date:d,profile,get,priorDates,anchorKey:"lafa-real",hrv:selectedHrv,getHrv:date=>{if(usesFixture(date))return null;return ownerWaveHrvForDay(date,get(date));}});
+ const value=buildDayValue(d,synthetic,get,model,selectedHrv,q,inferred,estimate);if(synthetic)root.DeepPetLafaPersistent256?.rememberValue(d,profile,priorDates,value);return cacheValue(value);
 }
 // Strictly accept authenticated beat timestamps, not pulse-rate averages.
 // An SDK may call pushQualifiedHRV() on future sync; the measurement timestamp
@@ -553,6 +562,19 @@ function exportJournal(){return JSON.parse(JSON.stringify({...journal,initialAnc
 function importJournal(payload){if(!validJournal(payload)||JSON.stringify(payload).length>4000000)return {accepted:0,hrvAccepted:0,rejected:0,reason:'invalid-backup'};let r,hrvAccepted=0;batchImport=true;try{r=ingestMeasurements({petId:'LAFA',records:payload.records});for(const item of payload.hrv)if(pushQualifiedHRV(item))hrvAccepted++;}finally{batchImport=false;if(r?.accepted||hrvAccepted)saveJournal();}const anchorRestored=payload.initialAnchor&&payload.owner==='LAFA'?root.DeepPetUnifiedDeep.restoreAnchor('lafa-real',payload.initialAnchor,profileForLafa(),today()):false;if(anchorRestored)unifiedDayCache.clear();if((r.accepted||hrvAccepted||anchorRestored)&&typeof root.render==='function'&&typeof state!=='undefined'&&state.dog===0&&state.tab==='deep')root.render(false);return {...r,hrvAccepted,hrvRejected:payload.hrv.length-hrvAccepted,anchorRestored,anchorRejected:!!payload.initialAnchor&&!anchorRestored,storage:storageStatus};}
 
 restoreJournal();
+function backgroundRevision(){refreshDates();return JSON.stringify([today(),scoreProfileFingerprint(profileForLafa()),dates.filter(d=>d<=today()).map(d=>[d,usesFixture(d)]),root.DeepPetLafaPrecomputed?.matchesSource?.()===true]);}
+function fixturePrior(d){const U=root.DeepPetUnifiedDeep;return Array.from({length:29},(_,i)=>U.dateAdd(d,i-29)).filter(date=>usesFixture(date));}
+function snapshotAvailable(d,profile){const snapshot=root.DeepPetLafaPrecomputed;if(!snapshot?.matchesSource?.()||today()<snapshot.date||rows.some(r=>r.source==='sdk'&&r.day<=d)||inputHRV.some(r=>r.date<=d)||root.DeepPetMiloWaveQC?.version!==snapshot.qc.version||scoreProfileFingerprint(profile)!==scoreProfileFingerprint(snapshot.scoreProfile))return false;try{const synthetic=usesFixture(d),kind=synthetic?'synthetic:0':'lafa-real',stored=root.DeepPetUnifiedDeep.storedAnchor(kind),raw=synthetic?snapshot.fixtureAnchor:snapshot.rawAnchor,expected=raw?JSON.parse(raw):null;const effective=a=>a?.lastDate<d?a:null;return JSON.stringify(effective(stored))===JSON.stringify(effective(expected))&&snapshot.days.some(x=>x.date===d&&x.dataProvenance===(synthetic?root.DeepPetLafaWave23.source:'owner-A2-B0-SDK'));}catch{return false;}}
+function backgroundPlan(){const revision=backgroundRevision(),profile=profileForLafa(),all=dates.filter(d=>d<=today()&&usesFixture(d)),jobs=[];for(const d of all){if(unifiedDayCache.get(d)?.key===dayCacheKey(d)||snapshotAvailable(d,profile))continue;const prior=fixturePrior(d);if(root.DeepPetLafaFixtureCache255?.hasValue(d,profile,prior)||root.DeepPetLafaPersistent256?.hasValue(d,profile,prior))continue;jobs.push({date:d,prior});}
+ const eligible=new Set();for(const {date,prior} of jobs){for(const d of [date,...prior,...[1,2,3].map(i=>root.DeepPetUnifiedDeep.dateAdd(date,-i))])if(usesFixture(d))eligible.add(d);}
+ let anchor=null;try{anchor=root.localStorage.getItem('dp-initial-anchor-v1:synthetic:0');}catch{}return {revision,profile,eligible:[...eligible],jobs,anchor,canUseWorker:root.DeepPetLafaPrecomputed?.matchesSource?.()===true};}
+let backgroundRejectReason259=null;
+function rejectBackground259(reason){backgroundRejectReason259=reason;return false;}
+function acceptBackground(result,revision){backgroundRejectReason259=null;if(revision!==backgroundRevision())return rejectBackground259('revision-changed');if(!result||!usesFixture(result.date)||JSON.stringify(result.prior)!==JSON.stringify(fixturePrior(result.date)))return rejectBackground259('date-or-prior-mismatch');const p=profileForLafa(),value=result.value,m=value?.unified;if(value?.date!==result.date||value.dataProvenance!==root.DeepPetLafaWave23.source||m?.date!==result.date||m.petId!=='0'||!m.scores||!m.rest||Object.values(m.scores).some(x=>x!==null&&(!finite(x)||x<0||x>100)))return rejectBackground259('invalid-model');
+ if(!root.DeepPetLafaPersistent256?.validView(value.fixtureView,result.date))return rejectBackground259('invalid-display-view');
+ if(!root.DeepPetLafaPersistent256?.accept(result.date,p,result.prior,m,result.anchorBefore,result.anchorAfter,value))return rejectBackground259(root.DeepPetLafaPersistent256?.acceptanceError?.()||'persistent-rejected');
+ fixtureViewByModel259.set(m,value.fixtureView);unifiedDayCache.delete(result.date);unifiedDayCache.set(result.date,{key:dayCacheKey(result.date),value});while(unifiedDayCache.size>64)unifiedDayCache.delete(unifiedDayCache.keys().next().value);return true;}
+
 root.DeepPetMiloAdaptiveScores=Object.freeze({version:'10.199-owner-journal',get dates(){return refreshDates().filter(d=>d<=today())},historyRows:h.length,liveMinutes:new Set(live.map(r=>r.ts.slice(0,16))).size,liveRateRows:live.length,
- usesFixture,storageStatus:()=>storageStatus,exportJournal,importJournal,dayScores,dayRows:(date)=>displayRows(date).map(x=>({...x,...(Array.isArray(x.secondOffsets)?{secondOffsets:x.secondOffsets.slice()}:{})})),recordedDayRows:(date)=>inDay(date).map(x=>({...x,...(Array.isArray(x.secondOffsets)?{secondOffsets:x.secondOffsets.slice()}:{})})),baselineStage:(d)=>dayScores(d).baseline,lastRelevant,validPeriodDay,period,computeHRV,pushQualifiedHRV,qualifiedHRVStatus,latestQualifiedHRV,currentVitalSnapshot,ingestMeasurements,observed,activeTransitions,reconcileLinkedScores,segmentOverlapMinutes});
+ usesFixture,viewFor,backgroundRevision,backgroundPlan,acceptBackground,backgroundRejectReason:()=>backgroundRejectReason259,storageStatus:()=>storageStatus,exportJournal,importJournal,dayScores,dayRows:(date)=>displayRows(date).map(x=>({...x,...(Array.isArray(x.secondOffsets)?{secondOffsets:x.secondOffsets.slice()}:{})})),recordedDayRows:(date)=>inDay(date).map(x=>({...x,...(Array.isArray(x.secondOffsets)?{secondOffsets:x.secondOffsets.slice()}:{})})),baselineStage:(d)=>dayScores(d).baseline,lastRelevant,validPeriodDay,period,computeHRV,pushQualifiedHRV,qualifiedHRVStatus,latestQualifiedHRV,currentVitalSnapshot,ingestMeasurements,observed,activeTransitions,reconcileLinkedScores,segmentOverlapMinutes});
 })(window);

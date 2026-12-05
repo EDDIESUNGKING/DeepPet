@@ -265,7 +265,7 @@
    const raw=el.textContent.trim();if(raw==='Select a day'||raw==='Choose a day')el.textContent=lang('選擇日期','Choose a day','날짜 선택','日付を選択');
   });
  }
- function renderCompact(){applyDeep();applyDetail();homeBrief();fixDeepLabels();
+ function renderCompact(){if(window.__dpBooting||document.querySelector('#app .dp258-pending,#app .dp-gallery-loading')||(state.dog===0&&window.DeepPetLafaBackground258?.status()?.pending))return;applyDeep();applyDetail();homeBrief();fixDeepLabels();
   root.DeepPetBuildVersion='10.204';
   document.querySelectorAll('#app .app-build-version').forEach(el=>{el.textContent=el.textContent.replace(/10\.12[0-7]/g,'10.199');});
 }

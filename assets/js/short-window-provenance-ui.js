@@ -287,7 +287,7 @@ function decorate(){if(state.tab!=='deep')return;if(state.detail){historicalDeta
  else if(state.deepType===1)sleep(rootEl,n,d);
  else energy(rootEl,n,d);
 }
-try{decorate();}catch(e){console.error('DeepPet short-window initial',e);}
+try{if(!window.__dpBooting)decorate();}catch(e){console.error('DeepPet short-window initial',e);}
 // Refresh an open Milo Deep page hourly without requiring a full-day recording.
 // SDK ingestion also refreshes immediately, inside ingestMeasurements().
 if(typeof root.setInterval==='function')root.setInterval(()=>{

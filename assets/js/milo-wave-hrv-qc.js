@@ -358,7 +358,7 @@ root.DeepPetMiloWaveQC=Object.freeze({version:'10.150-same-day-endpoint-first',s
 (function installMinimumFiveResearchDisplay(){
  let observer=null,busy=false;
  function apply(){
-  if(typeof state==='undefined'||state.tab!=='deep'||state.dog!==0||state.deepType!==0||Number(state.range)!==1||state.emptyPreview)return;
+  if(typeof state==='undefined'||root.__dpBooting||root.DeepPetLafaBackground258?.status()?.pending||state.tab!=='deep'||state.dog!==0||state.deepType!==0||Number(state.range)!==1||state.emptyPreview)return;
   const day=state.deepSelectedDate;
   const est=root.DeepPetMiloWaveQC?.lastConnectedHRV?.[day];
   const card=document.querySelector('.app-main .dp-owner-deep [data-dp903-metric="hrv"]');

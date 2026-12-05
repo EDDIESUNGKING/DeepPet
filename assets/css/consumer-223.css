@@ -18,3 +18,8 @@
 @media(max-width:360px){#app .app-main .dp-owner-deep.dp222-layout .dp222-child .dp222-copy.dp223-copy{grid-template-columns:28px minmax(0,1fr)!important;column-gap:7px!important}#app.dp223-en .dp-summary-lanes .dp1040-score-title>strong{font-size:11px!important}#app.dp223-en .dp-summary-lanes .dp1040-score-change{font-size:9px!important;padding:2px 3px!important}}
 #app .dp928-age-shimmer div>em{margin-inline-start:4px!important}
 #app .app-main .dp-owner-deep.dp222-layout .dp222-child .dp222-rail .dp903-no-score,#app .app-main .dp-owner-deep.dp222-layout .dp222-child .dp222-rail .dp90-unavailable{width:76px!important;height:76px!important;min-width:76px!important;max-width:76px!important;min-height:76px!important;max-height:76px!important;flex:0 0 76px!important;box-sizing:border-box!important;margin:0!important}
+
+/* V10.252: keep profile text out of the existing absolute friend button. */
+#app .profile-hero .pet-profile:has(>.dp-profile-social-plus){padding-right:60px;min-width:0;}
+#app .profile-hero .pet-profile>.grow{min-width:0;overflow-wrap:anywhere;}
+#app .profile-hero .pet-profile>.pet-avatar-tap{flex-shrink:0;}

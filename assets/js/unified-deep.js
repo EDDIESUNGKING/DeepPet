@@ -4,7 +4,9 @@
 const F=Number.isFinite,clamp=(v,a=0,b=100)=>Math.max(a,Math.min(b,v)),round=v=>F(v)?Math.round(clamp(v)):null;
 const mean=a=>{a=a.filter(F);return a.length?a.reduce((s,x)=>s+x,0)/a.length:null};
 const median=a=>{a=a.filter(F).sort((a,b)=>a-b);return a.length?(a[(a.length-1)>>1]+a[a.length>>1])/2:null};
-const weightedMedian=(rows,key,w)=>{const a=rows.filter(x=>F(x[key])&&F(w(x))&&w(x)>0).slice().sort((x,y)=>x[key]-y[key]);const total=a.reduce((n,x)=>n+w(x),0);let cum=0;for(let i=0;i<a.length;i++){cum+=w(a[i]);if(cum>total/2)return a[i][key];if(Math.abs(cum-total/2)<1e-8)return (a[i][key]+(a[i+1]?.[key]??a[i][key]))/2;}return null;};
+// Preserve stable value ordering and the exact original sorted-weight summation.
+// Each accessor is pure; materialize just its numeric value and weight once.
+const weightedMedian=(rows,key,w)=>{const a=[];const value=typeof key==='function'?key:x=>x[key];for(const x of rows){const v=value(x);if(!F(v))continue;const weight=w(x);if(F(weight)&&weight>0)a.push({v,w:weight});}a.sort((x,y)=>x.v-y.v);let total=0;for(const x of a)total+=x.w;let cum=0;for(let i=0;i<a.length;i++){cum+=a[i].w;if(cum>total/2)return a[i].v;if(Math.abs(cum-total/2)<1e-8)return (a[i].v+(a[i+1]?.v??a[i].v))/2;}return null;};
 const sd=a=>{a=a.filter(F);const m=mean(a);return a.length>1?Math.sqrt(mean(a.map(x=>(x-m)**2))):null};
 const W=Object.freeze({cardio:{heart:.32,breath:.32,hrv:.20,stable:.16},energy:{motion:.45,cardio:.25,sleep:.30},calm:{hrv:.35,heart:.30,breath:.20,rest:.15},activityRecovery:{energy:.40,recovery:.35,calm:.25},physiol:{cardio:.40,sleep:.30,activityRecovery:.30},rhythm:{calm:.35,stable:.40,loadFit:.25}});
 function weight(parts,weights,required=[],guard=false){const used=Object.keys(weights).filter(k=>F(parts[k])&&parts[k]>=0&&parts[k]<=100);
@@ -174,7 +176,7 @@ function baselineDay(a,g){
  for(const z of supported){const hour=Number(z.ts.slice(11,13)),b=Math.floor(hour/4),n=Math.min(z.seconds,z.motionSeconds??z.seconds);if(b<0||b>=6||!F(n)||n<=0)continue;seconds+=n;blocks[b]+=n;const part=dayParts[hour<8||hour>=20?'night':'day'];part.seconds+=n;activity+=n*smooth01((z.motion-25)/20);if(z.motion<=25){quietBlocks[b]+=n;part.rest+=n;quiet.push({...z,n,period:hour<8||hour>=20?'night':'day'});}}
  let result=null;
  if(seconds>=21600&&blocks.filter(n=>n>=1800).length>=3&&quietBlocks.filter(n=>n>=450).length>=2&&quiet.reduce((n,z)=>n+z.n,0)>=900){
- const robust=(rows,k)=>{const center=weightedMedian(rows,k,z=>z.n);return {center,mad:F(center)?weightedMedian(rows.map(z=>({...z,delta:Math.abs(z[k]-center)})),'delta',z=>z.n):null};};
+ const robust=(rows,k)=>{const center=weightedMedian(rows,k,z=>z.n);return {center,mad:F(center)?weightedMedian(rows,z=>Math.abs(z[k]-center),z=>z.n):null};};
  const h=robust(quiet,'hr'),r=robust(quiet,'rr');
  const parts=Object.fromEntries(Object.entries(dayParts).map(([k,v])=>[k,{...v,hours:v.seconds>=32400?12*v.rest/v.seconds:null}]));
  const contextCenters=Object.fromEntries(['night','day'].map(period=>{const z=quiet.filter(x=>x.period===period);return [period,z.reduce((n,x)=>n+x.n,0)>=1800?{hr:robust(z,'hr').center,rr:robust(z,'rr').center}:null];}));

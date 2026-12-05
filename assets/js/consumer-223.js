@@ -4,8 +4,17 @@ const locale=(zh,zht,en,ko)=>({zh,zht,en,ko})[state.lang]||en;
 function run(){const app=q(document,'#app'),main=q(app,'.app-main');if(!main)return;
  app.classList.toggle('dp223-en',state.lang==='en');
  // Eliminate repetitive upper-right chips; retain a plain, accurate data-source statement within health views, not a marketing badge.
+ const day=state.tab==='deep'&&state.dog===0&&!state.emptyPreview&&(state.detail==='dp90-waveform'?state.dp90WaveDate:state.detail==='dp905-sleep-day'?state.dp905ChosenDate:state.detail==='dp905-energy-day'?(state.dp905ChosenDate||state.dp936EnergyDate):!state.detail&&Number(state.range||1)===1?deepChosenDate():null);
+ const fixtureDay=typeof day==='string'&&window.DeepPetMiloAdaptiveScores?.usesFixture(day)===true;
  for(const n of a(app,'[data-dp-investor-disclosure],[data-lafa-source],.dp217-source-chip,.dp223-provenance'))n.remove();
- if(!state.emptyPreview&&state.dog!==31&&(['home','deep','health'].includes(state.tab)||state.detail==='age-detail'||(state.tab==='me'&&!!q(main,'.dp928-model-card')))){
+ if(fixtureDay){
+  const label=locale('当日为展示数据，不是实际测量。','當日為展示資料，不是實際量測。','This day contains generated records, not actual measurements.','이 날짜는 생성 기록이며 실제 측정값이 아닙니다.');
+  const sub=q(main,'.dp932-wave-subtitle');
+  if(sub)sub.textContent=day+' · '+label;
+  else{const host=q(main,'.dp-owner-deep')||q(main,'.app-pad')||main;const notice=document.createElement('p');notice.className='dp-observation-note';notice.dataset.lafaSource='synthetic-waveform';notice.textContent=day+' · '+label;notice.style.cssText='margin:6px 12px 8px;font-size:11px;line-height:1.5;color:#67758a;';host.prepend(notice);}
+  for(const note of a(main,'.dp-observation-note:not([data-lafa-source])')){const w=document.createTreeWalker(note,NodeFilter.SHOW_TEXT);let t;while(t=w.nextNode()){t.nodeValue=t.nodeValue.replace(/量測依據：|测量依据：|量测依据：|Measured: |측정 시각: /g,locale('展示数据时段：','展示資料時段：','Generated record window: ','생성 기록 시간: ')).replace(/依量測資料計算；非獸醫診斷|依量测资料计算；非兽医诊断|Short-window observation score, not a veterinary diagnosis|단시간 참고 추정값, 수의학 진단 아님/g,locale('仅供展示，不是实际健康评估。','僅供展示，不是實際健康評估。','For preview only; not an actual health assessment.','미리보기 전용이며 실제 건강 평가가 아닙니다.'));}}
+ }
+ if(!fixtureDay&&!state.emptyPreview&&state.dog!==31&&!(typeof dpUsesRealMeasurements==='function'&&dpUsesRealMeasurements(state.dog))&&(['home','deep','health'].includes(state.tab)||state.detail==='age-detail'||(state.tab==='me'&&!!q(main,'.dp928-model-card')))){
   const note=document.createElement('p');note.className='dp223-provenance';note.textContent=locale('资料来源：部分记录源于合成波形或历史记录轮替，并非当日实测。','資料來源：部分紀錄源於合成波形或歷史紀錄輪替，並非當日實測。','Data source: some records are generated from waveforms or replayed history, not new measurements.','자료 출처: 일부 기록은 생성 파형 또는 과거 기록이며 해당 날짜의 신규 실측값이 아닙니다.');
   const stock=state.dog>=1&&state.dog<=30&&!(typeof dpUsesRealMeasurements==='function'&&dpUsesRealMeasurements(state.dog))&&!currentDog()?.dpFixtureInvalidated;if(stock)note.textContent=locale('资料来源：合成波形及历史记录轮替，非当日实测。','資料來源：合成波形及歷史紀錄輪替，非當日實測。','Data source: synthetic waveforms and replayed history, not new measurements.','자료 출처: 생성 파형 및 과거 기록 재사용, 해당 날짜의 신규 실측값이 아닙니다.');const summary=state.tab==='home'&&!state.detail?q(main,'.summary-card'):state.detail==='age-detail'?q(main,'.dp215-model-age'):state.tab==='me'&&!state.detail?q(main,'.dp928-model-card'):null;if(summary)summary.after(note);else{const host=q(main,'.dp-owner-deep')||q(main,'.app-pad')||main;const footer=q(host,':scope > .footer-space');if(footer)footer.before(note);else host.append(note);}
  }
