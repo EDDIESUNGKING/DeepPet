@@ -1,0 +1,9 @@
+/* V10.265: only the five launch images and their actual hit areas. */
+#dp-intro-root .dp-intro-stage{aspect-ratio:1290/2796}
+#dp-intro-root .dp-intro-dot-zones{width:31%;height:5%;bottom:8.5%;justify-content:space-around;}
+#dp-intro-root[data-intro-page="2"] .dp-intro-dot-zones{bottom:6.5%}
+#dp-intro-root[data-intro-page="3"] .dp-intro-dot-zones{bottom:7.5%}
+#dp-intro-root .dp-intro-dot-target{flex:1 1 20%;height:100%;width:auto;min-width:0!important;}
+#dp-intro-root .dp-intro-dot-target:not(.dp-intro-fallback-visible)::before{display:none!important;}
+#dp-intro-root[data-intro-page="5"] .dp-intro-dot-zones{display:none!important;}
+#dp-intro-root .dp-intro-start-zone{left:14%;width:72%;bottom:12%;height:8%;}

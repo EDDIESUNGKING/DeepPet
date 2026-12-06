@@ -4831,7 +4831,7 @@ function vetMetricDefinitions(){return [
 ]}
 function vetReportData(){const pet=currentDog(),days=[1,7,30].includes(Number(state.vetDays))?Number(state.vetDays):7,real=dpUsesRealMeasurements(),rows=dayRowsWithIndex(days).map(r=>({...r,sleep:real?(typeof r.sleep==='number'&&Number.isFinite(r.sleep)?r.sleep:null):dpNightSleepStats(r.idx).minutes/60})),sensor=!isFreePet()&&!selectedBlank(),usable=sensor?rows.map(r=>({record:r,valid:validDaySample(r,r.idx).valid})):[],valid=usable.filter(x=>x.valid).map(x=>x.record);return {pet,days,rows:sensor?rows:[],usable,valid,sensor,real,latest:rows.at(-1)?.date||iso(localDate()),start:rows[0]?.date||iso(dateAdd(localDate(),1-days)),generated:iso(localDate()),labs:reportEntriesForDate(),meds:medsForDog().filter(m=>!m.deleted),vax:allVaxForDog(),notes:notesForDog().slice(-5),baseline:sensor&&petBaselineOverview(state.dog).valid>=14};}
 function vetNum(n,digits=1){return Number.isFinite(n)?Number(n).toFixed(digits):'—'}
-function vetTrendSummary(d,metric){const list=d.valid.map(x=>x[metric.key]).filter(x=>typeof x==='number'&&Number.isFinite(x));if(list.length<4)return label3('有效數據不足，暫不比較變化。','Insufficient valid readings for comparison.','비교 가능한 데이터가 부족합니다.');const group=Math.min(3,Math.floor(list.length/2));const earlier=list.slice(0,group).reduce((a,b)=>a+b,0)/group,later=list.slice(-group).reduce((a,b)=>a+b,0)/group,delta=later-earlier;const unit=metric.unit;const text=Math.abs(delta)<.05?label3('變化不明顯','No notable directional change','뚜렷한 변화 없음'):delta>0?label3('近期數值較前期上升','Recent values higher than earlier','최근 값 증가'):label3('近期數值較前期下降','Recent values lower than earlier','최근 값 감소');const raw=`${delta>=0?'+':''}${vetNum(delta,metric.digits)} ${unit}`;if(metric.key==='recovery'){const matched=d.valid.filter(x=>typeof x[metric.key]==='number'&&Number.isFinite(x[metric.key]));const acts=matched.slice(-group).map(x=>x.activity),old=matched.slice(0,group).map(x=>x.activity),avg=x=>x.reduce((a,b)=>a+b,0)/x.length;if([...acts,...old].some(x=>typeof x!=='number'||!Number.isFinite(x))||Math.abs(avg(acts)-avg(old))/Math.max(1,avg(old))>.25)return label3('活動強度差異較大或無法核實，不比較恢復快慢','Activity intensity differs or is unverified; recovery change not comparable','활동량이 다르거나 확인할 수 없어 비교할 수 없습니다');}return `${text} · ${raw}`;}
+function vetTrendSummary(d,metric){const list=d.valid.map(x=>x[metric.key]).filter(x=>typeof x==='number'&&Number.isFinite(x));if(list.length<4)return label3('有效數據不足，暫不比較變化。','Insufficient valid readings for comparison.','비교 가능한 데이터가 부족합니다.');const group=Math.min(3,Math.floor(list.length/2));const earlier=list.slice(0,group).reduce((a,b)=>a+b,0)/group,later=list.slice(-group).reduce((a,b)=>a+b,0)/group,delta=later-earlier;const unit=metric.unit;const displayedDelta=Number(vetNum(delta,metric.digits));const unchanged=displayedDelta===0||Math.abs(delta)<.05;const text=unchanged?label3('近期沒有明顯變化','No notable recent change','최근 뚜렷한 변화 없음'):displayedDelta>0?label3('近期數值較前期上升','Recent values higher than earlier','최근 값 증가'):label3('近期數值較前期下降','Recent values lower than earlier','최근 값 감소');const raw=`${displayedDelta>0?'+':''}${vetNum(displayedDelta===0?0:displayedDelta,metric.digits)} ${unit}`;if(metric.key==='recovery'){const matched=d.valid.filter(x=>typeof x[metric.key]==='number'&&Number.isFinite(x[metric.key]));const acts=matched.slice(-group).map(x=>x.activity),old=matched.slice(0,group).map(x=>x.activity),avg=x=>x.reduce((a,b)=>a+b,0)/x.length;if([...acts,...old].some(x=>typeof x!=='number'||!Number.isFinite(x))||Math.abs(avg(acts)-avg(old))/Math.max(1,avg(old))>.25)return label3('活動強度差異較大或無法核實，不比較恢復快慢','Activity intensity differs or is unverified; recovery change not comparable','활동량이 다르거나 확인할 수 없어 비교할 수 없습니다');}return unchanged?text:`${text} · ${raw}`;}
 function vetTrendSvg(d,metric){
  const all=d.usable;
  // Keep the actual date axis: a valid day retains its original day index.
@@ -10232,7 +10232,7 @@ function optimizedAvatar(img){
  img.src=small;img.loading='eager';img.decoding='async';img.fetchPriority='high';
 }
 const oldRender=render;
-render=function(reset=false){oldRender(reset);document.querySelectorAll('img.pet-avatar,.pet-pill img,.profile-hero .pet-avatar,.story-avatar,.dp-owner-pet-avatar').forEach(optimizedAvatar);};
+render=function(reset=false){oldRender(reset);document.querySelectorAll('.pet-pill img,.story-avatar,.dp-owner-pet-avatar').forEach(optimizedAvatar);};
 })();
 
 
@@ -14696,9 +14696,9 @@ function tourContentV939(){
  function layout(){
   if(!stage.isConnected)return;
   const bounds=frame.getBoundingClientRect();
-  const scale=Math.min(bounds.width/941,bounds.height/1672);
-  stage.style.width=`${Math.floor(941*scale)}px`;
-  stage.style.height=`${Math.floor(1672*scale)}px`;
+  const scale=Math.min(bounds.width/1290,bounds.height/2796);
+  stage.style.width=`${Math.floor(1290*scale)}px`;
+  stage.style.height=`${Math.floor(2796*scale)}px`;
  }
  function loadSlide(i){
   const img=slides[i]?.querySelector('img[data-src]');
@@ -14709,6 +14709,7 @@ function tourContentV939(){
   loadSlide(current);loadSlide(Math.min(4,current+1));
   rail.style.transform=`translate3d(-${current*100}%,0,0)`;
   start.hidden=current!==4;
+  root.dataset.introPage=String(current+1);
   const currentImage=slides[current]?.querySelector('img');
   const updateFallback=()=>{if(!root.isConnected||slides[current]?.querySelector('img')!==currentImage)return;const failed=currentImage?.complete&&!currentImage.naturalWidth;start.classList.toggle('dp-intro-fallback-visible',!!failed);start.textContent=failed?introCopy()[0]:'';dots.forEach((dot,i)=>{dot.classList.toggle('dp-intro-fallback-visible',!!failed);dot.textContent=failed?String(i+1):'';});};
   if(currentImage){if(!currentImage.complete){currentImage.addEventListener('error',updateFallback,{once:true});currentImage.addEventListener('load',updateFallback,{once:true});}updateFallback();}
@@ -17954,10 +17955,10 @@ return {version:'9.95',strictDate,ownerValid,realQuality,kindOf,admitted,scoreCh
   return {ready:true,count:14,metric,mean,actual,delta,date,from:earlier[0].date,to:earlier.at(-1).date};
  }
 
- function evidenceNote(metric){
-  const e=evidence(7),day=e.latest||today();
+ function evidenceNote(metric,days=7){
+  const e=evidence(days),day=e.latest||today();
   const dated=e.latest?L('資料截至','资料截至','Data through','記録更新','기록 시점')+' '+esc(day):L('尚無有效量測','尚无有效测量','No valid recordings yet','有効な記録なし','유효 기록 없음');
-  const rate=`${e.count}/7 ${L('個有效評分日','个有效评分日','valid scored days','有効な採点日','유효 점수일')}`;
+  const rate=`${e.count}/${days} ${L('個有效評分日','个有效评分日','valid scored days','有効な採点日','유효 점수일')}`;
   const c=personalChange(metric);
   let change='';
   if(c.ready){
@@ -18023,7 +18024,7 @@ return {version:'9.95',strictDate,ownerValid,realQuality,kindOf,admitted,scoreCh
   }
   if(!noRecord()&&state.tab==='health'&&state.detail==='summary'){
    const chartPanels=[...app.querySelectorAll('.dp850-score-panel')];
-   chartPanels.forEach((section,i)=>section.insertAdjacentHTML('beforeend',evidenceNote(i===0?'physiol':'rhythm')));
+   chartPanels.forEach((section,i)=>section.insertAdjacentHTML('beforeend',evidenceNote(i===0?'physiol':'rhythm',Number(state.healthSummaryDays)===30?30:7)));
    const journal=app.querySelector('.dp850-care');
    if(journal)journal.insertAdjacentHTML('beforebegin',historyEventContext());
   }
@@ -24299,7 +24300,7 @@ return Object.freeze({version:'10.44',create,waveformPresent});
   const grade=score===null?'none':score>=90?'healthy':score>=80?'mild':score>=60?'moderate':'risk';
   const status=score===null?noData():score>=90?L('健康','Healthy','健康','건강'):score>=80?L('低風險','Mild risk','低リスク','낮은 위험'):score>=60?L('中風險','Moderate risk','中リスク','중간 위험'):L('高風險','High risk','高リスク','높은 위험');
   const sampleReport=report?.items?.some(x=>x.sample===true||x.demoTemplate===true||['sample','showcase'].includes(x.source)||String(x.referenceSource||'').includes('template'));
-  const description=score!==null?(sampleReport?L('此分數來自示例體檢，並非寵物的實際檢查結果。','This score uses sample exam results, not an actual examination.','このスコアは見本の検査結果です。実際の検査ではありません。','이 점수는 예시 검진 결과이며 실제 검진이 아닙니다.'):L('依已儲存的檢驗資料分析，仍需獸醫判讀。','Analysis from saved results; veterinary interpretation is still needed.','登録済みの検査結果です。獣医師の判断が必要です。','저장된 검사 결과를 분석했으며 수의사의 판단이 필요합니다.')):
+  const description=score!==null?(sampleReport?L('來源：系統生成檢驗紀錄。','Source: generated exam records.','このスコアは見本の検査結果です。実際の検査ではありません。','출처: 생성 검진 기록.'):L('依已儲存的檢驗資料分析，仍需獸醫判讀。','Analysis from saved results; veterinary interpretation is still needed.','登録済みの検査結果です。獣医師の判断が必要です。','저장된 검사 결과를 분석했으며 수의사의 판단이 필요합니다.')):
    noProfile()?L('建立寵物檔案後，可加入體檢報告。','Add a pet to start examination records.','ペット登録後に検診記録を追加できます。','반려동물 등록 후 검사 기록을 추가하세요.'):
    L('尚未建立體檢記錄；新增報告後將顯示分析結果。','Add a report to see examination insights.','結果を追加すると分析を表示します。','검진 기록을 추가하면 분석이 표시됩니다.');
   const label=noProfile()?L('新增寵物','Add pet','ペットを追加','반려동물 추가'):L('上傳／建立體檢報告','Upload / create examination report','検診結果を登録・作成','검진 보고서 업로드·작성');
@@ -24571,6 +24572,7 @@ return Object.freeze({version:'10.44',create,waveformPresent});
  const blocked=/(示範|示范|模擬|模拟|演示|demo|demonstrat|simulat|illustrativ|mock(?:up)?|데모|시뮬레이션|모의|체험용|デモ|シミュレーション|体験版)/i;
  function clean(input){
   const raw=String(input??'');
+  if(window.DeepPetConsumerCopy231?.clean)return window.DeepPetConsumerCopy231.clean(raw);
   if(!blocked.test(raw))return raw;
   // Entire explanatory notices are not useful inside a presentation UI.
   if(/^\s*(?:交互演示|本演示|演示版|示範版|示范版|模擬版|模拟版|demo(?:nstration)?(?:\s+only)?\s*[:：·—-]|interactive demo\b)/i.test(raw)){

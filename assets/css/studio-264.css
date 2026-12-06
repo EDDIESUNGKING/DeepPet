@@ -1,0 +1,24 @@
+/* DeepPet V10.264 Studio: isolated visual variant. No score/risk colors, ring styles,
+navigation, tabs, images, JS, or data rules are modified. */
+#app .app-main{background:linear-gradient(170deg,#fbfbfd 0%,#f4f6fa 75%,#f5f6fa 100%)}
+#app .home-page-v30 .summary-card{border-radius:24px!important;box-shadow:0 9px 26px rgba(29,42,65,.065)!important}
+#app .home-page-v30 .dp-today-action{border-radius:17px!important;box-shadow:0 3px 12px rgba(29,42,65,.045)!important}
+#app .dp932-hero-image{border-radius:22px!important;overflow:hidden}
+#app .dp931-profile-hero{background:linear-gradient(135deg,#263b56,#3b506d 64%,#66748c)!important;border-radius:22px!important;box-shadow:0 9px 26px rgba(29,42,65,.14)!important}
+#app .dp928-model-card{border-radius:20px!important;box-shadow:0 4px 18px rgba(29,42,65,.06)!important}
+#app .dp1070-health-page .dp1063-care-list>.care-menu,#app .dp1070-health-page>.dp1070-exam,#app .dp1070-health-page>.dp941-prevention,#app .dp1070-health-page>.dp-upcoming-care{border-radius:18px!important;box-shadow:0 4px 15px rgba(29,42,65,.055)!important}
+#app .dp1070-health-page .dp1063-care-list .health-item .lbl{font-weight:700!important;line-height:1.35!important}
+#app .dp1070-health-page .dp1063-care-list .health-item .hint{line-height:1.5!important;overflow-wrap:break-word}
+#app .dp921-page .dp921-report-entry{border-radius:18px!important;box-shadow:0 4px 14px rgba(29,42,65,.055)!important;margin-bottom:10px!important}
+#app .dp921-page .dp921-report-copy{line-height:1.5!important}
+#app .dp916-home-card,#app .dp916-health-card,#app .dp916-care-card,#app .dp916-detail{border-radius:19px!important;box-shadow:0 4px 16px rgba(29,42,65,.055)!important}
+#app .app-main .dp-owner-deep.dp222-layout .dp217-primary.dp217-primary.dp222-main-head{border-radius:20px!important;box-shadow:0 5px 18px rgba(29,42,65,.045)!important}
+#app .app-main .dp-owner-deep.dp222-layout .dp222-child.dp222-child{border-radius:20px!important;box-shadow:0 4px 18px rgba(29,42,65,.05)!important}
+#app .app-main .dp-owner-deep.dp222-layout .dp215-guidance>section{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto!important;gap:5px!important;padding-top:10px!important}
+#app .app-main .dp-owner-deep.dp222-layout .dp215-guidance>section>h4{grid-column:1!important;grid-row:auto!important;line-height:1.45!important;margin-bottom:3px!important}
+#app .app-main .dp-owner-deep.dp222-layout .dp215-guidance>section>ul,#app .app-main .dp-owner-deep.dp222-layout .dp215-guidance>section>p{grid-column:1!important;grid-row:auto!important;min-width:0!important;width:100%!important;border-left:0!important;padding-left:0!important;line-height:1.6!important}
+#app .app-main .dp-owner-deep.dp222-layout .dp215-guidance>section>ul{padding-left:18px!important}
+#app .app-main .dp-owner-deep.dp222-layout .dp215-guidance>section>ul>li{line-height:1.6!important;margin-bottom:5px!important}
+#app .dp236-today-summary{border-radius:17px!important;box-shadow:0 3px 14px rgba(29,42,65,.045)!important}
+#app #dp-story-card:has(.dp-review-hero) .dp-review-hero{border-radius:20px!important}
+#app #dp-story-card:has(.dp-review-hero) .dp-review-story{border-radius:17px!important}

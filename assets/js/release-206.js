@@ -78,7 +78,7 @@ function liveCard(app){if(state.tab!=='deep'||state.detail!=='dp90-waveform')ret
  const isToday=date===today();
  const demo=isToday&&located()&&preview()&&periodScores({kind}).get(date)!=null;
  section.dataset.dp204Live=demo?'preview':isToday&&located()?'awaiting-signal':isToday?'disconnected':'historical';
- if(demo){section.innerHTML=`<header><b>${title}</b><small>${L('展示波形 · 非即時量測','Preview only · not live','미리보기 · 실시간 측정 아님')}</small></header>${streamingPanel(kind,kind==='heart'?'#d97190':'#498fd8',kind==='heart'?L('心跳','Heart rate','심박'):L('呼吸','Breathing','호흡'),kind==='heart'?currentDog().hr:currentDog().rr)}`;return;}
+ if(demo){section.innerHTML=`<header><b>${title}</b><small>${L('非即時量測','Not a live measurement','실시간 측정 아님')}</small></header>${streamingPanel(kind,kind==='heart'?'#d97190':'#498fd8',kind==='heart'?L('心跳','Heart rate','심박'):L('呼吸','Breathing','호흡'),kind==='heart'?currentDog().hr:currentDog().rr)}`;return;}
  const msg=!isToday?L('歷史日期不顯示即時波形','Live waveform is not shown for a historical date','과거 날짜에는 실시간 파형이 표시되지 않습니다'):located()?L('等待項圈回傳有效即時波形','Waiting for valid live readings from the collar','유효한 실시간 파형 수신 대기'):L('請連接 4G + GPS 穿戴裝置','Connect your 4G + GPS wearable','4G + GPS 착용 기기를 연결하세요');
  section.innerHTML=`<header><b>${title}</b><small>${!isToday?date:located()?L('等待訊號','Waiting for signal','신호 대기'):L('未連線','Not connected','연결 안 됨')}</small></header><div class="dp204-gray-wave" role="img" aria-label="${msg}"><svg viewBox="0 0 320 76" aria-hidden="true"><path d="M12 38H308" stroke="#a0a9b7" stroke-width="2" fill="none"/></svg><strong>—</strong><p>${msg}</p></div>${isToday&&!located()?`<button type="button" class="cta full dp204-pair" data-action="dp204-pair">${L('配對 4G 項圈','Pair 4G collar','4G 목걸이 연결')}</button>`:''}`;
 }
@@ -100,7 +100,7 @@ render=function(...args){normalizeStore();if(state.connected&&state.deviceType==
  // Rendered preview GPS is explicitly illustrative; real telemetry cannot be inferred from history.
  const home=$('#dp-owner-gps-card',app);if(home&&paired()&&!located()){const map=$('.dp-home-gps-map',home);if(map){map.classList.remove('is-located');map.classList.add('is-unlocated');map.innerHTML=`<div class="dp204-gps-wait">${L('等待有效 GPS 定位','Waiting for a valid GPS fix','유효한 GPS 위치 대기')}</div>`;}const status=$('.dp-owner-gps-status',home);if(status){status.classList.remove('active');status.textContent=L('定位未取得','Location unavailable','위치 없음');}$('.dp-home-map-fence-caption',home)?.remove();}
  if(home&&!located()){const map=$('.dp-home-gps-map',home);if(map){map.querySelector('svg.geo-preview-map')?.remove();map.classList.remove('is-located');map.classList.add('is-unlocated');}}
- if(home&&preview()){home.dataset.dp204Location='preview';const status=$('.dp-owner-gps-status',home);if(status)status.textContent=L('定位預覽','Location preview','위치 미리보기');}
+ if(home&&preview()){home.dataset.dp204Location='preview';const status=$('.dp-owner-gps-status',home);if(status)status.textContent=L('未取得即時定位','No live location','실시간 위치 없음');}
  root.DeepPetBuildVersion='10.214';$$('.app-build-version',app).forEach(x=>x.textContent='DeepPet Version 10.214');return result;
 };
 root.DeepPet204=Object.freeze({version:'10.214',located,preview,grade,calendarState});
