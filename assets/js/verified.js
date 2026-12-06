@@ -14696,9 +14696,9 @@ function tourContentV939(){
  function layout(){
   if(!stage.isConnected)return;
   const bounds=frame.getBoundingClientRect();
-  const scale=Math.min(bounds.width/1290,bounds.height/2796);
-  stage.style.width=`${Math.floor(1290*scale)}px`;
-  stage.style.height=`${Math.floor(2796*scale)}px`;
+  const scale=Math.min(bounds.width/941,bounds.height/1672);
+  stage.style.width=`${Math.floor(941*scale)}px`;
+  stage.style.height=`${Math.floor(1672*scale)}px`;
  }
  function loadSlide(i){
   const img=slides[i]?.querySelector('img[data-src]');
