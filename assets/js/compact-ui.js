@@ -9,7 +9,7 @@
  const limit=t=>t>=3?10:t===2?6:t===1?5:2;
  const meta={
   cardio:['心肺綜合狀態','Cardio-respiratory status','심폐 상태','心肺の状態'],heart:['心跳','Heart rate','심박','心拍'],breath:['呼吸','Breathing','호흡','呼吸'],
-  hrv:['HRV','HRV','HRV','HRV'],stable:['心搏節奏穩定度','Heartbeat stability','심박 안정도','拍動の安定度'],sleep:['睡眠休息','Sleep and rest','수면·휴식','睡眠と休息'],
+  hrv:['HRV','HRV','HRV','HRV'],stable:['心搏節奏穩定度','Heart Rhythm Stability','심박 안정도','拍動の安定度'],sleep:['睡眠休息','Sleep and rest','수면·휴식','睡眠と休息'],
   activityRecovery:['精力與恢復','Energy and recovery','활력·회복','活力と回復'],energy:['精力','Energy','활력','活力'],recovery:['活動後恢復','Post-activity recovery','활동 후 회복','活動後の回復'],
   calm:['放鬆與平穩度','Calmness','안정도','落ち着き']
  };
@@ -213,7 +213,8 @@
    const index=Number(card.dataset.index),heading=card.querySelector('.ai-suggestion-title')?.textContent||'';
    let key=card.classList.contains('dp-today-deep')&&[0,1,2].includes(index)?['cardio','sleep','activityRecovery'][index]:null;
    const match=heading.match(/HRV|心搏節奏|heartbeat stability|呼吸|Breath|心跳|Heart rate|睡眠|Sleep|精力|Energy/i);
-   if(match){if(/HRV/i.test(match[0]))key='hrv';else if(/心搏節奏|heartbeat stability/i.test(match[0]))key='stable';else if(/呼吸|Breath/i.test(match[0]))key='breath';else if(/心跳|Heart rate/i.test(match[0]))key='heart';}
+   // A domain card has an explicit index; never replace it with a child metric inferred from its title.
+   if(match&&!key){if(/HRV/i.test(match[0]))key='hrv';else if(/心搏節奏|heartbeat stability/i.test(match[0]))key='stable';else if(/呼吸|Breath/i.test(match[0]))key='breath';else if(/心跳|Heart rate/i.test(match[0]))key='heart';}
    const body=card.querySelector('.ai-suggestion-body');
    const sub=card.querySelector('.ai-suggestion-sub');
    if(row&&key&&body){
@@ -266,7 +267,7 @@
   });
  }
  function renderCompact(){if(window.__dpBooting||document.querySelector('#app .dp258-pending,#app .dp-gallery-loading')||(state.dog===0&&window.DeepPetLafaBackground258?.status()?.pending))return;applyDeep();applyDetail();homeBrief();fixDeepLabels();
-  root.DeepPetBuildVersion='10.204';
+  root.DeepPetBuildVersion=(window.DeepPetReleaseVersion||'10.281');
   document.querySelectorAll('#app .app-build-version').forEach(el=>{el.textContent=el.textContent.replace(/10\.12[0-7]/g,'10.199');});
 }
  const previous=render;

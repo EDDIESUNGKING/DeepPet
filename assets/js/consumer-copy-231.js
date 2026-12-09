@@ -25,7 +25,7 @@
  [/\b(?:sample|preview)\s*\)/gi,'not measured)'],
  [/sample-record dates/gi,'dates without actual measurements'],
  [/(\d+)\s+sample(?=\s*[.;,])/gi,'$1 not measured'],
- [/sample\s+(?:data|records?|readings?|waveforms?|values?)/gi,'records not from actual measurements'],
+ [/sample\s+(?:data|records?|readings?|waveforms?|values?)/gi,'non-measured records'],
  [/含(?:示例|示範|示范|演示)(?:資料|数据|數據)/g,'含非實測紀錄'],
  [/(?:預覽|预览|示範|示例|範例|展示|演示|模擬|模拟|示范|范例)(?:資料|數據|数据|紀錄|记录|资料|纪录)/g,'非實測紀錄'],
  [/可能是(?:預覽|预览|示例|示範|示范|展示)或自行填[寫写]/g,'可能是非實測紀錄或自行填寫'],
@@ -43,52 +43,32 @@
  [/모의 결제 완료/g,'결제 없는 절차 완료'],[/모의 결제 확인/g,'결제 없는 절차 확인'],
  [/投資人展示\s*·\s*新寵物體驗|投资人展示\s*·\s*新宠物体验/g,'新增寵物'],[/Investor demo\s*·\s*New pet experience/gi,'Add a pet'],
  [/20\s*公里內\s*·\s*展示|20\s*公里内\s*·\s*展示/g,'附近寵物（未取得即時位置）'],[/Within 20 km\s*·\s*demo/gi,'Nearby pets (no live location)'],
- [/\b(?:simulated|demo|illustrative|presentation|synthetic) (?:waveforms?|signals?|sensor readings|minute readings|health readings|data|records?|values?)\b/gi,'records not from actual measurements'],
+ [/\b(?:simulated|demo|illustrative|presentation|synthetic) (?:waveforms?|signals?|sensor readings|minute readings|health readings|data|records?|values?)\b/gi,'non-measured records'],
  [/(?:示範|示范|示例|範例|范例|展示|演示|模擬|模拟)(?=波形|訊號|信號|读数|讀數|数值|數值|量測|測量|测量|結果|结果|趨勢|趋势|圖表|图表|預警|预警|警報|警报)/g,'非實測'],
  [/예시 데이터 포함|(?:데모|예시|샘플|모의|시뮬레이션)\s*(?:데이터|자료|기록|측정값|수치)/g,'실측이 아닌 기록'],
- // Remaining UI labels: no promotional terminology. Preserve ordinary photo/file preview actions.
- [/\b(?:investor[- ]?(?:only\s+)?(?:showcase|demo)|interactive\s+demo)\b/gi,'Local features'],
- [/\b(?:demo|showcase|showroom|sample)[- ](?:pet|profile)s?\b/gi,'Pet profile'],
- [/\b(?:demos?|showcases?|showrooms?|demonstrations?|simulations?|simulated|synthetic)\b/gi,'not measured'],
- [/(?:示範|示范|示例|範例|范例|展示|演示|模擬|模拟)(?:版|模式|體驗|体验)/g,'本機功能'],
- [/(?:示範|示范|示例|範例|范例|展示|演示|模擬|模拟)/g,'參考'],
- [/(?:데모|시연|예시|샘플|모의|시뮬레이션|체험용)/g,'참고'],
-
- // Concise source labels; preserve distinctions between generated records and device measurements.
- [/This day contains generated records, not actual measurements\./gi,'Generated records'],
- [/当日记录不是实际测量。|當日紀錄不是實際量測。/g,'系統生成紀錄'],
- [/이 날짜는 생성 기록이며 실제 측정값이 아닙니다\./g,'생성 기록'],
- [/Data source: (?:some records are generated from waveforms or replayed history|synthetic waveforms and replayed history), not new measurements\./gi,'Source: generated or historical records.'],
- [/資料來源：部分紀錄源於合成波形或歷史紀錄輪替，並非當日實測。|资料来源：部分记录源于合成波形或历史记录轮替，并非当日实测。|資料來源：合成波形及歷史紀錄輪替，非當日實測。|资料来源：合成波形及历史记录轮替，非当日实测。/g,'來源：系統生成或歷史紀錄。'],
- [/자료 출처: (?:일부 기록은 생성 파형 또는 과거 기록이며 해당 날짜의 신규 실측값이 아닙니다|생성 파형 및 과거 기록 재사용, 해당 날짜의 신규 실측값이 아닙니다)\./g,'출처: 생성 또는 과거 기록.'],
- [/This score uses (?:reference records, not actual examinations|sample exam results), not an actual examination\./gi,'Source: generated exam records.'],
- [/此分數來自(?:參考|参考|示例)體檢，並非寵物的實際檢查結果。|此分数来自(?:参考|示例)体检，并非宠物的实际检查结果。/g,'來源：系統生成檢驗紀錄。'],
- [/이 점수는 (?:참고|예시) 검진 결과이며 실제 검진이 아닙니다\./g,'출처: 생성 검진 기록.'],
- [/Reference record \(not an actual exam\)|reference records, not actual examinations/gi,'Generated exam record'],
- [/參考紀錄（非實際檢驗）|参考记录（非实际检验）/g,'系統生成檢驗紀錄'],
- [/참고 기록 \(실제 검진 아님\)|실제 검진이 아닌 기록/g,'생성 검진 기록'],
- [/非實測紀錄，不代表實際健康狀況。|非实测记录，不代表实际健康状况。/g,'系統生成紀錄'],
- [/Not based on actual measurements\./gi,'Generated records'],
- [/실측 기록이 아니며 실제 건강 상태를 나타내지 않습니다\./g,'생성 기록'],
- [/records not from actual measurements|non-measured records/gi,'generated records'],
- [/dates without actual measurements/gi,'dates with generated records'],
- [/Daily Summary \(not measured\)/gi,'Daily Summary (generated data)'],
- [/(\d+) not measured(?=[\s.;,]|$)/gi,'$1 generated'],
- [/\bnot measured\)(?!\w)/gi,'generated data)'],
- [/非實測紀錄|非实测记录/g,'系統生成紀錄'],
- [/非實測(?=波形|訊號|數值|量測|結果|趨勢|圖表|預警|警報)|非实测(?=波形|信号|数值|测量|结果|趋势|图表|预警|警报)/g,'系統生成'],
- [/실측이 아닌 기록/g,'생성 기록'],
- [/not a measured long-term result\./gi,'generated data.'],
- [/非實測長期結果。|非实测长期结果。/g,'系統生成資料。'],
- [/실측 장기 결과 아님\./g,'생성 자료.']
+ // Precise UI strings are normalized by the canonical V10.271 copy layer. Do not
+ // replace arbitrary occurrences of technical words or remove measurement qualifiers.
+ [/\bConnected \(demo\)/gi,'Not paired'],
+ [/\bDemo started\b/gi,'Local session started'],
+ [/\bDemo report created\b/gi,'Report created — not a clinical report'],
+ [/\bGPS DEMO\b/gi,'No live location'],
+ [/\bOffline demo data\b/gi,'Offline data — not live'],
+ [/\bConnection preview\b/gi,'Device connection'],
+ [/\bConnect demo\b/gi,'Connect locally'],
+ [/\bDisconnect demo\b/gi,'Disconnect locally'],
+ [/\bJoin demo garden\b/gi,'Join locally'],
+ [/\bDemo members, not real nearby pets\b/gi,'No live nearby pets'],
+ [/\bDemo does not interpret real medical files\b/gi,'No clinical interpretation'],
+ [/\bDemo readings only\./gi,'Not measured.'],
+ [/\bInteractive demo · All sensor readings are simulated\b/gi,'Sensor data not measured'],
 
  ];
- function clean(value){let s=String(value??'');const zh=typeof state!=='undefined'&&state.lang==='zh';const simplify=b=>zh?b.replaceAll('系統','系统').replaceAll('來源','来源').replaceAll('歷史','历史').replaceAll('生成資料','生成资料').replaceAll('非實測紀錄','非实测记录').replaceAll('非實測','非实测').replaceAll('實際','实际').replaceAll('健康狀況','健康状况').replaceAll('未核實','未核实').replaceAll('相對單位','相对单位').replaceAll('即時','实时').replaceAll('參考','参考').replaceAll('紀錄','记录').replaceAll('檢驗','检验').replaceAll('本機','本机').replaceAll('確認','确认').replaceAll('流程','流程').replaceAll('配對','配对').replaceAll('寵物','宠物'):b;for(const [a,b] of rules){s=s.replace(a,typeof b==='function'?(...args)=>simplify(b(...args)):simplify(b));}return s;}
+ function clean(value){let s=String(value??'');if(/Illustrative data|示意數據|示意数据|예시 데이터/.test(s))return s;const zh=typeof state!=='undefined'&&state.lang==='zh';const simplify=b=>zh?b.replaceAll('系統','系统').replaceAll('來源','来源').replaceAll('歷史','历史').replaceAll('生成資料','生成资料').replaceAll('非實測紀錄','非实测记录').replaceAll('非實測','非实测').replaceAll('實際','实际').replaceAll('健康狀況','健康状况').replaceAll('未核實','未核实').replaceAll('相對單位','相对单位').replaceAll('即時','实时').replaceAll('參考','参考').replaceAll('紀錄','记录').replaceAll('檢驗','检验').replaceAll('本機','本机').replaceAll('確認','确认').replaceAll('流程','流程').replaceAll('配對','配对').replaceAll('寵物','宠物'):b;for(const [a,b] of rules){s=s.replace(a,typeof b==='function'?(...args)=>simplify(b(...args)):simplify(b));}return s;}
  // Preserve explicit source notices and actual user-entered values; only visible UI copy is processed.
- const excluded='script,style,textarea,input,[contenteditable=true],.pet-name,.dp-pet-name,[data-user-text]';
+ const excluded='script,style,textarea,input,[contenteditable=true],.pet-name,.dp-pet-name,.hero-name,.dp54-name,[data-user-text],.dp269-data-status,.dp270-data-status,.chat-bubble,.dp-im-row,.dp70-note-entry';
  function preserved(v){return typeof window.DeepPetPresentationPreservesOwnerTextV1089==='function'&&window.DeepPetPresentationPreservesOwnerTextV1089(v);}
  function text(n){if(n.parentElement&&!n.parentElement.closest(excluded)&&!preserved(n.nodeValue)){const v=clean(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v;}}
- function attrs(e){if(e.closest('script,style,[contenteditable=true],.pet-name,.dp-pet-name,[data-user-text]'))return;for(const a of ['title','aria-label','alt','placeholder']){const v=e.getAttribute(a);if(v!==null&&!preserved(v)){const x=clean(v);if(x!==v)e.setAttribute(a,x);}}}
+ function attrs(e){if(e.closest('script,style,[contenteditable=true],.pet-name,.dp-pet-name,.hero-name,.dp54-name,[data-user-text],.dp269-data-status,.dp270-data-status,.chat-bubble,.dp-im-row,.dp70-note-entry'))return;for(const a of ['title','aria-label','alt','placeholder']){const v=e.getAttribute(a);if(v!==null&&!preserved(v)){const x=clean(v);if(x!==v)e.setAttribute(a,x);}}}
  function walk(n){if(n.nodeType===3){text(n);return;}if(n.nodeType!==1)return;attrs(n);if(n.closest(excluded))return;const w=document.createTreeWalker(n,NodeFilter.SHOW_TEXT);let t;while(t=w.nextNode())text(t);for(const e of n.querySelectorAll('[title],[aria-label],[alt],[placeholder]'))attrs(e);}
  function refresh(){for(const e of document.querySelectorAll('#app,#overlay-root,#dp-story-panel,#dp-intro-root'))walk(e);}
  if(typeof render==='function'){const prev=render;render=function(...args){const r=prev.apply(this,args);refresh();return r;};}

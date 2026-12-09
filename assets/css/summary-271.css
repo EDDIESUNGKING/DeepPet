@@ -1,0 +1,28 @@
+/* V10.271 — plain, left aligned Daily Summary heading. Score lanes untouched. */
+#app .home-page-v30 .summary-card.dp-combined-summary.dp-aurora-summary,
+#app .home-page-v30 .summary-card.dp68-summary.dp-aurora-summary {
+ background:transparent!important; border:0!important; border-radius:0!important;
+ box-shadow:none!important; padding:0!important; overflow:visible!important;
+}
+#app .home-page-v30 .summary-card.dp-combined-summary::before,
+#app .home-page-v30 .summary-card.dp-combined-summary::after,
+#app .home-page-v30 .summary-card.dp-combined-summary .summary-top::before,
+#app .home-page-v30 .summary-card.dp-combined-summary .summary-top::after {content:none!important;display:none!important;}
+#app .home-page-v30 .summary-card.dp-combined-summary .summary-top {
+ background:transparent!important;border:0!important;box-shadow:none!important;
+ border-radius:0!important;padding:0 0 10px!important;margin:0!important;
+ justify-content:flex-start!important;align-items:center!important;text-align:left!important;
+ min-width:0!important;overflow:visible!important;
+}
+#app .home-page-v30 .summary-card.dp-combined-summary .summary-top .summary-day {
+ background:transparent!important;border:0!important;box-shadow:none!important;
+ border-radius:0!important;padding:0!important;margin:0!important;
+ text-align:left!important;justify-content:flex-start!important;overflow:visible!important;
+}
+#app .home-page-v30 .summary-card.dp-combined-summary .summary-day strong {
+ margin:0!important;padding:0!important;text-indent:0!important;transform:none!important;
+ white-space:normal!important;overflow-wrap:break-word;line-height:1.35!important;
+}
+#app .dp269-data-status {font-size:11px;line-height:1.4;margin:4px 0 8px; color:#526477;}
+
+#app .home-page-v30 .summary-card.dp-combined-summary .dp-summary-lanes{margin-top:0!important;}

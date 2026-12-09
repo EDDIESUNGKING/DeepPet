@@ -8,7 +8,7 @@ function compact(){
  const app=Q(document,'#app'),main=Q(app,'.app-main');if(!main)return;
  // Replace long repeated notices with one short, visible provenance chip.
  const notes=A(app,'[data-dp-investor-disclosure],[data-lafa-source]');
- if(notes.length){const chip=notes[0];for(const n of notes.slice(1))n.remove();chip.className='dp217-source-chip';chip.removeAttribute('style');chip.textContent=({zht:'含示例資料',zh:'含示例数据',en:'Includes sample data',ko:'예시 데이터 포함'})[state.lang]||'Includes sample data';chip.title=({zht:'部分紀錄為合成或歷史樣本輪替，非當日實測。',zh:'部分记录为合成或历史样本轮替，非当日实测。',en:'Some records are generated or replayed, not new measurements.',ko:'일부 기록은 생성 또는 재사용 표본이며 당일 실측값이 아닙니다.'})[state.lang]||'Some records are generated or replayed, not new measurements.';const host=Q(main,'.pet-top-strip-wrap');if(host)host.after(chip);else main.prepend(chip);}
+ if(notes.length){const chip=notes[0];for(const n of notes.slice(1))n.remove();chip.className='dp217-source-chip';chip.removeAttribute('style');chip.textContent=({zht:'示意數據',zh:'示意数据',en:'Illustrative data',ko:'예시 데이터'})[state.lang]||'Illustrative data';chip.title=({zht:'示意數據',zh:'示意数据',en:'Illustrative data',ko:'예시 데이터'})[state.lang]||'Illustrative data';const host=Q(main,'.pet-top-strip-wrap');if(['deep','health'].includes(state.tab))main.append(chip);else if(host)host.after(chip);else main.prepend(chip);}
  if(state.tab!=='deep'||state.detail)return;
  const deep=Q(main,'.dp-owner-deep');if(!deep)return;
  for(const head of A(deep,primary)){

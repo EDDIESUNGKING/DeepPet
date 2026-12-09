@@ -31,7 +31,7 @@ render=function(){const ret=prior.apply(this,arguments);try{
  if(period)return ret;
  // Avoid describing the generated day as device-captured data.
  const walk=document.createTreeWalker(host,NodeFilter.SHOW_TEXT);let t;while(t=walk.nextNode()){
-  if(t.parentElement?.closest('[data-lafa-source]'))continue;
+  if(t.parentElement?.closest('[data-lafa-source],[data-user-text],.pet-name,.dp-pet-name,.hero-name,.dp54-name,.chat-bubble')||root.DeepPetPresentationPreservesOwnerTextV1089?.(t.nodeValue))continue;
   const next=t.nodeValue.replace(/實測/g,'波形計算').replace(/实测/g,'波形计算').replace(/\bRecorded\b/g,'Waveform-derived').replace(/\bMeasured\b/g,'Calculated').replace(/\bmeasured\b/g,'calculated').replace(/\bActual measurement\b/gi,'Waveform-derived value').replace(/実測/g,'波形計算').replace(/실측/g,'파형 계산');if(next!==t.nodeValue)t.nodeValue=next;
  }
  if(!state.detail&&state.deepType===0){const m=root.DeepPetMiloAdaptiveScores.dayScores(day).unified,h=m.hrv;

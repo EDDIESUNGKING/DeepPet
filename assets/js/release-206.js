@@ -13,7 +13,7 @@ const freshLocation=()=>{const v=state.geoPositionsByPet?.[String(state.dog)];re
 const located=()=>paired()&&(preview()||freshLocation());
 const calendarState=()=>{const c=state.dp204Calendar;return c&&state.tab==='deep'&&state.detail==='dp90-waveform'&&c.pet===state.dog&&c.epoch===state.dpPetEpoch&&[7,30].includes(c.range)?c:null;};
 const grade=s=>!finite(s)?'none':s>=90?'normal':s>=80?'light':s>=60?'medium':'high';
-const names=()=>({normal:L('健康','Healthy','건강'),light:L('低風險','Low risk','낮은 위험'),medium:L('中風險','Moderate risk','중간 위험'),high:L('高風險','High risk','높은 위험'),none:L('無資料','No data','자료 없음')});
+const names=()=>({normal:L('健康','Healthy','건강'),light:L('低風險','Mild','낮은 위험'),medium:L('中風險','Moderate','중간 위험'),high:L('高風險','Risk','높은 위험'),none:L('無資料','No data','자료 없음')});
 function periodScores(c){
  if(state.emptyPreview||selectedBlank())return new Map();
  const rows=root.DeepPetSignalScoring?.getDaily(state.dog)||[];
@@ -63,8 +63,8 @@ root.addEventListener('click',function(e){const b=e.target.closest?.('[data-acti
 function wellness(app){if(state.tab!=='me')return;
  if(!state.detail){const card=$('.dp928-model-card',app);if(!card)return;
   if(card.matches('button')&&!card.classList.contains('dp935-model-empty'))card.dataset.action='dp204-wellness-open';
-  else if(!card.matches('button')&&!$('.dp204-wellness-entry',app)){const btn=document.createElement('button');btn.type='button';btn.className='cta full dp204-wellness-entry';btn.dataset.action='dp204-wellness-open';btn.textContent=L('查看詳細分析與計算來源 ›','View detailed analysis and sources ›','상세 분석 및 계산 근거 보기 ›');card.after(btn);}
-  if(card.matches('button')&&!card.classList.contains('dp935-model-empty')){card.querySelector('.dp928-model-foot strong')?.remove();let foot=$('.dp928-model-foot',card);if(foot)foot.insertAdjacentHTML('beforeend',`<strong>${L('查看詳細分析與計算來源','View detailed analysis and sources','상세 분석 및 계산 근거 보기')} ›</strong>`);}
+  else if(!card.matches('button')&&!$('.dp204-wellness-entry',app)){const btn=document.createElement('button');btn.type='button';btn.className='cta full dp204-wellness-entry';btn.dataset.action='dp204-wellness-open';btn.textContent=L('查看詳情 ›','View Details ›','상세 보기 ›');card.after(btn);}
+  if(card.matches('button')&&!card.classList.contains('dp935-model-empty')){card.querySelector('.dp928-model-foot strong')?.remove();let foot=$('.dp928-model-foot',card);if(foot)foot.insertAdjacentHTML('beforeend',`<strong>${L('查看詳情','View Details','상세 보기')} ›</strong>`);}
  }
  if(state.detail==='age-detail'){const card=$('.dp928-in-detail',app);if(!card)return;for(const [selector,target] of [['.dp928-wellness-metric','score'],['.dp928-age-metric','age']]){const area=$(selector,card);if(!area||$('.dp204-source-button',area))continue;const btn=document.createElement('button');btn.type='button';btn.className='dp204-source-button';btn.dataset.action='dp204-wellness-factor';btn.dataset.target=target;btn.textContent=L('查看計算依據 ›','View calculation basis ›','계산 근거 보기 ›');area.append(btn);}}
 }
@@ -92,7 +92,7 @@ function cleanProductUI(){for(const node of $$('#app .dp-owner-gps-card,#overlay
  }
 }
 const beforeModal=renderModal;
-renderModal=function(...args){const ret=beforeModal.apply(this,args);const modal=$('#overlay-root .modal-sheet');if(modal&&state.modal==='device-detail'&&preview()&&!modal.querySelector('[data-action="dp204-disconnect"]')){const btn=document.createElement('button');btn.type='button';btn.className='cta secondary full';btn.dataset.action='dp204-disconnect';btn.textContent=L('解除預覽配對','Disconnect preview pairing','미리보기 연결 해제');modal.append(btn);}return ret;};
+renderModal=function(...args){const ret=beforeModal.apply(this,args);const modal=$('#overlay-root .modal-sheet');if(modal&&state.modal==='device-detail'&&preview()&&!modal.querySelector('[data-action="dp204-disconnect"]')){const btn=document.createElement('button');btn.type='button';btn.className='cta secondary full';btn.dataset.action='dp204-disconnect';btn.textContent=L('解除預覽配對','Disconnect Local Pairing','미리보기 연결 해제');modal.append(btn);}return ret;};
 const beforeRender=render;
 render=function(...args){normalizeStore();if(state.connected&&state.deviceType==='4g')state.gpsEnabled=true;
  const result=beforeRender.apply(this,args),app=$('#app');if(!app)return result;
@@ -101,7 +101,7 @@ render=function(...args){normalizeStore();if(state.connected&&state.deviceType==
  const home=$('#dp-owner-gps-card',app);if(home&&paired()&&!located()){const map=$('.dp-home-gps-map',home);if(map){map.classList.remove('is-located');map.classList.add('is-unlocated');map.innerHTML=`<div class="dp204-gps-wait">${L('等待有效 GPS 定位','Waiting for a valid GPS fix','유효한 GPS 위치 대기')}</div>`;}const status=$('.dp-owner-gps-status',home);if(status){status.classList.remove('active');status.textContent=L('定位未取得','Location unavailable','위치 없음');}$('.dp-home-map-fence-caption',home)?.remove();}
  if(home&&!located()){const map=$('.dp-home-gps-map',home);if(map){map.querySelector('svg.geo-preview-map')?.remove();map.classList.remove('is-located');map.classList.add('is-unlocated');}}
  if(home&&preview()){home.dataset.dp204Location='preview';const status=$('.dp-owner-gps-status',home);if(status)status.textContent=L('未取得即時定位','No live location','실시간 위치 없음');}
- root.DeepPetBuildVersion='10.214';$$('.app-build-version',app).forEach(x=>x.textContent='DeepPet Version 10.214');return result;
+ root.DeepPetBuildVersion=(window.DeepPetReleaseVersion||'10.281');$$('.app-build-version',app).forEach(x=>x.textContent=('DeepPet Version '+(window.DeepPetReleaseVersion||'10.281')));return result;
 };
 root.DeepPet204=Object.freeze({version:'10.214',located,preview,grade,calendarState});
 })(window);

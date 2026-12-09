@@ -7,3 +7,8 @@
 #dp-intro-root .dp-intro-dot-target[aria-current='step']:not(.dp-intro-fallback-visible)::before{width:44.230769%;height:auto;aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:none}
 #dp-intro-root[data-intro-page="5"] .dp-intro-dot-zones{display:none!important}
 #dp-intro-root .dp-intro-start-zone{left:15.5%;width:69%;bottom:7.3%;height:8.2%}
+
+/* V10.267: use complete approved original artwork, with baked brand and pagination. */
+#dp-intro-root .dp-intro-brand{display:none!important}
+#dp-intro-root .dp-intro-dot-target:not(.dp-intro-fallback-visible)::before{display:none!important}
+#dp-intro-root[data-intro-page="5"] .dp-intro-dot-zones{display:none!important}

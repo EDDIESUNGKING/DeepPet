@@ -1,0 +1,37 @@
+/* DeepPet 10.268 — presentation-only polish. Existing theme and risk colors remain authoritative. */
+:root{--bg:#f6f7fa;--ink:#20283a;--muted:#64748b;--line:#e4e8ef;--shadow:0 2px 10px rgba(32,40,58,.035)}
+#app .app-main{font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+#app .app-pad .app-title{font-size:clamp(23px,6.2vw,26px)!important;font-weight:760!important;letter-spacing:-.45px!important;line-height:1.25!important}
+#app .app-main .section-title{font-weight:720!important;line-height:1.35!important;letter-spacing:-.15px!important}
+#app .app-main .card:not(.summary-card):not(.home-hero-poster){box-shadow:0 2px 10px rgba(32,40,58,.045)!important;border-radius:18px!important}
+#app .app-main :is(.section-sub,.section-subtle,.subtitle,.pet-caption,.dp-range-quality){line-height:1.55!important;letter-spacing:0!important}
+#app .app-main :is(.dp903-overview-copy>h2,.dp74-overview-copy>h2,.dp1054-sleep-copy>h2,.dp901-overall-copy>h2){font-size:clamp(17px,4.9vw,20px)!important;font-weight:750!important;line-height:1.3!important}
+#app .app-main :is(.dp903-metric-left>h3,.dp901-card-copy>h3,.dp901-rhythm-copy>h3){font-size:15px!important;font-weight:720!important;line-height:1.35!important}
+#app .app-main :is(.dp903-score-col,.dp901-score-col,.dp1046-primary-stack,.dp1054-sleep-meter,.dp1068-exam-score-wrap,.dp1071-exam-score-col){font-variant-numeric:tabular-nums;min-width:0;text-align:center}
+#app .app-main :is(.score-core strong,.stat-inner b,.dp-dot-meter-center strong){font-variant-numeric:tabular-nums;letter-spacing:-.5px!important;line-height:1.02!important}
+#app .app-main :is(.score-core small,.stat-inner small,.dp-dot-meter-center small){font-variant-numeric:tabular-nums;letter-spacing:0!important}
+#app .app-main :is(.dp903-grade,.dp901-score-tag,.dp1040-status,.dp1071-exam-status,.dp1068-exam-risk){line-height:1.3!important;font-weight:680!important;overflow-wrap:normal!important;white-space:normal!important}
+#app .dp267-hero .hero-name{letter-spacing:-.7px!important;font-weight:770!important}
+#app .dp267-hero .hero-meta{color:#526174!important;font-weight:600!important;line-height:1.5!important}
+#app .dp267-hero .dp267-motion-note{color:#64748b!important;font-size:11px!important;line-height:1.4!important}
+#app .pet-top-strip .pet-pill[data-dp267-health-ring].active img{box-shadow:0 0 0 3px var(--dp267-health-ring),0 0 0 6px #e5ddff!important}
+#app .app-main :is(.dp-chart-inspector,.dp1046-trend,.dp850-curve,.dp932-wave-section,.dp-owner-chart-box,.dp-trend-wrap,.dp-vital-trend){min-width:0;max-width:100%}
+:is(#app,#overlay-root) :is(.dp-chart-inspector,.dp1046-trend,.dp850-curve,.dp932-wave-section,.dp-owner-chart-box,.dp-trend-wrap,.dp-vital-trend) svg text:not([fill="#fff"]):not([fill="white"]):not([fill="#ffffff"]){font-variant-numeric:tabular-nums;font-weight:500;letter-spacing:0}
+:is(#app,#overlay-root) :is(.dp-chart-inspector,.dp1046-trend,.dp850-curve,.dp932-wave-section) svg line[stroke="#e6eaf3"],
+:is(#app,#overlay-root) :is(.dp-chart-inspector,.dp1046-trend,.dp850-curve,.dp932-wave-section) svg line[stroke="#e9eaf0"],
+:is(#app,#overlay-root) :is(.dp-chart-inspector,.dp1046-trend,.dp850-curve,.dp932-wave-section) svg line[stroke="#dfe6f1"],
+:is(#app,#overlay-root) :is(.dp-chart-inspector,.dp1046-trend,.dp850-curve,.dp932-wave-section) svg line[stroke="#e3eaf5"]{stroke:#dce3ed;stroke-dasharray:3 4;stroke-width:.8}
+:is(#app,#overlay-root) .dp-chart-inspector .dp-chart-readout{background:#f5f7fa!important;border:1px solid #e3e8ef!important;border-radius:10px!important;color:#526174!important;gap:6px!important;padding:8px 10px!important;min-width:0;line-height:1.4}
+:is(#app,#overlay-root) .dp-chart-inspector .dp-chart-tip{font-size:11px!important;line-height:1.4!important;color:#64748b!important}
+:is(#app,#overlay-root) .dp-chart-inspector .dp-chart-current{font-size:12px!important;font-weight:720!important;font-variant-numeric:tabular-nums;overflow-wrap:break-word!important}
+:is(#app,#overlay-root) .dp-chart-inspector .dp-cursor-line{stroke-width:1.1!important;stroke-dasharray:3 4!important}
+#app .dp-owner-deep :is(.tab,.seg-btn,.deep-date-link){font-weight:650!important;line-height:1.35!important}
+#app .dp-owner-deep .dp261-tab-label{line-height:1.35!important}
+#app .dp-owner-deep .deep-date-compact{font-variant-numeric:tabular-nums;line-height:1.45}
+#app .dp921-page :is(.dp921-report-copy,.dp920-lab-row>summary){line-height:1.45;min-width:0;font-variant-numeric:tabular-nums}
+#app .profile-hero .pet-avatar{object-fit:cover!important;image-rendering:auto!important}
+#app .bottom-nav .nav-button>span:last-child{font-weight:650!important;letter-spacing:0!important;line-height:1.25!important}
+#app .bottom-nav .nav-button{border-radius:12px!important}
+#app button:focus-visible,#overlay-root button:focus-visible{outline:2px solid #6655dc;outline-offset:2px}
+@media(max-width:360px){#app .app-main .app-title{font-size:23px!important}#app .dp-owner-deep :is(.tab,.seg-btn){font-size:12px!important}}
+@media(prefers-reduced-motion:reduce){#app .app-main.dp1032-pet-enter>.app-pad{animation:none!important}}

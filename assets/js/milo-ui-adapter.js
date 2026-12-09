@@ -97,7 +97,7 @@
    group.push(row);prev=row;
   }if(group.length)sessions.push(group);
   const labelTime=s=>s[0]?.localTime?.slice(0,5)+'–'+s.at(-1)?.localTime?.slice(0,5);
-  const status=stats.pairedValid?T('有實測紀錄 · 尚無可靠全天健康分數','Measured · day-level health score not established','実測あり・一日健康点は未確定','실측 있음 · 하루 건강 점수 미확정'):T('資料不足','Insufficient data','データ不足','자료 부족');
+  const status=stats.pairedValid?T('有實測紀錄 · 尚無可靠全天健康分數','Measured · day-level health score not established','実測あり・一日健康点は未確定','실측 있음 · 하루 건강 점수 미확정'):T('資料不足','Insufficient Data','データ不足','데이터 부족');
   const assessment=stats.pairedValid?T(`本次${title}中位數為 ${val} ${unit}（${low}–${high} ${unit}）。未驗證個體基準與佩戴情境，不能把短時波動直接判斷為疾病。`,
    `Measured median ${val} ${unit} (${low}–${high}). There is no verified baseline or wearing context to classify medical risk.`,
    `測定中央値 ${val} ${unit}（${low}～${high}）。医学的なリスクは判定できません。`,`측정 중앙값 ${val} ${unit} (${low}–${high}); 의료 위험은 판정하지 않습니다.`):T('所選日期沒有足夠的實測數值。','No usable measurements on the selected day.','有効な測定値がありません。','유효 측정값이 없습니다.');

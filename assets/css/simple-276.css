@@ -1,0 +1,12 @@
+/* Shared compact optional fields and touch targets. */
+.dp276-optional{border:1px solid #e4e5ec;border-radius:12px;margin:10px 0;padding:0 12px;background:transparent;min-width:0;box-sizing:border-box}
+.dp276-optional>summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;font:600 13px/1.4 system-ui,sans-serif;color:#475569;list-style:none}
+.dp276-optional>summary::-webkit-details-marker{display:none}.dp276-optional>summary::after{content:'+';font-size:19px;font-weight:400}.dp276-optional[open]>summary::after{content:'−'}
+.dp276-optional[open]{padding-bottom:10px}.dp276-worm{margin:12px 0;background:white}.dp276-worm>summary{color:#6153be;font-weight:700;font-size:15px}.dp276-worm .dp-worm-form{border:0!important;padding:0!important;margin:0!important;box-shadow:none!important}
+.dp-med-times{display:block!important}.dp-med-times .dp276-med-times input{width:100%;margin:5px 0}.dp276-exam-meta{grid-column:1/-1}.dp276-exam-meta label{display:block;margin:7px 0}
+#overlay-root .modal-sheet .form-control,#dp921-editor input,#dp921-editor select,#app .dp-worm-form input,#app .dp-worm-form select{min-height:44px;max-width:100%;box-sizing:border-box;font-size:16px}
+#overlay-root .modal-sheet .form-label{margin-top:10px}#overlay-root .modal-sheet .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#dp921-editor .dp921-fields{grid-template-columns:repeat(2,minmax(0,1fr))}#dp921-editor .dp921-fields label{min-width:0;overflow-wrap:anywhere}
+#app .dp275-urgent .dp1059-alert-copy{min-width:0;overflow-wrap:anywhere}#app .dp275-urgent button{min-height:44px}
+@media(max-width:350px){#overlay-root .modal-sheet .form-grid,#dp921-editor .dp921-fields{grid-template-columns:1fr!important}}
+
+.dp-food-calorie-preview{margin:10px 0 4px;padding:12px 14px;border-radius:12px;background:#f2effb;color:#5142a3;font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;text-align:right}.dp-food-energy-fields{margin-top:4px;gap:8px}.dp-food-energy-fields input,.dp-food-energy-fields select{min-width:0;width:100%}

@@ -1,0 +1,12 @@
+/* V10.283: compact three-section home hero and stable Heart Moment portrait. */
+#app .app-main .home-hero-poster.dp267-hero{gap:3px!important;padding:10px 16px 14px!important;}
+#app .app-main .dp267-hero .dp267-top{min-height:28px!important;padding-bottom:0!important;}
+#app .app-main .dp267-hero .dp267-animation-area{aspect-ratio:auto!important;height:clamp(190px,72vw,320px)!important;max-height:320px!important;}
+#app .app-main .dp267-hero .hero-overlay{min-height:0!important;padding:0!important;margin:0!important;}
+#app .app-main .dp267-hero .hero-name{margin-bottom:3px!important;}
+#dp-story-panel.dp54-full #dp54-stage.dp273-white-moment #dp54-photo[data-dp283-portrait]{animation:none!important;transition:none!important;opacity:1!important;filter:none!important;transform:none!important;}
+#dp-story-panel.dp54-full #dp54-stage.dp273-white-moment .dp283-replay-label{display:block;text-align:right;font-size:10px;line-height:1.2;color:#667085;margin:0 3px 0;}
+
+/* V10.286: keep the full tail visible for sit/rest by slightly reducing render scale inside the white stage. */
+#app .app-main .dp267-hero .dp267-animation-area img.dp267-pet-image[data-dp267-motion="sit"]{width:92%!important;height:92%!important;object-fit:contain!important;object-position:center center!important;}
+#app .app-main .dp267-hero .dp267-animation-area img.dp267-pet-image[data-dp267-motion="rest"]{width:94%!important;height:94%!important;object-fit:contain!important;object-position:center center!important;}

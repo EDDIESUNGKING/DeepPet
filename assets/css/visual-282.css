@@ -1,0 +1,40 @@
+/* Presentation-only V10.282. Original risk colors, data and routes retained. */
+:is(#app,#overlay-root) svg.dp282-chart {max-width:100%;font-variant-numeric:tabular-nums;}
+:is(#app,#overlay-root) svg.dp282-chart .dp282-grid{stroke:#dce3ed!important;stroke-width:.8!important;stroke-dasharray:3 4!important;}
+:is(#app,#overlay-root) svg.dp282-chart .dp282-tick{font-size:10px!important;font-weight:500!important;fill:#56677c!important;letter-spacing:0!important;font-variant-numeric:tabular-nums;}
+:is(#app,#overlay-root) svg.dp282-chart .dp282-tick-suppressed{visibility:hidden!important;}
+:is(#app,#overlay-root) svg.dp282-chart .dp282-trace{stroke-width:2.2!important;stroke-linecap:round!important;stroke-linejoin:round!important;}
+:is(#app,#overlay-root) svg.dp282-chart .dp282-trace.dp282-dense{stroke-width:1.65!important;}
+:is(#app,#overlay-root) svg.dp282-chart .dp282-point{r:2.8px;}
+:is(#app,#overlay-root) svg.dp282-chart .dp-cursor-line{stroke-width:1.1!important;stroke-dasharray:3 4!important;}
+:is(#app,#overlay-root) .dp1046-trend-title{gap:8px;min-width:0;align-items:baseline;flex-wrap:wrap;}
+/* Same rail alignment for nutrition, the grouped care rows and the review cards. */
+#app .app-main .dp1075-health-page .dp1063-care-list{gap:10px!important;}
+#app .app-main .dp1075-health-page .dp1063-care-list>.care-menu{padding:2px 14px!important;}
+#app .app-main .dp1075-health-page .dp1063-care-list>:is(.dp1072-food,.health-engagement-card){padding:12px 14px!important;gap:12px!important;min-height:72px!important;height:auto!important;box-sizing:border-box!important;}
+#app .app-main .dp1075-health-page .dp1063-care-list .care-menu .health-item{display:flex!important;align-items:center!important;gap:12px!important;min-height:72px!important;height:auto!important;padding:12px 0!important;margin:0!important;width:100%!important;box-sizing:border-box!important;}
+#app .app-main .dp1075-health-page .dp1063-care-list :is(.health-item .thumb,.dp1072-food-icon,.health-engagement-icon){width:44px!important;height:44px!important;flex:0 0 44px!important;border-radius:12px!important;display:grid!important;place-items:center!important;margin:0!important;padding:0!important;}
+#app .app-main .dp1075-health-page .dp1063-care-list :is(.health-item .thumb,.dp1072-food-icon,.health-engagement-icon) svg{width:23px!important;height:23px!important;}
+#app .app-main .dp1075-health-page .dp1063-care-list :is(.health-item .grow,.dp1072-food-copy,.health-engagement-card .grow){min-width:0!important;flex:1 1 auto!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:4px!important;text-align:left!important;}
+#app .app-main .dp1075-health-page .dp1063-care-list :is(.health-item .lbl,.dp1072-food-title,.health-engagement-card .grow b){font-size:14px!important;font-weight:680!important;line-height:1.35!important;margin:0!important;white-space:normal!important;overflow-wrap:anywhere!important;}
+#app .app-main .dp1075-health-page .dp1063-care-list :is(.health-item .hint,.dp1072-food-subtitle,.health-engagement-card .grow small){font-size:11px!important;font-weight:400!important;line-height:1.45!important;margin:0!important;white-space:normal!important;overflow-wrap:anywhere!important;}
+#app .app-main .dp1075-health-page .dp1063-care-list :is(.health-item,.health-engagement-card)>:is(svg,.line-icon){width:18px!important;height:18px!important;flex:0 0 18px!important;margin:0 0 0 auto!important;}
+#app .app-main .dp1075-health-page .dp1063-care-list .health-engagement-watermark{opacity:.05!important;pointer-events:none!important;}
+#app .app-main .dp1075-health-page .dp1063-care-list .dp1072-food-calories{font-size:16px!important;font-variant-numeric:tabular-nums;max-width:37%!important;overflow-wrap:anywhere!important;}
+/* Single circle / centered numbers; no new rings or changes to score semantics. */
+#app .app-main .dp282-score>:is(.stat-inner,.score-core,.dp-dot-meter-center){display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;text-align:center!important;padding:0!important;}
+#app .app-main .dp282-score>.dp1096-exam-score-value{gap:2px!important;}
+#dp-story-panel.dp54-full #dp54-stage.dp273-white-moment .dp54-scorecircle.dp282-moment-score{border:0!important;position:relative!important;isolation:isolate;gap:2px!important;}
+#dp-story-panel .dp282-moment-dots{position:absolute;inset:0;width:100%;height:100%;color:var(--mood);pointer-events:none;z-index:-1;}
+#dp-story-panel .dp282-moment-score strong,#dp-story-panel .dp282-moment-score small{line-height:1.05!important;margin:0!important;font-weight:800!important;}
+#dp-story-panel .dp282-moment-score small{font-weight:650!important;}
+/* Short, full-width guidance. Keep warnings and actions visible; technical explanation remains accessible. */
+#app .app-main .dp-owner-deep.dp222-layout .dp215-guidance>section{display:block!important;padding:9px 0!important;gap:0!important;}
+#app .app-main .dp-owner-deep.dp222-layout .dp215-guidance>section h4,#app .app-main .dp215-guidance>section h4{font-size:12px!important;font-weight:720!important;line-height:1.35!important;margin:0 0 5px!important;}
+#app .app-main .dp-owner-deep.dp222-layout .dp215-guidance>section :is(p,li),#app .app-main .dp215-guidance>section :is(p,li){font-size:13px!important;line-height:1.55!important;margin:0 0 3px!important;overflow-wrap:anywhere!important;}
+#app .app-main .dp-owner-deep.dp222-layout .dp215-guidance>section>:is(p,ul){border-left:0!important;padding-left:0!important;}
+#app .app-main .dp-owner-deep.dp222-layout .dp215-guidance>section>ul{padding-left:17px!important;}
+#app .app-main .dp215-guidance .dp282-context{margin-top:6px!important;font-size:12px!important;line-height:1.5!important;}
+#app .app-main .dp215-guidance .dp282-context summary{color:#526477!important;cursor:pointer;min-height:32px;display:list-item;list-style:disclosure-closed;padding:6px 0!important;font-weight:650!important;}
+#app .app-main .dp215-guidance .dp282-context[open] summary{list-style:disclosure-open;}
+@media(max-width:350px){#app .app-main .dp1075-health-page .dp1063-care-list>.care-menu{padding-inline:10px!important;}#app .app-main .dp1075-health-page .dp1063-care-list>:is(.dp1072-food,.health-engagement-card){padding-inline:10px!important;gap:9px!important;}#app .app-main .dp1075-health-page .dp1063-care-list .care-menu .health-item{gap:9px!important;}}

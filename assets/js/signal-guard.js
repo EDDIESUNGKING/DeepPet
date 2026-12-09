@@ -106,6 +106,6 @@ function update(){
  if(anchor?.parentElement===rootEl)anchor.insertAdjacentElement('afterend',el);else rootEl.insertBefore(el,rootEl.firstElementChild);
 }
 const originalRender=render;
-render=function(...args){const ret=originalRender.apply(this,args);try{update();root.DeepPetBuildVersion='10.204';document.querySelectorAll('#app .app-build-version').forEach(el=>{el.textContent=el.textContent.replace(/10\.13[0-8]/g,'10.199')});}catch(e){console.warn('DP132 UI',e);}return ret;};
+render=function(...args){const ret=originalRender.apply(this,args);try{update();root.DeepPetBuildVersion=(window.DeepPetReleaseVersion||'10.281');document.querySelectorAll('#app .app-build-version').forEach(el=>{el.textContent=el.textContent.replace(/10\.13[0-8]/g,'10.199')});}catch(e){console.warn('DP132 UI',e);}return ret;};
 root.DeepPetSignalGuard132=Object.freeze({version:'10.132',evalOne,classify,message,recentGaps,timeLinked,liveSnapshot:()=>({count:live.length,latest})});
 })(window);

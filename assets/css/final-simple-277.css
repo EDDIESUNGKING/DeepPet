@@ -1,0 +1,17 @@
+/* Narrow layout overrides; no hidden generic buttons or warning containers. */
+.dp277-redundant{display:none!important}
+#app .dp277-grade{display:block!important;color:#68717d!important;font-size:12px!important;line-height:1.3!important;font-weight:400!important;text-align:center!important;margin-top:5px!important;white-space:normal!important;}
+#app .dp277-grade.dp277-redundant{display:none!important}
+#app .dp277-fold>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:15px;font-weight:650;min-height:40px;color:inherit;}
+#app .dp277-fold>summary::-webkit-details-marker{display:none}
+#app .dp277-fold>summary:after{content:'⌄';font-size:20px;color:#657080}
+#app .dp277-fold[open]>summary:after{transform:rotate(180deg)}
+#app .dp277-fold[open]>summary{margin-bottom:8px}
+#overlay-root .dp277-recent{display:flex;flex-wrap:wrap;gap:6px;margin:7px 0 10px;align-items:center}
+#overlay-root .dp277-recent small{width:100%;color:#68717d;font-size:12px}
+#overlay-root .dp277-recent button{max-width:100%;overflow-wrap:anywhere;min-height:36px;border:1px solid #ded9ef;background:#f7f5fc;border-radius:12px;padding:7px 10px;color:#4f407e;font-size:13px;text-align:left}
+#app .care-action-modal>[data-action="care-to-deep"]{margin:8px 0 12px;min-height:44px}
+/* Late guidance wrappers can recreate a legacy label after the final render. */
+#app .dp903-metric-card:has(.dp222-child-head .dp277-grade) .dp215-guidance>.dp215-risk-label,
+#app .dp901-metric-card:has(.dp222-child-head .dp277-grade) .dp215-guidance>.dp215-risk-label,
+#app .dp222-main-head:has(.dp277-grade) .dp222-main-risk{display:none!important}

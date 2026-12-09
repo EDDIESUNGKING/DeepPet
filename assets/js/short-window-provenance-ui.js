@@ -17,7 +17,7 @@ const timeSpan=(a,b)=>{if(!a||!b)return '—';
  if(ad===bd)return shortTime(a)+(at===bt?'':'–'+bt);
  return shortTime(a)+'–'+(ad.slice(0,4)===bd.slice(0,4)?date(bd.slice(5))+' '+bt:shortTime(b));
 };
-const selected=()=>/^\d{4}-\d{2}-\d{2}$/.test(state.deepSelectedDate||'')?state.deepSelectedDate:calc.dates.at(-1);
+const selected=()=>deepChosenDate();
 function coverageText(v,compact=false){
  const c=v?.coverage;
  if(!c?.start||!c?.end)return L('尚未取得可核實的量測起迄','No verified measurement window','確認できる測定時間がありません','확인된 측정 시간이 없습니다');
@@ -61,7 +61,7 @@ function paintCol(el,v,color){if(!el||!v)return;
  el.innerHTML=circle+`<span class="dp-observation-grade">${L('分數','Score','点数','점수')}</span>`;
 }
 function sleepPaint(rootEl,value){if(!value)return;
- if(!finite(value.score)){const el=$('.dp-owner-status-heading .stat-bubble',rootEl);if(el){el.outerHTML=dpDeepDottedScore(null,'#52a97d').replace('<b>—</b><small>/100</small>','<b>N/A</b><small></small>');}const verdict=$('.dp-owner-status-heading .dp-heart-overall-verdict',rootEl);if(verdict)verdict.textContent=L('資料不足','Insufficient data','データ不足','데이터 부족');}
+ if(!finite(value.score)){const el=$('.dp-owner-status-heading .stat-bubble',rootEl);if(el){el.outerHTML=dpDeepDottedScore(null,'#52a97d').replace('<b>—</b><small>/100</small>','<b>N/A</b><small></small>');}const verdict=$('.dp-owner-status-heading .dp-heart-overall-verdict',rootEl);if(verdict)verdict.textContent=L('資料不足','Insufficient Data','データ不足','데이터 부족');}
  if(!value?.coverage?.start)return;
  let bubble=$('.dp-owner-status-heading .stat-bubble',rootEl);
  if(bubble&&finite(value.score)&&typeof dpDeepDottedScore==='function'){bubble.outerHTML=dpDeepDottedScore(value.score,'#52a97d');}

@@ -1,0 +1,12 @@
+/* V10.268 — compact source status and customer controls */
+#app .dp269-data-status{display:block!important;color:#526477;font-size:11px;line-height:1.4;letter-spacing:0;text-align:left;padding:0;margin:6px 12px 9px;overflow-wrap:anywhere;}
+#app .dp267-motion-note{font-size:10px;line-height:1.35;color:#526477;margin-top:3px;}
+#app .dp926-wear-card{margin-bottom:12px;}
+#app .dp926-wear-row{margin-bottom:0;}
+#app .dp926-wear-card .dp926-test,#app .dp926-wear-card .dp926-wear-tip{display:none!important;}
+#dp-story-panel .dp283-replay-label{font-size:11px!important;line-height:1.35!important;white-space:normal;overflow-wrap:anywhere;}
+
+#app .dp268-daily-source{margin:0 0 8px;color:#526477;font-size:11px;line-height:1.4;}
+
+/* Development-only controls are not part of the customer interface. */
+#app .geo-map-actions[hidden],#overlay-root .geo-map-actions[hidden],#app .dp-fence-compare[hidden],#overlay-root .dp-fence-compare[hidden],#app [data-action="behavior-demo-load"][hidden],#app [data-action="garden-perspective"][hidden],[data-action="gps-sim-position"][hidden]{display:none!important;}

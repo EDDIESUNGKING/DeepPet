@@ -53,7 +53,7 @@ function calendar(page){const cells=$$('[data-action="dp905-date-open"][data-dat
   $$('.dp911-calendar-flag',el).forEach(n=>n.remove());
  }
  const area=cells[0].closest('.dp905-calendar-panel');if(area){
-  const head=$('.dp905-cal-head small',area);if(head)head.textContent=L(`${withData} 天有紀錄（含示例；共 ${cells.length} 天）`,`${withData} recorded days (including samples) of ${cells.length}`,`${cells.length}日中${withData}日に記録あり`,`${cells.length}일 중 ${withData}일 기록 있음 (예시 포함)`);
+  const head=$('.dp905-cal-head small',area);if(head)head.textContent=L(`${withData} 天有紀錄（共 ${cells.length} 天）`,`${withData} of ${cells.length} days with records`,`${cells.length}日中${withData}日に記録あり`,`${cells.length}일 중 ${withData}일 기록 있음`);
   const note=$('.dp905-cal-help',area);if(note)note.textContent=L('只按該日的資料顯示分數；空白日期不沿用其他日期。點選日期查看詳情。','Scores only for the exact recorded date. Empty days are not backfilled. Select a date to inspect.','各日の記録のみで評価します。日付を選択して詳細を確認できます。','해당 날짜의 기록으로만 평가합니다. 날짜를 선택하여 상세 내용을 확인하세요.');
   const sim=$('.dp905-sim-note',area);if(sim)sim.textContent=L('每一天的分數、圖表和詳細數據採用同一日期的資料。','Each day uses its own source for score, chart and detail.','スコア・グラフ・詳細は同じ日付のデータを使用します。','점수, 그래프 및 상세 정보는 같은 날짜의 데이터를 사용합니다.');
  }
@@ -111,7 +111,7 @@ function validContext(){
    const num=raw!==undefined&&raw!==''?Number(raw):NaN;
    if(Number.isFinite(num)){
     const zh=num>=90?'健康':num>=80?'輕度風險':num>=60?'中度風險':'高度風險';
-    const en=num>=90?'Healthy':num>=80?'Mild risk':num>=60?'Moderate risk':'High risk';
+    const en=num>=90?'Healthy':num>=80?'Mild':num>=60?'Moderate':'Risk';
     el.textContent=L(zh,en,num>=90?'健康':num>=80?'軽度リスク':num>=60?'中度リスク':'高リスク',num>=90?'건강':num>=80?'낮은 위험':num>=60?'중간 위험':'높은 위험');
    }else el.textContent='';
   });}

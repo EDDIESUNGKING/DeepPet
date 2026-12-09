@@ -1,6 +1,6 @@
 /* LAFA post-2026-11-23 exhibition capture; same raw generator/decoder as every gallery pet. */
 (function(root){'use strict';const date='2026-11-24',source='synthetic-waveform-lafa',profile={species:'dog',weight:55,age:6,hr:66,rr:18},cache=new Map();
-function capture(day=date,keepRaw=false){if(typeof day==='boolean'){keepRaw=day;day=date;}if(!/^\d{4}-\d{2}-\d{2}$/.test(day)||day<date)return null;if(cache.has(day)&&!keepRaw)return cache.get(day);const template=day;const phase=Math.floor(Date.parse(template+'T12:00:00Z')/86400000)%97;
+function capture(day=date,keepRaw=false){if(root.DeepPetWalkthrough274?.ownerDay?.(day)&&!keepRaw){const m=root.DeepPetWalkthrough274.ownerDay(day).unified,heart=Array(1440).fill(null),breath=heart.slice(),activity=heart.slice();for(const x of m.rest.timeline){heart[x.minute]=x.hr;breath[x.minute]=x.rr;activity[x.minute]=x.motion;}return {date:day,source,heart,breath,activity};}if(typeof day==='boolean'){keepRaw=day;day=date;}if(!/^\d{4}-\d{2}-\d{2}$/.test(day)||day<date)return null;if(cache.has(day)&&!keepRaw)return cache.get(day);const template=day;const phase=Math.floor(Date.parse(template+'T12:00:00Z')/86400000)%97;
 const heart=[],breath=[],activity=[];
 for(let i=0;i<1440;i++){const hour=i/60,quiet=hour<6.75||hour>=21||Math.abs(hour-12.5)<1.25||Math.abs(hour-16)<.65;
  let h=quiet?64:83,r=quiet?16:22,m=quiet?8:35;

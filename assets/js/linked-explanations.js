@@ -18,7 +18,7 @@ const levels=[
  [29,['非常嚴重','非常严重','Very serious','非常に深刻','매우 심각']],
  [39,['嚴重偏離','严重偏离','Serious change','大きなずれ','심각한 변화']],
  [49,['多項明顯異常','多项明显异常','Multiple changes','複数の異常','여러 항목 이상']],
- [59,['高風險','高风险','High risk','高リスク','고위험']],
+ [59,['高風險','高风险','Risk','高リスク','고위험']],
  [64,['接近高風險','接近高风险','Near high risk','高リスクに近い','고위험에 근접']],
  [69,['明顯需要注意','明显需要注意','Needs close attention','特に注意','주의 필요']],
  [74,['持續留意','持续留意','Monitor closely','継続して確認','지속 관찰']],
@@ -30,7 +30,7 @@ const levels=[
  [97,['狀態良好','状态良好','Doing well','良好','양호']],
  [100,['接近平常最佳','接近平常最佳','Near usual best','普段の良い状態に近い','평소 좋은 상태에 가까움']]
 ];
-const level=n=>valid(n)?levels.find(x=>n<=x[0])?.[1]?.[['zht','zh','en','ja','ko'].indexOf(state.lang)]||levels.find(x=>n<=x[0])?.[1]?.[0]:L('資料不足','资料不足','Not enough data','データ不足','자료 부족');
+const level=n=>valid(n)?levels.find(x=>n<=x[0])?.[1]?.[['zht','zh','en','ja','ko'].indexOf(state.lang)]||levels.find(x=>n<=x[0])?.[1]?.[0]:L('資料不足','资料不足','Not enough data','データ不足','데이터 부족');
 const band=n=>!valid(n)?-1:n<60?3:n<80?2:n<90?1:0;
 const maxlines=n=>!valid(n)?2:band(n)===3?10:band(n)===2?6:band(n)===1?5:2;
 const round=n=>Math.round(n*10)/10;
@@ -122,7 +122,7 @@ function fact(key,row){
 // Never interpret a low heart SCORE as a low pulse RATE: the measured direction may be up.
 const affectedScore=n=>valid(n)&&n>0&&n<80; // zero is unusable/unknown; it is not proof of organ failure
 const strongest=(values)=>Math.min(...values.filter(affectedScore));
-const vocab=(score)=>({zht:['最高警戒','極高度警戒','非常嚴重','嚴重異常','明顯異常','高風險','接近高風險','明顯偏離','需持續追蹤','中度偏離'],zh:['最高警戒','极高度警戒','非常严重','严重异常','明显异常','高风险','接近高风险','明显偏离','需持续追踪','中度偏离'],en:['Critical alert','Extreme alert','Very serious','Serious anomaly','Significant anomaly','High risk','Near high risk','Marked deviation','Needs close follow-up','Moderate deviation'],ja:['最優先警戒','極めて高い警戒','非常に深刻','重大な異常','明らかな異常','高リスク','高リスクに近い','明らかな変化','継続観察が必要','中程度の変化'],ko:['최고 경계','극도로 높은 경계','매우 심각','심각한 이상','뚜렷한 이상','고위험','고위험에 근접','뚜렷한 변화','지속 관찰 필요','중간 수준 변화']})[state.lang||'zht']?.[[9,19,29,39,49,59,64,69,74,79].findIndex(x=>score<=x)]||level(score);
+const vocab=(score)=>({zht:['最高警戒','極高度警戒','非常嚴重','嚴重異常','明顯異常','高風險','接近高風險','明顯偏離','需持續追蹤','中度偏離'],zh:['最高警戒','极高度警戒','非常严重','严重异常','明显异常','高风险','接近高风险','明显偏离','需持续追踪','中度偏离'],en:['Critical alert','Extreme alert','Very serious','Serious anomaly','Significant anomaly','Risk','Near high risk','Marked deviation','Needs close follow-up','Moderate deviation'],ja:['最優先警戒','極めて高い警戒','非常に深刻','重大な異常','明らかな異常','高リスク','高リスクに近い','明らかな変化','継続観察が必要','中程度の変化'],ko:['최고 경계','극도로 높은 경계','매우 심각','심각한 이상','뚜렷한 이상','고위험','고위험에 근접','뚜렷한 변화','지속 관찰 필요','중간 수준 변화']})[state.lang||'zht']?.[[9,19,29,39,49,59,64,69,74,79].findIndex(x=>score<=x)]||level(score);
 function riskAction(score,mode='day'){
  // Period descriptions must not imply that an old episode is still happening now.
  if(mode==='period'){
@@ -232,7 +232,7 @@ function linkLabel(link,days){
  const label=link.score<=9?L('最高警戒','最高警戒','CRITICAL','最優先警戒','최고 경계'):
  link.score<=19?L('極度嚴重','极度严重','Extreme','極めて深刻','매우 심각'):
  link.score<=39?L('嚴重異常','严重异常','Serious','重大な異常','심각한 이상'):
- link.score<=59?L('高風險','高风险','High risk','高リスク','고위험'):
+ link.score<=59?L('高風險','高风险','Risk','高リスク','고위험'):
  link.score<=69?L('明顯異常','明显异常','Noticeable','明らかな異常','뚜렷한 이상'):
  L('中度異常','中度异常','Moderate','中程度','중간 이상');
  if(days>1)return L(`${days}天內${link.count}天同時異常｜最低${link.worst}分・${label} · ${target} ›`,
@@ -770,7 +770,7 @@ function lineCount(node){let n=0;for(const p of node.querySelectorAll(':scope > 
 function compactSeverity140(data){
  // The score is already in the ring. Keep only the severity label here,
  // in all 5 languages, on 1/7/30 days; do not replace true causes/actions.
- return valid(data.score)?level(data.score):(data.lines?.[0]||L('資料不足','资料不足','Not enough data','データ不足','자료 부족'));
+ return valid(data.score)?level(data.score):(data.lines?.[0]||L('資料不足','资料不足','Not enough data','データ不足','데이터 부족'));
 }
 function mount(node,data,options={}){
  if(!node)return;
@@ -905,7 +905,7 @@ function updateOpenDetail(explicitKey=null){if(noProfileData())return;const x=do
  if(known)mount(x,desc(known,[1,7,30].includes(Number(state.range))?Number(state.range):1));
 }
 const original=render;
-render=function(...args){const out=original.apply(this,args);try{update();root.DeepPetBuildVersion='10.204';document.querySelectorAll('#app .app-build-version').forEach(el=>{el.textContent=el.textContent.replace(/10\.1(?:3[0-8]|2[0-9])/g,'10.199');});}catch(e){console.warn('DeepPet linked explanations:',e);}return out;};
+render=function(...args){const out=original.apply(this,args);try{update();root.DeepPetBuildVersion=(window.DeepPetReleaseVersion||'10.281');document.querySelectorAll('#app .app-build-version').forEach(el=>{el.textContent=el.textContent.replace(/10\.1(?:3[0-8]|2[0-9])/g,'10.199');});}catch(e){console.warn('DeepPet linked explanations:',e);}return out;};
 document.addEventListener('click',e=>{
  const b=e.target?.closest?.('[data-dp131-goto]');if(b){e.preventDefault();e.stopImmediatePropagation();state.tab='deep';state.deepType=Number(b.dataset.dp131Goto);state.detail=null;render(true);return;}
  const open=e.target?.closest?.('[data-dp127-open]');if(open){const k=open.dataset.dp127Open;queueMicrotask(()=>{try{updateOpenDetail(k);}catch(e){console.warn(e);}});}

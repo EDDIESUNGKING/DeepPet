@@ -715,8 +715,8 @@
  },true);
  root.DeepPetEvidenceNarrative124=Object.freeze({version:'10.166',period,canonicalFeature,priorComparable,explanation,quantified,updateDeep,updateDetail,allIndicatorBurden,adaptiveLines});
  root.DeepPetEvidenceNarrative125=root.DeepPetEvidenceNarrative124;
- root.DeepPetBuildVersion='10.204';
- document.querySelectorAll?.('#app .app-build-version')?.forEach(el=>{el.textContent='DeepPet Version 10.126';});
+ root.DeepPetBuildVersion=(window.DeepPetReleaseVersion||'10.281');
+ document.querySelectorAll?.('#app .app-build-version')?.forEach(el=>{el.textContent=('DeepPet Version '+(window.DeepPetReleaseVersion||'10.281'));});
  root.DeepPetRelease={...root.DeepPetRelease,version:'10.126',integrity:[...(root.DeepPetRelease?.integrity||[]),
   'evidence-first-four-language-low-score-copy','score-tiered-today-action-labels','all-pet-longitudinal-eligibility',
   'per-pet-nearby-and-chat','lab-four-risk-levels-and-priority-sorting','risk-tiered-day-7-30-reason-lists','shipped-score-baseline-evidence',
