@@ -510,7 +510,7 @@ function period(days,n,key,asOf=null){
  // Prefer actual measurements across the selected window; never combine them with demonstration days.
  const mode=clean.some(x=>source(x)==='real')?'real':clean.some(x=>source(x)==='synthetic')?'synthetic':null;
  const groups=new Map();for(const x of window){if(ownerConflict||invalid.has(x.date)||conflicted.has(x.date)||source(x)==='conflict'||(mode&&source(x)!==mode)||(!mode&&source(x)))continue;const v=scores(x)[key];if(!groups.has(x.date))groups.set(x.date,[]);if(F(v)&&v>=0&&v<=100)groups.get(x.date).push(x);}
- const scored=[];for(const [d,rows] of groups){if(!rows.length)continue;const full=rows.filter(x=>evidence(x)?.complete?.[key]===true),use=full.length?full:rows;if(rows.every(x=>scores(x)[key]===scores(use[0])[key]))scored.push(use[0]);}
+ const scored=[];for(const [d,rows] of groups){if(!rows.length)continue;const full=rows.filter(x=>evidence(x)?.complete?.[key]===true),use=full.length?full:rows;if(use.every(x=>scores(x)[key]===scores(use[0])[key]))scored.push(use[0]);}
  scored.sort((a,b)=>a.date.localeCompare(b.date));
  const full=scored.filter(x=>evidence(x)?.complete?.[key]===true),partial=scored.filter(x=>evidence(x)?.complete?.[key]===false),unknown=scored.length-full.length-partial.length;
  const qualified=n===1?scored:full,observed=scored.map(x=>scores(x)[key]),values=qualified.map(x=>scores(x)[key]),minimumDays=Math.max(1,Math.ceil(n*.5));

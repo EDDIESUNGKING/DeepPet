@@ -28,7 +28,7 @@ function rows(day){
  })).sort((a,b)=>a.time.localeCompare(b.time));
 }
 function middle(v){if(!v.length)return null;const a=[...v].sort((x,y)=>x-y);return a.length%2?a[(a.length-1)/2]:(a[a.length/2-1]+a[a.length/2])/2;}
-function level(score){if(!ok(score))return ['N/A','#89919d',4,L('資料不足','Insufficient Data','データ不足','데이터 부족')];return score>=90?['normal','#24a56c',0,L('健康','Healthy','健康','건강')]:score>=80?['light','#3984df',1,L('輕度風險','Mild','軽度リスク','낮은 위험')]:score>=60?['medium','#e3a34b',2,L('中度風險','Moderate','中度リスク','중간 위험')]:['high','#d55656',3,L('高度風險','Risk','高リスク','높은 위험')];}
+function level(score){if(!ok(score))return ['N/A','#89919d',4,L('資料不足','Insufficient Data','データ不足','데이터 부족')];return score>=90?['normal','#24a56c',0,L('健康','Healthy','健康','건강')]:score>=80?['light','#2f6fe4',1,L('輕風險','Mild','軽度リスク','낮은 위험')]:score>=60?['medium','#d58b2d',2,L('中風險','Moderate','中度リスク','중간 위험')]:['high','#d9534f',3,L('高風險','Risk','高リスク','높은 위험')];}
 function ring(scope,score){const el=$('.dp1068-detail-ring',scope);if(!el)return;const [_,color,rank]=level(score);el.dataset.score=ok(score)?String(score):'';el.style.setProperty('--sc',color);el.className=el.className.replace(/dp1068-risk-\d+/g,'').trim()+` dp1068-risk-${rank}`;
 const val=$('.stat-inner b',el);if(val)val.textContent=ok(score)?String(score):'N/A';const small=$('.stat-inner small',el);if(small)small.textContent=ok(score)?'/100':'';
 const dots=$$('circle',el);dots.forEach((d,i)=>{d.setAttribute('fill',color);d.setAttribute('opacity',ok(score)&&i/Math.max(1,dots.length)<score/100?'1':'0.19');});

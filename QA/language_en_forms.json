@@ -1,0 +1,254 @@
+{
+  "language": "en",
+  "scope": "forms",
+  "mode": "local-http",
+  "run_id": "9f93142f-13bc-4425-afd8-d51a97dd33b9",
+  "started_utc": "2026-12-10T13:01:34.310704+00:00",
+  "version": "10.291",
+  "project_sha256": "1daa34ee1d7cef7261bf90426e5f4aa43b416d96dc7c0a934fa78d677b3de3e6",
+  "complete": true,
+  "results": [
+    {
+      "name": "Food essential fields and optional time",
+      "status": "PASS",
+      "detail": {
+        "text": "Log meal\n×\nPhoto / Choose image\n\nPhotograph the label or enter manually.\n\nMeal date\nFood type\nDry food\nWet food\nChicken\nBeef\nFish\nEgg\nCooked rice\nVegetables\nTreat\nOther\nBrand & product name (ingredient if homemade)\nGrams eaten\nLabel energy\nkcal/kg\nkcal/100 g\nkJ/kg\nkJ/100 g\n— kcal\nMeal time (optional)\n＋ Add another food\n\nCheck the product label; for homemade food, use reliable nutrition data for the ingredient.\n\nSave",
+        "visible": [
+          {
+            "id": "importMealDate",
+            "type": "date",
+            "value": "2026-11-28",
+            "required": false
+          },
+          {
+            "id": "importFoodType",
+            "type": "select-one",
+            "value": "other",
+            "required": false
+          },
+          {
+            "id": "importFoodBrand",
+            "type": "text",
+            "value": "",
+            "required": false
+          },
+          {
+            "id": "importFoodGrams",
+            "type": "number",
+            "value": "",
+            "required": false
+          },
+          {
+            "id": "importFoodEnergy",
+            "type": "number",
+            "value": "",
+            "required": false
+          },
+          {
+            "id": "importFoodEnergyUnit",
+            "type": "select-one",
+            "value": "kg",
+            "required": false
+          }
+        ],
+        "hiddenOptional": [
+          "Meal time (optional)"
+        ],
+        "buttons": [
+          "×",
+          "＋ Add another food",
+          "Save"
+        ]
+      }
+    },
+    {
+      "name": "Medication essential fields and optional extra times",
+      "status": "PASS",
+      "detail": {
+        "text": "Add medication\n×\nPhoto / upload label\nMedication name\nAmount per dose\nUnit\nChoose unit\ntablet(s)\npacket(s)\nmL\ndrop(s)\nStart date\nNumber of days\nDaily time(s), up to 3\nMore dose times\n\nFollow your veterinarian’s prescription.\n\nSave",
+        "visible": [
+          {
+            "id": "importMedName",
+            "type": "text",
+            "value": "",
+            "required": false
+          },
+          {
+            "id": "importMedQty",
+            "type": "number",
+            "value": "",
+            "required": true
+          },
+          {
+            "id": "importMedUnit",
+            "type": "select-one",
+            "value": "",
+            "required": true
+          },
+          {
+            "id": "importMedStart",
+            "type": "date",
+            "value": "2026-11-28",
+            "required": false
+          },
+          {
+            "id": "importMedDays",
+            "type": "number",
+            "value": "",
+            "required": true
+          },
+          {
+            "id": "importTime",
+            "type": "time",
+            "value": "",
+            "required": true
+          }
+        ],
+        "hiddenOptional": [
+          "Photo / upload label",
+          "More dose times"
+        ],
+        "buttons": [
+          "×",
+          "Save"
+        ]
+      }
+    },
+    {
+      "name": "Vaccination essential fields",
+      "status": "PASS",
+      "detail": {
+        "text": "Add vaccination\n×\nPhoto / upload label\nVaccine name\nAppointment / vaccination date\nAppointment time (optional)\nStatus\nScheduled, not given\nCompleted\nSave",
+        "visible": [
+          {
+            "id": "importVaxName",
+            "type": "text",
+            "value": "",
+            "required": false
+          },
+          {
+            "id": "importDate",
+            "type": "date",
+            "value": "2026-11-28",
+            "required": false
+          },
+          {
+            "id": "importVaxStatus",
+            "type": "select-one",
+            "value": "upcoming",
+            "required": false
+          }
+        ],
+        "hiddenOptional": [
+          "Photo / upload label",
+          "Appointment time (optional)"
+        ],
+        "buttons": [
+          "×",
+          "Save"
+        ]
+      }
+    },
+    {
+      "name": "Deworming form opens on request",
+      "status": "PASS",
+      "detail": {
+        "text": "Photo / upload label\nBrand / product\nTreatment type\nInternal & external\nExternal parasite\nInternal parasite\nTreatment date\nNext reminder date\nWeight at treatment · kg\nDose used (optional)\nNotes (optional)\nSave record",
+        "visible": [
+          {
+            "name": "brand",
+            "required": true,
+            "value": ""
+          },
+          {
+            "name": "kind",
+            "required": false,
+            "value": "both"
+          },
+          {
+            "name": "date",
+            "required": true,
+            "value": "2026-11-28"
+          },
+          {
+            "name": "nextDate",
+            "required": true,
+            "value": ""
+          },
+          {
+            "name": "weightKg",
+            "required": true,
+            "value": "55"
+          },
+          {
+            "name": "dose",
+            "required": false,
+            "value": ""
+          }
+        ],
+        "hiddenOptional": [
+          "Photo / upload label",
+          "Notes (optional)"
+        ]
+      }
+    },
+    {
+      "name": "Exam optional age and weight collapsed",
+      "status": "PASS",
+      "detail": {
+        "text": "×\nReview examination\n\nAttach the report and enter its results and reference ranges.\n\nAttach a file or photo\nActual test date\nClinic or medical institution\nAge & weight at exam (optional)\nTest results · 1 tests (individually editable)\nBlood and other tests\n1 indicators · Tap to review\n1. New test\nDelete\nTest code or name\nResult\nResult unit\nReference unit\nReference lower bound\nReference upper bound\nLab label\nAssess numerically\nMarked normal by lab\nMarked abnormal by lab\nMarked critically abnormal\n＋ Add a test\nCancel\nConfirm and save report",
+        "hiddenOptional": [
+          "Age & weight at exam (optional)"
+        ],
+        "visible": [
+          {
+            "id": "dp921-date",
+            "type": "date",
+            "required": true
+          },
+          {
+            "id": "dp921-clinic",
+            "type": "text",
+            "required": true
+          },
+          {
+            "id": "name",
+            "type": "text",
+            "required": false
+          },
+          {
+            "id": "value",
+            "type": "number",
+            "required": false
+          },
+          {
+            "id": "unit",
+            "type": "text",
+            "required": false
+          },
+          {
+            "id": "referenceUnit",
+            "type": "text",
+            "required": false
+          },
+          {
+            "id": "referenceLow",
+            "type": "number",
+            "required": false
+          },
+          {
+            "id": "referenceHigh",
+            "type": "number",
+            "required": false
+          },
+          {
+            "id": "status",
+            "type": "select-one",
+            "required": false
+          }
+        ]
+      }
+    }
+  ],
+  "errors": []
+}

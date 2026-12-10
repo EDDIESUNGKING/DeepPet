@@ -1,0 +1,254 @@
+{
+  "language": "ko",
+  "scope": "forms",
+  "mode": "local-http",
+  "run_id": "c8213ef5-9138-49cc-9681-03ca8873b955",
+  "started_utc": "2026-12-10T13:03:11.859274+00:00",
+  "version": "10.291",
+  "project_sha256": "1daa34ee1d7cef7261bf90426e5f4aa43b416d96dc7c0a934fa78d677b3de3e6",
+  "complete": true,
+  "results": [
+    {
+      "name": "Food essential fields and optional time",
+      "status": "PASS",
+      "detail": {
+        "text": "식사 기록\n×\n사진 촬영 / 업로드\n\n포장 표시를 촬영하거나 직접 입력하세요.\n\n식사 날짜\n식품 종류\n건사료\n습식 사료\n닭고기\n소고기\n생선\n달걀\n밥\n채소\n간식\n기타\n브랜드 및 제품명 (직접 만든 음식은 재료)\n섭취량(g)\n포장 열량\nkcal/kg\nkcal/100 g\nkJ/kg\nkJ/100 g\n— kcal\n식사 시간 (선택)\n＋ 음식 하나 더 추가\n\n제품 표시 또는 신뢰할 수 있는 재료 영양 정보를 확인하세요.\n\n저장",
+        "visible": [
+          {
+            "id": "importMealDate",
+            "type": "date",
+            "value": "2026-11-28",
+            "required": false
+          },
+          {
+            "id": "importFoodType",
+            "type": "select-one",
+            "value": "other",
+            "required": false
+          },
+          {
+            "id": "importFoodBrand",
+            "type": "text",
+            "value": "",
+            "required": false
+          },
+          {
+            "id": "importFoodGrams",
+            "type": "number",
+            "value": "",
+            "required": false
+          },
+          {
+            "id": "importFoodEnergy",
+            "type": "number",
+            "value": "",
+            "required": false
+          },
+          {
+            "id": "importFoodEnergyUnit",
+            "type": "select-one",
+            "value": "kg",
+            "required": false
+          }
+        ],
+        "hiddenOptional": [
+          "식사 시간 (선택)"
+        ],
+        "buttons": [
+          "×",
+          "＋ 음식 하나 더 추가",
+          "저장"
+        ]
+      }
+    },
+    {
+      "name": "Medication essential fields and optional extra times",
+      "status": "PASS",
+      "detail": {
+        "text": "복약 추가\n×\n사진 / 라벨 업로드\n약 이름\n회당 용량\n단위\n단위 선택\n정\n포\nmL\n방울\n시작일\n복용 기간(일)\n하루 복용 시간(최대 3회)\n추가 복약 시간\n\n수의사 처방에 맞춰 입력하세요.\n\n저장",
+        "visible": [
+          {
+            "id": "importMedName",
+            "type": "text",
+            "value": "",
+            "required": false
+          },
+          {
+            "id": "importMedQty",
+            "type": "number",
+            "value": "",
+            "required": true
+          },
+          {
+            "id": "importMedUnit",
+            "type": "select-one",
+            "value": "",
+            "required": true
+          },
+          {
+            "id": "importMedStart",
+            "type": "date",
+            "value": "2026-11-28",
+            "required": false
+          },
+          {
+            "id": "importMedDays",
+            "type": "number",
+            "value": "",
+            "required": true
+          },
+          {
+            "id": "importTime",
+            "type": "time",
+            "value": "",
+            "required": true
+          }
+        ],
+        "hiddenOptional": [
+          "사진 / 라벨 업로드",
+          "추가 복약 시간"
+        ],
+        "buttons": [
+          "×",
+          "저장"
+        ]
+      }
+    },
+    {
+      "name": "Vaccination essential fields",
+      "status": "PASS",
+      "detail": {
+        "text": "예방접종 추가\n×\n사진 / 라벨 업로드\n백신 이름\n예약 / 접종 날짜\n예약 시간 (선택)\n상태\n예약됨\n접종 완료\n저장",
+        "visible": [
+          {
+            "id": "importVaxName",
+            "type": "text",
+            "value": "",
+            "required": false
+          },
+          {
+            "id": "importDate",
+            "type": "date",
+            "value": "2026-11-28",
+            "required": false
+          },
+          {
+            "id": "importVaxStatus",
+            "type": "select-one",
+            "value": "upcoming",
+            "required": false
+          }
+        ],
+        "hiddenOptional": [
+          "사진 / 라벨 업로드",
+          "예약 시간 (선택)"
+        ],
+        "buttons": [
+          "×",
+          "저장"
+        ]
+      }
+    },
+    {
+      "name": "Deworming form opens on request",
+      "status": "PASS",
+      "detail": {
+        "text": "사진 / 라벨 업로드\n구충 제품 / 브랜드\n구충 유형\n내·외부 기생충\n외부 기생충\n내부 기생충\n사용 날짜\n다음 알림 날짜\n구충 당시 체중 · kg\n사용량(선택)\n메모 (선택)\n기록 저장",
+        "visible": [
+          {
+            "name": "brand",
+            "required": true,
+            "value": ""
+          },
+          {
+            "name": "kind",
+            "required": false,
+            "value": "both"
+          },
+          {
+            "name": "date",
+            "required": true,
+            "value": "2026-11-28"
+          },
+          {
+            "name": "nextDate",
+            "required": true,
+            "value": ""
+          },
+          {
+            "name": "weightKg",
+            "required": true,
+            "value": "55"
+          },
+          {
+            "name": "dose",
+            "required": false,
+            "value": ""
+          }
+        ],
+        "hiddenOptional": [
+          "사진 / 라벨 업로드",
+          "메모 (선택)"
+        ]
+      }
+    },
+    {
+      "name": "Exam optional age and weight collapsed",
+      "status": "PASS",
+      "detail": {
+        "text": "×\n검진 결과 확인\n\n보고서를 첨부하고 결과와 참고 범위를 입력하세요.\n\n파일 또는 사진 첨부\n실제 검사 날짜\n검사 기관\n검진 당시 나이 및 체중 (선택)\n검사 결과 · 1개 항목(각각 수정 가능)\n혈액 및 기타\n1 개 지표 · 눌러 확인\n1. 새 검사 항목\n삭제\n검사 코드 또는 이름\n결과\n결과 단위\n참고 범위 단위\n참고 하한\n참고 상한\n검사표 표시\n수치에 따라 평가\n검사표상 정상\n검사표상 이상\n검사표상 중대한 이상\n＋ 검사 항목 추가\n취소\n보고서 확인 후 저장",
+        "hiddenOptional": [
+          "검진 당시 나이 및 체중 (선택)"
+        ],
+        "visible": [
+          {
+            "id": "dp921-date",
+            "type": "date",
+            "required": true
+          },
+          {
+            "id": "dp921-clinic",
+            "type": "text",
+            "required": true
+          },
+          {
+            "id": "name",
+            "type": "text",
+            "required": false
+          },
+          {
+            "id": "value",
+            "type": "number",
+            "required": false
+          },
+          {
+            "id": "unit",
+            "type": "text",
+            "required": false
+          },
+          {
+            "id": "referenceUnit",
+            "type": "text",
+            "required": false
+          },
+          {
+            "id": "referenceLow",
+            "type": "number",
+            "required": false
+          },
+          {
+            "id": "referenceHigh",
+            "type": "number",
+            "required": false
+          },
+          {
+            "id": "status",
+            "type": "select-one",
+            "required": false
+          }
+        ]
+      }
+    }
+  ],
+  "errors": []
+}

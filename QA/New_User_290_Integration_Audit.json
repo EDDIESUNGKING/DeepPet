@@ -1,0 +1,16 @@
+{
+  "core_unified_deep_sha256": "d478b86184a1cfcc1dd2b85911f66c088ab892192c940b071fd73964f33c7cef",
+  "unchanged_from_289": true,
+  "missing_from_recovered_complete_archive": [
+    "assets/js/walkthrough-owner-data-274.js",
+    "assets/js/walkthrough-274.js",
+    "assets/js/release-final-268.js",
+    "assets/css/final-268.css",
+    "assets/css/heart-immersive-267.css",
+    "assets/css/walkthrough-274.css",
+    "assets/css/refine-275.css",
+    "assets/css/simple-276.css",
+    "assets/css/final-simple-277.css"
+  ],
+  "full_app_test": "not run here; requires intact local historical assets"
+}

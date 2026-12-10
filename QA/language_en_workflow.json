@@ -1,0 +1,201 @@
+{
+  "language": "en",
+  "scope": "workflow",
+  "mode": "local-http",
+  "run_id": "5695aba7-2b4e-4fb1-95f0-e0742cafd226",
+  "started_utc": "2026-12-10T13:01:15.934187+00:00",
+  "version": "10.291",
+  "project_sha256": "1daa34ee1d7cef7261bf90426e5f4aa43b416d96dc7c0a934fa78d677b3de3e6",
+  "complete": true,
+  "results": [
+    {
+      "name": "meal add through UI",
+      "status": "PASS",
+      "detail": {
+        "id": "meal1796907681635",
+        "time": "",
+        "date": "2026-11-28",
+        "parts": [
+          {
+            "type": "other",
+            "grams": 100,
+            "brand": "QA Food A 380",
+            "kcalPer100g": 380,
+            "energySource": "user-confirmed",
+            "kcal": 380
+          }
+        ],
+        "kcal": 380,
+        "grams": 100,
+        "photo": "",
+        "source": "manual"
+      }
+    },
+    {
+      "name": "recent food template without saving consumption",
+      "status": "PASS",
+      "detail": {
+        "prefill": true,
+        "gramsBlank": true
+      }
+    },
+    {
+      "name": "meal edit recalculate and delete",
+      "status": "PASS",
+      "detail": {
+        "before": 380,
+        "after": 190,
+        "deleted": true
+      }
+    },
+    {
+      "name": "medication add through UI",
+      "status": "PASS",
+      "detail": {
+        "id": "m1796907683469",
+        "name": "QA prescribed test",
+        "qty": 1,
+        "unit": "mL",
+        "days": 3,
+        "startDate": "2026-11-28",
+        "times": [
+          "08:00"
+        ],
+        "time": "08:00",
+        "status": "pending",
+        "createdAt": "2026-12-10T13:01:23.469Z"
+      }
+    },
+    {
+      "name": "medication complete edit and delete",
+      "status": "PASS",
+      "detail": {
+        "completed": true,
+        "edited": true,
+        "deleted": true
+      }
+    },
+    {
+      "name": "vaccination add through UI",
+      "status": "PASS",
+      "detail": {
+        "id": "v1796907686286",
+        "name": "QA vaccine record",
+        "date": "2026-11-28",
+        "time": "",
+        "status": "done",
+        "doneDate": "2026-11-28"
+      }
+    },
+    {
+      "name": "vaccination edit and delete",
+      "status": "PASS",
+      "detail": {
+        "edited": true,
+        "deleted": true
+      }
+    },
+    {
+      "name": "deworming add through UI",
+      "status": "PASS",
+      "detail": {
+        "id": "deworm-1796907687553-5966",
+        "brand": "QA worm record",
+        "kind": "both",
+        "date": "2026-11-28",
+        "nextDate": "2026-12-05",
+        "weightKg": 55,
+        "dose": "test entry",
+        "note": "",
+        "sample": false
+      }
+    },
+    {
+      "name": "deworming edit and delete",
+      "status": "PASS",
+      "detail": {
+        "edited": true,
+        "deleted": true
+      }
+    },
+    {
+      "name": "exam create edit and delete through UI",
+      "status": "PASS",
+      "detail": {
+        "created": true,
+        "edited": true,
+        "deleted": true
+      }
+    },
+    {
+      "name": "care progress card and navigation",
+      "status": "PASS",
+      "detail": {
+        "twoMeters": true,
+        "route": true
+      }
+    },
+    {
+      "name": "deep care guidance and trend navigation",
+      "status": "PASS",
+      "detail": {
+        "noForm": true,
+        "range": 7
+      }
+    },
+    {
+      "name": "Follow-up direct route 0",
+      "status": "PASS",
+      "detail": {
+        "range": 1,
+        "date": "2026-11-28"
+      }
+    },
+    {
+      "name": "Follow-up direct route 1",
+      "status": "PASS",
+      "detail": {
+        "range": 1,
+        "date": "2026-11-28"
+      }
+    },
+    {
+      "name": "Follow-up direct route 2",
+      "status": "PASS",
+      "detail": {
+        "range": 1,
+        "date": "2026-11-27"
+      }
+    },
+    {
+      "name": "Store actual toggle and shipping",
+      "status": "PASS",
+      "detail": "Free worldwide shipping"
+    },
+    {
+      "name": "Vet report 1 days",
+      "status": "PASS",
+      "detail": {
+        "period": 1,
+        "charts": 7
+      }
+    },
+    {
+      "name": "Vet report 7 days",
+      "status": "PASS",
+      "detail": {
+        "period": 7,
+        "charts": 7
+      }
+    },
+    {
+      "name": "Vet report 30 days",
+      "status": "PASS",
+      "detail": {
+        "period": 30,
+        "charts": 7
+      }
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,254 @@
+{
+  "language": "zh",
+  "scope": "forms",
+  "mode": "local-http",
+  "run_id": "4313f3d4-2358-42f4-9041-326244210755",
+  "started_utc": "2026-12-10T12:59:40.542210+00:00",
+  "version": "10.291",
+  "project_sha256": "1daa34ee1d7cef7261bf90426e5f4aa43b416d96dc7c0a934fa78d677b3de3e6",
+  "complete": true,
+  "results": [
+    {
+      "name": "Food essential fields and optional time",
+      "status": "PASS",
+      "detail": {
+        "text": "新增饮食记录\n×\n拍照／上传食物\n\n拍摄包装或手动输入。\n\n用餐日期\n食物种类\n干粮／饲料\n湿粮／罐头\n鸡肉\n牛肉\n鱼肉\n鸡蛋\n米饭\n蔬菜\n零食\n其他食物\n品牌与产品名称（自制食物填食材）\n吃了多少克\n包装热量\nkcal/kg\nkcal/100 g\nkJ/kg\nkJ/100 g\n— kcal\n用餐时间（选填）\n＋ 再加入一种食物\n\n请核对包装热量；自制食物请使用相应食材的可靠营养资料。\n\n保存",
+        "visible": [
+          {
+            "id": "importMealDate",
+            "type": "date",
+            "value": "2026-11-28",
+            "required": false
+          },
+          {
+            "id": "importFoodType",
+            "type": "select-one",
+            "value": "other",
+            "required": false
+          },
+          {
+            "id": "importFoodBrand",
+            "type": "text",
+            "value": "",
+            "required": false
+          },
+          {
+            "id": "importFoodGrams",
+            "type": "number",
+            "value": "",
+            "required": false
+          },
+          {
+            "id": "importFoodEnergy",
+            "type": "number",
+            "value": "",
+            "required": false
+          },
+          {
+            "id": "importFoodEnergyUnit",
+            "type": "select-one",
+            "value": "kg",
+            "required": false
+          }
+        ],
+        "hiddenOptional": [
+          "用餐时间（选填）"
+        ],
+        "buttons": [
+          "×",
+          "＋ 再加入一种食物",
+          "保存"
+        ]
+      }
+    },
+    {
+      "name": "Medication essential fields and optional extra times",
+      "status": "PASS",
+      "detail": {
+        "text": "新增用药\n×\n拍照／上传标签\n药物名称\n每次服用数量\n单位\n请选择单位\n颗\n包\nmL\n滴\n开始日期\n连续服用几天\n每天服用时间（最多3次）\n更多服药时间\n\n请依兽医处方填写。\n\n保存",
+        "visible": [
+          {
+            "id": "importMedName",
+            "type": "text",
+            "value": "",
+            "required": false
+          },
+          {
+            "id": "importMedQty",
+            "type": "number",
+            "value": "",
+            "required": true
+          },
+          {
+            "id": "importMedUnit",
+            "type": "select-one",
+            "value": "",
+            "required": true
+          },
+          {
+            "id": "importMedStart",
+            "type": "date",
+            "value": "2026-11-28",
+            "required": false
+          },
+          {
+            "id": "importMedDays",
+            "type": "number",
+            "value": "",
+            "required": true
+          },
+          {
+            "id": "importTime",
+            "type": "time",
+            "value": "",
+            "required": true
+          }
+        ],
+        "hiddenOptional": [
+          "拍照／上传标签",
+          "更多服药时间"
+        ],
+        "buttons": [
+          "×",
+          "保存"
+        ]
+      }
+    },
+    {
+      "name": "Vaccination essential fields",
+      "status": "PASS",
+      "detail": {
+        "text": "新增疫苗\n×\n拍照／上传标签\n疫苗名称\n预约／实际接种日期\n预约时间（选填）\n接种状态\n已安排，尚未接种\n已接种\n保存",
+        "visible": [
+          {
+            "id": "importVaxName",
+            "type": "text",
+            "value": "",
+            "required": false
+          },
+          {
+            "id": "importDate",
+            "type": "date",
+            "value": "2026-11-28",
+            "required": false
+          },
+          {
+            "id": "importVaxStatus",
+            "type": "select-one",
+            "value": "upcoming",
+            "required": false
+          }
+        ],
+        "hiddenOptional": [
+          "拍照／上传标签",
+          "预约时间（选填）"
+        ],
+        "buttons": [
+          "×",
+          "保存"
+        ]
+      }
+    },
+    {
+      "name": "Deworming form opens on request",
+      "status": "PASS",
+      "detail": {
+        "text": "拍照／上传标签\n驱虫品牌／产品\n驱虫类型\n体内外驱虫\n体外驱虫\n体内驱虫\n驱虫日期\n下次提醒日期\n使用时体重 · kg\n用量记录（选填）\n备注（选填）\n保存记录",
+        "visible": [
+          {
+            "name": "brand",
+            "required": true,
+            "value": ""
+          },
+          {
+            "name": "kind",
+            "required": false,
+            "value": "both"
+          },
+          {
+            "name": "date",
+            "required": true,
+            "value": "2026-11-28"
+          },
+          {
+            "name": "nextDate",
+            "required": true,
+            "value": ""
+          },
+          {
+            "name": "weightKg",
+            "required": true,
+            "value": "55"
+          },
+          {
+            "name": "dose",
+            "required": false,
+            "value": ""
+          }
+        ],
+        "hiddenOptional": [
+          "拍照／上传标签",
+          "备注（选填）"
+        ]
+      }
+    },
+    {
+      "name": "Exam optional age and weight collapsed",
+      "status": "PASS",
+      "detail": {
+        "text": "×\n体检报告核对\n\n选择报告档案后，核对并填入检验数值与参考区间。\n\n附上档案或照片\n实际检测日期\n医疗机构\n检测当日年龄与体重（选填）\n检验结果 · 1 项（可逐项修改）\n血液与其他\n1 项指标 · 点击展开核对\n1. 新增项目\n删除\n指标代码／名称\n结果\n结果单位\n参考区间单位\n参考下限\n参考上限\n报告标注\n按数值评估\n原单标示正常\n原单标示异常\n原单标示严重异常\n＋ 新增一项检验指标\n取消\n确认并保存完整报告",
+        "hiddenOptional": [
+          "检测当日年龄与体重（选填）"
+        ],
+        "visible": [
+          {
+            "id": "dp921-date",
+            "type": "date",
+            "required": true
+          },
+          {
+            "id": "dp921-clinic",
+            "type": "text",
+            "required": true
+          },
+          {
+            "id": "name",
+            "type": "text",
+            "required": false
+          },
+          {
+            "id": "value",
+            "type": "number",
+            "required": false
+          },
+          {
+            "id": "unit",
+            "type": "text",
+            "required": false
+          },
+          {
+            "id": "referenceUnit",
+            "type": "text",
+            "required": false
+          },
+          {
+            "id": "referenceLow",
+            "type": "number",
+            "required": false
+          },
+          {
+            "id": "referenceHigh",
+            "type": "number",
+            "required": false
+          },
+          {
+            "id": "status",
+            "type": "select-one",
+            "required": false
+          }
+        ]
+      }
+    }
+  ],
+  "errors": []
+}

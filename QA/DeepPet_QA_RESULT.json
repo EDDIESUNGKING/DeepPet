@@ -1,0 +1,5050 @@
+{
+  "version": "10.291",
+  "mode": "local-http",
+  "scope": {
+    "quick": false,
+    "gallery_only": false,
+    "focus": false,
+    "operations_only": false
+  },
+  "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38",
+  "started_utc": "2026-12-10T12:50:44.466750+00:00",
+  "updated_utc": "2026-12-10T12:55:10.991507+00:00",
+  "project_sha256": "1daa34ee1d7cef7261bf90426e5f4aa43b416d96dc7c0a934fa78d677b3de3e6",
+  "complete": true,
+  "planned": 650,
+  "counts": {
+    "PASS": 646,
+    "BLOCKED": 4
+  },
+  "results": [
+    {
+      "name": "boot and version",
+      "status": "PASS",
+      "elapsed": 0.004,
+      "detail": true,
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "food parser 3,800 kcal/kg",
+      "status": "PASS",
+      "elapsed": 0.012,
+      "detail": true,
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "food parser 380 kcal per 100g",
+      "status": "PASS",
+      "elapsed": 0.004,
+      "detail": true,
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "food parser 15900 kJ/kg",
+      "status": "PASS",
+      "elapsed": 0.007,
+      "detail": true,
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "food parser 每公斤：3800 千卡",
+      "status": "PASS",
+      "elapsed": 0.006,
+      "detail": true,
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "food parser 380 kcal/100g 3800 kcal/kg",
+      "status": "PASS",
+      "elapsed": 0.007,
+      "detail": true,
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "food parser 380 kcal/100g 450 kcal/100g",
+      "status": "PASS",
+      "elapsed": 0.004,
+      "detail": true,
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "food parser 200 kcal/cup",
+      "status": "PASS",
+      "elapsed": 0.003,
+      "detail": true,
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "food parser 0 kcal/kg",
+      "status": "PASS",
+      "elapsed": 0.003,
+      "detail": true,
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "food parser 3800.5 kcal / kg",
+      "status": "PASS",
+      "elapsed": 0.004,
+      "detail": true,
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "lab parser ALT 45 U/L 10-100",
+      "status": "PASS",
+      "elapsed": 0.005,
+      "detail": true,
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "lab parser ALT 45 U/L",
+      "status": "PASS",
+      "elapsed": 0.005,
+      "detail": true,
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "lab parser ALT 45 U/L 100-10",
+      "status": "PASS",
+      "elapsed": 0.006,
+      "detail": true,
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "lab parser ALT 45 U/L 10-100 / ALT 99 U/L 10-100",
+      "status": "PASS",
+      "elapsed": 0.005,
+      "detail": true,
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "lab parser WBC 7.5 10^9/L [5-15] / CREA 1.1 mg/dL 0.5–1.5",
+      "status": "PASS",
+      "elapsed": 0.006,
+      "detail": true,
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "manual kJ unit conversion",
+      "status": "PASS",
+      "elapsed": 0.004,
+      "detail": true,
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "four-language canonical presentation labels",
+      "status": "PASS",
+      "elapsed": 0.282,
+      "detail": true,
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "canonical score palette",
+      "status": "PASS",
+      "elapsed": 0.023,
+      "detail": true,
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "four score tiers unchanged",
+      "status": "PASS",
+      "elapsed": 0.003,
+      "detail": true,
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "public profile field whitelist",
+      "status": "PASS",
+      "elapsed": 0.003,
+      "detail": true,
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "LAFA health None",
+      "status": "PASS",
+      "elapsed": 0.382,
+      "detail": "Open health management\n\nStart with one health record. Meals, vaccinations, deworming and checkups support later comparisons. Add records whe",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "LAFA health food",
+      "status": "PASS",
+      "elapsed": 0.301,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nNutrition\n\nReu",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "LAFA health med",
+      "status": "PASS",
+      "elapsed": 0.285,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nMedication\n\nFo",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "LAFA health vaccines",
+      "status": "PASS",
+      "elapsed": 0.287,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nVaccinations\n\n",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "LAFA health deworming",
+      "status": "PASS",
+      "elapsed": 0.358,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nDeworming\n\nUse",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "LAFA health recovery-care",
+      "status": "PASS",
+      "elapsed": 0.255,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nRecovery statu",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "LAFA health summary",
+      "status": "PASS",
+      "elapsed": 0.277,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nHealth Review\n",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "LAFA health reports",
+      "status": "PASS",
+      "elapsed": 0.261,
+      "detail": "Check values, units and reference ranges against the original. Do not arrange unnecessary tests for progress.\n\ndate · 2026-11-28\nThis page m",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "LAFA health vet-report",
+      "status": "PASS",
+      "elapsed": 0.665,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n←\nOne-tap veterinary vi",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "LAFA Deep 0/1",
+      "status": "PASS",
+      "elapsed": 0.677,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values, suggested actions a",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "LAFA Deep 0/7",
+      "status": "PASS",
+      "elapsed": 0.422,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values, suggested actions a",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "LAFA Deep 0/30",
+      "status": "PASS",
+      "elapsed": 0.399,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values, suggested actions a",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "LAFA Deep 1/1",
+      "status": "PASS",
+      "elapsed": 0.446,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values, suggested actions a",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "LAFA Deep 1/7",
+      "status": "PASS",
+      "elapsed": 0.267,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values, suggested actions a",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "LAFA Deep 1/30",
+      "status": "PASS",
+      "elapsed": 0.29,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values, suggested actions a",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "LAFA Deep 2/1",
+      "status": "PASS",
+      "elapsed": 0.45,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values, suggested actions a",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "LAFA Deep 2/7",
+      "status": "PASS",
+      "elapsed": 0.387,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values, suggested actions a",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "LAFA Deep 2/30",
+      "status": "PASS",
+      "elapsed": 0.541,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values, suggested actions a",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "medication form fields",
+      "status": "PASS",
+      "elapsed": 0.475,
+      "detail": [
+        "importMedName",
+        "importMedQty",
+        "importMedUnit",
+        "importMedStart",
+        "importMedDays",
+        "importTime"
+      ],
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "vaccination form fields",
+      "status": "PASS",
+      "elapsed": 0.263,
+      "detail": [
+        "importVaxName",
+        "importDate",
+        "importVaxStatus"
+      ],
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "deworm product/date/weight form",
+      "status": "PASS",
+      "elapsed": 0.227,
+      "detail": true,
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "LAFA Me",
+      "status": "PASS",
+      "elapsed": 0.325,
+      "detail": "Why wear the collar for 14 days?\n\nEvery pet has its own heart, breathing, rest and activity patterns. Continued wear helps DeepPet learn wha",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "Heart Moment white icons and labels, aligned solid score",
+      "status": "PASS",
+      "elapsed": 0.54,
+      "detail": {
+        "text": "68",
+        "svg": false,
+        "icons": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "status": "rgb(255, 255, 255)",
+        "labels": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "arrowY": 34.5,
+        "titleY": 35.9921875
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 0 Home and exam list",
+      "status": "PASS",
+      "elapsed": 0.824,
+      "detail": {
+        "name": "LAFA",
+        "reportCards": 3
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 0 Health None",
+      "status": "PASS",
+      "elapsed": 0.256,
+      "detail": "Open health management\n\nStart with one health record. Meals, vaccinations, deworming and checkups support later comparisons. Add records whe",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 0 Health food",
+      "status": "PASS",
+      "elapsed": 0.212,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nNutrition\n\nReu",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 0 Health med",
+      "status": "PASS",
+      "elapsed": 0.22,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nMedication\n\nFo",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 0 Health vaccines",
+      "status": "PASS",
+      "elapsed": 0.268,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nVaccinations\n\n",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 0 Health deworming",
+      "status": "PASS",
+      "elapsed": 0.239,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nDeworming\n\nUse",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 0 Health recovery-care",
+      "status": "PASS",
+      "elapsed": 0.227,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nRecovery statu",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 0 Health summary",
+      "status": "PASS",
+      "elapsed": 0.381,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nHealth Review\n",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 0 Health vet-report",
+      "status": "PASS",
+      "elapsed": 0.493,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n←\nOne-tap veterinary vi",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 0 Deep 0/1",
+      "status": "PASS",
+      "elapsed": 0.336,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 0 Deep 0/7",
+      "status": "PASS",
+      "elapsed": 0.257,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 0 Deep 0/30",
+      "status": "PASS",
+      "elapsed": 0.309,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 0 Deep 1/1",
+      "status": "PASS",
+      "elapsed": 0.27,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 0 Deep 1/7",
+      "status": "PASS",
+      "elapsed": 0.255,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 0 Deep 1/30",
+      "status": "PASS",
+      "elapsed": 0.342,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 0 Deep 2/1",
+      "status": "PASS",
+      "elapsed": 0.345,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 0 Deep 2/7",
+      "status": "PASS",
+      "elapsed": 0.389,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 0 Deep 2/30",
+      "status": "PASS",
+      "elapsed": 0.407,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 1 Home and exam list",
+      "status": "PASS",
+      "elapsed": 1.331,
+      "detail": {
+        "name": "Luna",
+        "reportCards": 3
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 1 Health None",
+      "status": "PASS",
+      "elapsed": 0.259,
+      "detail": "Open health management\n\nStart with one health record. Meals, vaccinations, deworming and checkups support later comparisons. Add records whe",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 1 Health food",
+      "status": "PASS",
+      "elapsed": 0.236,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nNutrition\n\nReu",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 1 Health med",
+      "status": "PASS",
+      "elapsed": 0.221,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nMedication\n\nFo",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 1 Health vaccines",
+      "status": "PASS",
+      "elapsed": 0.22,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nVaccinations\n\n",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 1 Health deworming",
+      "status": "PASS",
+      "elapsed": 0.228,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nDeworming\n\nUse",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 1 Health recovery-care",
+      "status": "PASS",
+      "elapsed": 0.215,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nRecovery statu",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 1 Health summary",
+      "status": "PASS",
+      "elapsed": 0.231,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nHealth Review\n",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 1 Health vet-report",
+      "status": "PASS",
+      "elapsed": 0.28,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n←\nOne-tap veterinary vi",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 1 Deep 0/1",
+      "status": "PASS",
+      "elapsed": 0.334,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 1 Deep 0/7",
+      "status": "PASS",
+      "elapsed": 0.396,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 1 Deep 0/30",
+      "status": "PASS",
+      "elapsed": 0.399,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 1 Deep 1/1",
+      "status": "PASS",
+      "elapsed": 0.36,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 1 Deep 1/7",
+      "status": "PASS",
+      "elapsed": 0.268,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 1 Deep 1/30",
+      "status": "PASS",
+      "elapsed": 0.345,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 1 Deep 2/1",
+      "status": "PASS",
+      "elapsed": 0.599,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 1 Deep 2/7",
+      "status": "PASS",
+      "elapsed": 0.308,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 1 Deep 2/30",
+      "status": "PASS",
+      "elapsed": 0.442,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 2 Home and exam list",
+      "status": "PASS",
+      "elapsed": 1.107,
+      "detail": {
+        "name": "Coco",
+        "reportCards": 3
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 2 Health None",
+      "status": "PASS",
+      "elapsed": 0.225,
+      "detail": "Open health management\n\nStart with one health record. Meals, vaccinations, deworming and checkups support later comparisons. Add records whe",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 2 Health food",
+      "status": "PASS",
+      "elapsed": 0.205,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nNutrition\n\nReu",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 2 Health med",
+      "status": "PASS",
+      "elapsed": 0.23,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nMedication\n\nFo",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 2 Health vaccines",
+      "status": "PASS",
+      "elapsed": 0.201,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nVaccinations\n\n",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 2 Health deworming",
+      "status": "PASS",
+      "elapsed": 0.196,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nDeworming\n\nUse",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 2 Health recovery-care",
+      "status": "PASS",
+      "elapsed": 0.196,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nRecovery statu",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 2 Health summary",
+      "status": "PASS",
+      "elapsed": 0.253,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nHealth Review\n",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 2 Health vet-report",
+      "status": "PASS",
+      "elapsed": 0.384,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n←\nOne-tap veterinary vi",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 2 Deep 0/1",
+      "status": "PASS",
+      "elapsed": 0.371,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 2 Deep 0/7",
+      "status": "PASS",
+      "elapsed": 0.281,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 2 Deep 0/30",
+      "status": "PASS",
+      "elapsed": 0.295,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 2 Deep 1/1",
+      "status": "PASS",
+      "elapsed": 0.259,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 2 Deep 1/7",
+      "status": "PASS",
+      "elapsed": 0.228,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 2 Deep 1/30",
+      "status": "PASS",
+      "elapsed": 0.286,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 2 Deep 2/1",
+      "status": "PASS",
+      "elapsed": 0.69,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 2 Deep 2/7",
+      "status": "PASS",
+      "elapsed": 0.385,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 2 Deep 2/30",
+      "status": "PASS",
+      "elapsed": 0.426,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 3 Home and exam list",
+      "status": "PASS",
+      "elapsed": 1.171,
+      "detail": {
+        "name": "Leo",
+        "reportCards": 3
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 3 Health None",
+      "status": "PASS",
+      "elapsed": 0.217,
+      "detail": "Open health management\n\nStart with one health record. Meals, vaccinations, deworming and checkups support later comparisons. Add records whe",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 3 Health food",
+      "status": "PASS",
+      "elapsed": 0.212,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nNutrition\n\nReu",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 3 Health med",
+      "status": "PASS",
+      "elapsed": 0.196,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nMedication\n\nFo",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 3 Health vaccines",
+      "status": "PASS",
+      "elapsed": 0.188,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nVaccinations\n\n",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 3 Health deworming",
+      "status": "PASS",
+      "elapsed": 0.214,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nDeworming\n\nUse",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 3 Health recovery-care",
+      "status": "PASS",
+      "elapsed": 0.215,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nRecovery statu",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 3 Health summary",
+      "status": "PASS",
+      "elapsed": 0.254,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nHealth Review\n",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 3 Health vet-report",
+      "status": "PASS",
+      "elapsed": 0.293,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n←\nOne-tap veterinary vi",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 3 Deep 0/1",
+      "status": "PASS",
+      "elapsed": 0.483,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 3 Deep 0/7",
+      "status": "PASS",
+      "elapsed": 0.34,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 3 Deep 0/30",
+      "status": "PASS",
+      "elapsed": 0.349,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 3 Deep 1/1",
+      "status": "PASS",
+      "elapsed": 0.321,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 3 Deep 1/7",
+      "status": "PASS",
+      "elapsed": 0.336,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 3 Deep 1/30",
+      "status": "PASS",
+      "elapsed": 0.335,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 3 Deep 2/1",
+      "status": "PASS",
+      "elapsed": 0.69,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 3 Deep 2/7",
+      "status": "PASS",
+      "elapsed": 0.371,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 3 Deep 2/30",
+      "status": "PASS",
+      "elapsed": 0.397,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 4 Home and exam list",
+      "status": "PASS",
+      "elapsed": 1.019,
+      "detail": {
+        "name": "Poppy",
+        "reportCards": 3
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 4 Health None",
+      "status": "PASS",
+      "elapsed": 0.225,
+      "detail": "Open health management\n\nStart with one health record. Meals, vaccinations, deworming and checkups support later comparisons. Add records whe",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 4 Health food",
+      "status": "PASS",
+      "elapsed": 0.234,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nNutrition\n\nReu",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 4 Health med",
+      "status": "PASS",
+      "elapsed": 0.218,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nMedication\n\nFo",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 4 Health vaccines",
+      "status": "PASS",
+      "elapsed": 0.208,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nVaccinations\n\n",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 4 Health deworming",
+      "status": "PASS",
+      "elapsed": 0.205,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nDeworming\n\nUse",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 4 Health recovery-care",
+      "status": "PASS",
+      "elapsed": 0.219,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nRecovery statu",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 4 Health summary",
+      "status": "PASS",
+      "elapsed": 0.248,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nHealth Review\n",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 4 Health vet-report",
+      "status": "PASS",
+      "elapsed": 0.354,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n←\nOne-tap veterinary vi",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 4 Deep 0/1",
+      "status": "PASS",
+      "elapsed": 0.341,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 4 Deep 0/7",
+      "status": "PASS",
+      "elapsed": 0.278,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 4 Deep 0/30",
+      "status": "PASS",
+      "elapsed": 0.299,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 4 Deep 1/1",
+      "status": "PASS",
+      "elapsed": 0.365,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 4 Deep 1/7",
+      "status": "PASS",
+      "elapsed": 0.267,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 4 Deep 1/30",
+      "status": "PASS",
+      "elapsed": 0.324,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 4 Deep 2/1",
+      "status": "PASS",
+      "elapsed": 0.525,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 4 Deep 2/7",
+      "status": "PASS",
+      "elapsed": 0.268,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 4 Deep 2/30",
+      "status": "PASS",
+      "elapsed": 0.274,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 5 Home and exam list",
+      "status": "PASS",
+      "elapsed": 1.032,
+      "detail": {
+        "name": "Nori",
+        "reportCards": 3
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 5 Health None",
+      "status": "PASS",
+      "elapsed": 0.253,
+      "detail": "Open health management\n\nStart with one health record. Meals, vaccinations, deworming and checkups support later comparisons. Add records whe",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 5 Health food",
+      "status": "PASS",
+      "elapsed": 0.209,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nNutrition\n\nReu",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 5 Health med",
+      "status": "PASS",
+      "elapsed": 0.218,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nMedication\n\nFo",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 5 Health vaccines",
+      "status": "PASS",
+      "elapsed": 0.208,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nVaccinations\n\n",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 5 Health deworming",
+      "status": "PASS",
+      "elapsed": 0.214,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nDeworming\n\nUse",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 5 Health recovery-care",
+      "status": "PASS",
+      "elapsed": 0.226,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nRecovery statu",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 5 Health summary",
+      "status": "PASS",
+      "elapsed": 0.24,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nHealth Review\n",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 5 Health vet-report",
+      "status": "PASS",
+      "elapsed": 0.302,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n←\nOne-tap veterinary vi",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 5 Deep 0/1",
+      "status": "PASS",
+      "elapsed": 0.296,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 5 Deep 0/7",
+      "status": "PASS",
+      "elapsed": 0.298,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 5 Deep 0/30",
+      "status": "PASS",
+      "elapsed": 0.263,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 5 Deep 1/1",
+      "status": "PASS",
+      "elapsed": 0.254,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 5 Deep 1/7",
+      "status": "PASS",
+      "elapsed": 0.234,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 5 Deep 1/30",
+      "status": "PASS",
+      "elapsed": 0.279,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 5 Deep 2/1",
+      "status": "PASS",
+      "elapsed": 0.351,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 5 Deep 2/7",
+      "status": "PASS",
+      "elapsed": 0.268,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 5 Deep 2/30",
+      "status": "PASS",
+      "elapsed": 0.389,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 6 Home and exam list",
+      "status": "PASS",
+      "elapsed": 1.072,
+      "detail": {
+        "name": "Miso",
+        "reportCards": 3
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 6 Health None",
+      "status": "PASS",
+      "elapsed": 0.244,
+      "detail": "Open health management\n\nStart with one health record. Meals, vaccinations, deworming and checkups support later comparisons. Add records whe",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 6 Health food",
+      "status": "PASS",
+      "elapsed": 0.269,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nNutrition\n\nReu",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 6 Health med",
+      "status": "PASS",
+      "elapsed": 0.261,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nMedication\n\nFo",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 6 Health vaccines",
+      "status": "PASS",
+      "elapsed": 0.259,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nVaccinations\n\n",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 6 Health deworming",
+      "status": "PASS",
+      "elapsed": 0.237,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nDeworming\n\nUse",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 6 Health recovery-care",
+      "status": "PASS",
+      "elapsed": 0.211,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nRecovery statu",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 6 Health summary",
+      "status": "PASS",
+      "elapsed": 0.282,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nHealth Review\n",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 6 Health vet-report",
+      "status": "PASS",
+      "elapsed": 0.428,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n←\nOne-tap veterinary vi",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 6 Deep 0/1",
+      "status": "PASS",
+      "elapsed": 0.483,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 6 Deep 0/7",
+      "status": "PASS",
+      "elapsed": 0.303,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 6 Deep 0/30",
+      "status": "PASS",
+      "elapsed": 0.478,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 6 Deep 1/1",
+      "status": "PASS",
+      "elapsed": 0.312,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 6 Deep 1/7",
+      "status": "PASS",
+      "elapsed": 0.263,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 6 Deep 1/30",
+      "status": "PASS",
+      "elapsed": 0.309,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 6 Deep 2/1",
+      "status": "PASS",
+      "elapsed": 0.658,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 6 Deep 2/7",
+      "status": "PASS",
+      "elapsed": 0.316,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 6 Deep 2/30",
+      "status": "PASS",
+      "elapsed": 0.319,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 7 Home and exam list",
+      "status": "PASS",
+      "elapsed": 1.201,
+      "detail": {
+        "name": "Mochi",
+        "reportCards": 3
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 7 Health None",
+      "status": "PASS",
+      "elapsed": 0.258,
+      "detail": "Open health management\n\nStart with one health record. Meals, vaccinations, deworming and checkups support later comparisons. Add records whe",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 7 Health food",
+      "status": "PASS",
+      "elapsed": 0.26,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nNutrition\n\nReu",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 7 Health med",
+      "status": "PASS",
+      "elapsed": 0.216,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nMedication\n\nFo",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 7 Health vaccines",
+      "status": "PASS",
+      "elapsed": 0.25,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nVaccinations\n\n",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 7 Health deworming",
+      "status": "PASS",
+      "elapsed": 0.226,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nDeworming\n\nUse",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 7 Health recovery-care",
+      "status": "PASS",
+      "elapsed": 0.215,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nRecovery statu",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 7 Health summary",
+      "status": "PASS",
+      "elapsed": 0.263,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nHealth Review\n",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 7 Health vet-report",
+      "status": "PASS",
+      "elapsed": 0.483,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n←\nOne-tap veterinary vi",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 7 Deep 0/1",
+      "status": "PASS",
+      "elapsed": 0.414,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 7 Deep 0/7",
+      "status": "PASS",
+      "elapsed": 0.424,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 7 Deep 0/30",
+      "status": "PASS",
+      "elapsed": 0.413,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 7 Deep 1/1",
+      "status": "PASS",
+      "elapsed": 0.418,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 7 Deep 1/7",
+      "status": "PASS",
+      "elapsed": 0.306,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 7 Deep 1/30",
+      "status": "PASS",
+      "elapsed": 0.31,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 7 Deep 2/1",
+      "status": "PASS",
+      "elapsed": 0.451,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 7 Deep 2/7",
+      "status": "PASS",
+      "elapsed": 0.322,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 7 Deep 2/30",
+      "status": "PASS",
+      "elapsed": 0.342,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 8 Home and exam list",
+      "status": "PASS",
+      "elapsed": 1.24,
+      "detail": {
+        "name": "Kiki",
+        "reportCards": 3
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 8 Health None",
+      "status": "PASS",
+      "elapsed": 0.237,
+      "detail": "Open health management\n\nStart with one health record. Meals, vaccinations, deworming and checkups support later comparisons. Add records whe",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 8 Health food",
+      "status": "PASS",
+      "elapsed": 0.253,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nNutrition\n\nReu",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 8 Health med",
+      "status": "PASS",
+      "elapsed": 0.267,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nMedication\n\nFo",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 8 Health vaccines",
+      "status": "PASS",
+      "elapsed": 0.224,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nVaccinations\n\n",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 8 Health deworming",
+      "status": "PASS",
+      "elapsed": 0.221,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nDeworming\n\nUse",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 8 Health recovery-care",
+      "status": "PASS",
+      "elapsed": 0.246,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nRecovery statu",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 8 Health summary",
+      "status": "PASS",
+      "elapsed": 0.26,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nHealth Review\n",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 8 Health vet-report",
+      "status": "PASS",
+      "elapsed": 0.302,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n←\nOne-tap veterinary vi",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 8 Deep 0/1",
+      "status": "PASS",
+      "elapsed": 0.608,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 8 Deep 0/7",
+      "status": "PASS",
+      "elapsed": 0.315,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 8 Deep 0/30",
+      "status": "PASS",
+      "elapsed": 0.311,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 8 Deep 1/1",
+      "status": "PASS",
+      "elapsed": 0.359,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 8 Deep 1/7",
+      "status": "PASS",
+      "elapsed": 0.286,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 8 Deep 1/30",
+      "status": "PASS",
+      "elapsed": 0.279,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 8 Deep 2/1",
+      "status": "PASS",
+      "elapsed": 0.624,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 8 Deep 2/7",
+      "status": "PASS",
+      "elapsed": 0.256,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 8 Deep 2/30",
+      "status": "PASS",
+      "elapsed": 0.262,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 9 Home and exam list",
+      "status": "PASS",
+      "elapsed": 1.054,
+      "detail": {
+        "name": "Max",
+        "reportCards": 3
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 9 Health None",
+      "status": "PASS",
+      "elapsed": 0.246,
+      "detail": "Open health management\n\nStart with one health record. Meals, vaccinations, deworming and checkups support later comparisons. Add records whe",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 9 Health food",
+      "status": "PASS",
+      "elapsed": 0.229,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nNutrition\n\nReu",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 9 Health med",
+      "status": "PASS",
+      "elapsed": 0.248,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nMedication\n\nFo",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 9 Health vaccines",
+      "status": "PASS",
+      "elapsed": 0.23,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nVaccinations\n\n",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 9 Health deworming",
+      "status": "PASS",
+      "elapsed": 0.204,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nDeworming\n\nUse",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 9 Health recovery-care",
+      "status": "PASS",
+      "elapsed": 0.208,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nRecovery statu",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 9 Health summary",
+      "status": "PASS",
+      "elapsed": 0.278,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nHealth Review\n",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 9 Health vet-report",
+      "status": "PASS",
+      "elapsed": 0.276,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n←\nOne-tap veterinary vi",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 9 Deep 0/1",
+      "status": "PASS",
+      "elapsed": 0.351,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 9 Deep 0/7",
+      "status": "PASS",
+      "elapsed": 0.295,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 9 Deep 0/30",
+      "status": "PASS",
+      "elapsed": 0.282,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 9 Deep 1/1",
+      "status": "PASS",
+      "elapsed": 0.241,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 9 Deep 1/7",
+      "status": "PASS",
+      "elapsed": 0.229,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 9 Deep 1/30",
+      "status": "PASS",
+      "elapsed": 0.321,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 9 Deep 2/1",
+      "status": "PASS",
+      "elapsed": 0.585,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 9 Deep 2/7",
+      "status": "PASS",
+      "elapsed": 0.267,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 9 Deep 2/30",
+      "status": "PASS",
+      "elapsed": 0.27,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 10 Home and exam list",
+      "status": "PASS",
+      "elapsed": 1.051,
+      "detail": {
+        "name": "Rex",
+        "reportCards": 3
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 10 Health None",
+      "status": "PASS",
+      "elapsed": 0.333,
+      "detail": "Open health management\n\nStart with one health record. Meals, vaccinations, deworming and checkups support later comparisons. Add records whe",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 10 Health food",
+      "status": "PASS",
+      "elapsed": 0.253,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nNutrition\n\nReu",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 10 Health med",
+      "status": "PASS",
+      "elapsed": 0.186,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nMedication\n\nFo",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 10 Health vaccines",
+      "status": "PASS",
+      "elapsed": 0.195,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nVaccinations\n\n",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 10 Health deworming",
+      "status": "PASS",
+      "elapsed": 0.221,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nDeworming\n\nUse",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 10 Health recovery-care",
+      "status": "PASS",
+      "elapsed": 0.23,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nRecovery statu",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 10 Health summary",
+      "status": "PASS",
+      "elapsed": 0.254,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nHealth Review\n",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 10 Health vet-report",
+      "status": "PASS",
+      "elapsed": 0.318,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n←\nOne-tap veterinary vi",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 10 Deep 0/1",
+      "status": "PASS",
+      "elapsed": 0.359,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 10 Deep 0/7",
+      "status": "PASS",
+      "elapsed": 0.316,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 10 Deep 0/30",
+      "status": "PASS",
+      "elapsed": 0.271,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 10 Deep 1/1",
+      "status": "PASS",
+      "elapsed": 0.287,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 10 Deep 1/7",
+      "status": "PASS",
+      "elapsed": 0.244,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 10 Deep 1/30",
+      "status": "PASS",
+      "elapsed": 0.339,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 10 Deep 2/1",
+      "status": "PASS",
+      "elapsed": 0.623,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 10 Deep 2/7",
+      "status": "PASS",
+      "elapsed": 0.342,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 10 Deep 2/30",
+      "status": "PASS",
+      "elapsed": 0.376,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 11 Home and exam list",
+      "status": "PASS",
+      "elapsed": 1.099,
+      "detail": {
+        "name": "Bella",
+        "reportCards": 3
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 11 Health None",
+      "status": "PASS",
+      "elapsed": 0.275,
+      "detail": "Open health management\n\nStart with one health record. Meals, vaccinations, deworming and checkups support later comparisons. Add records whe",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 11 Health food",
+      "status": "PASS",
+      "elapsed": 0.216,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nNutrition\n\nReu",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 11 Health med",
+      "status": "PASS",
+      "elapsed": 0.209,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nMedication\n\nFo",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 11 Health vaccines",
+      "status": "PASS",
+      "elapsed": 0.232,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nVaccinations\n\n",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 11 Health deworming",
+      "status": "PASS",
+      "elapsed": 0.216,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nDeworming\n\nUse",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 11 Health recovery-care",
+      "status": "PASS",
+      "elapsed": 0.222,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nRecovery statu",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 11 Health summary",
+      "status": "PASS",
+      "elapsed": 0.266,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nHealth Review\n",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 11 Health vet-report",
+      "status": "PASS",
+      "elapsed": 0.399,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n←\nOne-tap veterinary vi",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 11 Deep 0/1",
+      "status": "PASS",
+      "elapsed": 0.343,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 11 Deep 0/7",
+      "status": "PASS",
+      "elapsed": 0.391,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 11 Deep 0/30",
+      "status": "PASS",
+      "elapsed": 0.38,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 11 Deep 1/1",
+      "status": "PASS",
+      "elapsed": 0.381,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 11 Deep 1/7",
+      "status": "PASS",
+      "elapsed": 0.256,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 11 Deep 1/30",
+      "status": "PASS",
+      "elapsed": 0.231,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 11 Deep 2/1",
+      "status": "PASS",
+      "elapsed": 0.367,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 11 Deep 2/7",
+      "status": "PASS",
+      "elapsed": 0.28,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 11 Deep 2/30",
+      "status": "PASS",
+      "elapsed": 0.316,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 12 Home and exam list",
+      "status": "PASS",
+      "elapsed": 1.08,
+      "detail": {
+        "name": "Dodo",
+        "reportCards": 3
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 12 Health None",
+      "status": "PASS",
+      "elapsed": 0.225,
+      "detail": "Open health management\n\nStart with one health record. Meals, vaccinations, deworming and checkups support later comparisons. Add records whe",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 12 Health food",
+      "status": "PASS",
+      "elapsed": 0.202,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nNutrition\n\nReu",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 12 Health med",
+      "status": "PASS",
+      "elapsed": 0.195,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nMedication\n\nFo",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 12 Health vaccines",
+      "status": "PASS",
+      "elapsed": 0.187,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nVaccinations\n\n",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 12 Health deworming",
+      "status": "PASS",
+      "elapsed": 0.19,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nDeworming\n\nUse",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 12 Health recovery-care",
+      "status": "PASS",
+      "elapsed": 0.197,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nRecovery statu",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 12 Health summary",
+      "status": "PASS",
+      "elapsed": 0.24,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nHealth Review\n",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 12 Health vet-report",
+      "status": "PASS",
+      "elapsed": 0.353,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n←\nOne-tap veterinary vi",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 12 Deep 0/1",
+      "status": "PASS",
+      "elapsed": 0.279,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 12 Deep 0/7",
+      "status": "PASS",
+      "elapsed": 0.376,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 12 Deep 0/30",
+      "status": "PASS",
+      "elapsed": 0.387,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 12 Deep 1/1",
+      "status": "PASS",
+      "elapsed": 0.318,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 12 Deep 1/7",
+      "status": "PASS",
+      "elapsed": 0.252,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 12 Deep 1/30",
+      "status": "PASS",
+      "elapsed": 0.235,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 12 Deep 2/1",
+      "status": "PASS",
+      "elapsed": 0.457,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 12 Deep 2/7",
+      "status": "PASS",
+      "elapsed": 0.328,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 12 Deep 2/30",
+      "status": "PASS",
+      "elapsed": 0.318,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 13 Home and exam list",
+      "status": "PASS",
+      "elapsed": 1.159,
+      "detail": {
+        "name": "Snowy",
+        "reportCards": 3
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 13 Health None",
+      "status": "PASS",
+      "elapsed": 0.324,
+      "detail": "Open health management\n\nStart with one health record. Meals, vaccinations, deworming and checkups support later comparisons. Add records whe",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 13 Health food",
+      "status": "PASS",
+      "elapsed": 0.311,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nNutrition\n\nReu",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 13 Health med",
+      "status": "PASS",
+      "elapsed": 0.26,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nMedication\n\nFo",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 13 Health vaccines",
+      "status": "PASS",
+      "elapsed": 0.239,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nVaccinations\n\n",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 13 Health deworming",
+      "status": "PASS",
+      "elapsed": 0.242,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nDeworming\n\nUse",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 13 Health recovery-care",
+      "status": "PASS",
+      "elapsed": 0.231,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nRecovery statu",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 13 Health summary",
+      "status": "PASS",
+      "elapsed": 0.298,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nHealth Review\n",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 13 Health vet-report",
+      "status": "PASS",
+      "elapsed": 0.278,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n←\nOne-tap veterinary vi",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 13 Deep 0/1",
+      "status": "PASS",
+      "elapsed": 0.38,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 13 Deep 0/7",
+      "status": "PASS",
+      "elapsed": 0.261,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 13 Deep 0/30",
+      "status": "PASS",
+      "elapsed": 0.325,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 13 Deep 1/1",
+      "status": "PASS",
+      "elapsed": 0.314,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 13 Deep 1/7",
+      "status": "PASS",
+      "elapsed": 0.225,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 13 Deep 1/30",
+      "status": "PASS",
+      "elapsed": 0.28,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 13 Deep 2/1",
+      "status": "PASS",
+      "elapsed": 0.499,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 13 Deep 2/7",
+      "status": "PASS",
+      "elapsed": 0.253,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 13 Deep 2/30",
+      "status": "PASS",
+      "elapsed": 0.27,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 14 Home and exam list",
+      "status": "PASS",
+      "elapsed": 0.837,
+      "detail": {
+        "name": "Nana",
+        "reportCards": 3
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 14 Health None",
+      "status": "PASS",
+      "elapsed": 0.223,
+      "detail": "Open health management\n\nStart with one health record. Meals, vaccinations, deworming and checkups support later comparisons. Add records whe",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 14 Health food",
+      "status": "PASS",
+      "elapsed": 0.224,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nNutrition\n\nReu",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 14 Health med",
+      "status": "PASS",
+      "elapsed": 0.212,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nMedication\n\nFo",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 14 Health vaccines",
+      "status": "PASS",
+      "elapsed": 0.207,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nVaccinations\n\n",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 14 Health deworming",
+      "status": "PASS",
+      "elapsed": 0.207,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nDeworming\n\nUse",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 14 Health recovery-care",
+      "status": "PASS",
+      "elapsed": 0.194,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nRecovery statu",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 14 Health summary",
+      "status": "PASS",
+      "elapsed": 0.258,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nHealth Review\n",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 14 Health vet-report",
+      "status": "PASS",
+      "elapsed": 0.324,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n←\nOne-tap veterinary vi",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 14 Deep 0/1",
+      "status": "PASS",
+      "elapsed": 0.307,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 14 Deep 0/7",
+      "status": "PASS",
+      "elapsed": 0.274,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 14 Deep 0/30",
+      "status": "PASS",
+      "elapsed": 0.276,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 14 Deep 1/1",
+      "status": "PASS",
+      "elapsed": 0.269,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 14 Deep 1/7",
+      "status": "PASS",
+      "elapsed": 0.227,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 14 Deep 1/30",
+      "status": "PASS",
+      "elapsed": 0.255,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 14 Deep 2/1",
+      "status": "PASS",
+      "elapsed": 0.612,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 14 Deep 2/7",
+      "status": "PASS",
+      "elapsed": 0.253,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 14 Deep 2/30",
+      "status": "PASS",
+      "elapsed": 0.305,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 15 Home and exam list",
+      "status": "PASS",
+      "elapsed": 0.951,
+      "detail": {
+        "name": "Atlas",
+        "reportCards": 3
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 15 Health None",
+      "status": "PASS",
+      "elapsed": 0.261,
+      "detail": "Open health management\n\nStart with one health record. Meals, vaccinations, deworming and checkups support later comparisons. Add records whe",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 15 Health food",
+      "status": "PASS",
+      "elapsed": 0.226,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nNutrition\n\nReu",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 15 Health med",
+      "status": "PASS",
+      "elapsed": 0.208,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nMedication\n\nFo",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 15 Health vaccines",
+      "status": "PASS",
+      "elapsed": 0.236,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nVaccinations\n\n",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 15 Health deworming",
+      "status": "PASS",
+      "elapsed": 0.218,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nDeworming\n\nUse",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 15 Health recovery-care",
+      "status": "PASS",
+      "elapsed": 0.185,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nRecovery statu",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 15 Health summary",
+      "status": "PASS",
+      "elapsed": 0.248,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nHealth Review\n",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 15 Health vet-report",
+      "status": "PASS",
+      "elapsed": 0.284,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n←\nOne-tap veterinary vi",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 15 Deep 0/1",
+      "status": "PASS",
+      "elapsed": 0.397,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 15 Deep 0/7",
+      "status": "PASS",
+      "elapsed": 0.246,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 15 Deep 0/30",
+      "status": "PASS",
+      "elapsed": 0.28,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 15 Deep 1/1",
+      "status": "PASS",
+      "elapsed": 0.231,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 15 Deep 1/7",
+      "status": "PASS",
+      "elapsed": 0.206,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 15 Deep 1/30",
+      "status": "PASS",
+      "elapsed": 0.228,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 15 Deep 2/1",
+      "status": "PASS",
+      "elapsed": 0.246,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 15 Deep 2/7",
+      "status": "PASS",
+      "elapsed": 0.229,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 15 Deep 2/30",
+      "status": "PASS",
+      "elapsed": 0.261,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 16 Home and exam list",
+      "status": "PASS",
+      "elapsed": 0.727,
+      "detail": {
+        "name": "Sunny",
+        "reportCards": 3
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 16 Health None",
+      "status": "PASS",
+      "elapsed": 0.225,
+      "detail": "Open health management\n\nStart with one health record. Meals, vaccinations, deworming and checkups support later comparisons. Add records whe",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 16 Health food",
+      "status": "PASS",
+      "elapsed": 0.221,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nNutrition\n\nReu",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 16 Health med",
+      "status": "PASS",
+      "elapsed": 0.196,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nMedication\n\nFo",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 16 Health vaccines",
+      "status": "PASS",
+      "elapsed": 0.289,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nVaccinations\n\n",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 16 Health deworming",
+      "status": "PASS",
+      "elapsed": 0.204,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nDeworming\n\nUse",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 16 Health recovery-care",
+      "status": "PASS",
+      "elapsed": 0.187,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nRecovery statu",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 16 Health summary",
+      "status": "PASS",
+      "elapsed": 0.25,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nHealth Review\n",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 16 Health vet-report",
+      "status": "PASS",
+      "elapsed": 0.324,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n←\nOne-tap veterinary vi",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 16 Deep 0/1",
+      "status": "PASS",
+      "elapsed": 0.389,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 16 Deep 0/7",
+      "status": "PASS",
+      "elapsed": 0.306,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 16 Deep 0/30",
+      "status": "PASS",
+      "elapsed": 0.324,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 16 Deep 1/1",
+      "status": "PASS",
+      "elapsed": 0.265,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 16 Deep 1/7",
+      "status": "PASS",
+      "elapsed": 0.343,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 16 Deep 1/30",
+      "status": "PASS",
+      "elapsed": 0.313,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 16 Deep 2/1",
+      "status": "PASS",
+      "elapsed": 0.502,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 16 Deep 2/7",
+      "status": "PASS",
+      "elapsed": 0.28,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 16 Deep 2/30",
+      "status": "PASS",
+      "elapsed": 0.363,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 17 Home and exam list",
+      "status": "PASS",
+      "elapsed": 1.006,
+      "detail": {
+        "name": "Taro",
+        "reportCards": 3
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 17 Health None",
+      "status": "PASS",
+      "elapsed": 0.205,
+      "detail": "Open health management\n\nStart with one health record. Meals, vaccinations, deworming and checkups support later comparisons. Add records whe",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 17 Health food",
+      "status": "PASS",
+      "elapsed": 0.205,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nNutrition\n\nReu",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 17 Health med",
+      "status": "PASS",
+      "elapsed": 0.199,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nMedication\n\nFo",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 17 Health vaccines",
+      "status": "PASS",
+      "elapsed": 0.245,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nVaccinations\n\n",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 17 Health deworming",
+      "status": "PASS",
+      "elapsed": 0.227,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nDeworming\n\nUse",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 17 Health recovery-care",
+      "status": "PASS",
+      "elapsed": 0.191,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nRecovery statu",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 17 Health summary",
+      "status": "PASS",
+      "elapsed": 0.301,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nHealth Review\n",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 17 Health vet-report",
+      "status": "PASS",
+      "elapsed": 0.325,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n←\nOne-tap veterinary vi",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 17 Deep 0/1",
+      "status": "PASS",
+      "elapsed": 0.321,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 17 Deep 0/7",
+      "status": "PASS",
+      "elapsed": 0.246,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 17 Deep 0/30",
+      "status": "PASS",
+      "elapsed": 0.277,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 17 Deep 1/1",
+      "status": "PASS",
+      "elapsed": 0.261,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 17 Deep 1/7",
+      "status": "PASS",
+      "elapsed": 0.243,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 17 Deep 1/30",
+      "status": "PASS",
+      "elapsed": 0.344,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 17 Deep 2/1",
+      "status": "PASS",
+      "elapsed": 0.478,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 17 Deep 2/7",
+      "status": "PASS",
+      "elapsed": 0.262,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 17 Deep 2/30",
+      "status": "PASS",
+      "elapsed": 0.268,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 18 Home and exam list",
+      "status": "PASS",
+      "elapsed": 0.907,
+      "detail": {
+        "name": "Bobo",
+        "reportCards": 3
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 18 Health None",
+      "status": "PASS",
+      "elapsed": 0.21,
+      "detail": "Open health management\n\nStart with one health record. Meals, vaccinations, deworming and checkups support later comparisons. Add records whe",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 18 Health food",
+      "status": "PASS",
+      "elapsed": 0.224,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nNutrition\n\nReu",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 18 Health med",
+      "status": "PASS",
+      "elapsed": 0.203,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nMedication\n\nFo",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 18 Health vaccines",
+      "status": "PASS",
+      "elapsed": 0.215,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nVaccinations\n\n",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 18 Health deworming",
+      "status": "PASS",
+      "elapsed": 0.203,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nDeworming\n\nUse",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 18 Health recovery-care",
+      "status": "PASS",
+      "elapsed": 0.228,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nRecovery statu",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 18 Health summary",
+      "status": "PASS",
+      "elapsed": 0.3,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nHealth Review\n",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 18 Health vet-report",
+      "status": "PASS",
+      "elapsed": 0.453,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n←\nOne-tap veterinary vi",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 18 Deep 0/1",
+      "status": "PASS",
+      "elapsed": 0.432,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 18 Deep 0/7",
+      "status": "PASS",
+      "elapsed": 0.26,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 18 Deep 0/30",
+      "status": "PASS",
+      "elapsed": 0.311,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 18 Deep 1/1",
+      "status": "PASS",
+      "elapsed": 0.289,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 18 Deep 1/7",
+      "status": "PASS",
+      "elapsed": 0.287,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 18 Deep 1/30",
+      "status": "PASS",
+      "elapsed": 0.249,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 18 Deep 2/1",
+      "status": "PASS",
+      "elapsed": 0.41,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 18 Deep 2/7",
+      "status": "PASS",
+      "elapsed": 0.274,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 18 Deep 2/30",
+      "status": "PASS",
+      "elapsed": 0.284,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 19 Home and exam list",
+      "status": "PASS",
+      "elapsed": 1.068,
+      "detail": {
+        "name": "Bruno",
+        "reportCards": 3
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 19 Health None",
+      "status": "PASS",
+      "elapsed": 0.254,
+      "detail": "Open health management\n\nStart with one health record. Meals, vaccinations, deworming and checkups support later comparisons. Add records whe",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 19 Health food",
+      "status": "PASS",
+      "elapsed": 0.299,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nNutrition\n\nReu",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 19 Health med",
+      "status": "PASS",
+      "elapsed": 0.215,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nMedication\n\nFo",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 19 Health vaccines",
+      "status": "PASS",
+      "elapsed": 0.252,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nVaccinations\n\n",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 19 Health deworming",
+      "status": "PASS",
+      "elapsed": 0.238,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nDeworming\n\nUse",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 19 Health recovery-care",
+      "status": "PASS",
+      "elapsed": 0.195,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nRecovery statu",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 19 Health summary",
+      "status": "PASS",
+      "elapsed": 0.253,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nHealth Review\n",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 19 Health vet-report",
+      "status": "PASS",
+      "elapsed": 0.346,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n←\nOne-tap veterinary vi",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 19 Deep 0/1",
+      "status": "PASS",
+      "elapsed": 0.335,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 19 Deep 0/7",
+      "status": "PASS",
+      "elapsed": 0.28,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 19 Deep 0/30",
+      "status": "PASS",
+      "elapsed": 0.276,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 19 Deep 1/1",
+      "status": "PASS",
+      "elapsed": 0.372,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 19 Deep 1/7",
+      "status": "PASS",
+      "elapsed": 0.256,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 19 Deep 1/30",
+      "status": "PASS",
+      "elapsed": 0.263,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 19 Deep 2/1",
+      "status": "PASS",
+      "elapsed": 0.722,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 19 Deep 2/7",
+      "status": "PASS",
+      "elapsed": 0.381,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 19 Deep 2/30",
+      "status": "PASS",
+      "elapsed": 0.391,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 20 Home and exam list",
+      "status": "PASS",
+      "elapsed": 1.231,
+      "detail": {
+        "name": "North",
+        "reportCards": 3
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 20 Health None",
+      "status": "PASS",
+      "elapsed": 0.322,
+      "detail": "Open health management\n\nStart with one health record. Meals, vaccinations, deworming and checkups support later comparisons. Add records whe",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 20 Health food",
+      "status": "PASS",
+      "elapsed": 0.258,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nNutrition\n\nReu",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 20 Health med",
+      "status": "PASS",
+      "elapsed": 0.23,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nMedication\n\nFo",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 20 Health vaccines",
+      "status": "PASS",
+      "elapsed": 0.212,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nVaccinations\n\n",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 20 Health deworming",
+      "status": "PASS",
+      "elapsed": 0.234,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nDeworming\n\nUse",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 20 Health recovery-care",
+      "status": "PASS",
+      "elapsed": 0.268,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nRecovery statu",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 20 Health summary",
+      "status": "PASS",
+      "elapsed": 0.293,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nHealth Review\n",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 20 Health vet-report",
+      "status": "PASS",
+      "elapsed": 0.283,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n←\nOne-tap veterinary vi",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 20 Deep 0/1",
+      "status": "PASS",
+      "elapsed": 0.274,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 20 Deep 0/7",
+      "status": "PASS",
+      "elapsed": 0.258,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 20 Deep 0/30",
+      "status": "PASS",
+      "elapsed": 0.262,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 20 Deep 1/1",
+      "status": "PASS",
+      "elapsed": 0.243,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 20 Deep 1/7",
+      "status": "PASS",
+      "elapsed": 0.234,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 20 Deep 1/30",
+      "status": "PASS",
+      "elapsed": 0.272,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 20 Deep 2/1",
+      "status": "PASS",
+      "elapsed": 0.326,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 20 Deep 2/7",
+      "status": "PASS",
+      "elapsed": 0.255,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 20 Deep 2/30",
+      "status": "PASS",
+      "elapsed": 0.317,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 21 Home and exam list",
+      "status": "PASS",
+      "elapsed": 1.029,
+      "detail": {
+        "name": "Goldie",
+        "reportCards": 3
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 21 Health None",
+      "status": "PASS",
+      "elapsed": 0.208,
+      "detail": "Open health management\n\nStart with one health record. Meals, vaccinations, deworming and checkups support later comparisons. Add records whe",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 21 Health food",
+      "status": "PASS",
+      "elapsed": 0.196,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nNutrition\n\nReu",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 21 Health med",
+      "status": "PASS",
+      "elapsed": 0.196,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nMedication\n\nFo",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 21 Health vaccines",
+      "status": "PASS",
+      "elapsed": 0.219,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nVaccinations\n\n",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 21 Health deworming",
+      "status": "PASS",
+      "elapsed": 0.203,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nDeworming\n\nUse",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 21 Health recovery-care",
+      "status": "PASS",
+      "elapsed": 0.24,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nRecovery statu",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 21 Health summary",
+      "status": "PASS",
+      "elapsed": 0.291,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nHealth Review\n",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 21 Health vet-report",
+      "status": "PASS",
+      "elapsed": 0.454,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n←\nOne-tap veterinary vi",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 21 Deep 0/1",
+      "status": "PASS",
+      "elapsed": 0.336,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 21 Deep 0/7",
+      "status": "PASS",
+      "elapsed": 0.33,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 21 Deep 0/30",
+      "status": "PASS",
+      "elapsed": 0.298,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 21 Deep 1/1",
+      "status": "PASS",
+      "elapsed": 0.25,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 21 Deep 1/7",
+      "status": "PASS",
+      "elapsed": 0.227,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 21 Deep 1/30",
+      "status": "PASS",
+      "elapsed": 0.377,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 21 Deep 2/1",
+      "status": "PASS",
+      "elapsed": 0.619,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 21 Deep 2/7",
+      "status": "PASS",
+      "elapsed": 0.349,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 21 Deep 2/30",
+      "status": "PASS",
+      "elapsed": 0.264,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 22 Home and exam list",
+      "status": "PASS",
+      "elapsed": 1.015,
+      "detail": {
+        "name": "Kumo",
+        "reportCards": 3
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 22 Health None",
+      "status": "PASS",
+      "elapsed": 0.264,
+      "detail": "Open health management\n\nStart with one health record. Meals, vaccinations, deworming and checkups support later comparisons. Add records whe",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 22 Health food",
+      "status": "PASS",
+      "elapsed": 0.225,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nNutrition\n\nReu",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 22 Health med",
+      "status": "PASS",
+      "elapsed": 0.191,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nMedication\n\nFo",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 22 Health vaccines",
+      "status": "PASS",
+      "elapsed": 0.196,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nVaccinations\n\n",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 22 Health deworming",
+      "status": "PASS",
+      "elapsed": 0.198,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nDeworming\n\nUse",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 22 Health recovery-care",
+      "status": "PASS",
+      "elapsed": 0.22,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nRecovery statu",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 22 Health summary",
+      "status": "PASS",
+      "elapsed": 0.329,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nHealth Review\n",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 22 Health vet-report",
+      "status": "PASS",
+      "elapsed": 0.322,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n←\nOne-tap veterinary vi",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 22 Deep 0/1",
+      "status": "PASS",
+      "elapsed": 0.449,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 22 Deep 0/7",
+      "status": "PASS",
+      "elapsed": 0.324,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 22 Deep 0/30",
+      "status": "PASS",
+      "elapsed": 0.358,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 22 Deep 1/1",
+      "status": "PASS",
+      "elapsed": 0.263,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 22 Deep 1/7",
+      "status": "PASS",
+      "elapsed": 0.239,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 22 Deep 1/30",
+      "status": "PASS",
+      "elapsed": 0.309,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 22 Deep 2/1",
+      "status": "PASS",
+      "elapsed": 0.542,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 22 Deep 2/7",
+      "status": "PASS",
+      "elapsed": 0.275,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 22 Deep 2/30",
+      "status": "PASS",
+      "elapsed": 0.275,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 23 Home and exam list",
+      "status": "PASS",
+      "elapsed": 0.873,
+      "detail": {
+        "name": "Percy",
+        "reportCards": 3
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 23 Health None",
+      "status": "PASS",
+      "elapsed": 0.224,
+      "detail": "Open health management\n\nStart with one health record. Meals, vaccinations, deworming and checkups support later comparisons. Add records whe",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 23 Health food",
+      "status": "PASS",
+      "elapsed": 0.207,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nNutrition\n\nReu",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 23 Health med",
+      "status": "PASS",
+      "elapsed": 0.199,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nMedication\n\nFo",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 23 Health vaccines",
+      "status": "PASS",
+      "elapsed": 0.216,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nVaccinations\n\n",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 23 Health deworming",
+      "status": "PASS",
+      "elapsed": 0.207,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nDeworming\n\nUse",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 23 Health recovery-care",
+      "status": "PASS",
+      "elapsed": 0.189,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nRecovery statu",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 23 Health summary",
+      "status": "PASS",
+      "elapsed": 0.305,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nHealth Review\n",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 23 Health vet-report",
+      "status": "PASS",
+      "elapsed": 0.286,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n←\nOne-tap veterinary vi",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 23 Deep 0/1",
+      "status": "PASS",
+      "elapsed": 0.324,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 23 Deep 0/7",
+      "status": "PASS",
+      "elapsed": 0.268,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 23 Deep 0/30",
+      "status": "PASS",
+      "elapsed": 0.269,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 23 Deep 1/1",
+      "status": "PASS",
+      "elapsed": 0.268,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 23 Deep 1/7",
+      "status": "PASS",
+      "elapsed": 0.269,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 23 Deep 1/30",
+      "status": "PASS",
+      "elapsed": 0.405,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 23 Deep 2/1",
+      "status": "PASS",
+      "elapsed": 0.403,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 23 Deep 2/7",
+      "status": "PASS",
+      "elapsed": 0.284,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 23 Deep 2/30",
+      "status": "PASS",
+      "elapsed": 0.34,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 24 Home and exam list",
+      "status": "PASS",
+      "elapsed": 0.84,
+      "detail": {
+        "name": "Everest",
+        "reportCards": 3
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 24 Health None",
+      "status": "PASS",
+      "elapsed": 0.213,
+      "detail": "Open health management\n\nStart with one health record. Meals, vaccinations, deworming and checkups support later comparisons. Add records whe",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 24 Health food",
+      "status": "PASS",
+      "elapsed": 0.216,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nNutrition\n\nReu",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 24 Health med",
+      "status": "PASS",
+      "elapsed": 0.213,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nMedication\n\nFo",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 24 Health vaccines",
+      "status": "PASS",
+      "elapsed": 0.196,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nVaccinations\n\n",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 24 Health deworming",
+      "status": "PASS",
+      "elapsed": 0.186,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nDeworming\n\nUse",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 24 Health recovery-care",
+      "status": "PASS",
+      "elapsed": 0.193,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nRecovery statu",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 24 Health summary",
+      "status": "PASS",
+      "elapsed": 0.231,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nHealth Review\n",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 24 Health vet-report",
+      "status": "PASS",
+      "elapsed": 0.262,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n←\nOne-tap veterinary vi",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 24 Deep 0/1",
+      "status": "PASS",
+      "elapsed": 0.312,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 24 Deep 0/7",
+      "status": "PASS",
+      "elapsed": 0.255,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 24 Deep 0/30",
+      "status": "PASS",
+      "elapsed": 0.258,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 24 Deep 1/1",
+      "status": "PASS",
+      "elapsed": 0.252,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 24 Deep 1/7",
+      "status": "PASS",
+      "elapsed": 0.205,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 24 Deep 1/30",
+      "status": "PASS",
+      "elapsed": 0.232,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 24 Deep 2/1",
+      "status": "PASS",
+      "elapsed": 0.333,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 24 Deep 2/7",
+      "status": "PASS",
+      "elapsed": 0.254,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 24 Deep 2/30",
+      "status": "PASS",
+      "elapsed": 0.276,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 25 Home and exam list",
+      "status": "PASS",
+      "elapsed": 0.825,
+      "detail": {
+        "name": "Willow",
+        "reportCards": 3
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 25 Health None",
+      "status": "PASS",
+      "elapsed": 0.224,
+      "detail": "Open health management\n\nStart with one health record. Meals, vaccinations, deworming and checkups support later comparisons. Add records whe",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 25 Health food",
+      "status": "PASS",
+      "elapsed": 0.212,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nNutrition\n\nReu",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 25 Health med",
+      "status": "PASS",
+      "elapsed": 0.288,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nMedication\n\nFo",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 25 Health vaccines",
+      "status": "PASS",
+      "elapsed": 0.206,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nVaccinations\n\n",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 25 Health deworming",
+      "status": "PASS",
+      "elapsed": 0.194,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nDeworming\n\nUse",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 25 Health recovery-care",
+      "status": "PASS",
+      "elapsed": 0.209,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nRecovery statu",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 25 Health summary",
+      "status": "PASS",
+      "elapsed": 0.271,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nHealth Review\n",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 25 Health vet-report",
+      "status": "PASS",
+      "elapsed": 0.277,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n←\nOne-tap veterinary vi",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 25 Deep 0/1",
+      "status": "PASS",
+      "elapsed": 0.385,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 25 Deep 0/7",
+      "status": "PASS",
+      "elapsed": 0.271,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 25 Deep 0/30",
+      "status": "PASS",
+      "elapsed": 0.256,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 25 Deep 1/1",
+      "status": "PASS",
+      "elapsed": 0.309,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 25 Deep 1/7",
+      "status": "PASS",
+      "elapsed": 0.23,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 25 Deep 1/30",
+      "status": "PASS",
+      "elapsed": 0.25,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 25 Deep 2/1",
+      "status": "PASS",
+      "elapsed": 0.472,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 25 Deep 2/7",
+      "status": "PASS",
+      "elapsed": 0.272,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 25 Deep 2/30",
+      "status": "PASS",
+      "elapsed": 0.259,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 26 Home and exam list",
+      "status": "PASS",
+      "elapsed": 0.865,
+      "detail": {
+        "name": "Yuki",
+        "reportCards": 3
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 26 Health None",
+      "status": "PASS",
+      "elapsed": 0.222,
+      "detail": "Open health management\n\nStart with one health record. Meals, vaccinations, deworming and checkups support later comparisons. Add records whe",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 26 Health food",
+      "status": "PASS",
+      "elapsed": 0.211,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nNutrition\n\nReu",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 26 Health med",
+      "status": "PASS",
+      "elapsed": 0.195,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nMedication\n\nFo",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 26 Health vaccines",
+      "status": "PASS",
+      "elapsed": 0.197,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nVaccinations\n\n",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 26 Health deworming",
+      "status": "PASS",
+      "elapsed": 0.207,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nDeworming\n\nUse",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 26 Health recovery-care",
+      "status": "PASS",
+      "elapsed": 0.2,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nRecovery statu",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 26 Health summary",
+      "status": "PASS",
+      "elapsed": 0.245,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nHealth Review\n",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 26 Health vet-report",
+      "status": "PASS",
+      "elapsed": 0.306,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n←\nOne-tap veterinary vi",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 26 Deep 0/1",
+      "status": "PASS",
+      "elapsed": 0.298,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 26 Deep 0/7",
+      "status": "PASS",
+      "elapsed": 0.262,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 26 Deep 0/30",
+      "status": "PASS",
+      "elapsed": 0.287,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 26 Deep 1/1",
+      "status": "PASS",
+      "elapsed": 0.27,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 26 Deep 1/7",
+      "status": "PASS",
+      "elapsed": 0.226,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 26 Deep 1/30",
+      "status": "PASS",
+      "elapsed": 0.321,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 26 Deep 2/1",
+      "status": "PASS",
+      "elapsed": 0.523,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 26 Deep 2/7",
+      "status": "PASS",
+      "elapsed": 0.266,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 26 Deep 2/30",
+      "status": "PASS",
+      "elapsed": 0.273,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 27 Home and exam list",
+      "status": "PASS",
+      "elapsed": 1.064,
+      "detail": {
+        "name": "Ash",
+        "reportCards": 3
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 27 Health None",
+      "status": "PASS",
+      "elapsed": 0.223,
+      "detail": "Open health management\n\nStart with one health record. Meals, vaccinations, deworming and checkups support later comparisons. Add records whe",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 27 Health food",
+      "status": "PASS",
+      "elapsed": 0.228,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nNutrition\n\nReu",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 27 Health med",
+      "status": "PASS",
+      "elapsed": 0.198,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nMedication\n\nFo",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 27 Health vaccines",
+      "status": "PASS",
+      "elapsed": 0.182,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nVaccinations\n\n",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 27 Health deworming",
+      "status": "PASS",
+      "elapsed": 0.198,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nDeworming\n\nUse",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 27 Health recovery-care",
+      "status": "PASS",
+      "elapsed": 0.196,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nRecovery statu",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 27 Health summary",
+      "status": "PASS",
+      "elapsed": 0.237,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nHealth Review\n",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 27 Health vet-report",
+      "status": "PASS",
+      "elapsed": 0.308,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n←\nOne-tap veterinary vi",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 27 Deep 0/1",
+      "status": "PASS",
+      "elapsed": 0.397,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 27 Deep 0/7",
+      "status": "PASS",
+      "elapsed": 0.256,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 27 Deep 0/30",
+      "status": "PASS",
+      "elapsed": 0.326,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 27 Deep 1/1",
+      "status": "PASS",
+      "elapsed": 0.281,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 27 Deep 1/7",
+      "status": "PASS",
+      "elapsed": 0.27,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 27 Deep 1/30",
+      "status": "PASS",
+      "elapsed": 0.305,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 27 Deep 2/1",
+      "status": "PASS",
+      "elapsed": 0.576,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 27 Deep 2/7",
+      "status": "PASS",
+      "elapsed": 0.263,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 27 Deep 2/30",
+      "status": "PASS",
+      "elapsed": 0.302,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 28 Home and exam list",
+      "status": "PASS",
+      "elapsed": 0.871,
+      "detail": {
+        "name": "Tiger",
+        "reportCards": 3
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 28 Health None",
+      "status": "PASS",
+      "elapsed": 0.229,
+      "detail": "Open health management\n\nStart with one health record. Meals, vaccinations, deworming and checkups support later comparisons. Add records whe",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 28 Health food",
+      "status": "PASS",
+      "elapsed": 0.235,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nNutrition\n\nReu",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 28 Health med",
+      "status": "PASS",
+      "elapsed": 0.189,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nMedication\n\nFo",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 28 Health vaccines",
+      "status": "PASS",
+      "elapsed": 0.199,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nVaccinations\n\n",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 28 Health deworming",
+      "status": "PASS",
+      "elapsed": 0.206,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nDeworming\n\nUse",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 28 Health recovery-care",
+      "status": "PASS",
+      "elapsed": 0.214,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nRecovery statu",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 28 Health summary",
+      "status": "PASS",
+      "elapsed": 0.329,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nHealth Review\n",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 28 Health vet-report",
+      "status": "PASS",
+      "elapsed": 0.27,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n←\nOne-tap veterinary vi",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 28 Deep 0/1",
+      "status": "PASS",
+      "elapsed": 0.284,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 28 Deep 0/7",
+      "status": "PASS",
+      "elapsed": 0.271,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 28 Deep 0/30",
+      "status": "PASS",
+      "elapsed": 0.273,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 28 Deep 1/1",
+      "status": "PASS",
+      "elapsed": 0.276,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 28 Deep 1/7",
+      "status": "PASS",
+      "elapsed": 0.295,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 28 Deep 1/30",
+      "status": "PASS",
+      "elapsed": 0.247,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 28 Deep 2/1",
+      "status": "PASS",
+      "elapsed": 0.635,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 28 Deep 2/7",
+      "status": "PASS",
+      "elapsed": 0.258,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 28 Deep 2/30",
+      "status": "PASS",
+      "elapsed": 0.272,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 29 Home and exam list",
+      "status": "PASS",
+      "elapsed": 0.862,
+      "detail": {
+        "name": "Cloud",
+        "reportCards": 3
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 29 Health None",
+      "status": "PASS",
+      "elapsed": 0.214,
+      "detail": "Open health management\n\nStart with one health record. Meals, vaccinations, deworming and checkups support later comparisons. Add records whe",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 29 Health food",
+      "status": "PASS",
+      "elapsed": 0.219,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nNutrition\n\nReu",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 29 Health med",
+      "status": "PASS",
+      "elapsed": 0.215,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nMedication\n\nFo",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 29 Health vaccines",
+      "status": "PASS",
+      "elapsed": 0.186,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nVaccinations\n\n",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 29 Health deworming",
+      "status": "PASS",
+      "elapsed": 0.19,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nDeworming\n\nUse",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 29 Health recovery-care",
+      "status": "PASS",
+      "elapsed": 0.201,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nRecovery statu",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 29 Health summary",
+      "status": "PASS",
+      "elapsed": 0.292,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nHealth Review\n",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 29 Health vet-report",
+      "status": "PASS",
+      "elapsed": 0.353,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n←\nOne-tap veterinary vi",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 29 Deep 0/1",
+      "status": "PASS",
+      "elapsed": 0.294,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 29 Deep 0/7",
+      "status": "PASS",
+      "elapsed": 0.256,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 29 Deep 0/30",
+      "status": "PASS",
+      "elapsed": 0.256,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 29 Deep 1/1",
+      "status": "PASS",
+      "elapsed": 0.259,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 29 Deep 1/7",
+      "status": "PASS",
+      "elapsed": 0.246,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 29 Deep 1/30",
+      "status": "PASS",
+      "elapsed": 0.276,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 29 Deep 2/1",
+      "status": "PASS",
+      "elapsed": 0.535,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 29 Deep 2/7",
+      "status": "PASS",
+      "elapsed": 0.321,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 29 Deep 2/30",
+      "status": "PASS",
+      "elapsed": 0.356,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 30 Home and exam list",
+      "status": "PASS",
+      "elapsed": 1.008,
+      "detail": {
+        "name": "Lucky",
+        "reportCards": 3
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 30 Health None",
+      "status": "PASS",
+      "elapsed": 0.225,
+      "detail": "Open health management\n\nStart with one health record. Meals, vaccinations, deworming and checkups support later comparisons. Add records whe",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 30 Health food",
+      "status": "PASS",
+      "elapsed": 0.212,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nNutrition\n\nReu",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 30 Health med",
+      "status": "PASS",
+      "elapsed": 0.205,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nMedication\n\nFo",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 30 Health vaccines",
+      "status": "PASS",
+      "elapsed": 0.187,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nVaccinations\n\n",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 30 Health deworming",
+      "status": "PASS",
+      "elapsed": 0.19,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nDeworming\n\nUse",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 30 Health recovery-care",
+      "status": "PASS",
+      "elapsed": 0.234,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nRecovery statu",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 30 Health summary",
+      "status": "PASS",
+      "elapsed": 0.264,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Health\nHealth Review\n",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 30 Health vet-report",
+      "status": "PASS",
+      "elapsed": 0.375,
+      "detail": "date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n←\nOne-tap veterinary vi",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 30 Deep 0/1",
+      "status": "PASS",
+      "elapsed": 0.383,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 30 Deep 0/7",
+      "status": "PASS",
+      "elapsed": 0.253,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 30 Deep 0/30",
+      "status": "PASS",
+      "elapsed": 0.269,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 30 Deep 1/1",
+      "status": "PASS",
+      "elapsed": 0.276,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 30 Deep 1/7",
+      "status": "PASS",
+      "elapsed": 0.301,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 30 Deep 1/30",
+      "status": "PASS",
+      "elapsed": 0.329,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 30 Deep 2/1",
+      "status": "PASS",
+      "elapsed": 0.362,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 30 Deep 2/7",
+      "status": "PASS",
+      "elapsed": 0.312,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet 30 Deep 2/30",
+      "status": "PASS",
+      "elapsed": 0.378,
+      "detail": "Understand scores\n\nStart with lower scores, then review causes, measured values,",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "Leo urgent heart alert direct navigation",
+      "status": "PASS",
+      "elapsed": 1.443,
+      "detail": {
+        "clicked": {
+          "action": "dp1059-alert-open",
+          "kind": "heart",
+          "date": "2026-11-28",
+          "minute": "1363",
+          "second": "22",
+          "value": "139",
+          "peer": "",
+          "peerValue": "",
+          "eventType": "high"
+        },
+        "destination": {
+          "pet": 3,
+          "detail": "dp90-waveform",
+          "date": "2026-11-28",
+          "kind": "heart",
+          "minute": 1361
+        }
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "archived alert heart high: route and interval extreme",
+      "status": "PASS",
+      "elapsed": 1.738,
+      "detail": {
+        "event": {
+          "date": "2026-11-28",
+          "kind": "heart",
+          "type": "high",
+          "minute": 1363,
+          "second": 22,
+          "localSecond": 81802,
+          "startSecond": 81562,
+          "evidenceEndSecond": 81801,
+          "secondsConfirmed": 240,
+          "value": 139,
+          "reference": 66.5,
+          "relative": 1.0894511533382178,
+          "source": "timed",
+          "escalated": false,
+          "level": "high",
+          "durationClass": "sustained",
+          "baselinePhase": "personalized",
+          "baselineDays": 14,
+          "dpEventClass": "sustained"
+        },
+        "destination": {
+          "pet": 3,
+          "detail": "dp90-waveform",
+          "date": "2026-11-28",
+          "kind": "heart",
+          "minute": 1361
+        },
+        "expected": {
+          "minute": 1361,
+          "value": 137.91
+        }
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "archived alert breath high: route and interval extreme",
+      "status": "PASS",
+      "elapsed": 1.83,
+      "detail": {
+        "event": {
+          "date": "2026-11-28",
+          "kind": "breath",
+          "type": "high",
+          "minute": 1432,
+          "second": 54,
+          "localSecond": 85974,
+          "startSecond": 85964,
+          "evidenceEndSecond": 85973,
+          "secondsConfirmed": 10,
+          "value": 43.9,
+          "reference": 17.2,
+          "relative": 1.5512892700905025,
+          "source": "timed",
+          "escalated": false,
+          "level": "high",
+          "durationClass": "sudden",
+          "baselinePhase": "personalized",
+          "baselineDays": 14,
+          "dpEventClass": "sudden"
+        },
+        "destination": {
+          "pet": 3,
+          "detail": "dp90-waveform",
+          "date": "2026-11-28",
+          "kind": "breath",
+          "minute": 1432
+        },
+        "expected": {
+          "minute": 1432,
+          "value": 43.527
+        }
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "archived alert heart low: route and interval extreme",
+      "status": "PASS",
+      "elapsed": 2.056,
+      "detail": {
+        "event": {
+          "date": "2026-11-23",
+          "kind": "heart",
+          "type": "low",
+          "minute": 564,
+          "second": 20,
+          "localSecond": 33860,
+          "startSecond": 33840,
+          "evidenceEndSecond": 33849,
+          "secondsConfirmed": 10,
+          "value": 33.5,
+          "reference": 55,
+          "relative": 0.39021426114169033,
+          "source": "activity-independent-extreme-review",
+          "escalated": false,
+          "level": "high",
+          "durationClass": "sudden",
+          "baselinePhase": "provisional",
+          "baselineDays": 12,
+          "primary": null,
+          "secondary": null,
+          "dpEventClass": "sudden"
+        },
+        "destination": {
+          "pet": 8,
+          "detail": "dp90-waveform",
+          "date": "2026-11-23",
+          "kind": "heart",
+          "minute": 564
+        },
+        "expected": {
+          "minute": 564,
+          "value": 37.314
+        }
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "archived alert breath low: route and interval extreme",
+      "status": "PASS",
+      "elapsed": 2.061,
+      "detail": {
+        "event": {
+          "date": "2026-11-23",
+          "kind": "breath",
+          "type": "low",
+          "minute": 1079,
+          "second": 1,
+          "localSecond": 64741,
+          "startSecond": 64724,
+          "evidenceEndSecond": 64733,
+          "secondsConfirmed": 10,
+          "value": 7.1,
+          "reference": 22,
+          "relative": 0.6774698387492787,
+          "source": "timed",
+          "escalated": false,
+          "level": "high",
+          "durationClass": "sudden",
+          "baselinePhase": "provisional",
+          "baselineDays": 12,
+          "dpEventClass": "sudden"
+        },
+        "destination": {
+          "pet": 8,
+          "detail": "dp90-waveform",
+          "date": "2026-11-23",
+          "kind": "breath",
+          "minute": 1078
+        },
+        "expected": {
+          "minute": 1078,
+          "value": 6.957
+        }
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "meal add through UI",
+      "status": "PASS",
+      "elapsed": 2.03,
+      "detail": {
+        "id": "meal1796907253965",
+        "time": "",
+        "date": "2026-11-28",
+        "parts": [
+          {
+            "type": "other",
+            "grams": 100,
+            "brand": "QA Food A 380",
+            "kcalPer100g": 380,
+            "energySource": "user-confirmed",
+            "kcal": 380
+          }
+        ],
+        "kcal": 380,
+        "grams": 100,
+        "photo": "",
+        "source": "manual"
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "meal edit recalculate and delete",
+      "status": "PASS",
+      "elapsed": 1.04,
+      "detail": {
+        "before": 380,
+        "after": 190,
+        "deleted": true
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "medication add through UI",
+      "status": "PASS",
+      "elapsed": 1.476,
+      "detail": {
+        "id": "m1796907256534",
+        "name": "QA prescribed test",
+        "qty": 1,
+        "unit": "mL",
+        "days": 3,
+        "startDate": "2026-11-28",
+        "times": [
+          "08:00"
+        ],
+        "time": "08:00",
+        "status": "pending",
+        "createdAt": "2026-12-10T12:54:16.534Z"
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "medication complete edit and delete",
+      "status": "PASS",
+      "elapsed": 2.402,
+      "detail": {
+        "completed": true,
+        "edited": true,
+        "deleted": true
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "vaccination add through UI",
+      "status": "PASS",
+      "elapsed": 1.526,
+      "detail": {
+        "id": "v1796907260450",
+        "name": "QA vaccine record",
+        "date": "2026-11-28",
+        "time": "",
+        "status": "done",
+        "doneDate": "2026-11-28"
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "vaccination edit and delete",
+      "status": "PASS",
+      "elapsed": 1.25,
+      "detail": {
+        "edited": true,
+        "deleted": true
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "deworming add through UI",
+      "status": "PASS",
+      "elapsed": 1.153,
+      "detail": {
+        "id": "deworm-1796907262887-1929",
+        "brand": "QA worm record",
+        "kind": "both",
+        "date": "2026-11-28",
+        "nextDate": "2026-12-05",
+        "weightKg": 55,
+        "dose": "test entry",
+        "note": "",
+        "sample": false
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "deworming edit and delete",
+      "status": "PASS",
+      "elapsed": 0.75,
+      "detail": {
+        "edited": true,
+        "deleted": true
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "exam create edit and delete through UI",
+      "status": "PASS",
+      "elapsed": 2.062,
+      "detail": {
+        "created": true,
+        "edited": true,
+        "deleted": true
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "pet Home scroll restoration",
+      "status": "PASS",
+      "elapsed": 1.437,
+      "detail": {
+        "before": 250,
+        "after": 250
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "store shipping and single chevrons",
+      "status": "PASS",
+      "elapsed": 0.396,
+      "detail": "shipping and both disclosures",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "LAFA recovery cause at top",
+      "status": "PASS",
+      "elapsed": 0.444,
+      "detail": "Key reasons\nMain inputs: Recovery 17/100, Rest & steadiness 87/100, Energy 93/100. Recovery is the weakest.\nAfter activity, heart rate fell 22.35 bpm (108.07 → 85.72). Rest reference: 64.56 bpm; returning to it would require a fall of about 43.5 bpm. At two minutes it was still 21.16 bpm above reference, so a fall alone is not full recovery.\nBreathing at two minutes: 23.34/min vs rest reference 16.52/min (breathing recovery 36/100; heart recovery 14/100). Both and the recovery trajectory affect the score.\nHeart rate rebounded during the recovery. The rest reference is specific to this episode, not a universal normal value.",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "recovery care example",
+      "status": "PASS",
+      "elapsed": 0.234,
+      "detail": "Latest eligible recovery observation\n\nRecovery 17/100 · 2026-11-28\n\nAfter activity, heart rate fell 22.35 bpm (108.07 → 85.72). Rest reference: 64.56 bpm; returning to it would require a fall of about 43.5 bpm. At two minutes it was still 21.16 bpm above reference, so a fall alone is not full recovery.\n\nBreathing at two minutes: 23.34/min vs rest reference 16.52/min (breathing recovery 36/100; heart recovery 14/100). Both and the recovery trajectory affect the score.\n\nHeart rate rebounded during the recovery. The rest reference is specific to this episode, not a universal normal value.",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "vet 1 days",
+      "status": "PASS",
+      "elapsed": 0.516,
+      "detail": {
+        "charts": 7,
+        "lab": 30
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "vet 7 days",
+      "status": "PASS",
+      "elapsed": 0.51,
+      "detail": {
+        "charts": 7,
+        "lab": 30
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "vet 30 days",
+      "status": "PASS",
+      "elapsed": 0.598,
+      "detail": {
+        "charts": 7,
+        "lab": 30
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "age explanation and preserved navigation",
+      "status": "PASS",
+      "elapsed": 0.409,
+      "detail": "Why did estimated age change?\n\n30-day wellness: 67/100, against the model reference of 85. Estimated age is older by 1.2 years.\n\nPeriod domain means: Energy & recovery 48/100, Heart & breathing 87.4/100, Sleep & rest 95.6/100.\n\nWeakest domain: Energy & recovery; for example, Recovery was 15/100 on 2026-10-31.\n\n30/30 valid days; 30-day mean 67.6, recent 7-day mean 67.6, recent minimum 66. The recent mean is similar to or above the 30-day mean.\n\nLaboratory results did not directly contribute to this estimate.\n\nA wellness trend estimate, not actual biological age or lifespan.",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "Leo severe exam example and nonnegative fixtures",
+      "status": "PASS",
+      "elapsed": 1.435,
+      "detail": "1\n2026-11-17\n30 tests\nLowest: White blood cell count (WBC), Alanine aminotransferase (ALT). Open for next steps.\n26\nRisk\n› date · 2026-11-28\nThis page may include data, not live collar alerts. Saved personal records are managed separately.\n‹ Back to reports\n\nLeo · Dog\n\nExamination report\n\nTest date：2026-11-17 · 11 days ago\n\nClinic：DeepPet · Reference record (not an actual exam)\n\nTests：30 tests\n\n26\nRisk\n\nLower results: White blood cell count (WBC), Alanine aminotransferase (ALT), Aspartate aminotransferase (AST).\n\nNext: Review the lowest results with a vet and the original report.\n\nWhy and how to improve\n›\nWhy this report scored low\n\nKidney function 5/100 · Liver function 18/100 · Blood & other tests 35/100 · Metabolism & condition 47/100\n\nThe tests with the large",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "recovery reason zht",
+      "status": "PASS",
+      "elapsed": 2.115,
+      "detail": "主要原因\n主要影響：恢復情況 17分、放鬆與平穩度 87分、精力 93分。其中恢復情況最低。\n活動後心率由 108.07 變為 85.72 bpm，回落 22.35 bpm。該次休息參考為 64.56 bpm；若回到參考值，需回落約 43.5 bpm。兩分鐘後仍高 21.16 bpm，回落了不代表已充分恢復。\n呼吸兩分鐘後為 23.34 次/分，休息參考 16.52 次/分（呼吸恢復 36 分）；心率恢復 14 分。兩者與回落過程共同影",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "recovery reason zh",
+      "status": "PASS",
+      "elapsed": 1.962,
+      "detail": "主要原因\n主要影响：恢复情况 17分、放松与平稳度 87分、精力 93分。其中恢复情况最低。\n活动后心率由 108.07 变为 85.72 bpm，回落 22.35 bpm。该次休息参考为 64.56 bpm；若回到参考值，需回落约 43.5 bpm。两分钟后仍高 21.16 bpm，回落了不代表已充分恢复。\n呼吸两分钟后为 23.34 次/分，休息参考 16.52 次/分（呼吸恢复 36 分）；心率恢复 14 分。两者与回落过程共同影",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "recovery reason en",
+      "status": "PASS",
+      "elapsed": 1.637,
+      "detail": "Key reasons\nMain inputs: Recovery 17/100, Rest & steadiness 87/100, Energy 93/100. Recovery is the weakest.\nAfter activity, heart rate fell 22.35 bpm (108.07 → 85.72). Rest reference: 64.56 bpm; returning to it would req",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "recovery reason ko",
+      "status": "PASS",
+      "elapsed": 1.907,
+      "detail": "주요 원인\n주요 항목: 회복 17점, 안정도 87점, 활력 93점. 회복이 가장 낮습니다.\n활동 후 심박수 108.07 → 85.72 bpm (22.35 감소), 해당 구간의 휴식 기준 64.56 bpm. 기준까지 약 43.5 bpm 감소가 필요합니다. 2분 후에도 기준보다 21.16 bpm 높으므로 감소했다는 사실만으로 충분히 회복했다고 볼 수 없습니다.\n2분 후 호흡수 23.34회/분, ",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "Owner follow-up actual navigation domain 0",
+      "status": "PASS",
+      "elapsed": 1.818,
+      "detail": {
+        "category": "cardio",
+        "selectedDate": "2026-11-28",
+        "range": 1
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "Owner follow-up actual navigation domain 1",
+      "status": "PASS",
+      "elapsed": 1.6,
+      "detail": {
+        "category": "sleep",
+        "selectedDate": "2026-11-28",
+        "range": 30
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "Owner follow-up actual navigation domain 2",
+      "status": "PASS",
+      "elapsed": 1.708,
+      "detail": {
+        "category": "activityRecovery",
+        "selectedDate": "2026-11-27",
+        "range": 1
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "Health age actual longitudinal contributors",
+      "status": "PASS",
+      "elapsed": 1.051,
+      "detail": "Why did estimated age change?\n\n30-day wellness: 67/100, against the model reference of 85. Estimated age is older by 1.2 years.\n\nPeriod domain means: Energy & recovery 48/100, Heart & breathing 87.4/100, Sleep & rest 95.6/100.\n\nWeakest domain: Energy & recovery; for example, Recovery was 15/100 on 2026-10-31.\n\n30/30 valid days; 30-day mean 67.6, recent 7-day mean 67.6, recent minimum 66. The recent mean is similar to or above the 30-day mean.\n\nLaboratory results did not directly contribute to this estimate.\n\nA wellness trend estimate, not actual biological age or lifespan.",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "real 4G device / background push",
+      "status": "BLOCKED",
+      "detail": "Requires paired production collar, backend notification API and mobile runtime",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "server-side family isolation / cross-device sync",
+      "status": "BLOCKED",
+      "detail": "Requires authenticated backend and two accounts/devices",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "real photographed label OCR",
+      "status": "BLOCKED",
+      "detail": "Requires OCR network/models and representative real labeled photos; parser tests are separate",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "Heart Moment actual PNG download",
+      "status": "PASS",
+      "elapsed": 2.255,
+      "detail": {
+        "bytes": 2703254,
+        "fixture": false
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "Heart Moment zht 320px",
+      "status": "PASS",
+      "elapsed": 1.728,
+      "detail": {
+        "labels": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "overflow": false,
+        "arrow": 33.5,
+        "title": 34.9921875
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "Heart Moment zht 390px",
+      "status": "PASS",
+      "elapsed": 1.601,
+      "detail": {
+        "labels": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "overflow": false,
+        "arrow": 34.5,
+        "title": 35.9921875
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "Heart Moment zht 430px",
+      "status": "PASS",
+      "elapsed": 1.848,
+      "detail": {
+        "labels": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "overflow": false,
+        "arrow": 34.5,
+        "title": 35.9921875
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "Heart Moment zh 320px",
+      "status": "PASS",
+      "elapsed": 2.104,
+      "detail": {
+        "labels": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "overflow": false,
+        "arrow": 33.5,
+        "title": 34.9921875
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "Heart Moment zh 390px",
+      "status": "PASS",
+      "elapsed": 1.783,
+      "detail": {
+        "labels": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "overflow": false,
+        "arrow": 34.5,
+        "title": 35.9921875
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "Heart Moment zh 430px",
+      "status": "PASS",
+      "elapsed": 1.884,
+      "detail": {
+        "labels": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "overflow": false,
+        "arrow": 34.5,
+        "title": 35.9921875
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "Heart Moment en 320px",
+      "status": "PASS",
+      "elapsed": 1.64,
+      "detail": {
+        "labels": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "overflow": false,
+        "arrow": 33.5,
+        "title": 34.9921875
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "Heart Moment en 390px",
+      "status": "PASS",
+      "elapsed": 1.57,
+      "detail": {
+        "labels": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "overflow": false,
+        "arrow": 34.5,
+        "title": 35.9921875
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "Heart Moment en 430px",
+      "status": "PASS",
+      "elapsed": 1.559,
+      "detail": {
+        "labels": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "overflow": false,
+        "arrow": 34.5,
+        "title": 35.9921875
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "Heart Moment ko 320px",
+      "status": "PASS",
+      "elapsed": 2.231,
+      "detail": {
+        "labels": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "overflow": false,
+        "arrow": 33.5,
+        "title": 34.9921875
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "Heart Moment ko 390px",
+      "status": "PASS",
+      "elapsed": 1.964,
+      "detail": {
+        "labels": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "overflow": false,
+        "arrow": 34.5,
+        "title": 35.9921875
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "Heart Moment ko 430px",
+      "status": "PASS",
+      "elapsed": 1.725,
+      "detail": {
+        "labels": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "overflow": false,
+        "arrow": 34.5,
+        "title": 35.9921875
+      },
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "remaining full workflow combinations, all charts and portrait isolation",
+      "status": "BLOCKED",
+      "detail": "Not fully covered by this suite: do not infer from page-load or parser results",
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    },
+    {
+      "name": "no uncaught JavaScript exceptions",
+      "status": "PASS",
+      "elapsed": 0.0,
+      "detail": true,
+      "run_id": "57ecbb6b-fe15-4301-b7c6-3b45fa406e38"
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": []
+}

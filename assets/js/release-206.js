@@ -101,7 +101,7 @@ render=function(...args){normalizeStore();if(state.connected&&state.deviceType==
  const home=$('#dp-owner-gps-card',app);if(home&&paired()&&!located()){const map=$('.dp-home-gps-map',home);if(map){map.classList.remove('is-located');map.classList.add('is-unlocated');map.innerHTML=`<div class="dp204-gps-wait">${L('等待有效 GPS 定位','Waiting for a valid GPS fix','유효한 GPS 위치 대기')}</div>`;}const status=$('.dp-owner-gps-status',home);if(status){status.classList.remove('active');status.textContent=L('定位未取得','Location unavailable','위치 없음');}$('.dp-home-map-fence-caption',home)?.remove();}
  if(home&&!located()){const map=$('.dp-home-gps-map',home);if(map){map.querySelector('svg.geo-preview-map')?.remove();map.classList.remove('is-located');map.classList.add('is-unlocated');}}
  if(home&&preview()){home.dataset.dp204Location='preview';const status=$('.dp-owner-gps-status',home);if(status)status.textContent=L('未取得即時定位','No live location','실시간 위치 없음');}
- root.DeepPetBuildVersion=(window.DeepPetReleaseVersion||'10.281');$$('.app-build-version',app).forEach(x=>x.textContent=('DeepPet Version '+(window.DeepPetReleaseVersion||'10.281')));return result;
+ root.DeepPetBuildVersion=(window.DeepPetReleaseVersion||'10.282');$$('.app-build-version',app).forEach(x=>x.textContent=('DeepPet Version '+(window.DeepPetReleaseVersion||'10.282')));return result;
 };
 root.DeepPet204=Object.freeze({version:'10.214',located,preview,grade,calendarState});
 })(window);

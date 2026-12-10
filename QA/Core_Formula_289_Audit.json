@@ -1,0 +1,14 @@
+{
+  "version": "10.289",
+  "core_files_not_in_update": {
+    "assets/js/unified-deep.js": "d478b86184a1cfcc1dd2b85911f66c088ab892192c940b071fd73964f33c7cef",
+    "assets/js/device-input-238.js": "48ca5e3ff88b09d065336c25dc33b1aedc9c709acc118a2f49a2c118cf7592d1",
+    "assets/js/health-depth-245.js": "7b32a76dfdb9f192232458d29550d43abce1f442a981c4e9a2edeb609cf8f231",
+    "assets/js/signal-guard.js": "53871f4bd505cd8e90427b835fc6c9facd0b1c437acc3c6a38a017b058e66e02"
+  },
+  "changed_physiological_formula": false,
+  "scope": "update archive does not replace core files; prior 10.288 release retained",
+  "prior_local_release_pass": 1989,
+  "prior_local_release_blocked": 4,
+  "new_isolated_browser_checks": 17
+}

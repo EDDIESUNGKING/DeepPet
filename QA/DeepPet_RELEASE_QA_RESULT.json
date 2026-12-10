@@ -1,0 +1,180 @@
+{
+  "version": "10.291",
+  "run_id": "13a7e37d-c578-4c08-aac7-f95da6f6dd8c",
+  "started_utc": "2026-12-10T12:50:43.284734+00:00",
+  "updated_utc": "2026-12-10T13:03:30.290769+00:00",
+  "project_sha256": "1daa34ee1d7cef7261bf90426e5f4aa43b416d96dc7c0a934fa78d677b3de3e6",
+  "results": [
+    {
+      "suite": "original full regression",
+      "status": "PASS with external blockers",
+      "counts": {
+        "PASS": 646,
+        "BLOCKED": 4
+      }
+    },
+    {
+      "suite": "zht sample",
+      "status": "PASS",
+      "counts": {
+        "PASS": 21
+      }
+    },
+    {
+      "suite": "zht matrix",
+      "status": "PASS",
+      "counts": {
+        "PASS": 279
+      }
+    },
+    {
+      "suite": "zht workflow",
+      "status": "PASS",
+      "counts": {
+        "PASS": 19
+      }
+    },
+    {
+      "suite": "zht forms",
+      "status": "PASS",
+      "counts": {
+        "PASS": 5
+      }
+    },
+    {
+      "suite": "zh sample",
+      "status": "PASS",
+      "counts": {
+        "PASS": 21
+      }
+    },
+    {
+      "suite": "zh matrix",
+      "status": "PASS",
+      "counts": {
+        "PASS": 279
+      }
+    },
+    {
+      "suite": "zh workflow",
+      "status": "PASS",
+      "counts": {
+        "PASS": 19
+      }
+    },
+    {
+      "suite": "zh forms",
+      "status": "PASS",
+      "counts": {
+        "PASS": 5
+      }
+    },
+    {
+      "suite": "en sample",
+      "status": "PASS",
+      "counts": {
+        "PASS": 21
+      }
+    },
+    {
+      "suite": "en matrix",
+      "status": "PASS",
+      "counts": {
+        "PASS": 279
+      }
+    },
+    {
+      "suite": "en workflow",
+      "status": "PASS",
+      "counts": {
+        "PASS": 19
+      }
+    },
+    {
+      "suite": "en forms",
+      "status": "PASS",
+      "counts": {
+        "PASS": 5
+      }
+    },
+    {
+      "suite": "ko sample",
+      "status": "PASS",
+      "counts": {
+        "PASS": 21
+      }
+    },
+    {
+      "suite": "ko matrix",
+      "status": "PASS",
+      "counts": {
+        "PASS": 279
+      }
+    },
+    {
+      "suite": "ko workflow",
+      "status": "PASS",
+      "counts": {
+        "PASS": 19
+      }
+    },
+    {
+      "suite": "ko forms",
+      "status": "PASS",
+      "counts": {
+        "PASS": 5
+      }
+    },
+    {
+      "suite": "isolated care module",
+      "status": "PASS",
+      "counts": {
+        "PASS": 17
+      }
+    },
+    {
+      "suite": "isolated terminology and scroll anchor",
+      "status": "PASS",
+      "counts": {
+        "PASS": 4
+      }
+    },
+    {
+      "suite": "isolated owner and safety guidance",
+      "status": "PASS",
+      "counts": {
+        "PASS": 17
+      }
+    },
+    {
+      "suite": "canonical formula synthetic regression",
+      "status": "PASS",
+      "counts": {
+        "PASS": 9
+      }
+    },
+    {
+      "suite": "isolated personal guidance and weather fixtures",
+      "status": "PASS",
+      "counts": {
+        "PASS": 17
+      }
+    },
+    {
+      "suite": "full app New User navigation and first-use guide",
+      "status": "PASS",
+      "counts": {
+        "PASS": 25
+      }
+    }
+  ],
+  "complete": true,
+  "external_not_verified": [
+    "Production 4G collar and background push",
+    "Authenticated server-side permissions and cross-device sync",
+    "Representative real-world photographed OCR",
+    "Unexercised detailed chart and portrait combinations",
+    "Live phone location/weather provider and production licensing",
+    "Verified collar walking-duration/recovery event integration"
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "version": "10.292",
+  "scope": "isolated Chromium with mocked app, location and weather; exercise policy is not connected to live collar",
+  "results": [
+    {
+      "name": "Me main no extra model or guide",
+      "status": "PASS"
+    },
+    {
+      "name": "render keeps Me clear",
+      "status": "PASS"
+    },
+    {
+      "name": "existing model detail retains progress",
+      "status": "PASS"
+    },
+    {
+      "name": "milestones 0 4 8 14",
+      "status": "PASS"
+    },
+    {
+      "name": "ready needs actual calibrated channels",
+      "status": "PASS"
+    },
+    {
+      "name": "demo no real progress",
+      "status": "PASS"
+    },
+    {
+      "name": "second pet has no persistent guide",
+      "status": "PASS"
+    },
+    {
+      "name": "zht no persistent guide on four tabs",
+      "status": "PASS"
+    },
+    {
+      "name": "zh no persistent guide on four tabs",
+      "status": "PASS"
+    },
+    {
+      "name": "en no persistent guide on four tabs",
+      "status": "PASS"
+    },
+    {
+      "name": "ko no persistent guide on four tabs",
+      "status": "PASS"
+    },
+    {
+      "name": "weather missing/stale no heat",
+      "status": "PASS"
+    },
+    {
+      "name": "hot humid / cool day and vulnerability",
+      "status": "PASS"
+    },
+    {
+      "name": "short nose differentiated",
+      "status": "PASS"
+    },
+    {
+      "name": "no unsupported exercise warning, no cross pet or stale input",
+      "status": "PASS"
+    },
+    {
+      "name": "weather consent fetch rounded coordinates, heat card and dismissal",
+      "status": "PASS"
+    },
+    {
+      "name": "weather failure never generates heat",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

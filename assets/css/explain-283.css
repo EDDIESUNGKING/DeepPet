@@ -1,0 +1,38 @@
+/* One disclosure indicator, never a native marker plus a custom arrow. */
+#app :is(.dp1057-shop-conditions,.dp1057-plan-math)>summary{list-style:none!important;}
+#app :is(.dp1057-shop-conditions,.dp1057-plan-math)>summary::marker{content:''!important;}
+#app :is(.dp1057-shop-conditions,.dp1057-plan-math)>summary::before,#app :is(.dp1057-shop-conditions,.dp1057-plan-math)>summary::after{content:none!important;display:none!important;}
+#app .dp1052-lab-detail>summary{display:flex!important;align-items:center;justify-content:flex-start;gap:5px;list-style:none!important;}
+#app .dp1052-lab-detail>summary::marker{content:''!important;}
+#app .dp1052-lab-detail>summary::-webkit-details-marker{display:none!important;}
+#app .dp1052-lab-detail>summary::before{content:'›'!important;display:inline-block!important;transform:rotate(0deg);font-size:15px;}
+#app .dp1052-lab-detail[open]>summary::before{transform:rotate(90deg);}
+#app .dp1052-lab-detail>summary::after{content:none!important;display:none!important;}
+#app summary.dp283-one-arrow{list-style:none!important;}
+#app summary.dp283-one-arrow::marker{content:''!important;}
+#app summary.dp283-one-arrow::-webkit-details-marker{display:none!important;}
+#app summary.dp283-explicit::before,#app summary.dp283-explicit::after{content:none!important;display:none!important;}
+#app .dp283-free-shipping{font-size:12px;color:#198251;font-weight:700;display:block;margin:3px 0;}
+#app .dp283-age-reasons{margin-top:12px;line-height:1.6;font-size:13px;color:inherit;}
+#app .dp283-age-reasons h4{font-size:14px;margin:0 0 6px;}
+#app .dp283-age-reasons p{margin:5px 0;}
+#app .dp283-lab-summary{font-size:13px;line-height:1.55;margin:8px 0;padding:10px;background:#fff5eb;border-radius:10px;color:#61492e;}
+#app .dp283-day-note{font-size:11px;color:#667085;line-height:1.5;}
+
+/* The printable report has no #app ancestor. */
+.vet-report-root .dp1052-lab-detail>summary{display:flex!important;align-items:center;justify-content:flex-start;gap:5px;list-style:none!important;}
+.vet-report-root .dp1052-lab-detail>summary::marker{content:''!important;}
+.vet-report-root .dp1052-lab-detail>summary::-webkit-details-marker{display:none!important;}
+.vet-report-root .dp1052-lab-detail>summary::before{content:'›'!important;display:inline-block!important;font-size:15px;}
+.vet-report-root .dp1052-lab-detail[open]>summary::before{transform:rotate(90deg);}
+.vet-report-root .dp1052-lab-detail>summary::after{content:none!important;display:none!important;}
+
+#app .dp283-recovery-evidence{background:#f5f7fa;border-radius:12px;padding:12px;margin:10px 0;font-size:12px;line-height:1.55;}#app .dp283-recovery-evidence p{margin:6px 0;}
+
+/* Compact follow-up links, one click to the existing dated data. */
+#app .dp284-followup{margin:10px 0 0;padding-top:10px;border-top:1px solid #e6e9f0;font-size:12px;line-height:1.5;color:#394454;}
+#app .dp284-followup h4{font-size:13px;margin:0 0 5px;}
+#app .dp284-followup p{margin:4px 0;}
+#app .dp284-track-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px;}
+#app .dp284-track-button{border:1px solid #dce2f0;background:#fff;color:#365b9a;font:inherit;font-weight:650;padding:9px 11px;border-radius:9px;min-height:38px;cursor:pointer;max-width:100%;white-space:normal;}
+#app .dp284-track-button:focus-visible{outline:2px solid #2f6fe4;outline-offset:2px;}

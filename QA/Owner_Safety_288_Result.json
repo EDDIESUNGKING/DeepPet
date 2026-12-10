@@ -1,0 +1,75 @@
+{
+  "version": "10.292",
+  "scope": "isolated Chromium mocked app routing and data; no live alert validation",
+  "results": [
+    {
+      "name": "Home starter card retired",
+      "status": "PASS"
+    },
+    {
+      "name": "existing owner Home remains clean",
+      "status": "PASS"
+    },
+    {
+      "name": "baseline 0/14 group, no extra Deep card",
+      "status": "PASS"
+    },
+    {
+      "name": "baseline 7/14 learning",
+      "status": "PASS"
+    },
+    {
+      "name": "14th day does not retrospectively personalize current day",
+      "status": "PASS"
+    },
+    {
+      "name": "14 days without usable channels is limited, not ready",
+      "status": "PASS"
+    },
+    {
+      "name": "ready after both channels qualify",
+      "status": "PASS"
+    },
+    {
+      "name": "event opens matching date and both measured values, symptom emergency action",
+      "status": "PASS"
+    },
+    {
+      "name": "historical real event not live",
+      "status": "PASS"
+    },
+    {
+      "name": "synthetic event explicitly not live",
+      "status": "PASS"
+    },
+    {
+      "name": "zht event language and no horizontal overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "zh event language and no horizontal overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "en event language and no horizontal overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "ko event language and no horizontal overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "cross-pet event never inherited",
+      "status": "PASS"
+    },
+    {
+      "name": "healthy or general deep view never shows event warning",
+      "status": "PASS"
+    },
+    {
+      "name": "missing readings stay absent and invalid event rejected",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

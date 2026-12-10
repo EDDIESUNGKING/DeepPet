@@ -58,3 +58,12 @@
   .hm-head{padding:calc(env(safe-area-inset-top,0px) + 11px) 12px 8px!important;}
   .hm-number{font-size:30px!important;}
 }
+
+/* V10.280: preserve the immersive layout; only metric icon color changes. */
+#dp-story-panel.dp54-full #dp54-stage.hm270 .hm-metric[data-kind] .hm-label svg{color:#fff!important;stroke:#fff!important;}
+
+/* V10.281: only the back arrow and text/icon contrast change. */
+#dp-story-panel.dp54-full #dp54-stage.hm270 .hm-back{top:2px;}
+#dp-story-panel.dp54-full #dp54-stage.hm270 .hm-back .hm-back-glyph{display:block;transform:translateY(-2px);width:25px;height:25px;}
+#dp-story-panel.dp54-full #dp54-stage.hm270 .hm-metric[data-kind] :is(.hm-label,.hm-label span,.hm-label svg,.hm-value strong,.hm-value small){color:#fff!important;}
+#dp-story-panel.dp54-full #dp54-stage.hm270 .hm-status svg{color:#fff!important;stroke:#fff!important;}

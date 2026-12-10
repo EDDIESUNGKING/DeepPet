@@ -9,7 +9,7 @@ function collapsible(section,name,key){if(!section||section.querySelector(':scop
 function home(a){qa(a,'.dp1029-today-digest').forEach(hide);for(const e of qa(a,'.dp-today-action .ai-suggestion-body'))if(!text(e))hide(e);
  const head=q(a,'.dp-owner-gps-head'),status=q(head,'.dp-owner-gps-status'),sub=q(head,'small'),fence=q(a,'.dp-home-map-fence-caption');if(!head||!status)return;if(text(sub).toLowerCase()===text(status).toLowerCase())hide(sub);
  // Do not imply the pet is inside the fence if no live location exists.
- if(/no live location|尚無即時定位|尚无实时定位|未取得即時位置|未获取实时位置|실시간 위치 없음/i.test(text(status)))hide(fence);
+ if(/no live location|尚無即時定位|尚无实时定位|未取得即時位置|未获取实时位置|未取得即時定位|未取得实时定位|未取得即时定位|실시간 위치 없음/i.test(text(status)))hide(fence);
 }
 function grade(n){return n>=90?L('健康','健康','Healthy','건강'):n>=80?L('輕風險','轻风险','Mild','낮은 위험'):n>=60?L('中風險','中风险','Moderate','중간 위험'):L('高風險','高风险','Risk','높은 위험');}
 function scoreHeads(a){for(const h of qa(a,'.dp222-main-head,.dp222-child-head')){const rail=q(h,'.dp217-primary-score,.dp222-rail');if(!rail)continue;const ring=q(rail,'[data-score]');const raw=ring?.dataset.score||rail.dataset.score;const n=raw!==undefined&&raw!==''?Number(raw):NaN;const existing=qa(rail,'.dp-observation-grade,.dp277-grade');if(!Number.isFinite(n)||n<0||n>100){continue;}let label=existing[0];if(!label){label=document.createElement('span');label.className='dp277-grade';rail.append(label);}label.classList.add('dp277-grade');set(label,grade(n));existing.slice(1).forEach(hide);qa(h,'.dp222-main-risk').forEach(hide);const card=h.closest('.dp903-metric-card,.dp901-metric-card');if(card)qa(card,'.dp215-risk-label').forEach(hide);}}

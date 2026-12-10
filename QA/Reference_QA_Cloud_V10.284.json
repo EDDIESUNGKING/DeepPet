@@ -1,0 +1,163 @@
+{
+  "version": "10.284",
+  "mode": "isolated",
+  "scope": {
+    "quick": false,
+    "gallery_only": false,
+    "focus": false,
+    "operations_only": false
+  },
+  "run_id": "6d28eee2-35ac-4cc3-abf5-a2b11740980a",
+  "started_utc": "2026-12-10T05:37:23.387889+00:00",
+  "updated_utc": "2026-12-10T05:37:51.923279+00:00",
+  "project_sha256": "d506ee0627909d8a82b4ea86b4d3c9d8d55c167d2eadeda7d814682fd0051c5a",
+  "complete": true,
+  "planned": 17,
+  "counts": {
+    "PASS": 17
+  },
+  "results": [
+    {
+      "name": "store shipping and single chevrons",
+      "status": "PASS",
+      "elapsed": 0.639,
+      "detail": "shipping and both disclosures",
+      "run_id": "6d28eee2-35ac-4cc3-abf5-a2b11740980a"
+    },
+    {
+      "name": "LAFA recovery cause at top",
+      "status": "PASS",
+      "elapsed": 0.706,
+      "detail": "Key reasons\nMain inputs: Recovery 17/100, Rest & steadiness 87/100, Energy 93/100. Recovery is the weakest.\nAfter activity, heart rate fell 22.35 bpm (108.07 → 85.72). Rest reference: 64.56 bpm; returning to it would require a fall of about 43.5 bpm. At two minutes it was still 21.16 bpm above reference, so a fall alone is not full recovery.\nBreathing at two minutes: 23.34/min vs rest reference 16.52/min (breathing recovery 36/100; heart recovery 14/100). Both and the recovery trajectory affect the score.\nHeart rate rebounded during the recovery. The rest reference is specific to this episode, not a universal normal value.",
+      "run_id": "6d28eee2-35ac-4cc3-abf5-a2b11740980a"
+    },
+    {
+      "name": "recovery care example",
+      "status": "PASS",
+      "elapsed": 0.267,
+      "detail": "Latest eligible recovery observation\n\nRecovery 17/100 · 2026-11-28\n\nAfter activity, heart rate fell 22.35 bpm (108.07 → 85.72). Rest reference: 64.56 bpm; returning to it would require a fall of about 43.5 bpm. At two minutes it was still 21.16 bpm above reference, so a fall alone is not full recovery.\n\nBreathing at two minutes: 23.34/min vs rest reference 16.52/min (breathing recovery 36/100; heart recovery 14/100). Both and the recovery trajectory affect the score.\n\nHeart rate rebounded during the recovery. The rest reference is specific to this episode, not a universal normal value.",
+      "run_id": "6d28eee2-35ac-4cc3-abf5-a2b11740980a"
+    },
+    {
+      "name": "vet 1 days",
+      "status": "PASS",
+      "elapsed": 0.665,
+      "detail": {
+        "charts": 7,
+        "lab": 30
+      },
+      "run_id": "6d28eee2-35ac-4cc3-abf5-a2b11740980a"
+    },
+    {
+      "name": "vet 7 days",
+      "status": "PASS",
+      "elapsed": 0.577,
+      "detail": {
+        "charts": 7,
+        "lab": 30
+      },
+      "run_id": "6d28eee2-35ac-4cc3-abf5-a2b11740980a"
+    },
+    {
+      "name": "vet 30 days",
+      "status": "PASS",
+      "elapsed": 0.697,
+      "detail": {
+        "charts": 7,
+        "lab": 30
+      },
+      "run_id": "6d28eee2-35ac-4cc3-abf5-a2b11740980a"
+    },
+    {
+      "name": "age explanation and preserved navigation",
+      "status": "PASS",
+      "elapsed": 0.514,
+      "detail": "Why did estimated age change?\n\n30-day wellness: 67/100, against the model reference of 85. Estimated age is older by 1.2 years.\n\nPeriod domain means: Energy & recovery 48/100, Heart & breathing 87.4/100, Sleep & rest 95.6/100.\n\nWeakest domain: Energy & recovery; for example, Recovery was 15/100 on 2026-10-31.\n\n30/30 valid days; 30-day mean 67.6, recent 7-day mean 67.6, recent minimum 66. The recent mean is similar to or above the 30-day mean.\n\nLaboratory results did not directly contribute to this estimate.\n\nA wellness trend estimate, not actual biological age or lifespan.",
+      "run_id": "6d28eee2-35ac-4cc3-abf5-a2b11740980a"
+    },
+    {
+      "name": "Leo severe exam example and nonnegative fixtures",
+      "status": "PASS",
+      "elapsed": 2.078,
+      "detail": "1\n2026-11-17\n30 tests\nLowest: White blood cell count (WBC), Alanine aminotransferase (ALT). Open for next steps.\n26\nRisk\n› ‹ Back to reports\n\nLeo · Dog\n\nExamination report\n\nTest date：2026-11-17 · 11 days ago\n\nClinic：DeepPet · Reference record (not an actual exam)\n\nTests：30 tests\n\n26\nRisk\n\nLower results: White blood cell count (WBC), Alanine aminotransferase (ALT), Aspartate aminotransferase (AST).\n\nNext: Review the lowest results with a vet and the original report.\n\nWhy and how to improve\n›\nWhy this report scored low\n\nKidney function 5/100 · Liver function 18/100 · Blood & other tests 35/100 · Metabolism & condition 47/100\n\nThe tests with the largest deviations are listed below for review.\n\nBuilt-in examination, not an actual lab report.\n\n10\nHealthy\n1\nMild\n0\nMode",
+      "run_id": "6d28eee2-35ac-4cc3-abf5-a2b11740980a"
+    },
+    {
+      "name": "recovery reason zht",
+      "status": "PASS",
+      "elapsed": 2.312,
+      "detail": "主要原因\n主要影響：恢復情況 17分、放鬆與平穩度 87分、精力 93分。其中恢復情況最低。\n活動後心率由 108.07 變為 85.72 bpm，回落 22.35 bpm。該次休息參考為 64.56 bpm；若回到參考值，需回落約 43.5 bpm。兩分鐘後仍高 21.16 bpm，回落了不代表已充分恢復。\n呼吸兩分鐘後為 23.34 次/分，休息參考 16.52 次/分（呼吸恢復 36 分）；心率恢復 14 分。兩者與回落過程共同影",
+      "run_id": "6d28eee2-35ac-4cc3-abf5-a2b11740980a"
+    },
+    {
+      "name": "recovery reason zh",
+      "status": "PASS",
+      "elapsed": 2.277,
+      "detail": "主要原因\n主要影响：恢复情况 17分、放松与平稳度 87分、精力 93分。其中恢复情况最低。\n活动后心率由 108.07 变为 85.72 bpm，回落 22.35 bpm。该次休息参考为 64.56 bpm；若回到参考值，需回落约 43.5 bpm。两分钟后仍高 21.16 bpm，回落了不代表已充分恢复。\n呼吸两分钟后为 23.34 次/分，休息参考 16.52 次/分（呼吸恢复 36 分）；心率恢复 14 分。两者与回落过程共同影",
+      "run_id": "6d28eee2-35ac-4cc3-abf5-a2b11740980a"
+    },
+    {
+      "name": "recovery reason en",
+      "status": "PASS",
+      "elapsed": 1.717,
+      "detail": "Key reasons\nMain inputs: Recovery 17/100, Rest & steadiness 87/100, Energy 93/100. Recovery is the weakest.\nAfter activity, heart rate fell 22.35 bpm (108.07 → 85.72). Rest reference: 64.56 bpm; returning to it would req",
+      "run_id": "6d28eee2-35ac-4cc3-abf5-a2b11740980a"
+    },
+    {
+      "name": "recovery reason ko",
+      "status": "PASS",
+      "elapsed": 1.95,
+      "detail": "주요 원인\n주요 항목: 회복 17점, 안정도 87점, 활력 93점. 회복이 가장 낮습니다.\n심박 108.07 → 85.72 bpm (22.35 감소), 휴식 기준 64.56 bpm. 기준 복귀에 필요한 감소폭 약 43.5 bpm. 2분 후에도 기준보다 21.16 bpm 높습니다.\n2분 호흡 23.34/분, 휴식 기준 16.52/분 (호흡 회복 36점, 심박 회복 14점).\n회복 중 심박이 다",
+      "run_id": "6d28eee2-35ac-4cc3-abf5-a2b11740980a"
+    },
+    {
+      "name": "Owner follow-up actual navigation domain 0",
+      "status": "PASS",
+      "elapsed": 1.934,
+      "detail": {
+        "category": "cardio",
+        "selectedDate": "2026-11-28",
+        "range": 1
+      },
+      "run_id": "6d28eee2-35ac-4cc3-abf5-a2b11740980a"
+    },
+    {
+      "name": "Owner follow-up actual navigation domain 1",
+      "status": "PASS",
+      "elapsed": 1.6,
+      "detail": {
+        "category": "sleep",
+        "selectedDate": "2026-11-28",
+        "range": 30
+      },
+      "run_id": "6d28eee2-35ac-4cc3-abf5-a2b11740980a"
+    },
+    {
+      "name": "Owner follow-up actual navigation domain 2",
+      "status": "PASS",
+      "elapsed": 1.784,
+      "detail": {
+        "category": "activityRecovery",
+        "selectedDate": "2026-11-27",
+        "range": 1
+      },
+      "run_id": "6d28eee2-35ac-4cc3-abf5-a2b11740980a"
+    },
+    {
+      "name": "Health age actual longitudinal contributors",
+      "status": "PASS",
+      "elapsed": 1.035,
+      "detail": "Why did estimated age change?\n\n30-day wellness: 67/100, against the model reference of 85. Estimated age is older by 1.2 years.\n\nPeriod domain means: Energy & recovery 48/100, Heart & breathing 87.4/100, Sleep & rest 95.6/100.\n\nWeakest domain: Energy & recovery; for example, Recovery was 15/100 on 2026-10-31.\n\n30/30 valid days; 30-day mean 67.6, recent 7-day mean 67.6, recent minimum 66. The recent mean is similar to or above the 30-day mean.\n\nLaboratory results did not directly contribute to this estimate.\n\nA wellness trend estimate, not actual biological age or lifespan.",
+      "run_id": "6d28eee2-35ac-4cc3-abf5-a2b11740980a"
+    },
+    {
+      "name": "no uncaught JavaScript exceptions",
+      "status": "PASS",
+      "elapsed": 0.0,
+      "detail": true,
+      "run_id": "6d28eee2-35ac-4cc3-abf5-a2b11740980a"
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": []
+}

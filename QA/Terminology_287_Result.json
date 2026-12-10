@@ -1,0 +1,22 @@
+{
+  "scope": "isolated browser fixtures, not full app",
+  "version": "10.292",
+  "results": [
+    {
+      "name": "Traditional and simplified phrases, including legacy spelling",
+      "status": "PASS"
+    },
+    {
+      "name": "English Risk preserved",
+      "status": "PASS"
+    },
+    {
+      "name": "UI text and accessible labels updated without rewriting owner text",
+      "status": "PASS"
+    },
+    {
+      "name": "Scroll anchoring disabled: inserting 75px source notice preserves offset",
+      "status": "PASS"
+    }
+  ]
+}

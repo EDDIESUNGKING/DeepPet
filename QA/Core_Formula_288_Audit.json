@@ -1,0 +1,29 @@
+{
+  "version": "10.288",
+  "scope": "hash comparison of four recovered core files; no claim of clinical validation or factory integration",
+  "files": {
+    "assets/js/unified-deep.js": {
+      "V10.284": "d478b86184a1cfcc1dd2b85911f66c088ab892192c940b071fd73964f33c7cef",
+      "V10.288_retained": "d478b86184a1cfcc1dd2b85911f66c088ab892192c940b071fd73964f33c7cef",
+      "identical": true
+    },
+    "assets/js/device-input-238.js": {
+      "V10.284": "48ca5e3ff88b09d065336c25dc33b1aedc9c709acc118a2f49a2c118cf7592d1",
+      "V10.288_retained": "48ca5e3ff88b09d065336c25dc33b1aedc9c709acc118a2f49a2c118cf7592d1",
+      "identical": true
+    },
+    "assets/js/health-depth-245.js": {
+      "V10.284": "7b32a76dfdb9f192232458d29550d43abce1f442a981c4e9a2edeb609cf8f231",
+      "V10.288_retained": "7b32a76dfdb9f192232458d29550d43abce1f442a981c4e9a2edeb609cf8f231",
+      "identical": true
+    },
+    "assets/js/signal-guard.js": {
+      "V10.284": "53871f4bd505cd8e90427b835fc6c9facd0b1c437acc3c6a38a017b058e66e02",
+      "V10.288_retained": "53871f4bd505cd8e90427b835fc6c9facd0b1c437acc3c6a38a017b058e66e02",
+      "identical": true
+    }
+  },
+  "physiological_formula_changed": false,
+  "new_module": "owner-safety-288.js only presentation and routing, care-completion profile route correction",
+  "device_session_limit": "device-input-238 adapter in memory; verified transport and persistent source-bound integration not implemented"
+}

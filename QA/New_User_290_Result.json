@@ -1,0 +1,107 @@
+{
+  "version": "10.291",
+  "scope": "full app actual New User selection and navigation",
+  "results": [
+    {
+      "name": "zht New User Home",
+      "status": "PASS"
+    },
+    {
+      "name": "zht New User Deep",
+      "status": "PASS"
+    },
+    {
+      "name": "zht New User Health and six record categories",
+      "status": "PASS"
+    },
+    {
+      "name": "zht Health to Deep CTA",
+      "status": "PASS"
+    },
+    {
+      "name": "zh New User Home",
+      "status": "PASS"
+    },
+    {
+      "name": "zh New User Deep",
+      "status": "PASS"
+    },
+    {
+      "name": "zh New User Health and six record categories",
+      "status": "PASS"
+    },
+    {
+      "name": "zh Health to Deep CTA",
+      "status": "PASS"
+    },
+    {
+      "name": "en New User Home",
+      "status": "PASS"
+    },
+    {
+      "name": "en New User Deep",
+      "status": "PASS"
+    },
+    {
+      "name": "en New User Health and six record categories",
+      "status": "PASS"
+    },
+    {
+      "name": "en Health to Deep CTA",
+      "status": "PASS"
+    },
+    {
+      "name": "ko New User Home",
+      "status": "PASS"
+    },
+    {
+      "name": "ko New User Deep",
+      "status": "PASS"
+    },
+    {
+      "name": "ko New User Health and six record categories",
+      "status": "PASS"
+    },
+    {
+      "name": "ko Health to Deep CTA",
+      "status": "PASS"
+    },
+    {
+      "name": "Dismiss persists across render",
+      "status": "PASS"
+    },
+    {
+      "name": "Reopen works",
+      "status": "PASS"
+    },
+    {
+      "name": "Create pet CTA opens real existing add flow",
+      "status": "PASS"
+    },
+    {
+      "name": "Me remains owner route",
+      "status": "PASS"
+    },
+    {
+      "name": "Reselect New User shows guide again",
+      "status": "PASS"
+    },
+    {
+      "name": "Existing pet does not show blank guide",
+      "status": "PASS"
+    },
+    {
+      "name": "Me empty-profile template exists (not owner route)",
+      "status": "PASS"
+    },
+    {
+      "name": "Unregistered record-writing remains gated",
+      "status": "PASS"
+    },
+    {
+      "name": "Home to Health navigates without registration modal",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

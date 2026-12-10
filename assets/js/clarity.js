@@ -4,8 +4,8 @@
  */
 (function(root){'use strict';
   const lex={
-   zht:{advice:'日常照護重點',eyebrow:'依寵物資料整理',intro:'AI 模型依據年齡、體重及健康紀錄提供建議。', priorities:'目前值得留意', more:'查看全部',hrvTitle:'HRV 是什麼？',hrvHelp:'HRV 看的是每次心跳間隔的自然變化。比平常低，可能和疲累、緊張或剛運動有關；要在相似的休息狀態下比較，並搭配精神、呼吸和睡眠觀察。不能單靠 HRV 判斷情緒或疾病。'},
-   zh:{advice:'日常照护重点',eyebrow:'根据宠物资料整理',intro:'AI 模型根据年龄、体重及健康记录提供建议。',priorities:'目前值得留意',more:'查看全部',hrvTitle:'HRV 是什么？',hrvHelp:'HRV 看的是每次心跳间隔的自然变化。比平常低，可能和疲劳、紧张或刚运动有关；要在相似的休息状态下比较，并结合精神、呼吸和睡眠观察。不能只靠 HRV 判断情绪或疾病。'},
+   zht:{advice:'日常照顧重點',eyebrow:'依寵物資料整理',intro:'AI 模型依據年齡、體重及健康紀錄提供建議。', priorities:'目前值得留意', more:'查看全部',hrvTitle:'HRV 是什麼？',hrvHelp:'HRV 看的是每次心跳間隔的自然變化。比平常低，可能和疲累、緊張或剛運動有關；要在相似的休息狀態下比較，並搭配精神、呼吸和睡眠觀察。不能單靠 HRV 判斷情緒或疾病。'},
+   zh:{advice:'日常照顾重点',eyebrow:'根据宠物资料整理',intro:'AI 模型根据年龄、体重及健康记录提供建议。',priorities:'目前值得留意',more:'查看全部',hrvTitle:'HRV 是什么？',hrvHelp:'HRV 看的是每次心跳间隔的自然变化。比平常低，可能和疲劳、紧张或刚运动有关；要在相似的休息状态下比较，并结合精神、呼吸和睡眠观察。不能只靠 HRV 判断情绪或疾病。'},
    en:{advice:'Everyday care priorities',eyebrow:'Based on your pet’s profile',intro:'Our AI model uses age, weight and health records.',priorities:'What matters now',more:'View all',hrvTitle:'What does HRV mean?',hrvHelp:'HRV describes natural changes between heartbeats. Lower than usual may relate to tiredness, stress or recent exercise. Compare similar resting periods and check breathing, sleep and behavior too. HRV alone cannot diagnose illness or emotions.'},
    ja:{advice:'日々の健康チェック',eyebrow:'ペットの情報をもとに',intro:'AIモデルは年齢・体重・健康記録をもとに提案します。',priorities:'今、気をつけたいこと',more:'すべて見る',hrvTitle:'HRV とは？',hrvHelp:'HRV は心拍の間隔の自然な変化です。普段より低い場合、疲れ・緊張・運動の影響も考えられます。同じように休んでいる時の値と比べ、呼吸や睡眠、様子も確認してください。HRV だけでは病気や気持ちは判断できません。'},
    ko:{advice:'일상 건강 관리',eyebrow:'반려동물 정보 기준',intro:'AI 모델은 나이, 체중, 건강 기록을 바탕으로 안내합니다.',priorities:'지금 확인할 점',more:'전체 보기',hrvTitle:'HRV란 무엇인가요?',hrvHelp:'HRV는 심장 박동 간격의 자연스러운 변화입니다. 평소보다 낮으면 피로·긴장·운동의 영향일 수 있습니다. 비슷하게 쉬는 시간끼리 비교하고 호흡·수면·행동도 확인하세요. HRV만으로 감정이나 질병을 판단할 수 없습니다.'}

@@ -1,0 +1,2384 @@
+{
+  "version": "10.281",
+  "mode": "isolated",
+  "scope": {
+    "quick": false,
+    "gallery_only": false,
+    "focus": true,
+    "operations_only": false
+  },
+  "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e",
+  "started_utc": "2026-12-10T04:13:29.076474+00:00",
+  "updated_utc": "2026-12-10T04:15:34.728311+00:00",
+  "project_sha256": "3332228fa6e45c2c8fb05b46cc0a2a7f0559357eb0fb479acce239c51b150b4c",
+  "complete": true,
+  "planned": 135,
+  "counts": {
+    "PASS": 131,
+    "BLOCKED": 4
+  },
+  "results": [
+    {
+      "name": "boot and version",
+      "status": "PASS",
+      "elapsed": 0.003,
+      "detail": true,
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "food parser 3,800 kcal/kg",
+      "status": "PASS",
+      "elapsed": 0.004,
+      "detail": true,
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "food parser 380 kcal per 100g",
+      "status": "PASS",
+      "elapsed": 0.003,
+      "detail": true,
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "food parser 15900 kJ/kg",
+      "status": "PASS",
+      "elapsed": 0.002,
+      "detail": true,
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "food parser 每公斤：3800 千卡",
+      "status": "PASS",
+      "elapsed": 0.003,
+      "detail": true,
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "food parser 380 kcal/100g 3800 kcal/kg",
+      "status": "PASS",
+      "elapsed": 0.004,
+      "detail": true,
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "food parser 380 kcal/100g 450 kcal/100g",
+      "status": "PASS",
+      "elapsed": 0.003,
+      "detail": true,
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "food parser 200 kcal/cup",
+      "status": "PASS",
+      "elapsed": 0.002,
+      "detail": true,
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "food parser 0 kcal/kg",
+      "status": "PASS",
+      "elapsed": 0.002,
+      "detail": true,
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "food parser 3800.5 kcal / kg",
+      "status": "PASS",
+      "elapsed": 0.003,
+      "detail": true,
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "lab parser ALT 45 U/L 10-100",
+      "status": "PASS",
+      "elapsed": 0.004,
+      "detail": true,
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "lab parser ALT 45 U/L",
+      "status": "PASS",
+      "elapsed": 0.003,
+      "detail": true,
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "lab parser ALT 45 U/L 100-10",
+      "status": "PASS",
+      "elapsed": 0.004,
+      "detail": true,
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "lab parser ALT 45 U/L 10-100 / ALT 99 U/L 10-100",
+      "status": "PASS",
+      "elapsed": 0.003,
+      "detail": true,
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "lab parser WBC 7.5 10^9/L [5-15] / CREA 1.1 mg/dL 0.5–1.5",
+      "status": "PASS",
+      "elapsed": 0.004,
+      "detail": true,
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "manual kJ unit conversion",
+      "status": "PASS",
+      "elapsed": 0.003,
+      "detail": true,
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "four score tiers unchanged",
+      "status": "PASS",
+      "elapsed": 0.002,
+      "detail": true,
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "public profile field whitelist",
+      "status": "PASS",
+      "elapsed": 0.002,
+      "detail": true,
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "LAFA health None",
+      "status": "PASS",
+      "elapsed": 0.315,
+      "detail": "Health\n✦\nEveryday care priorities\nWhat matters now\n01\nRoutine care for this breed and life stage\n↗\n02\nWeight and body condition\n↗\n03\nAge-app",
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "LAFA health food",
+      "status": "PASS",
+      "elapsed": 0.227,
+      "detail": "‹ Health\nNutrition\nAI daily energy target\n2120\nkcal / day\n\nAdjust the target to your pet’s body condition.\n\nConsumed 1985 kcal\nRemaining 135",
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "LAFA health med",
+      "status": "PASS",
+      "elapsed": 0.205,
+      "detail": "‹ Health\nMedication\nAdd medication plan\nToday’s doses\n0/3 confirmed\nProbiotic · 1 tablet(s)\n07:20 · Pending\n–\nJoint support supplement · 1 t",
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "LAFA health vaccines",
+      "status": "PASS",
+      "elapsed": 0.206,
+      "detail": "‹ Health\nVaccinations\nAdd a vaccination\nUpcoming vaccination\n✓ Mark as given\nRabies vaccine\nDec 19, 2026 · 09:30\nScheduled\n✓ Mark as given\nC",
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "LAFA health deworming",
+      "status": "PASS",
+      "elapsed": 0.263,
+      "detail": "‹ Health\nDeworming\n🛡️\nNext parasite-care reminder\n2026-12-24 · NexGard Spectra\n\nChoose by weight; follow the label.\n\nThese are pet-specific ",
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "LAFA health recovery-care",
+      "status": "PASS",
+      "elapsed": 0.205,
+      "detail": "‹ Health\nRecovery status\nRecovery tracking\n\nTrack recovery after illness, surgery or activity.\n\nNo sustained recovery slowdown is apparent. ",
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "LAFA health summary",
+      "status": "PASS",
+      "elapsed": 0.314,
+      "detail": "‹ Health\nHealth Review\nWeekly Review\nMonthly Review\nLAFA · 11/22 — 11/28\nWeekly Review\nBody status · average\n11/22 – 11/28 · Valid scores 7/",
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "LAFA health reports",
+      "status": "PASS",
+      "elapsed": 0.243,
+      "detail": "‹ Back to Health\nExam analysis\n\nLAFA · 3 separate examinations, ordered by test date\n\n＋ Upload examination report\n1\n2026-11-20\n30 tests\n96\nH",
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "LAFA health vet-report",
+      "status": "PASS",
+      "elapsed": 0.407,
+      "detail": "←\nOne-tap veterinary visit summary\nToday\n7 days\n30 days\nPrint / Save PDF\n✦\nDeepPet\nHEALTH INTELLIGENCE\nHEALTH OBSERVATION · NOT FOR DIAGNOSI",
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "LAFA Deep 0/1",
+      "status": "PASS",
+      "elapsed": 0.546,
+      "detail": "Deep\nHeart & Breathing\nSleep\nEnergy & Recovery\nDay\n7 days\n30 days\nChoose a day\n11/28/2026\n‹\nYesterda",
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "LAFA Deep 0/7",
+      "status": "PASS",
+      "elapsed": 0.311,
+      "detail": "Deep\nHeart & Breathing\nSleep\nEnergy & Recovery\nDay\n7 days\n30 days\nPeriod · 11/22/2026 – 11/28/2026\nC",
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "LAFA Deep 0/30",
+      "status": "PASS",
+      "elapsed": 0.414,
+      "detail": "Deep\nHeart & Breathing\nSleep\nEnergy & Recovery\nDay\n7 days\n30 days\nPeriod · 10/30/2026 – 11/28/2026\nC",
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "LAFA Deep 1/1",
+      "status": "PASS",
+      "elapsed": 0.341,
+      "detail": "Deep\nHeart & Breathing\nSleep\nEnergy & Recovery\nDay\n7 days\n30 days\nChoose a day\n11/28/2026\n‹\nYesterda",
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "LAFA Deep 1/7",
+      "status": "PASS",
+      "elapsed": 0.28,
+      "detail": "Deep\nHeart & Breathing\nSleep\nEnergy & Recovery\nDay\n7 days\n30 days\nPeriod · 11/22/2026 – 11/28/2026\nC",
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "LAFA Deep 1/30",
+      "status": "PASS",
+      "elapsed": 0.305,
+      "detail": "Deep\nHeart & Breathing\nSleep\nEnergy & Recovery\nDay\n7 days\n30 days\nPeriod · 10/30/2026 – 11/28/2026\nC",
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "LAFA Deep 2/1",
+      "status": "PASS",
+      "elapsed": 0.362,
+      "detail": "Deep\nHeart & Breathing\nSleep\nEnergy & Recovery\nDay\n7 days\n30 days\nChoose a day\n11/28/2026\n‹\nYesterda",
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "LAFA Deep 2/7",
+      "status": "PASS",
+      "elapsed": 0.406,
+      "detail": "Deep\nHeart & Breathing\nSleep\nEnergy & Recovery\nDay\n7 days\n30 days\nPeriod · 11/22/2026 – 11/28/2026\nC",
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "LAFA Deep 2/30",
+      "status": "PASS",
+      "elapsed": 0.439,
+      "detail": "Deep\nHeart & Breathing\nSleep\nEnergy & Recovery\nDay\n7 days\n30 days\nPeriod · 10/30/2026 – 11/28/2026\nC",
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "medication form fields",
+      "status": "PASS",
+      "elapsed": 0.303,
+      "detail": [
+        "importMedName",
+        "importMedQty",
+        "importMedUnit",
+        "importMedStart",
+        "importMedDays",
+        "importTime"
+      ],
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "vaccination form fields",
+      "status": "PASS",
+      "elapsed": 0.296,
+      "detail": [
+        "importVaxName",
+        "importDate",
+        "importVaxStatus"
+      ],
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "deworm product/date/weight form",
+      "status": "PASS",
+      "elapsed": 0.27,
+      "detail": true,
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "LAFA Me",
+      "status": "PASS",
+      "elapsed": 0.461,
+      "detail": "Me\nLAFA\nAlaskan Malamute · 6 yr · 55 kg\nDeepPet 4G + GPS\nID · DP-210001\nEdit profile\n✦\nPet Wellness Model\nLast 30 days\n›\nOverall wellness sc",
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "Heart Moment white icons and labels, aligned solid score",
+      "status": "PASS",
+      "elapsed": 0.65,
+      "detail": {
+        "text": "68",
+        "svg": false,
+        "icons": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "status": "rgb(255, 255, 255)",
+        "labels": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "arrowY": 34.5,
+        "titleY": 35.9921875
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "pet 0 Home and exam list",
+      "status": "PASS",
+      "elapsed": 0.808,
+      "detail": {
+        "name": "LAFA",
+        "reportCards": 3
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "pet 1 Home and exam list",
+      "status": "PASS",
+      "elapsed": 1.194,
+      "detail": {
+        "name": "Luna",
+        "reportCards": 3
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "pet 1 completed daily energy waveform",
+      "status": "PASS",
+      "elapsed": 1.179,
+      "detail": {
+        "date": "2026-11-28",
+        "values": {
+          "heart": 1440,
+          "activity": 1440
+        },
+        "stats": {
+          "summariesLoaded": 1,
+          "daysLoaded": 1,
+          "workersStarted": 1,
+          "staleRejected": 0,
+          "rawCapturesTransferred": 0,
+          "backgroundSaved": 0,
+          "backgroundResumed": 0,
+          "summaryQueued": 0,
+          "maxSummaryWorkers": 0,
+          "persistedRestored": 0,
+          "persistedRejected": 0,
+          "active": 1,
+          "source": "ready",
+          "summaryCache": 1,
+          "backgroundJobs": 0,
+          "summaryRunning": 0,
+          "summaryWaiting": 0,
+          "dayCache": 1,
+          "dayJobs": 0,
+          "dayErrors": 0,
+          "rawCache": 0,
+          "dates": [
+            "2026-11-28"
+          ]
+        }
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "pet 2 Home and exam list",
+      "status": "PASS",
+      "elapsed": 1.147,
+      "detail": {
+        "name": "Coco",
+        "reportCards": 3
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "pet 2 completed daily energy waveform",
+      "status": "PASS",
+      "elapsed": 1.321,
+      "detail": {
+        "date": "2026-11-28",
+        "values": {
+          "heart": 1385,
+          "activity": 1440
+        },
+        "stats": {
+          "summariesLoaded": 2,
+          "daysLoaded": 2,
+          "workersStarted": 2,
+          "staleRejected": 0,
+          "rawCapturesTransferred": 0,
+          "backgroundSaved": 0,
+          "backgroundResumed": 0,
+          "summaryQueued": 0,
+          "maxSummaryWorkers": 0,
+          "persistedRestored": 0,
+          "persistedRejected": 0,
+          "active": 2,
+          "source": "ready",
+          "summaryCache": 2,
+          "backgroundJobs": 0,
+          "summaryRunning": 0,
+          "summaryWaiting": 0,
+          "dayCache": 1,
+          "dayJobs": 0,
+          "dayErrors": 0,
+          "rawCache": 0,
+          "dates": [
+            "2026-11-28"
+          ]
+        }
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "pet 3 Home and exam list",
+      "status": "PASS",
+      "elapsed": 1.379,
+      "detail": {
+        "name": "Leo",
+        "reportCards": 3
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "pet 3 completed daily energy waveform",
+      "status": "PASS",
+      "elapsed": 1.179,
+      "detail": {
+        "date": "2026-11-28",
+        "values": {
+          "heart": 1390,
+          "activity": 1440
+        },
+        "stats": {
+          "summariesLoaded": 3,
+          "daysLoaded": 3,
+          "workersStarted": 3,
+          "staleRejected": 0,
+          "rawCapturesTransferred": 0,
+          "backgroundSaved": 0,
+          "backgroundResumed": 0,
+          "summaryQueued": 0,
+          "maxSummaryWorkers": 0,
+          "persistedRestored": 0,
+          "persistedRejected": 0,
+          "active": 3,
+          "source": "ready",
+          "summaryCache": 3,
+          "backgroundJobs": 0,
+          "summaryRunning": 0,
+          "summaryWaiting": 0,
+          "dayCache": 1,
+          "dayJobs": 0,
+          "dayErrors": 0,
+          "rawCache": 0,
+          "dates": [
+            "2026-11-28"
+          ]
+        }
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "pet 4 Home and exam list",
+      "status": "PASS",
+      "elapsed": 1.35,
+      "detail": {
+        "name": "Poppy",
+        "reportCards": 3
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "pet 4 completed daily energy waveform",
+      "status": "PASS",
+      "elapsed": 1.028,
+      "detail": {
+        "date": "2026-11-28",
+        "values": {
+          "heart": 1410,
+          "activity": 1440
+        },
+        "stats": {
+          "summariesLoaded": 4,
+          "daysLoaded": 4,
+          "workersStarted": 4,
+          "staleRejected": 0,
+          "rawCapturesTransferred": 0,
+          "backgroundSaved": 0,
+          "backgroundResumed": 0,
+          "summaryQueued": 0,
+          "maxSummaryWorkers": 0,
+          "persistedRestored": 0,
+          "persistedRejected": 0,
+          "active": 4,
+          "source": "ready",
+          "summaryCache": 4,
+          "backgroundJobs": 0,
+          "summaryRunning": 0,
+          "summaryWaiting": 0,
+          "dayCache": 1,
+          "dayJobs": 0,
+          "dayErrors": 0,
+          "rawCache": 0,
+          "dates": [
+            "2026-11-28"
+          ]
+        }
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "pet 5 Home and exam list",
+      "status": "PASS",
+      "elapsed": 1.187,
+      "detail": {
+        "name": "Nori",
+        "reportCards": 3
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "pet 5 completed daily energy waveform",
+      "status": "PASS",
+      "elapsed": 1.116,
+      "detail": {
+        "date": "2026-11-28",
+        "values": {
+          "heart": 1440,
+          "activity": 1440
+        },
+        "stats": {
+          "summariesLoaded": 5,
+          "daysLoaded": 5,
+          "workersStarted": 5,
+          "staleRejected": 0,
+          "rawCapturesTransferred": 0,
+          "backgroundSaved": 0,
+          "backgroundResumed": 0,
+          "summaryQueued": 0,
+          "maxSummaryWorkers": 0,
+          "persistedRestored": 0,
+          "persistedRejected": 0,
+          "active": 5,
+          "source": "ready",
+          "summaryCache": 5,
+          "backgroundJobs": 0,
+          "summaryRunning": 0,
+          "summaryWaiting": 0,
+          "dayCache": 1,
+          "dayJobs": 0,
+          "dayErrors": 0,
+          "rawCache": 0,
+          "dates": [
+            "2026-11-28"
+          ]
+        }
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "pet 6 Home and exam list",
+      "status": "PASS",
+      "elapsed": 0.967,
+      "detail": {
+        "name": "Miso",
+        "reportCards": 3
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "pet 6 completed daily energy waveform",
+      "status": "PASS",
+      "elapsed": 1.237,
+      "detail": {
+        "date": "2026-11-28",
+        "values": {
+          "heart": 1385,
+          "activity": 1440
+        },
+        "stats": {
+          "summariesLoaded": 6,
+          "daysLoaded": 6,
+          "workersStarted": 6,
+          "staleRejected": 0,
+          "rawCapturesTransferred": 0,
+          "backgroundSaved": 0,
+          "backgroundResumed": 0,
+          "summaryQueued": 0,
+          "maxSummaryWorkers": 0,
+          "persistedRestored": 0,
+          "persistedRejected": 0,
+          "active": 6,
+          "source": "ready",
+          "summaryCache": 6,
+          "backgroundJobs": 0,
+          "summaryRunning": 0,
+          "summaryWaiting": 0,
+          "dayCache": 1,
+          "dayJobs": 0,
+          "dayErrors": 0,
+          "rawCache": 0,
+          "dates": [
+            "2026-11-28"
+          ]
+        }
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "pet 7 Home and exam list",
+      "status": "PASS",
+      "elapsed": 1.582,
+      "detail": {
+        "name": "Mochi",
+        "reportCards": 3
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "pet 7 completed daily energy waveform",
+      "status": "PASS",
+      "elapsed": 1.293,
+      "detail": {
+        "date": "2026-11-28",
+        "values": {
+          "heart": 1390,
+          "activity": 1440
+        },
+        "stats": {
+          "summariesLoaded": 7,
+          "daysLoaded": 7,
+          "workersStarted": 7,
+          "staleRejected": 0,
+          "rawCapturesTransferred": 0,
+          "backgroundSaved": 0,
+          "backgroundResumed": 0,
+          "summaryQueued": 0,
+          "maxSummaryWorkers": 0,
+          "persistedRestored": 0,
+          "persistedRejected": 0,
+          "active": 7,
+          "source": "ready",
+          "summaryCache": 7,
+          "backgroundJobs": 0,
+          "summaryRunning": 0,
+          "summaryWaiting": 0,
+          "dayCache": 1,
+          "dayJobs": 0,
+          "dayErrors": 0,
+          "rawCache": 0,
+          "dates": [
+            "2026-11-28"
+          ]
+        }
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "pet 8 Home and exam list",
+      "status": "PASS",
+      "elapsed": 1.252,
+      "detail": {
+        "name": "Kiki",
+        "reportCards": 3
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "pet 8 completed daily energy waveform",
+      "status": "PASS",
+      "elapsed": 1.459,
+      "detail": {
+        "date": "2026-11-28",
+        "values": {
+          "heart": 1410,
+          "activity": 1440
+        },
+        "stats": {
+          "summariesLoaded": 8,
+          "daysLoaded": 8,
+          "workersStarted": 8,
+          "staleRejected": 0,
+          "rawCapturesTransferred": 0,
+          "backgroundSaved": 0,
+          "backgroundResumed": 0,
+          "summaryQueued": 0,
+          "maxSummaryWorkers": 0,
+          "persistedRestored": 0,
+          "persistedRejected": 0,
+          "active": 8,
+          "source": "ready",
+          "summaryCache": 8,
+          "backgroundJobs": 0,
+          "summaryRunning": 0,
+          "summaryWaiting": 0,
+          "dayCache": 1,
+          "dayJobs": 0,
+          "dayErrors": 0,
+          "rawCache": 0,
+          "dates": [
+            "2026-11-28"
+          ]
+        }
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "pet 9 Home and exam list",
+      "status": "PASS",
+      "elapsed": 1.069,
+      "detail": {
+        "name": "Max",
+        "reportCards": 3
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "pet 9 completed daily energy waveform",
+      "status": "PASS",
+      "elapsed": 0.938,
+      "detail": {
+        "date": "2026-11-28",
+        "values": {
+          "heart": 1440,
+          "activity": 1440
+        },
+        "stats": {
+          "summariesLoaded": 9,
+          "daysLoaded": 9,
+          "workersStarted": 9,
+          "staleRejected": 0,
+          "rawCapturesTransferred": 0,
+          "backgroundSaved": 0,
+          "backgroundResumed": 0,
+          "summaryQueued": 0,
+          "maxSummaryWorkers": 0,
+          "persistedRestored": 0,
+          "persistedRejected": 0,
+          "active": 9,
+          "source": "ready",
+          "summaryCache": 9,
+          "backgroundJobs": 0,
+          "summaryRunning": 0,
+          "summaryWaiting": 0,
+          "dayCache": 1,
+          "dayJobs": 0,
+          "dayErrors": 0,
+          "rawCache": 0,
+          "dates": [
+            "2026-11-28"
+          ]
+        }
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "pet 10 Home and exam list",
+      "status": "PASS",
+      "elapsed": 1.224,
+      "detail": {
+        "name": "Rex",
+        "reportCards": 3
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "pet 10 completed daily energy waveform",
+      "status": "PASS",
+      "elapsed": 0.977,
+      "detail": {
+        "date": "2026-11-28",
+        "values": {
+          "heart": 1385,
+          "activity": 1440
+        },
+        "stats": {
+          "summariesLoaded": 10,
+          "daysLoaded": 10,
+          "workersStarted": 10,
+          "staleRejected": 0,
+          "rawCapturesTransferred": 0,
+          "backgroundSaved": 0,
+          "backgroundResumed": 0,
+          "summaryQueued": 0,
+          "maxSummaryWorkers": 0,
+          "persistedRestored": 0,
+          "persistedRejected": 0,
+          "active": 10,
+          "source": "ready",
+          "summaryCache": 10,
+          "backgroundJobs": 0,
+          "summaryRunning": 0,
+          "summaryWaiting": 0,
+          "dayCache": 1,
+          "dayJobs": 0,
+          "dayErrors": 0,
+          "rawCache": 0,
+          "dates": [
+            "2026-11-28"
+          ]
+        }
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "pet 11 Home and exam list",
+      "status": "PASS",
+      "elapsed": 1.149,
+      "detail": {
+        "name": "Bella",
+        "reportCards": 3
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "pet 11 completed daily energy waveform",
+      "status": "PASS",
+      "elapsed": 1.011,
+      "detail": {
+        "date": "2026-11-28",
+        "values": {
+          "heart": 1390,
+          "activity": 1440
+        },
+        "stats": {
+          "summariesLoaded": 11,
+          "daysLoaded": 11,
+          "workersStarted": 11,
+          "staleRejected": 0,
+          "rawCapturesTransferred": 0,
+          "backgroundSaved": 0,
+          "backgroundResumed": 0,
+          "summaryQueued": 0,
+          "maxSummaryWorkers": 0,
+          "persistedRestored": 0,
+          "persistedRejected": 0,
+          "active": 11,
+          "source": "ready",
+          "summaryCache": 11,
+          "backgroundJobs": 0,
+          "summaryRunning": 0,
+          "summaryWaiting": 0,
+          "dayCache": 1,
+          "dayJobs": 0,
+          "dayErrors": 0,
+          "rawCache": 0,
+          "dates": [
+            "2026-11-28"
+          ]
+        }
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "pet 12 Home and exam list",
+      "status": "PASS",
+      "elapsed": 1.038,
+      "detail": {
+        "name": "Dodo",
+        "reportCards": 3
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "pet 12 completed daily energy waveform",
+      "status": "PASS",
+      "elapsed": 1.022,
+      "detail": {
+        "date": "2026-11-28",
+        "values": {
+          "heart": 1410,
+          "activity": 1440
+        },
+        "stats": {
+          "summariesLoaded": 12,
+          "daysLoaded": 12,
+          "workersStarted": 12,
+          "staleRejected": 0,
+          "rawCapturesTransferred": 0,
+          "backgroundSaved": 0,
+          "backgroundResumed": 0,
+          "summaryQueued": 0,
+          "maxSummaryWorkers": 0,
+          "persistedRestored": 0,
+          "persistedRejected": 0,
+          "active": 12,
+          "source": "ready",
+          "summaryCache": 12,
+          "backgroundJobs": 0,
+          "summaryRunning": 0,
+          "summaryWaiting": 0,
+          "dayCache": 1,
+          "dayJobs": 0,
+          "dayErrors": 0,
+          "rawCache": 0,
+          "dates": [
+            "2026-11-28"
+          ]
+        }
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "pet 13 Home and exam list",
+      "status": "PASS",
+      "elapsed": 1.051,
+      "detail": {
+        "name": "Snowy",
+        "reportCards": 3
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "pet 13 completed daily energy waveform",
+      "status": "PASS",
+      "elapsed": 0.968,
+      "detail": {
+        "date": "2026-11-28",
+        "values": {
+          "heart": 1440,
+          "activity": 1440
+        },
+        "stats": {
+          "summariesLoaded": 13,
+          "daysLoaded": 13,
+          "workersStarted": 13,
+          "staleRejected": 0,
+          "rawCapturesTransferred": 0,
+          "backgroundSaved": 0,
+          "backgroundResumed": 0,
+          "summaryQueued": 0,
+          "maxSummaryWorkers": 0,
+          "persistedRestored": 0,
+          "persistedRejected": 0,
+          "active": 13,
+          "source": "ready",
+          "summaryCache": 13,
+          "backgroundJobs": 0,
+          "summaryRunning": 0,
+          "summaryWaiting": 0,
+          "dayCache": 1,
+          "dayJobs": 0,
+          "dayErrors": 0,
+          "rawCache": 0,
+          "dates": [
+            "2026-11-28"
+          ]
+        }
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "pet 14 Home and exam list",
+      "status": "PASS",
+      "elapsed": 1.033,
+      "detail": {
+        "name": "Nana",
+        "reportCards": 3
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "pet 14 completed daily energy waveform",
+      "status": "PASS",
+      "elapsed": 1.12,
+      "detail": {
+        "date": "2026-11-28",
+        "values": {
+          "heart": 1385,
+          "activity": 1440
+        },
+        "stats": {
+          "summariesLoaded": 14,
+          "daysLoaded": 14,
+          "workersStarted": 14,
+          "staleRejected": 0,
+          "rawCapturesTransferred": 0,
+          "backgroundSaved": 0,
+          "backgroundResumed": 0,
+          "summaryQueued": 0,
+          "maxSummaryWorkers": 0,
+          "persistedRestored": 0,
+          "persistedRejected": 0,
+          "active": 14,
+          "source": "ready",
+          "summaryCache": 14,
+          "backgroundJobs": 0,
+          "summaryRunning": 0,
+          "summaryWaiting": 0,
+          "dayCache": 1,
+          "dayJobs": 0,
+          "dayErrors": 0,
+          "rawCache": 0,
+          "dates": [
+            "2026-11-28"
+          ]
+        }
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "pet 15 Home and exam list",
+      "status": "PASS",
+      "elapsed": 1.025,
+      "detail": {
+        "name": "Atlas",
+        "reportCards": 3
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "pet 15 completed daily energy waveform",
+      "status": "PASS",
+      "elapsed": 0.869,
+      "detail": {
+        "date": "2026-11-28",
+        "values": {
+          "heart": 1390,
+          "activity": 1440
+        },
+        "stats": {
+          "summariesLoaded": 15,
+          "daysLoaded": 15,
+          "workersStarted": 15,
+          "staleRejected": 0,
+          "rawCapturesTransferred": 0,
+          "backgroundSaved": 0,
+          "backgroundResumed": 0,
+          "summaryQueued": 0,
+          "maxSummaryWorkers": 0,
+          "persistedRestored": 0,
+          "persistedRejected": 0,
+          "active": 15,
+          "source": "ready",
+          "summaryCache": 15,
+          "backgroundJobs": 0,
+          "summaryRunning": 0,
+          "summaryWaiting": 0,
+          "dayCache": 1,
+          "dayJobs": 0,
+          "dayErrors": 0,
+          "rawCache": 0,
+          "dates": [
+            "2026-11-28"
+          ]
+        }
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "pet 16 Home and exam list",
+      "status": "PASS",
+      "elapsed": 1.012,
+      "detail": {
+        "name": "Sunny",
+        "reportCards": 3
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "pet 16 completed daily energy waveform",
+      "status": "PASS",
+      "elapsed": 0.958,
+      "detail": {
+        "date": "2026-11-28",
+        "values": {
+          "heart": 1410,
+          "activity": 1440
+        },
+        "stats": {
+          "summariesLoaded": 16,
+          "daysLoaded": 16,
+          "workersStarted": 16,
+          "staleRejected": 0,
+          "rawCapturesTransferred": 0,
+          "backgroundSaved": 0,
+          "backgroundResumed": 0,
+          "summaryQueued": 0,
+          "maxSummaryWorkers": 0,
+          "persistedRestored": 0,
+          "persistedRejected": 0,
+          "active": 16,
+          "source": "ready",
+          "summaryCache": 16,
+          "backgroundJobs": 0,
+          "summaryRunning": 0,
+          "summaryWaiting": 0,
+          "dayCache": 1,
+          "dayJobs": 0,
+          "dayErrors": 0,
+          "rawCache": 0,
+          "dates": [
+            "2026-11-28"
+          ]
+        }
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "pet 17 Home and exam list",
+      "status": "PASS",
+      "elapsed": 0.976,
+      "detail": {
+        "name": "Taro",
+        "reportCards": 3
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "pet 17 completed daily energy waveform",
+      "status": "PASS",
+      "elapsed": 1.098,
+      "detail": {
+        "date": "2026-11-28",
+        "values": {
+          "heart": 1440,
+          "activity": 1440
+        },
+        "stats": {
+          "summariesLoaded": 17,
+          "daysLoaded": 17,
+          "workersStarted": 17,
+          "staleRejected": 0,
+          "rawCapturesTransferred": 0,
+          "backgroundSaved": 0,
+          "backgroundResumed": 0,
+          "summaryQueued": 0,
+          "maxSummaryWorkers": 0,
+          "persistedRestored": 0,
+          "persistedRejected": 0,
+          "active": 17,
+          "source": "ready",
+          "summaryCache": 17,
+          "backgroundJobs": 0,
+          "summaryRunning": 0,
+          "summaryWaiting": 0,
+          "dayCache": 1,
+          "dayJobs": 0,
+          "dayErrors": 0,
+          "rawCache": 0,
+          "dates": [
+            "2026-11-28"
+          ]
+        }
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "pet 18 Home and exam list",
+      "status": "PASS",
+      "elapsed": 0.943,
+      "detail": {
+        "name": "Bobo",
+        "reportCards": 3
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "pet 18 completed daily energy waveform",
+      "status": "PASS",
+      "elapsed": 0.893,
+      "detail": {
+        "date": "2026-11-28",
+        "values": {
+          "heart": 1385,
+          "activity": 1440
+        },
+        "stats": {
+          "summariesLoaded": 18,
+          "daysLoaded": 18,
+          "workersStarted": 18,
+          "staleRejected": 0,
+          "rawCapturesTransferred": 0,
+          "backgroundSaved": 0,
+          "backgroundResumed": 0,
+          "summaryQueued": 0,
+          "maxSummaryWorkers": 0,
+          "persistedRestored": 0,
+          "persistedRejected": 0,
+          "active": 18,
+          "source": "ready",
+          "summaryCache": 18,
+          "backgroundJobs": 0,
+          "summaryRunning": 0,
+          "summaryWaiting": 0,
+          "dayCache": 1,
+          "dayJobs": 0,
+          "dayErrors": 0,
+          "rawCache": 0,
+          "dates": [
+            "2026-11-28"
+          ]
+        }
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "pet 19 Home and exam list",
+      "status": "PASS",
+      "elapsed": 1.141,
+      "detail": {
+        "name": "Bruno",
+        "reportCards": 3
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "pet 19 completed daily energy waveform",
+      "status": "PASS",
+      "elapsed": 0.95,
+      "detail": {
+        "date": "2026-11-28",
+        "values": {
+          "heart": 1390,
+          "activity": 1440
+        },
+        "stats": {
+          "summariesLoaded": 19,
+          "daysLoaded": 19,
+          "workersStarted": 19,
+          "staleRejected": 0,
+          "rawCapturesTransferred": 0,
+          "backgroundSaved": 0,
+          "backgroundResumed": 0,
+          "summaryQueued": 0,
+          "maxSummaryWorkers": 0,
+          "persistedRestored": 0,
+          "persistedRejected": 0,
+          "active": 19,
+          "source": "ready",
+          "summaryCache": 19,
+          "backgroundJobs": 0,
+          "summaryRunning": 0,
+          "summaryWaiting": 0,
+          "dayCache": 1,
+          "dayJobs": 0,
+          "dayErrors": 0,
+          "rawCache": 0,
+          "dates": [
+            "2026-11-28"
+          ]
+        }
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "pet 20 Home and exam list",
+      "status": "PASS",
+      "elapsed": 1.203,
+      "detail": {
+        "name": "North",
+        "reportCards": 3
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "pet 20 completed daily energy waveform",
+      "status": "PASS",
+      "elapsed": 1.16,
+      "detail": {
+        "date": "2026-11-28",
+        "values": {
+          "heart": 1410,
+          "activity": 1440
+        },
+        "stats": {
+          "summariesLoaded": 20,
+          "daysLoaded": 20,
+          "workersStarted": 20,
+          "staleRejected": 0,
+          "rawCapturesTransferred": 0,
+          "backgroundSaved": 0,
+          "backgroundResumed": 0,
+          "summaryQueued": 0,
+          "maxSummaryWorkers": 0,
+          "persistedRestored": 0,
+          "persistedRejected": 0,
+          "active": 20,
+          "source": "ready",
+          "summaryCache": 20,
+          "backgroundJobs": 0,
+          "summaryRunning": 0,
+          "summaryWaiting": 0,
+          "dayCache": 1,
+          "dayJobs": 0,
+          "dayErrors": 0,
+          "rawCache": 0,
+          "dates": [
+            "2026-11-28"
+          ]
+        }
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "pet 21 Home and exam list",
+      "status": "PASS",
+      "elapsed": 1.067,
+      "detail": {
+        "name": "Goldie",
+        "reportCards": 3
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "pet 21 completed daily energy waveform",
+      "status": "PASS",
+      "elapsed": 0.959,
+      "detail": {
+        "date": "2026-11-28",
+        "values": {
+          "heart": 1440,
+          "activity": 1440
+        },
+        "stats": {
+          "summariesLoaded": 21,
+          "daysLoaded": 21,
+          "workersStarted": 21,
+          "staleRejected": 0,
+          "rawCapturesTransferred": 0,
+          "backgroundSaved": 0,
+          "backgroundResumed": 0,
+          "summaryQueued": 0,
+          "maxSummaryWorkers": 0,
+          "persistedRestored": 0,
+          "persistedRejected": 0,
+          "active": 21,
+          "source": "ready",
+          "summaryCache": 21,
+          "backgroundJobs": 0,
+          "summaryRunning": 0,
+          "summaryWaiting": 0,
+          "dayCache": 1,
+          "dayJobs": 0,
+          "dayErrors": 0,
+          "rawCache": 0,
+          "dates": [
+            "2026-11-28"
+          ]
+        }
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "pet 22 Home and exam list",
+      "status": "PASS",
+      "elapsed": 1.024,
+      "detail": {
+        "name": "Kumo",
+        "reportCards": 3
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "pet 22 completed daily energy waveform",
+      "status": "PASS",
+      "elapsed": 0.959,
+      "detail": {
+        "date": "2026-11-28",
+        "values": {
+          "heart": 1385,
+          "activity": 1440
+        },
+        "stats": {
+          "summariesLoaded": 22,
+          "daysLoaded": 22,
+          "workersStarted": 22,
+          "staleRejected": 0,
+          "rawCapturesTransferred": 0,
+          "backgroundSaved": 0,
+          "backgroundResumed": 0,
+          "summaryQueued": 0,
+          "maxSummaryWorkers": 0,
+          "persistedRestored": 0,
+          "persistedRejected": 0,
+          "active": 22,
+          "source": "ready",
+          "summaryCache": 22,
+          "backgroundJobs": 0,
+          "summaryRunning": 0,
+          "summaryWaiting": 0,
+          "dayCache": 1,
+          "dayJobs": 0,
+          "dayErrors": 0,
+          "rawCache": 0,
+          "dates": [
+            "2026-11-28"
+          ]
+        }
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "pet 23 Home and exam list",
+      "status": "PASS",
+      "elapsed": 0.964,
+      "detail": {
+        "name": "Percy",
+        "reportCards": 3
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "pet 23 completed daily energy waveform",
+      "status": "PASS",
+      "elapsed": 0.881,
+      "detail": {
+        "date": "2026-11-28",
+        "values": {
+          "heart": 1390,
+          "activity": 1440
+        },
+        "stats": {
+          "summariesLoaded": 23,
+          "daysLoaded": 23,
+          "workersStarted": 23,
+          "staleRejected": 0,
+          "rawCapturesTransferred": 0,
+          "backgroundSaved": 0,
+          "backgroundResumed": 0,
+          "summaryQueued": 0,
+          "maxSummaryWorkers": 0,
+          "persistedRestored": 0,
+          "persistedRejected": 0,
+          "active": 23,
+          "source": "ready",
+          "summaryCache": 23,
+          "backgroundJobs": 0,
+          "summaryRunning": 0,
+          "summaryWaiting": 0,
+          "dayCache": 1,
+          "dayJobs": 0,
+          "dayErrors": 0,
+          "rawCache": 0,
+          "dates": [
+            "2026-11-28"
+          ]
+        }
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "pet 24 Home and exam list",
+      "status": "PASS",
+      "elapsed": 0.97,
+      "detail": {
+        "name": "Everest",
+        "reportCards": 3
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "pet 24 completed daily energy waveform",
+      "status": "PASS",
+      "elapsed": 0.852,
+      "detail": {
+        "date": "2026-11-28",
+        "values": {
+          "heart": 1410,
+          "activity": 1440
+        },
+        "stats": {
+          "summariesLoaded": 24,
+          "daysLoaded": 24,
+          "workersStarted": 24,
+          "staleRejected": 0,
+          "rawCapturesTransferred": 0,
+          "backgroundSaved": 0,
+          "backgroundResumed": 0,
+          "summaryQueued": 0,
+          "maxSummaryWorkers": 0,
+          "persistedRestored": 0,
+          "persistedRejected": 0,
+          "active": 24,
+          "source": "ready",
+          "summaryCache": 24,
+          "backgroundJobs": 0,
+          "summaryRunning": 0,
+          "summaryWaiting": 0,
+          "dayCache": 1,
+          "dayJobs": 0,
+          "dayErrors": 0,
+          "rawCache": 0,
+          "dates": [
+            "2026-11-28"
+          ]
+        }
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "pet 25 Home and exam list",
+      "status": "PASS",
+      "elapsed": 0.901,
+      "detail": {
+        "name": "Willow",
+        "reportCards": 3
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "pet 25 completed daily energy waveform",
+      "status": "PASS",
+      "elapsed": 1.034,
+      "detail": {
+        "date": "2026-11-28",
+        "values": {
+          "heart": 1440,
+          "activity": 1440
+        },
+        "stats": {
+          "summariesLoaded": 25,
+          "daysLoaded": 25,
+          "workersStarted": 25,
+          "staleRejected": 0,
+          "rawCapturesTransferred": 0,
+          "backgroundSaved": 0,
+          "backgroundResumed": 0,
+          "summaryQueued": 0,
+          "maxSummaryWorkers": 0,
+          "persistedRestored": 0,
+          "persistedRejected": 0,
+          "active": 25,
+          "source": "ready",
+          "summaryCache": 25,
+          "backgroundJobs": 0,
+          "summaryRunning": 0,
+          "summaryWaiting": 0,
+          "dayCache": 1,
+          "dayJobs": 0,
+          "dayErrors": 0,
+          "rawCache": 0,
+          "dates": [
+            "2026-11-28"
+          ]
+        }
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "pet 26 Home and exam list",
+      "status": "PASS",
+      "elapsed": 0.932,
+      "detail": {
+        "name": "Yuki",
+        "reportCards": 3
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "pet 26 completed daily energy waveform",
+      "status": "PASS",
+      "elapsed": 1.033,
+      "detail": {
+        "date": "2026-11-28",
+        "values": {
+          "heart": 1385,
+          "activity": 1440
+        },
+        "stats": {
+          "summariesLoaded": 26,
+          "daysLoaded": 26,
+          "workersStarted": 26,
+          "staleRejected": 0,
+          "rawCapturesTransferred": 0,
+          "backgroundSaved": 0,
+          "backgroundResumed": 0,
+          "summaryQueued": 0,
+          "maxSummaryWorkers": 0,
+          "persistedRestored": 0,
+          "persistedRejected": 0,
+          "active": 26,
+          "source": "ready",
+          "summaryCache": 26,
+          "backgroundJobs": 0,
+          "summaryRunning": 0,
+          "summaryWaiting": 0,
+          "dayCache": 1,
+          "dayJobs": 0,
+          "dayErrors": 0,
+          "rawCache": 0,
+          "dates": [
+            "2026-11-28"
+          ]
+        }
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "pet 27 Home and exam list",
+      "status": "PASS",
+      "elapsed": 1.192,
+      "detail": {
+        "name": "Ash",
+        "reportCards": 3
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "pet 27 completed daily energy waveform",
+      "status": "PASS",
+      "elapsed": 1.285,
+      "detail": {
+        "date": "2026-11-28",
+        "values": {
+          "heart": 1390,
+          "activity": 1440
+        },
+        "stats": {
+          "summariesLoaded": 27,
+          "daysLoaded": 27,
+          "workersStarted": 27,
+          "staleRejected": 0,
+          "rawCapturesTransferred": 0,
+          "backgroundSaved": 0,
+          "backgroundResumed": 0,
+          "summaryQueued": 0,
+          "maxSummaryWorkers": 0,
+          "persistedRestored": 0,
+          "persistedRejected": 0,
+          "active": 27,
+          "source": "ready",
+          "summaryCache": 27,
+          "backgroundJobs": 0,
+          "summaryRunning": 0,
+          "summaryWaiting": 0,
+          "dayCache": 1,
+          "dayJobs": 0,
+          "dayErrors": 0,
+          "rawCache": 0,
+          "dates": [
+            "2026-11-28"
+          ]
+        }
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "pet 28 Home and exam list",
+      "status": "PASS",
+      "elapsed": 1.047,
+      "detail": {
+        "name": "Tiger",
+        "reportCards": 3
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "pet 28 completed daily energy waveform",
+      "status": "PASS",
+      "elapsed": 1.17,
+      "detail": {
+        "date": "2026-11-28",
+        "values": {
+          "heart": 1410,
+          "activity": 1440
+        },
+        "stats": {
+          "summariesLoaded": 28,
+          "daysLoaded": 28,
+          "workersStarted": 28,
+          "staleRejected": 0,
+          "rawCapturesTransferred": 0,
+          "backgroundSaved": 0,
+          "backgroundResumed": 0,
+          "summaryQueued": 0,
+          "maxSummaryWorkers": 0,
+          "persistedRestored": 0,
+          "persistedRejected": 0,
+          "active": 28,
+          "source": "ready",
+          "summaryCache": 28,
+          "backgroundJobs": 0,
+          "summaryRunning": 0,
+          "summaryWaiting": 0,
+          "dayCache": 1,
+          "dayJobs": 0,
+          "dayErrors": 0,
+          "rawCache": 0,
+          "dates": [
+            "2026-11-28"
+          ]
+        }
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "pet 29 Home and exam list",
+      "status": "PASS",
+      "elapsed": 1.104,
+      "detail": {
+        "name": "Cloud",
+        "reportCards": 3
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "pet 29 completed daily energy waveform",
+      "status": "PASS",
+      "elapsed": 1.022,
+      "detail": {
+        "date": "2026-11-28",
+        "values": {
+          "heart": 1440,
+          "activity": 1440
+        },
+        "stats": {
+          "summariesLoaded": 29,
+          "daysLoaded": 29,
+          "workersStarted": 29,
+          "staleRejected": 0,
+          "rawCapturesTransferred": 0,
+          "backgroundSaved": 0,
+          "backgroundResumed": 0,
+          "summaryQueued": 0,
+          "maxSummaryWorkers": 0,
+          "persistedRestored": 0,
+          "persistedRejected": 0,
+          "active": 29,
+          "source": "ready",
+          "summaryCache": 29,
+          "backgroundJobs": 0,
+          "summaryRunning": 0,
+          "summaryWaiting": 0,
+          "dayCache": 1,
+          "dayJobs": 0,
+          "dayErrors": 0,
+          "rawCache": 0,
+          "dates": [
+            "2026-11-28"
+          ]
+        }
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "pet 30 Home and exam list",
+      "status": "PASS",
+      "elapsed": 0.999,
+      "detail": {
+        "name": "Lucky",
+        "reportCards": 3
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "pet 30 completed daily energy waveform",
+      "status": "PASS",
+      "elapsed": 0.906,
+      "detail": {
+        "date": "2026-11-28",
+        "values": {
+          "heart": 1385,
+          "activity": 1440
+        },
+        "stats": {
+          "summariesLoaded": 30,
+          "daysLoaded": 30,
+          "workersStarted": 30,
+          "staleRejected": 0,
+          "rawCapturesTransferred": 0,
+          "backgroundSaved": 0,
+          "backgroundResumed": 0,
+          "summaryQueued": 0,
+          "maxSummaryWorkers": 0,
+          "persistedRestored": 0,
+          "persistedRejected": 0,
+          "active": 30,
+          "source": "ready",
+          "summaryCache": 30,
+          "backgroundJobs": 0,
+          "summaryRunning": 0,
+          "summaryWaiting": 0,
+          "dayCache": 1,
+          "dayJobs": 0,
+          "dayErrors": 0,
+          "rawCache": 0,
+          "dates": [
+            "2026-11-28"
+          ]
+        }
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "Leo urgent heart alert direct navigation",
+      "status": "PASS",
+      "elapsed": 1.505,
+      "detail": {
+        "clicked": {
+          "action": "dp1059-alert-open",
+          "kind": "heart",
+          "date": "2026-11-28",
+          "minute": "1363",
+          "second": "22",
+          "value": "139",
+          "peer": "",
+          "peerValue": "",
+          "eventType": "high"
+        },
+        "destination": {
+          "pet": 3,
+          "detail": "dp90-waveform",
+          "date": "2026-11-28",
+          "kind": "heart",
+          "minute": 1361
+        }
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "archived alert heart high: route and interval extreme",
+      "status": "PASS",
+      "elapsed": 1.736,
+      "detail": {
+        "event": {
+          "date": "2026-11-28",
+          "kind": "heart",
+          "type": "high",
+          "minute": 1363,
+          "second": 22,
+          "localSecond": 81802,
+          "startSecond": 81562,
+          "evidenceEndSecond": 81801,
+          "secondsConfirmed": 240,
+          "value": 139,
+          "reference": 66.5,
+          "relative": 1.0894511533382178,
+          "source": "timed",
+          "escalated": false,
+          "level": "high",
+          "durationClass": "sustained",
+          "baselinePhase": "personalized",
+          "baselineDays": 14,
+          "dpEventClass": "sustained"
+        },
+        "destination": {
+          "pet": 3,
+          "detail": "dp90-waveform",
+          "date": "2026-11-28",
+          "kind": "heart",
+          "minute": 1361
+        },
+        "expected": {
+          "minute": 1361,
+          "value": 137.91
+        }
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "archived alert breath high: route and interval extreme",
+      "status": "PASS",
+      "elapsed": 1.746,
+      "detail": {
+        "event": {
+          "date": "2026-11-28",
+          "kind": "breath",
+          "type": "high",
+          "minute": 1432,
+          "second": 54,
+          "localSecond": 85974,
+          "startSecond": 85964,
+          "evidenceEndSecond": 85973,
+          "secondsConfirmed": 10,
+          "value": 43.9,
+          "reference": 17.2,
+          "relative": 1.5512892700905025,
+          "source": "timed",
+          "escalated": false,
+          "level": "high",
+          "durationClass": "sudden",
+          "baselinePhase": "personalized",
+          "baselineDays": 14,
+          "dpEventClass": "sudden"
+        },
+        "destination": {
+          "pet": 3,
+          "detail": "dp90-waveform",
+          "date": "2026-11-28",
+          "kind": "breath",
+          "minute": 1432
+        },
+        "expected": {
+          "minute": 1432,
+          "value": 43.527
+        }
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "archived alert heart low: route and interval extreme",
+      "status": "PASS",
+      "elapsed": 1.916,
+      "detail": {
+        "event": {
+          "date": "2026-11-23",
+          "kind": "heart",
+          "type": "low",
+          "minute": 564,
+          "second": 20,
+          "localSecond": 33860,
+          "startSecond": 33840,
+          "evidenceEndSecond": 33849,
+          "secondsConfirmed": 10,
+          "value": 33.5,
+          "reference": 55,
+          "relative": 0.39021426114169033,
+          "source": "activity-independent-extreme-review",
+          "escalated": false,
+          "level": "high",
+          "durationClass": "sudden",
+          "baselinePhase": "provisional",
+          "baselineDays": 12,
+          "primary": null,
+          "secondary": null,
+          "dpEventClass": "sudden"
+        },
+        "destination": {
+          "pet": 8,
+          "detail": "dp90-waveform",
+          "date": "2026-11-23",
+          "kind": "heart",
+          "minute": 564
+        },
+        "expected": {
+          "minute": 564,
+          "value": 37.314
+        }
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "archived alert breath low: route and interval extreme",
+      "status": "PASS",
+      "elapsed": 1.723,
+      "detail": {
+        "event": {
+          "date": "2026-11-23",
+          "kind": "breath",
+          "type": "low",
+          "minute": 1079,
+          "second": 1,
+          "localSecond": 64741,
+          "startSecond": 64724,
+          "evidenceEndSecond": 64733,
+          "secondsConfirmed": 10,
+          "value": 7.1,
+          "reference": 22,
+          "relative": 0.6774698387492787,
+          "source": "timed",
+          "escalated": false,
+          "level": "high",
+          "durationClass": "sudden",
+          "baselinePhase": "provisional",
+          "baselineDays": 12,
+          "dpEventClass": "sudden"
+        },
+        "destination": {
+          "pet": 8,
+          "detail": "dp90-waveform",
+          "date": "2026-11-23",
+          "kind": "breath",
+          "minute": 1078
+        },
+        "expected": {
+          "minute": 1078,
+          "value": 6.957
+        }
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "meal add through UI",
+      "status": "PASS",
+      "elapsed": 1.763,
+      "detail": {
+        "id": "meal1796876099065",
+        "time": "",
+        "date": "2026-11-28",
+        "parts": [
+          {
+            "type": "other",
+            "grams": 100,
+            "brand": "QA Food A 380",
+            "kcalPer100g": 380,
+            "energySource": "user-confirmed",
+            "kcal": 380
+          }
+        ],
+        "kcal": 380,
+        "grams": 100,
+        "photo": "",
+        "source": "manual"
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "meal edit recalculate and delete",
+      "status": "PASS",
+      "elapsed": 0.999,
+      "detail": {
+        "before": 380,
+        "after": 190,
+        "deleted": true
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "medication add through UI",
+      "status": "PASS",
+      "elapsed": 1.538,
+      "detail": {
+        "id": "m1796876101647",
+        "name": "QA prescribed test",
+        "qty": 1,
+        "unit": "mL",
+        "days": 3,
+        "startDate": "2026-11-28",
+        "times": [
+          "08:00"
+        ],
+        "time": "08:00",
+        "status": "pending",
+        "createdAt": "2026-12-10T04:15:01.647Z"
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "medication complete edit and delete",
+      "status": "PASS",
+      "elapsed": 2.009,
+      "detail": {
+        "completed": true,
+        "edited": true,
+        "deleted": true
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "vaccination add through UI",
+      "status": "PASS",
+      "elapsed": 1.527,
+      "detail": {
+        "id": "v1796876105192",
+        "name": "QA vaccine record",
+        "date": "2026-11-28",
+        "time": "",
+        "status": "done",
+        "doneDate": "2026-11-28"
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "vaccination edit and delete",
+      "status": "PASS",
+      "elapsed": 1.235,
+      "detail": {
+        "edited": true,
+        "deleted": true
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "deworming add through UI",
+      "status": "PASS",
+      "elapsed": 0.984,
+      "detail": {
+        "id": "deworm-1796876107431-5667",
+        "brand": "QA worm record",
+        "kind": "both",
+        "date": "2026-11-28",
+        "nextDate": "2026-12-05",
+        "weightKg": 55,
+        "dose": "test entry",
+        "note": "",
+        "sample": false
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "deworming edit and delete",
+      "status": "PASS",
+      "elapsed": 0.762,
+      "detail": {
+        "edited": true,
+        "deleted": true
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "exam create edit and delete through UI",
+      "status": "PASS",
+      "elapsed": 2.198,
+      "detail": {
+        "created": true,
+        "edited": true,
+        "deleted": true
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "pet Home scroll restoration",
+      "status": "PASS",
+      "elapsed": 1.361,
+      "detail": {
+        "before": 250,
+        "after": 250
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "real 4G device / background push",
+      "status": "BLOCKED",
+      "detail": "Requires paired production collar, backend notification API and mobile runtime",
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "server-side family isolation / cross-device sync",
+      "status": "BLOCKED",
+      "detail": "Requires authenticated backend and two accounts/devices",
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "real photographed label OCR",
+      "status": "BLOCKED",
+      "detail": "Requires OCR network/models and representative real labeled photos; parser tests are separate",
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "Heart Moment actual PNG download",
+      "status": "PASS",
+      "elapsed": 1.814,
+      "detail": {
+        "bytes": 2701000,
+        "fixture": true
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "Heart Moment zht 320px",
+      "status": "PASS",
+      "elapsed": 1.95,
+      "detail": {
+        "labels": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "overflow": false,
+        "arrow": 33.5,
+        "title": 34.9921875
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "Heart Moment zht 390px",
+      "status": "PASS",
+      "elapsed": 1.497,
+      "detail": {
+        "labels": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "overflow": false,
+        "arrow": 34.5,
+        "title": 35.9921875
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "Heart Moment zht 430px",
+      "status": "PASS",
+      "elapsed": 1.516,
+      "detail": {
+        "labels": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "overflow": false,
+        "arrow": 34.5,
+        "title": 35.9921875
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "Heart Moment zh 320px",
+      "status": "PASS",
+      "elapsed": 1.811,
+      "detail": {
+        "labels": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "overflow": false,
+        "arrow": 33.5,
+        "title": 34.9921875
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "Heart Moment zh 390px",
+      "status": "PASS",
+      "elapsed": 1.827,
+      "detail": {
+        "labels": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "overflow": false,
+        "arrow": 34.5,
+        "title": 35.9921875
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "Heart Moment zh 430px",
+      "status": "PASS",
+      "elapsed": 1.836,
+      "detail": {
+        "labels": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "overflow": false,
+        "arrow": 34.5,
+        "title": 35.9921875
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "Heart Moment en 320px",
+      "status": "PASS",
+      "elapsed": 1.641,
+      "detail": {
+        "labels": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "overflow": false,
+        "arrow": 33.5,
+        "title": 34.9921875
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "Heart Moment en 390px",
+      "status": "PASS",
+      "elapsed": 1.594,
+      "detail": {
+        "labels": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "overflow": false,
+        "arrow": 34.5,
+        "title": 35.9921875
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "Heart Moment en 430px",
+      "status": "PASS",
+      "elapsed": 1.466,
+      "detail": {
+        "labels": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "overflow": false,
+        "arrow": 34.5,
+        "title": 35.9921875
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "Heart Moment ko 320px",
+      "status": "PASS",
+      "elapsed": 1.851,
+      "detail": {
+        "labels": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "overflow": false,
+        "arrow": 33.5,
+        "title": 34.9921875
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "Heart Moment ko 390px",
+      "status": "PASS",
+      "elapsed": 1.815,
+      "detail": {
+        "labels": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "overflow": false,
+        "arrow": 34.5,
+        "title": 35.9921875
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "Heart Moment ko 430px",
+      "status": "PASS",
+      "elapsed": 1.641,
+      "detail": {
+        "labels": [
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)",
+          "rgb(255, 255, 255)"
+        ],
+        "overflow": false,
+        "arrow": 34.5,
+        "title": 35.9921875
+      },
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "remaining full workflow combinations, all charts and portrait isolation",
+      "status": "BLOCKED",
+      "detail": "Not fully covered by this suite: do not infer from page-load or parser results",
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    },
+    {
+      "name": "no uncaught JavaScript exceptions",
+      "status": "PASS",
+      "elapsed": 0.0,
+      "detail": true,
+      "run_id": "e9ce62f9-f544-43f2-8f72-a6f8ade4b72e"
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": []
+}

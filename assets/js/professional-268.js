@@ -2,7 +2,7 @@
 (function(root){'use strict';
  const selectors=['.dp903-grade','.dp901-score-tag','.dp1040-status','.dp1071-exam-status','.dp1068-exam-risk','.dp920-risk','.dp66-inline-risk > b','#dp-health-label','.dp-heart-overall-verdict','.dp903-score-tag','.dp901-grade','.dp-score-status','.dp932-model-status','.dp932-age-status','.dp905-milo-risk'];
  const en={'excellent':'Healthy','optimal':'Healthy','good':'Mild','low risk':'Mild','mild risk':'Mild','low concern':'Mild','moderate risk':'Moderate','moderate concern':'Moderate','high risk':'Risk','high concern':'Risk','high':'Risk'};
- const zh={'低風險':'輕風險','高風險':'重風險','低风险':'轻风险','高风险':'重风险'};
+ const zh={'低風險':'輕風險','重風險':'高風險','低风险':'轻风险','重风险':'高风险'};
  function update(){
   for(const el of document.querySelectorAll(selectors.join(','))){
    if(el.childElementCount)continue;

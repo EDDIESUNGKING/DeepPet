@@ -1,0 +1,43 @@
+{
+  "version": "10.292",
+  "scope": "synthetic rates in unchanged canonical scoring and event engine; not clinical validation",
+  "results": [
+    {
+      "name": "short-nosed breed recognized",
+      "status": "PASS"
+    },
+    {
+      "name": "0 and 13 days use group reference",
+      "status": "PASS"
+    },
+    {
+      "name": "14 eligible days adapt both channels without widening safety range",
+      "status": "PASS"
+    },
+    {
+      "name": "chronically high breathing excluded from calibration",
+      "status": "PASS"
+    },
+    {
+      "name": "normal rates do not create emergency event",
+      "status": "PASS"
+    },
+    {
+      "name": "simultaneous high heart and breath both detected",
+      "status": "PASS"
+    },
+    {
+      "name": "low extreme remains detectable",
+      "status": "PASS"
+    },
+    {
+      "name": "poor contact / invalid evidence does not alert",
+      "status": "PASS"
+    },
+    {
+      "name": "extreme screen active even in movement",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

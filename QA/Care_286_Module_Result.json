@@ -1,0 +1,77 @@
+{
+  "version": "10.292",
+  "scope": "isolated real Chromium module with mocked app storage and routing",
+  "results": [
+    {
+      "name": "initial record coverage & daily progress",
+      "status": "PASS"
+    },
+    {
+      "name": "sample food excluded",
+      "status": "PASS"
+    },
+    {
+      "name": "meal record adds, edit not duplicate, deletion reverses",
+      "status": "PASS"
+    },
+    {
+      "name": "no medication state and underlying calculation retained",
+      "status": "PASS"
+    },
+    {
+      "name": "dashboard confirmation and completion card retired",
+      "status": "PASS"
+    },
+    {
+      "name": "vaccination appointment not equal to completed",
+      "status": "PASS"
+    },
+    {
+      "name": "skipped dose not completed; active plan invalidates no-med",
+      "status": "PASS"
+    },
+    {
+      "name": "deworm records update and due reminders not double-counted",
+      "status": "PASS"
+    },
+    {
+      "name": "exam sample not personal, valid zero value permitted, delete reverses",
+      "status": "PASS"
+    },
+    {
+      "name": "recovery active only, check-in changes progress",
+      "status": "PASS"
+    },
+    {
+      "name": "pet record isolation",
+      "status": "PASS"
+    },
+    {
+      "name": "zht: no dashboard completion card",
+      "status": "PASS"
+    },
+    {
+      "name": "zh: no dashboard completion card",
+      "status": "PASS"
+    },
+    {
+      "name": "en: no dashboard completion card",
+      "status": "PASS"
+    },
+    {
+      "name": "ko: no dashboard completion card",
+      "status": "PASS"
+    },
+    {
+      "name": "Chinese care labels use canonical spelling",
+      "status": "PASS"
+    },
+    {
+      "name": "Deep dashboard no added plan or form",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "pass": 17,
+  "fail": 0
+}

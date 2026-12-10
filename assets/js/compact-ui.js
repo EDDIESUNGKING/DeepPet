@@ -267,7 +267,7 @@
   });
  }
  function renderCompact(){if(window.__dpBooting||document.querySelector('#app .dp258-pending,#app .dp-gallery-loading')||(state.dog===0&&window.DeepPetLafaBackground258?.status()?.pending))return;applyDeep();applyDetail();homeBrief();fixDeepLabels();
-  root.DeepPetBuildVersion=(window.DeepPetReleaseVersion||'10.281');
+  root.DeepPetBuildVersion=(window.DeepPetReleaseVersion||'10.282');
   document.querySelectorAll('#app .app-build-version').forEach(el=>{el.textContent=el.textContent.replace(/10\.12[0-7]/g,'10.199');});
 }
  const previous=render;

@@ -1,0 +1,79 @@
+{
+  "version": "10.282",
+  "mode": "isolated",
+  "scope": {
+    "quick": false,
+    "gallery_only": false,
+    "focus": false,
+    "operations_only": false
+  },
+  "run_id": "fe41e468-659b-49d8-90f1-b9916a58af17",
+  "started_utc": "2026-12-10T04:40:19.736963+00:00",
+  "updated_utc": "2026-12-10T04:40:36.514162+00:00",
+  "project_sha256": "90ef1a6d5a72d0c0ccf687402cf7b55834f6b16bcfe3571ec89d438c454c9a4d",
+  "complete": true,
+  "planned": 8,
+  "counts": {
+    "PASS": 8
+  },
+  "results": [
+    {
+      "name": "boot and version",
+      "status": "PASS",
+      "elapsed": 0.002,
+      "detail": true,
+      "run_id": "fe41e468-659b-49d8-90f1-b9916a58af17"
+    },
+    {
+      "name": "four-language canonical presentation labels",
+      "status": "PASS",
+      "elapsed": 0.181,
+      "detail": true,
+      "run_id": "fe41e468-659b-49d8-90f1-b9916a58af17"
+    },
+    {
+      "name": "canonical score palette",
+      "status": "PASS",
+      "elapsed": 0.019,
+      "detail": true,
+      "run_id": "fe41e468-659b-49d8-90f1-b9916a58af17"
+    },
+    {
+      "name": "four score tiers unchanged",
+      "status": "PASS",
+      "elapsed": 0.003,
+      "detail": true,
+      "run_id": "fe41e468-659b-49d8-90f1-b9916a58af17"
+    },
+    {
+      "name": "Leo deep rendered zht",
+      "status": "PASS",
+      "elapsed": 2.617,
+      "detail": "深入分析\n心肺狀態\n睡眠\n精力與恢復\n單日\n7天\n30天\n選擇單日\n2026/11/28\n‹\n昨天\n今天\n今日總結\n\n今天已記錄 186 起需要關注的心率或呼吸事件。 23:52 呼吸 偏高 43.9 次/分。請查看首頁應急提醒與當時紀錄；平均分數良好也不能忽略這些事件。\n\n呼吸",
+      "run_id": "fe41e468-659b-49d8-90f1-b9916a58af17"
+    },
+    {
+      "name": "Leo deep rendered zh",
+      "status": "PASS",
+      "elapsed": 2.616,
+      "detail": "深入分析\n心肺状态\n睡眠\n精力与恢复\n单日\n7天\n30天\n选择单日\n2026/11/28\n‹\n昨天\n今天\n今日总结\n\n今天已记录 186 起需要关注的心率或呼吸事件。 23:52 呼吸 偏高 43.9 次/分。请查看首页应急提醒与当时记录；平均分数良好也不能忽略这些事件。\n\n呼吸",
+      "run_id": "fe41e468-659b-49d8-90f1-b9916a58af17"
+    },
+    {
+      "name": "Leo deep rendered en",
+      "status": "PASS",
+      "elapsed": 1.783,
+      "detail": "Deep\nHeart & Breathing\nSleep\nEnergy & Recovery\nDay\n7 days\n30 days\nChoose a day\n11/28/2026\n‹\nYesterday\nToday\nDaily Summary\n\nToday has 186 rec",
+      "run_id": "fe41e468-659b-49d8-90f1-b9916a58af17"
+    },
+    {
+      "name": "Leo deep rendered ko",
+      "status": "PASS",
+      "elapsed": 1.775,
+      "detail": "심층 분석\n심폐 상태\n수면\n활력과 회복 상태\n하루\n7일\n30일\n날짜 선택\n2026.11.28\n‹\n어제\n오늘\n오늘 요약\n\n오늘 주의가 필요한 심박 또는 호흡 이벤트 186건이 기록되었습니다. 23:52 호흡수 높음 43.9 회/분. 홈의 긴급 알림과 당",
+      "run_id": "fe41e468-659b-49d8-90f1-b9916a58af17"
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": []
+}

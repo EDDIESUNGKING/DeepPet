@@ -1,0 +1,159 @@
+{
+  "version": "10.284",
+  "mode": "isolated",
+  "scope": {
+    "quick": false,
+    "gallery_only": false,
+    "focus": false,
+    "operations_only": false
+  },
+  "run_id": "03d03294-5376-41d1-9dc4-33250f1a6ec7",
+  "started_utc": "2026-12-10T05:37:23.386212+00:00",
+  "updated_utc": "2026-12-10T05:37:44.936512+00:00",
+  "project_sha256": "d506ee0627909d8a82b4ea86b4d3c9d8d55c167d2eadeda7d814682fd0051c5a",
+  "complete": true,
+  "planned": 10,
+  "counts": {
+    "PASS": 10
+  },
+  "results": [
+    {
+      "name": "meal add through UI",
+      "status": "PASS",
+      "elapsed": 1.741,
+      "detail": {
+        "id": "meal1796881052174",
+        "time": "",
+        "date": "2026-11-28",
+        "parts": [
+          {
+            "type": "other",
+            "grams": 100,
+            "brand": "QA Food A 380",
+            "kcalPer100g": 380,
+            "energySource": "user-confirmed",
+            "kcal": 380
+          }
+        ],
+        "kcal": 380,
+        "grams": 100,
+        "photo": "",
+        "source": "manual"
+      },
+      "run_id": "03d03294-5376-41d1-9dc4-33250f1a6ec7"
+    },
+    {
+      "name": "meal edit recalculate and delete",
+      "status": "PASS",
+      "elapsed": 1.018,
+      "detail": {
+        "before": 380,
+        "after": 190,
+        "deleted": true
+      },
+      "run_id": "03d03294-5376-41d1-9dc4-33250f1a6ec7"
+    },
+    {
+      "name": "medication add through UI",
+      "status": "PASS",
+      "elapsed": 1.597,
+      "detail": {
+        "id": "m1796881054799",
+        "name": "QA prescribed test",
+        "qty": 1,
+        "unit": "mL",
+        "days": 3,
+        "startDate": "2026-11-28",
+        "times": [
+          "08:00"
+        ],
+        "time": "08:00",
+        "status": "pending",
+        "createdAt": "2026-12-10T05:37:34.799Z"
+      },
+      "run_id": "03d03294-5376-41d1-9dc4-33250f1a6ec7"
+    },
+    {
+      "name": "medication complete edit and delete",
+      "status": "PASS",
+      "elapsed": 2.156,
+      "detail": {
+        "completed": true,
+        "edited": true,
+        "deleted": true
+      },
+      "run_id": "03d03294-5376-41d1-9dc4-33250f1a6ec7"
+    },
+    {
+      "name": "vaccination add through UI",
+      "status": "PASS",
+      "elapsed": 1.554,
+      "detail": {
+        "id": "v1796881058536",
+        "name": "QA vaccine record",
+        "date": "2026-11-28",
+        "time": "",
+        "status": "done",
+        "doneDate": "2026-11-28"
+      },
+      "run_id": "03d03294-5376-41d1-9dc4-33250f1a6ec7"
+    },
+    {
+      "name": "vaccination edit and delete",
+      "status": "PASS",
+      "elapsed": 1.292,
+      "detail": {
+        "edited": true,
+        "deleted": true
+      },
+      "run_id": "03d03294-5376-41d1-9dc4-33250f1a6ec7"
+    },
+    {
+      "name": "deworming add through UI",
+      "status": "PASS",
+      "elapsed": 1.246,
+      "detail": {
+        "id": "deworm-1796881061066-9733",
+        "brand": "QA worm record",
+        "kind": "both",
+        "date": "2026-11-28",
+        "nextDate": "2026-12-05",
+        "weightKg": 55,
+        "dose": "test entry",
+        "note": "",
+        "sample": false
+      },
+      "run_id": "03d03294-5376-41d1-9dc4-33250f1a6ec7"
+    },
+    {
+      "name": "deworming edit and delete",
+      "status": "PASS",
+      "elapsed": 0.738,
+      "detail": {
+        "edited": true,
+        "deleted": true
+      },
+      "run_id": "03d03294-5376-41d1-9dc4-33250f1a6ec7"
+    },
+    {
+      "name": "exam create edit and delete through UI",
+      "status": "PASS",
+      "elapsed": 2.533,
+      "detail": {
+        "created": true,
+        "edited": true,
+        "deleted": true
+      },
+      "run_id": "03d03294-5376-41d1-9dc4-33250f1a6ec7"
+    },
+    {
+      "name": "no uncaught JavaScript exceptions",
+      "status": "PASS",
+      "elapsed": 0.0,
+      "detail": true,
+      "run_id": "03d03294-5376-41d1-9dc4-33250f1a6ec7"
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": []
+}
