@@ -1,0 +1,24 @@
+const fs=require('fs'),vm=require('vm'),path=require('path'),assert=require('assert/strict');
+const R=path.join(__dirname,'..'),v=fs.readFileSync(path.join(R,'assets/js/verified.js'),'utf8'),m=fs.readFileSync(path.join(R,'assets/js/milo-adaptive-scores.js'),'utf8');
+const results=[];function test(name,fn){try{fn();results.push({name,status:'PASS'})}catch(e){results.push({name,status:'FAIL',error:String(e)})}}
+const extract=(s,a,b)=>s.slice(s.indexOf(a),s.indexOf(b,s.indexOf(a)));
+const state={tab:'health',detail:null,modal:'',emptyPreview:true,dog:0};const ctx={state,selectedBlank:()=>state.emptyPreview,inspectionActions:new Set(['health-back','health-detail']),inspectionSubActions:new Set(),root:{DeepPetSharedPage936:{render:()=>{throw Error('shared path must not run for blank vet')}}},noProfile:()=>state.emptyPreview,L:(tw)=>tw,t:k=>k,title:()=> 'Health',reportTitle:()=> 'Exam'};vm.createContext(ctx);
+vm.runInContext(extract(v,'function inspectionBrowse(el,action)','function isStore(el)')+';'+extract(v,' function canonicalDetail(){',' // All callers —'),ctx);
+function inspect(action){return vm.runInContext(`inspectionBrowse({dataset:{}},${JSON.stringify(action)})`,ctx)}
+test('blank vet browse is permitted',()=>assert.equal(inspect('vet-brief'),true));
+test('blank vet does not permit export',()=>assert.equal(inspect('export-vet'),false));
+test('blank vet cannot bypass a different tab',()=>{state.tab='home';assert.equal(inspect('vet-brief'),false);state.tab='health'});
+test('blank vet cannot bypass active modal',()=>{state.modal='pet-add';assert.equal(inspect('vet-brief'),false);state.modal=''});
+test('existing nonblank rules unchanged',()=>{state.emptyPreview=false;assert.equal(inspect('vet-brief'),false);state.emptyPreview=true});
+test('blank vet detail actual renderer contains only empty state and back/add controls',()=>{state.detail='vet-empty';const html=vm.runInContext('canonicalDetail()',ctx);assert.match(html,/data-measurement-state="empty"/);assert.match(html,/data-action="health-back"/);assert.match(html,/data-action="pet-add"/);assert.match(html,/獸醫就診資料/);assert.doesNotMatch(html,/vet-report-root|export-vet/);state.detail=null});
+test('back remains browseable',()=>assert.equal(inspect('health-back'),true));
+// Execute the exact newly inserted read path with controlled cache keys, and a sentinel for existing slow fallback.
+const src=extract(m,'const fixedRenderReads318=new WeakMap();',' // Exact offline results')+';return "MISS";}';
+let keyCalls=0;const a={date:'d1',score:80},b={date:'d2',score:90},c={date:'d1',score:75};const model={root:{DeepPetInternalPartner313:true},state:{emptyPreview:false,dog:0,devicesByPet:{}},showroomLafa:()=>true,dpFrameBundles:new Map(),unifiedDayCache:new Map([['d1',{key:'a',value:a}],['d2',{key:'a',value:b}]]),dayCacheKey:()=>{keyCalls++;return 'a'}};vm.createContext(model);vm.runInContext(src,model);const read=d=>vm.runInContext(`dayScores(${JSON.stringify(d)})`,model);
+test('fixed render reads existing exact value once per date',()=>{let n=keyCalls;assert.equal(read('d1'),a);assert.equal(read('d1'),a);assert.equal(read('d2'),b);assert.equal(keyCalls-n,2)});
+test('a new frame validates current cached value again',()=>{model.dpFrameBundles=new Map();model.unifiedDayCache.set('d1',{key:'a',value:c});assert.equal(read('d1'),c)});
+test('cache miss clears frame reads',()=>{assert.equal(read('missing'),'MISS');let n=keyCalls;assert.equal(read('d1'),c);assert.equal(keyCalls-n,1)});
+for(const [name,apply,reset] of [['no frame',()=>model.dpFrameBundles=null,()=>model.dpFrameBundles=new Map()],['blank',()=>model.state.emptyPreview=true,()=>model.state.emptyPreview=false],['different pet',()=>model.state.dog=1,()=>model.state.dog=0],['physical device',()=>model.state.devicesByPet={'0':{connectedId:'actual-device'}},()=>model.state.devicesByPet={}],['active physical device',()=>model.state.connectedId='actual-device',()=>model.state.connectedId=''],['external public',()=>model.state.dpExternalPublic=true,()=>model.state.dpExternalPublic=false],['not internal',()=>model.root.DeepPetInternalPartner313=false,()=>model.root.DeepPetInternalPartner313=true],['not fixed showcase',()=>model.showroomLafa=()=>false,()=>model.showroomLafa=()=>true]])test(name+' always validates original key',()=>{apply();try{let n=keyCalls;assert.equal(read('d1'),c);assert.equal(read('d1'),c);assert.equal(keyCalls-n,2)}finally{reset()}});
+// Verify the original blank routing wrapper still exists.
+test('original blank vet action enters empty route',()=>assert.match(v,/state\.tab='health';state\.detail='vet-empty';render\(true\);return;/));
+fs.writeFileSync(path.join(__dirname,'Route_Cache_318_Result.json'),JSON.stringify({scope:'exact extracted source with controlled dependencies; not full app timing',results},null,2));console.log(results);process.exitCode=results.some(x=>x.status==='FAIL')?1:0;

@@ -1,0 +1,895 @@
+{
+  "version": "10.322",
+  "scope": "isolated actual template functions and browser trend DOM; not complete application",
+  "rows": [
+    {
+      "name": "zht food target None",
+      "status": "PASS",
+      "actual": {
+        "target": "—",
+        "remaining": "— kcal",
+        "bad": false,
+        "hasNoTarget": "true",
+        "progress": "none"
+      }
+    },
+    {
+      "name": "zht food target 0",
+      "status": "PASS",
+      "actual": {
+        "target": "—",
+        "remaining": "— kcal",
+        "bad": false,
+        "hasNoTarget": "true",
+        "progress": "none"
+      }
+    },
+    {
+      "name": "zht food target 2120",
+      "status": "PASS",
+      "actual": {
+        "target": "2120",
+        "remaining": "1520 kcal",
+        "bad": false,
+        "hasNoTarget": "false",
+        "progress": "block"
+      }
+    },
+    {
+      "name": "zht baseline 0 honest count",
+      "status": "PASS",
+      "actual": "14天個體健康基準0/14 個有效日 · 建立中"
+    },
+    {
+      "name": "zht baseline 13 honest count",
+      "status": "PASS",
+      "actual": "14天個體健康基準13/14 個有效日 · 建立中"
+    },
+    {
+      "name": "zht baseline 14 honest count",
+      "status": "PASS",
+      "actual": "14天個體健康基準根據最近14個有效監測日，建立牠的個體健康基準"
+    },
+    {
+      "name": "zht moderate combined",
+      "status": "PASS",
+      "actual": {
+        "score": 78,
+        "risk": "medium",
+        "lines": [
+          "需關注：呼吸 72、HRV 79 分。"
+        ],
+        "source": "synthetic"
+      }
+    },
+    {
+      "name": "zht urgent evidence and advice retained",
+      "status": "PASS",
+      "actual": {
+        "score": 78,
+        "risk": "high",
+        "lines": [
+          "呼吸 42/100，優先處理。",
+          "URGENT_ADVICE",
+          "需關注：HRV 79 分。"
+        ],
+        "source": "synthetic"
+      }
+    },
+    {
+      "name": "zht 320px valid trend fixed scale and gaps",
+      "status": "PASS",
+      "actual": {
+        "path": "M5.00 42.00 L23.33 6.00 M60.00 24.00 M115.00 13.20 ",
+        "dots": 4,
+        "empty": "none",
+        "emptyText": "30",
+        "emptyDots": 0,
+        "width": 106,
+        "height": 44,
+        "scroll": 320,
+        "viewport": 320,
+        "periodButtons": 0
+      }
+    },
+    {
+      "name": "zht 320px absent data calendar affordance",
+      "status": "PASS",
+      "actual": {
+        "path": "M5.00 42.00 L23.33 6.00 M60.00 24.00 M115.00 13.20 ",
+        "dots": 4,
+        "empty": "none",
+        "emptyText": "30",
+        "emptyDots": 0,
+        "width": 106,
+        "height": 44,
+        "scroll": 320,
+        "viewport": 320,
+        "periodButtons": 0
+      }
+    },
+    {
+      "name": "zht 320px responsive larger graph",
+      "status": "PASS",
+      "actual": {
+        "path": "M5.00 42.00 L23.33 6.00 M60.00 24.00 M115.00 13.20 ",
+        "dots": 4,
+        "empty": "none",
+        "emptyText": "30",
+        "emptyDots": 0,
+        "width": 106,
+        "height": 44,
+        "scroll": 320,
+        "viewport": 320,
+        "periodButtons": 0
+      }
+    },
+    {
+      "name": "zht 390px valid trend fixed scale and gaps",
+      "status": "PASS",
+      "actual": {
+        "path": "M5.00 42.00 L23.33 6.00 M60.00 24.00 M115.00 13.20 ",
+        "dots": 4,
+        "empty": "none",
+        "emptyText": "30",
+        "emptyDots": 0,
+        "width": 141,
+        "height": 44,
+        "scroll": 390,
+        "viewport": 390,
+        "periodButtons": 0
+      }
+    },
+    {
+      "name": "zht 390px absent data calendar affordance",
+      "status": "PASS",
+      "actual": {
+        "path": "M5.00 42.00 L23.33 6.00 M60.00 24.00 M115.00 13.20 ",
+        "dots": 4,
+        "empty": "none",
+        "emptyText": "30",
+        "emptyDots": 0,
+        "width": 141,
+        "height": 44,
+        "scroll": 390,
+        "viewport": 390,
+        "periodButtons": 0
+      }
+    },
+    {
+      "name": "zht 390px responsive larger graph",
+      "status": "PASS",
+      "actual": {
+        "path": "M5.00 42.00 L23.33 6.00 M60.00 24.00 M115.00 13.20 ",
+        "dots": 4,
+        "empty": "none",
+        "emptyText": "30",
+        "emptyDots": 0,
+        "width": 141,
+        "height": 44,
+        "scroll": 390,
+        "viewport": 390,
+        "periodButtons": 0
+      }
+    },
+    {
+      "name": "zht 430px valid trend fixed scale and gaps",
+      "status": "PASS",
+      "actual": {
+        "path": "M5.00 42.00 L23.33 6.00 M60.00 24.00 M115.00 13.20 ",
+        "dots": 4,
+        "empty": "none",
+        "emptyText": "30",
+        "emptyDots": 0,
+        "width": 144,
+        "height": 44,
+        "scroll": 430,
+        "viewport": 430,
+        "periodButtons": 0
+      }
+    },
+    {
+      "name": "zht 430px absent data calendar affordance",
+      "status": "PASS",
+      "actual": {
+        "path": "M5.00 42.00 L23.33 6.00 M60.00 24.00 M115.00 13.20 ",
+        "dots": 4,
+        "empty": "none",
+        "emptyText": "30",
+        "emptyDots": 0,
+        "width": 144,
+        "height": 44,
+        "scroll": 430,
+        "viewport": 430,
+        "periodButtons": 0
+      }
+    },
+    {
+      "name": "zht 430px responsive larger graph",
+      "status": "PASS",
+      "actual": {
+        "path": "M5.00 42.00 L23.33 6.00 M60.00 24.00 M115.00 13.20 ",
+        "dots": 4,
+        "empty": "none",
+        "emptyText": "30",
+        "emptyDots": 0,
+        "width": 144,
+        "height": 44,
+        "scroll": 430,
+        "viewport": 430,
+        "periodButtons": 0
+      }
+    },
+    {
+      "name": "zh food target None",
+      "status": "PASS",
+      "actual": {
+        "target": "—",
+        "remaining": "— kcal",
+        "bad": false,
+        "hasNoTarget": "true",
+        "progress": "none"
+      }
+    },
+    {
+      "name": "zh food target 0",
+      "status": "PASS",
+      "actual": {
+        "target": "—",
+        "remaining": "— kcal",
+        "bad": false,
+        "hasNoTarget": "true",
+        "progress": "none"
+      }
+    },
+    {
+      "name": "zh food target 2120",
+      "status": "PASS",
+      "actual": {
+        "target": "2120",
+        "remaining": "1520 kcal",
+        "bad": false,
+        "hasNoTarget": "false",
+        "progress": "block"
+      }
+    },
+    {
+      "name": "zh baseline 0 honest count",
+      "status": "PASS",
+      "actual": "14天個體健康基準0/14 個有效日 · 建立中"
+    },
+    {
+      "name": "zh baseline 13 honest count",
+      "status": "PASS",
+      "actual": "14天個體健康基準13/14 個有效日 · 建立中"
+    },
+    {
+      "name": "zh baseline 14 honest count",
+      "status": "PASS",
+      "actual": "14天個體健康基準根據最近14個有效監測日，建立牠的個體健康基準"
+    },
+    {
+      "name": "zh moderate combined",
+      "status": "PASS",
+      "actual": {
+        "score": 78,
+        "risk": "medium",
+        "lines": [
+          "需关注：呼吸 72、HRV 79 分。"
+        ],
+        "source": "synthetic"
+      }
+    },
+    {
+      "name": "zh urgent evidence and advice retained",
+      "status": "PASS",
+      "actual": {
+        "score": 78,
+        "risk": "high",
+        "lines": [
+          "呼吸 42/100，优先处理。",
+          "URGENT_ADVICE",
+          "需关注：HRV 79 分。"
+        ],
+        "source": "synthetic"
+      }
+    },
+    {
+      "name": "zh 320px valid trend fixed scale and gaps",
+      "status": "PASS",
+      "actual": {
+        "path": "M5.00 42.00 L23.33 6.00 M60.00 24.00 M115.00 13.20 ",
+        "dots": 4,
+        "empty": "none",
+        "emptyText": "30",
+        "emptyDots": 0,
+        "width": 106,
+        "height": 44,
+        "scroll": 320,
+        "viewport": 320,
+        "periodButtons": 0
+      }
+    },
+    {
+      "name": "zh 320px absent data calendar affordance",
+      "status": "PASS",
+      "actual": {
+        "path": "M5.00 42.00 L23.33 6.00 M60.00 24.00 M115.00 13.20 ",
+        "dots": 4,
+        "empty": "none",
+        "emptyText": "30",
+        "emptyDots": 0,
+        "width": 106,
+        "height": 44,
+        "scroll": 320,
+        "viewport": 320,
+        "periodButtons": 0
+      }
+    },
+    {
+      "name": "zh 320px responsive larger graph",
+      "status": "PASS",
+      "actual": {
+        "path": "M5.00 42.00 L23.33 6.00 M60.00 24.00 M115.00 13.20 ",
+        "dots": 4,
+        "empty": "none",
+        "emptyText": "30",
+        "emptyDots": 0,
+        "width": 106,
+        "height": 44,
+        "scroll": 320,
+        "viewport": 320,
+        "periodButtons": 0
+      }
+    },
+    {
+      "name": "zh 390px valid trend fixed scale and gaps",
+      "status": "PASS",
+      "actual": {
+        "path": "M5.00 42.00 L23.33 6.00 M60.00 24.00 M115.00 13.20 ",
+        "dots": 4,
+        "empty": "none",
+        "emptyText": "30",
+        "emptyDots": 0,
+        "width": 141,
+        "height": 44,
+        "scroll": 390,
+        "viewport": 390,
+        "periodButtons": 0
+      }
+    },
+    {
+      "name": "zh 390px absent data calendar affordance",
+      "status": "PASS",
+      "actual": {
+        "path": "M5.00 42.00 L23.33 6.00 M60.00 24.00 M115.00 13.20 ",
+        "dots": 4,
+        "empty": "none",
+        "emptyText": "30",
+        "emptyDots": 0,
+        "width": 141,
+        "height": 44,
+        "scroll": 390,
+        "viewport": 390,
+        "periodButtons": 0
+      }
+    },
+    {
+      "name": "zh 390px responsive larger graph",
+      "status": "PASS",
+      "actual": {
+        "path": "M5.00 42.00 L23.33 6.00 M60.00 24.00 M115.00 13.20 ",
+        "dots": 4,
+        "empty": "none",
+        "emptyText": "30",
+        "emptyDots": 0,
+        "width": 141,
+        "height": 44,
+        "scroll": 390,
+        "viewport": 390,
+        "periodButtons": 0
+      }
+    },
+    {
+      "name": "zh 430px valid trend fixed scale and gaps",
+      "status": "PASS",
+      "actual": {
+        "path": "M5.00 42.00 L23.33 6.00 M60.00 24.00 M115.00 13.20 ",
+        "dots": 4,
+        "empty": "none",
+        "emptyText": "30",
+        "emptyDots": 0,
+        "width": 144,
+        "height": 44,
+        "scroll": 430,
+        "viewport": 430,
+        "periodButtons": 0
+      }
+    },
+    {
+      "name": "zh 430px absent data calendar affordance",
+      "status": "PASS",
+      "actual": {
+        "path": "M5.00 42.00 L23.33 6.00 M60.00 24.00 M115.00 13.20 ",
+        "dots": 4,
+        "empty": "none",
+        "emptyText": "30",
+        "emptyDots": 0,
+        "width": 144,
+        "height": 44,
+        "scroll": 430,
+        "viewport": 430,
+        "periodButtons": 0
+      }
+    },
+    {
+      "name": "zh 430px responsive larger graph",
+      "status": "PASS",
+      "actual": {
+        "path": "M5.00 42.00 L23.33 6.00 M60.00 24.00 M115.00 13.20 ",
+        "dots": 4,
+        "empty": "none",
+        "emptyText": "30",
+        "emptyDots": 0,
+        "width": 144,
+        "height": 44,
+        "scroll": 430,
+        "viewport": 430,
+        "periodButtons": 0
+      }
+    },
+    {
+      "name": "en food target None",
+      "status": "PASS",
+      "actual": {
+        "target": "—",
+        "remaining": "— kcal",
+        "bad": false,
+        "hasNoTarget": "true",
+        "progress": "none"
+      }
+    },
+    {
+      "name": "en food target 0",
+      "status": "PASS",
+      "actual": {
+        "target": "—",
+        "remaining": "— kcal",
+        "bad": false,
+        "hasNoTarget": "true",
+        "progress": "none"
+      }
+    },
+    {
+      "name": "en food target 2120",
+      "status": "PASS",
+      "actual": {
+        "target": "2120",
+        "remaining": "1520 kcal",
+        "bad": false,
+        "hasNoTarget": "false",
+        "progress": "block"
+      }
+    },
+    {
+      "name": "en baseline 0 honest count",
+      "status": "PASS",
+      "actual": "14-day personal baseline0/14 valid days · building"
+    },
+    {
+      "name": "en baseline 13 honest count",
+      "status": "PASS",
+      "actual": "14-day personal baseline13/14 valid days · building"
+    },
+    {
+      "name": "en baseline 14 honest count",
+      "status": "PASS",
+      "actual": "14-day personal baselineBuilt from the latest 14 valid recording days"
+    },
+    {
+      "name": "en moderate combined",
+      "status": "PASS",
+      "actual": {
+        "score": 78,
+        "risk": "medium",
+        "lines": [
+          "Review: Breathing 72, HRV 79 /100."
+        ],
+        "source": "synthetic"
+      }
+    },
+    {
+      "name": "en urgent evidence and advice retained",
+      "status": "PASS",
+      "actual": {
+        "score": 78,
+        "risk": "high",
+        "lines": [
+          "Breathing 42/100 — Priority review.",
+          "URGENT_ADVICE",
+          "Review: HRV 79 /100."
+        ],
+        "source": "synthetic"
+      }
+    },
+    {
+      "name": "en 320px valid trend fixed scale and gaps",
+      "status": "PASS",
+      "actual": {
+        "path": "M5.00 42.00 L23.33 6.00 M60.00 24.00 M115.00 13.20 ",
+        "dots": 4,
+        "empty": "none",
+        "emptyText": "30",
+        "emptyDots": 0,
+        "width": 106,
+        "height": 44,
+        "scroll": 320,
+        "viewport": 320,
+        "periodButtons": 0
+      }
+    },
+    {
+      "name": "en 320px absent data calendar affordance",
+      "status": "PASS",
+      "actual": {
+        "path": "M5.00 42.00 L23.33 6.00 M60.00 24.00 M115.00 13.20 ",
+        "dots": 4,
+        "empty": "none",
+        "emptyText": "30",
+        "emptyDots": 0,
+        "width": 106,
+        "height": 44,
+        "scroll": 320,
+        "viewport": 320,
+        "periodButtons": 0
+      }
+    },
+    {
+      "name": "en 320px responsive larger graph",
+      "status": "PASS",
+      "actual": {
+        "path": "M5.00 42.00 L23.33 6.00 M60.00 24.00 M115.00 13.20 ",
+        "dots": 4,
+        "empty": "none",
+        "emptyText": "30",
+        "emptyDots": 0,
+        "width": 106,
+        "height": 44,
+        "scroll": 320,
+        "viewport": 320,
+        "periodButtons": 0
+      }
+    },
+    {
+      "name": "en 390px valid trend fixed scale and gaps",
+      "status": "PASS",
+      "actual": {
+        "path": "M5.00 42.00 L23.33 6.00 M60.00 24.00 M115.00 13.20 ",
+        "dots": 4,
+        "empty": "none",
+        "emptyText": "30",
+        "emptyDots": 0,
+        "width": 141,
+        "height": 44,
+        "scroll": 390,
+        "viewport": 390,
+        "periodButtons": 0
+      }
+    },
+    {
+      "name": "en 390px absent data calendar affordance",
+      "status": "PASS",
+      "actual": {
+        "path": "M5.00 42.00 L23.33 6.00 M60.00 24.00 M115.00 13.20 ",
+        "dots": 4,
+        "empty": "none",
+        "emptyText": "30",
+        "emptyDots": 0,
+        "width": 141,
+        "height": 44,
+        "scroll": 390,
+        "viewport": 390,
+        "periodButtons": 0
+      }
+    },
+    {
+      "name": "en 390px responsive larger graph",
+      "status": "PASS",
+      "actual": {
+        "path": "M5.00 42.00 L23.33 6.00 M60.00 24.00 M115.00 13.20 ",
+        "dots": 4,
+        "empty": "none",
+        "emptyText": "30",
+        "emptyDots": 0,
+        "width": 141,
+        "height": 44,
+        "scroll": 390,
+        "viewport": 390,
+        "periodButtons": 0
+      }
+    },
+    {
+      "name": "en 430px valid trend fixed scale and gaps",
+      "status": "PASS",
+      "actual": {
+        "path": "M5.00 42.00 L23.33 6.00 M60.00 24.00 M115.00 13.20 ",
+        "dots": 4,
+        "empty": "none",
+        "emptyText": "30",
+        "emptyDots": 0,
+        "width": 144,
+        "height": 44,
+        "scroll": 430,
+        "viewport": 430,
+        "periodButtons": 0
+      }
+    },
+    {
+      "name": "en 430px absent data calendar affordance",
+      "status": "PASS",
+      "actual": {
+        "path": "M5.00 42.00 L23.33 6.00 M60.00 24.00 M115.00 13.20 ",
+        "dots": 4,
+        "empty": "none",
+        "emptyText": "30",
+        "emptyDots": 0,
+        "width": 144,
+        "height": 44,
+        "scroll": 430,
+        "viewport": 430,
+        "periodButtons": 0
+      }
+    },
+    {
+      "name": "en 430px responsive larger graph",
+      "status": "PASS",
+      "actual": {
+        "path": "M5.00 42.00 L23.33 6.00 M60.00 24.00 M115.00 13.20 ",
+        "dots": 4,
+        "empty": "none",
+        "emptyText": "30",
+        "emptyDots": 0,
+        "width": 144,
+        "height": 44,
+        "scroll": 430,
+        "viewport": 430,
+        "periodButtons": 0
+      }
+    },
+    {
+      "name": "ko food target None",
+      "status": "PASS",
+      "actual": {
+        "target": "—",
+        "remaining": "— kcal",
+        "bad": false,
+        "hasNoTarget": "true",
+        "progress": "none"
+      }
+    },
+    {
+      "name": "ko food target 0",
+      "status": "PASS",
+      "actual": {
+        "target": "—",
+        "remaining": "— kcal",
+        "bad": false,
+        "hasNoTarget": "true",
+        "progress": "none"
+      }
+    },
+    {
+      "name": "ko food target 2120",
+      "status": "PASS",
+      "actual": {
+        "target": "2120",
+        "remaining": "1520 kcal",
+        "bad": false,
+        "hasNoTarget": "false",
+        "progress": "block"
+      }
+    },
+    {
+      "name": "ko baseline 0 honest count",
+      "status": "PASS",
+      "actual": "14일 개체 건강 기준유효일 0/14 · 구축 중"
+    },
+    {
+      "name": "ko baseline 13 honest count",
+      "status": "PASS",
+      "actual": "14일 개체 건강 기준유효일 13/14 · 구축 중"
+    },
+    {
+      "name": "ko baseline 14 honest count",
+      "status": "PASS",
+      "actual": "14일 개체 건강 기준최근 14일 유효 기록으로 반려동물 건강 기준 완성"
+    },
+    {
+      "name": "ko moderate combined",
+      "status": "PASS",
+      "actual": {
+        "score": 78,
+        "risk": "medium",
+        "lines": [
+          "관찰 필요: 호흡 72, HRV 79점."
+        ],
+        "source": "synthetic"
+      }
+    },
+    {
+      "name": "ko urgent evidence and advice retained",
+      "status": "PASS",
+      "actual": {
+        "score": 78,
+        "risk": "high",
+        "lines": [
+          "호흡 42/100 — 우선 조치.",
+          "URGENT_ADVICE",
+          "관찰 필요: HRV 79점."
+        ],
+        "source": "synthetic"
+      }
+    },
+    {
+      "name": "ko 320px valid trend fixed scale and gaps",
+      "status": "PASS",
+      "actual": {
+        "path": "M5.00 42.00 L23.33 6.00 M60.00 24.00 M115.00 13.20 ",
+        "dots": 4,
+        "empty": "none",
+        "emptyText": "30",
+        "emptyDots": 0,
+        "width": 106,
+        "height": 44,
+        "scroll": 320,
+        "viewport": 320,
+        "periodButtons": 0
+      }
+    },
+    {
+      "name": "ko 320px absent data calendar affordance",
+      "status": "PASS",
+      "actual": {
+        "path": "M5.00 42.00 L23.33 6.00 M60.00 24.00 M115.00 13.20 ",
+        "dots": 4,
+        "empty": "none",
+        "emptyText": "30",
+        "emptyDots": 0,
+        "width": 106,
+        "height": 44,
+        "scroll": 320,
+        "viewport": 320,
+        "periodButtons": 0
+      }
+    },
+    {
+      "name": "ko 320px responsive larger graph",
+      "status": "PASS",
+      "actual": {
+        "path": "M5.00 42.00 L23.33 6.00 M60.00 24.00 M115.00 13.20 ",
+        "dots": 4,
+        "empty": "none",
+        "emptyText": "30",
+        "emptyDots": 0,
+        "width": 106,
+        "height": 44,
+        "scroll": 320,
+        "viewport": 320,
+        "periodButtons": 0
+      }
+    },
+    {
+      "name": "ko 390px valid trend fixed scale and gaps",
+      "status": "PASS",
+      "actual": {
+        "path": "M5.00 42.00 L23.33 6.00 M60.00 24.00 M115.00 13.20 ",
+        "dots": 4,
+        "empty": "none",
+        "emptyText": "30",
+        "emptyDots": 0,
+        "width": 141,
+        "height": 44,
+        "scroll": 390,
+        "viewport": 390,
+        "periodButtons": 0
+      }
+    },
+    {
+      "name": "ko 390px absent data calendar affordance",
+      "status": "PASS",
+      "actual": {
+        "path": "M5.00 42.00 L23.33 6.00 M60.00 24.00 M115.00 13.20 ",
+        "dots": 4,
+        "empty": "none",
+        "emptyText": "30",
+        "emptyDots": 0,
+        "width": 141,
+        "height": 44,
+        "scroll": 390,
+        "viewport": 390,
+        "periodButtons": 0
+      }
+    },
+    {
+      "name": "ko 390px responsive larger graph",
+      "status": "PASS",
+      "actual": {
+        "path": "M5.00 42.00 L23.33 6.00 M60.00 24.00 M115.00 13.20 ",
+        "dots": 4,
+        "empty": "none",
+        "emptyText": "30",
+        "emptyDots": 0,
+        "width": 141,
+        "height": 44,
+        "scroll": 390,
+        "viewport": 390,
+        "periodButtons": 0
+      }
+    },
+    {
+      "name": "ko 430px valid trend fixed scale and gaps",
+      "status": "PASS",
+      "actual": {
+        "path": "M5.00 42.00 L23.33 6.00 M60.00 24.00 M115.00 13.20 ",
+        "dots": 4,
+        "empty": "none",
+        "emptyText": "30",
+        "emptyDots": 0,
+        "width": 144,
+        "height": 44,
+        "scroll": 430,
+        "viewport": 430,
+        "periodButtons": 0
+      }
+    },
+    {
+      "name": "ko 430px absent data calendar affordance",
+      "status": "PASS",
+      "actual": {
+        "path": "M5.00 42.00 L23.33 6.00 M60.00 24.00 M115.00 13.20 ",
+        "dots": 4,
+        "empty": "none",
+        "emptyText": "30",
+        "emptyDots": 0,
+        "width": 144,
+        "height": 44,
+        "scroll": 430,
+        "viewport": 430,
+        "periodButtons": 0
+      }
+    },
+    {
+      "name": "ko 430px responsive larger graph",
+      "status": "PASS",
+      "actual": {
+        "path": "M5.00 42.00 L23.33 6.00 M60.00 24.00 M115.00 13.20 ",
+        "dots": 4,
+        "empty": "none",
+        "emptyText": "30",
+        "emptyDots": 0,
+        "width": 144,
+        "height": 44,
+        "scroll": 430,
+        "viewport": 430,
+        "periodButtons": 0
+      }
+    },
+    {
+      "name": "internal model single entry, details retained",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "owner model status not hidden by new rule",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "No browser errors",
+      "status": "PASS",
+      "actual": []
+    }
+  ],
+  "passed": 71,
+  "failed": 0
+}

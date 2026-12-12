@@ -1,0 +1,21 @@
+new original 5 slides responsive PASS
+new actual startup PASS
+new actual pet selector None PASS
+new actual pet selector 0 PASS
+new actual pet selector None PASS
+new actual pet selector 1 PASS
+new actual pet selector 0 PASS
+new actual pet selector None PASS
+new existing New User selector PASS
+new zht summary 7 days FAIL
+new zht summary 30 days FAIL
+new zht summary back PASS
+new zh summary 7 days FAIL
+new zh summary 30 days FAIL
+new zh summary back PASS
+new en summary 7 days FAIL
+new en summary 30 days FAIL
+new en summary back PASS
+new ko summary 7 days FAIL
+new ko summary 30 days FAIL
+new ko summary back PASS

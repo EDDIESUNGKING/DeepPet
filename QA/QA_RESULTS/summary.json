@@ -1,7 +1,7 @@
 {
-  "version": "10.309",
-  "started": "2026-12-12T02:49:39.109161+00:00",
-  "scope": "V10.309 targeted actual browser regression",
+  "version": "10.322",
+  "started": "2026-12-12T14:31:44.993962+00:00",
+  "scope": "V10.311 targeted actual browser regression",
   "smoke": false,
   "missing_originals": [],
   "clinical_or_hardware_not_verified": [
@@ -12,20 +12,20 @@
   "runs": [
     {
       "name": "Browser_new",
-      "status": "PASS",
-      "returncode": 0,
-      "seconds": 225.8
+      "status": "FAIL_OR_REVIEW",
+      "returncode": 1,
+      "seconds": 56.3
     },
     {
       "name": "Browser_lafa",
       "status": "PASS",
       "returncode": 0,
-      "seconds": 290.9
+      "seconds": 77.4
     }
   ],
-  "source_sha256": "0aab7231c211d3ef79714e33212225bac231e0fac3de32ade9c17bcb104215c7",
-  "completed": "2026-12-12T02:58:17.829279+00:00",
+  "source_sha256": "a134274c3470fd244c20bc222a7e65568e90c2ae50fc7a4a1c2c3cedeb851f72",
+  "completed": "2026-12-12T14:34:24.756218+00:00",
   "release_ready": false,
-  "visual_checks_all_pass": true,
+  "visual_checks_all_pass": false,
   "software_checks_all_pass": false
 }

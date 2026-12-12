@@ -1,0 +1,182 @@
+{
+  "scope": "isolated Chromium actual QA predicate and exact source wrappers; not complete app",
+  "rows": [
+    {
+      "name": "blank hero dp936-no-photo",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "blank hero dp935-empty-hero",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "blank hero blank-home-hero",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "blank hero ",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "reject not selected",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "reject wrong tab",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "reject device connected",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "reject GPS active",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "reject inactive pill",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "reject hidden hero",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "reject stale pet photo",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "reject stale battery",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "presentation-299.js outer render exactly one scan",
+      "status": "PASS",
+      "actual": {
+        "ret": "render",
+        "a": 1,
+        "m": 1,
+        "modal": "modal",
+        "b": 2,
+        "c": 2,
+        "d": 3
+      }
+    },
+    {
+      "name": "presentation-299.js standalone modal scan",
+      "status": "PASS",
+      "actual": {
+        "ret": "render",
+        "a": 1,
+        "m": 1,
+        "modal": "modal",
+        "b": 2,
+        "c": 2,
+        "d": 3
+      }
+    },
+    {
+      "name": "presentation-299.js guard resets after exception",
+      "status": "PASS",
+      "actual": {
+        "ret": "render",
+        "a": 1,
+        "m": 1,
+        "modal": "modal",
+        "b": 2,
+        "c": 2,
+        "d": 3
+      }
+    },
+    {
+      "name": "final-simple-277.js outer render exactly one scan",
+      "status": "PASS",
+      "actual": {
+        "ret": "render",
+        "a": 1,
+        "m": 1,
+        "modal": "modal",
+        "b": 2,
+        "c": 2,
+        "d": 3
+      }
+    },
+    {
+      "name": "final-simple-277.js standalone modal scan",
+      "status": "PASS",
+      "actual": {
+        "ret": "render",
+        "a": 1,
+        "m": 1,
+        "modal": "modal",
+        "b": 2,
+        "c": 2,
+        "d": 3
+      }
+    },
+    {
+      "name": "final-simple-277.js guard resets after exception",
+      "status": "PASS",
+      "actual": {
+        "ret": "render",
+        "a": 1,
+        "m": 1,
+        "modal": "modal",
+        "b": 2,
+        "c": 2,
+        "d": 3
+      }
+    },
+    {
+      "name": "finish-312.js outer render exactly one scan",
+      "status": "PASS",
+      "actual": {
+        "ret": "render",
+        "a": 1,
+        "m": 1,
+        "modal": "modal",
+        "b": 2,
+        "c": 2,
+        "d": 3
+      }
+    },
+    {
+      "name": "finish-312.js standalone modal scan",
+      "status": "PASS",
+      "actual": {
+        "ret": "render",
+        "a": 1,
+        "m": 1,
+        "modal": "modal",
+        "b": 2,
+        "c": 2,
+        "d": 3
+      }
+    },
+    {
+      "name": "finish-312.js guard resets after exception",
+      "status": "PASS",
+      "actual": {
+        "ret": "render",
+        "a": 1,
+        "m": 1,
+        "modal": "modal",
+        "b": 2,
+        "c": 2,
+        "d": 3
+      }
+    }
+  ]
+}

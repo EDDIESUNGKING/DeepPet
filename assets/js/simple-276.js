@@ -17,7 +17,7 @@ for(const n of field(a,'importNote'))n.remove();
 }
 function care(){if(state.tab!=='health')return;const a=q(document,'#app .app-main');if(!a)return;
 if(state.detail==='food'){
- const o=q(a,'.dp-food-overview');const intro=q(o,'.dp-food-explain');label(intro,L('每日目標依體況調整。','每日目标依体况调整。','Adjust the target to your pet’s body condition.','체형에 맞게 목표를 조정하세요.'));for(const p of qa(o,':scope > p.subtitle'))p.remove();
+ const o=q(a,'.dp-food-overview');const intro=q(o,'.dp-food-explain');const goal=q(o,'.food-hero b')?.textContent.trim();const hasGoal=goal!==undefined&&goal!==''&&Number.isFinite(Number(goal.replace(/,/g,'')))&&Number(goal.replace(/,/g,''))>0;label(intro,hasGoal?L('每日目標依體況調整。','每日目标依体况调整。','Adjust the target to your pet’s body condition.','체형에 맞게 목표를 조정하세요.'):L('建立寵物檔案後估算每日熱量目標。','建立宠物档案后估算每日热量目标。','Create a pet profile to estimate a daily energy target.','반려동물 등록 후 일일 열량 목표를 추정합니다.'));for(const p of qa(o,':scope > p.subtitle'))p.remove();
  for(const section of qa(a,'section.card')){const h=q(section,':scope > .row h2');if(!h)continue;if(/How nutrition is estimated|營養換算說明|营养换算说明|영양 환산 안내/.test(h.textContent)){const p=q(section,'p');if(p){label(p,L('以產品標籤的熱量及食用重量換算。','以产品标签的热量及食用重量换算。','Calculated from product-label energy and consumed weight.','제품 표시 열량과 섭취량으로 계산합니다.'));if(!q(section,'.dp276-nutrition-extra'))collapse([p],L('熱量說明','热量说明','About calories','열량 안내'),'dp276-nutrition-extra');}h.parentElement.remove();}
  if(q(section,'.dp-food-range-toggle'))for(const p of qa(section,':scope>p.subtitle'))p.remove();}
  const day=q(a,'.dp-food-day-details');if(day&&state.foodSelectedDate===iso(localDate())||day&&q(day,'#foodHistoryDate')?.value===iso(localDate())){q(day,'h4')?.remove();q(day,':scope>p.notices')?.remove();} 

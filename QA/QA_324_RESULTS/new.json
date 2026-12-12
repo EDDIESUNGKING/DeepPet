@@ -1,0 +1,621 @@
+{
+  "mode": "new",
+  "version": "10.324",
+  "smoke": false,
+  "rows": [
+    {
+      "name": "original 5 slides responsive",
+      "status": "PASS"
+    },
+    {
+      "name": "actual startup",
+      "status": "PASS",
+      "build": "10.324",
+      "initial": {
+        "empty": false,
+        "dog": 0,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "actual pet selector None",
+      "status": "PASS",
+      "actual": {
+        "dog": 0,
+        "empty": true,
+        "connected": false,
+        "ring": "watch",
+        "blank_isolation": {
+          "days": 0,
+          "features": 0,
+          "quality": false,
+          "capture": true
+        },
+        "elapsed_seconds": 0.433,
+        "trace": {
+          "serial": 1,
+          "blank": true,
+          "requested": null,
+          "start": 5255,
+          "phase": "rendered",
+          "activationMs": 1,
+          "renderMs": 96,
+          "elapsed": 97,
+          "state": {
+            "empty": true,
+            "dog": 0,
+            "tab": "home",
+            "detail": null,
+            "connected": false,
+            "gps": false
+          }
+        }
+      }
+    },
+    {
+      "name": "actual pet selector 0",
+      "status": "PASS",
+      "actual": {
+        "dog": 0,
+        "empty": false,
+        "connected": true,
+        "ring": "watch",
+        "elapsed_seconds": 0.949,
+        "trace": {
+          "serial": 2,
+          "blank": false,
+          "requested": 0,
+          "start": 5737.0999999940395,
+          "phase": "rendered",
+          "activationMs": 2,
+          "renderMs": 567,
+          "elapsed": 568,
+          "state": {
+            "empty": false,
+            "dog": 0,
+            "tab": "home",
+            "detail": null,
+            "connected": true,
+            "gps": true
+          }
+        }
+      }
+    },
+    {
+      "name": "actual pet selector None",
+      "status": "PASS",
+      "actual": {
+        "dog": 0,
+        "empty": true,
+        "connected": false,
+        "ring": "watch",
+        "blank_isolation": {
+          "days": 0,
+          "features": 0,
+          "quality": false,
+          "capture": true
+        },
+        "elapsed_seconds": 0.47,
+        "trace": {
+          "serial": 3,
+          "blank": true,
+          "requested": null,
+          "start": 6727.5,
+          "phase": "rendered",
+          "activationMs": 1,
+          "renderMs": 69,
+          "elapsed": 70,
+          "state": {
+            "empty": true,
+            "dog": 0,
+            "tab": "home",
+            "detail": null,
+            "connected": false,
+            "gps": false
+          }
+        }
+      }
+    },
+    {
+      "name": "actual pet selector 1",
+      "status": "PASS",
+      "actual": {
+        "dog": 1,
+        "empty": false,
+        "connected": true,
+        "ring": "watch",
+        "elapsed_seconds": 0.828,
+        "trace": {
+          "serial": 4,
+          "blank": false,
+          "requested": 1,
+          "start": 7185.5999999940395,
+          "phase": "rendered",
+          "activationMs": 1,
+          "renderMs": 32,
+          "elapsed": 33,
+          "state": {
+            "empty": false,
+            "dog": 1,
+            "tab": "home",
+            "detail": null,
+            "connected": true,
+            "gps": true
+          }
+        }
+      }
+    },
+    {
+      "name": "actual pet selector 0",
+      "status": "PASS",
+      "actual": {
+        "dog": 0,
+        "empty": false,
+        "connected": true,
+        "ring": "watch",
+        "elapsed_seconds": 1.021,
+        "trace": {
+          "serial": 5,
+          "blank": false,
+          "requested": 0,
+          "start": 8156.5999999940395,
+          "phase": "rendered",
+          "activationMs": 1,
+          "renderMs": 535,
+          "elapsed": 535,
+          "state": {
+            "empty": false,
+            "dog": 0,
+            "tab": "home",
+            "detail": null,
+            "connected": true,
+            "gps": true
+          }
+        }
+      }
+    },
+    {
+      "name": "actual pet selector None",
+      "status": "PASS",
+      "actual": {
+        "dog": 0,
+        "empty": true,
+        "connected": false,
+        "ring": "watch",
+        "blank_isolation": {
+          "days": 0,
+          "features": 0,
+          "quality": false,
+          "capture": true
+        },
+        "elapsed_seconds": 0.442,
+        "trace": {
+          "serial": 6,
+          "blank": true,
+          "requested": null,
+          "start": 9119.5,
+          "phase": "rendered",
+          "activationMs": 0,
+          "renderMs": 60,
+          "elapsed": 61,
+          "state": {
+            "empty": true,
+            "dog": 0,
+            "tab": "home",
+            "detail": null,
+            "connected": false,
+            "gps": false
+          }
+        }
+      }
+    },
+    {
+      "name": "existing New User selector",
+      "status": "PASS"
+    },
+    {
+      "name": "zht summary 7 days",
+      "status": "FAIL",
+      "visual": {
+        "empty": false,
+        "text": "‹ 健康管理\n健康總結\n本週回顧\n本月回顧\n空白檔案 · 12/06 — 12/12\n本週回顧\n生理狀態平均分\n12/06 – 12/12 · 有效評分 N/A\nN/A\n平均分\n期間趨勢\n心肺狀態\nN/A\n睡眠\nN/A\n精力與恢復\nN/A\n\n這7天還沒有足夠的有效量測，暫時不顯示健康分數。\n\n身體節奏平均分\n12/06 – 12/12 · 有效評分 N/A\nN/A\n平均分\n期間趨勢\n放鬆與平穩度\nN/A\n心搏節奏穩定度\nN/A\n日常健康紀錄\n點擊單筆查看原始紀錄\n✚ 用藥記錄\n0 筆\n\n此期間沒",
+        "docOverflow": false,
+        "mainOverflow": false,
+        "clipped": [],
+        "contrast": [],
+        "colors": {
+          "rgb(102, 84, 217)": 1,
+          "rgb(32, 40, 58)": 1,
+          "rgb(87, 78, 193)": 1,
+          "rgb(93, 99, 117)": 1,
+          "rgb(232, 243, 250)": 1,
+          "rgb(255, 255, 255)": 1,
+          "rgb(38, 54, 77)": 2,
+          "rgb(105, 117, 130)": 2,
+          "rgb(98, 110, 128)": 2,
+          "rgb(107, 116, 133)": 2,
+          "rgb(96, 113, 139)": 5,
+          "rgb(130, 99, 45)": 1,
+          "rgb(40, 57, 82)": 1,
+          "rgb(107, 117, 131)": 1,
+          "rgb(48, 65, 93)": 3,
+          "rgb(70, 103, 138)": 3,
+          "rgb(108, 117, 129)": 3
+        },
+        "bodyBackground": "rgba(0, 0, 0, 0)",
+        "mainBackground": "rgba(0, 0, 0, 0)",
+        "meterCount": 0,
+        "photo": null,
+        "photoLoaded": false
+      },
+      "actual": {
+        "panels": 2,
+        "legacy": 0,
+        "blank": true,
+        "care": true,
+        "points": 0,
+        "chart": 2,
+        "compact": false,
+        "careRows": 0,
+        "hero": 260,
+        "text": "‹ 健康管理\n健康總結\n本週回顧\n本月回顧\n空白檔案 · 12/06 — 12/12\n本週回顧\n生理狀態平均分\n12/06 – 12/12 · 有效評分 N/A\nN/A\n平均分\n期間趨勢\n心肺狀態\nN/A\n睡眠\nN/A\n精力與恢復\nN/A\n\n這7天還沒有足夠的有效量測，暫時不顯示健康分數。\n\n身體節奏平均分\n12/06 – 12/12 · 有效評分 N/A\nN/A\n平均分\n期間趨勢\n放鬆與平穩度\nN/A\n心搏節奏穩定度\nN/A\n日常健康紀錄\n點擊單筆查看原始紀錄\n✚ 用藥記錄\n0 筆\n\n此期間沒有紀錄\n\n▤ 體檢報告\n0 筆\n\n此期間沒有紀錄\n\n◈ 疫苗記錄\n0 筆\n\n此期間沒有紀錄"
+      }
+    },
+    {
+      "name": "zht summary 30 days",
+      "status": "FAIL",
+      "visual": {
+        "empty": false,
+        "text": "‹ 健康管理\n健康總結\n本週回顧\n本月回顧\n空白檔案 · 11/13 — 12/12\n本月回顧\n生理狀態平均分\n11/13 – 12/12 · 有效評分 N/A\nN/A\n平均分\n期間趨勢\n心肺狀態\nN/A\n睡眠\nN/A\n精力與恢復\nN/A\n\n這30天還沒有足夠的有效量測，暫時不顯示健康分數。\n\n身體節奏平均分\n11/13 – 12/12 · 有效評分 N/A\nN/A\n平均分\n期間趨勢\n放鬆與平穩度\nN/A\n心搏節奏穩定度\nN/A\n日常健康紀錄\n點擊單筆查看原始紀錄\n✚ 用藥記錄\n0 筆\n\n此期間",
+        "docOverflow": false,
+        "mainOverflow": false,
+        "clipped": [],
+        "contrast": [],
+        "colors": {
+          "rgb(102, 84, 217)": 1,
+          "rgb(32, 40, 58)": 1,
+          "rgb(93, 99, 117)": 1,
+          "rgb(87, 78, 193)": 1,
+          "rgb(232, 243, 250)": 1,
+          "rgb(255, 255, 255)": 1,
+          "rgb(38, 54, 77)": 2,
+          "rgb(105, 117, 130)": 2,
+          "rgb(98, 110, 128)": 2,
+          "rgb(107, 116, 133)": 2,
+          "rgb(96, 113, 139)": 5,
+          "rgb(130, 99, 45)": 1,
+          "rgb(40, 57, 82)": 1,
+          "rgb(107, 117, 131)": 1,
+          "rgb(48, 65, 93)": 3,
+          "rgb(70, 103, 138)": 3,
+          "rgb(108, 117, 129)": 3
+        },
+        "bodyBackground": "rgba(0, 0, 0, 0)",
+        "mainBackground": "rgba(0, 0, 0, 0)",
+        "meterCount": 0,
+        "photo": null,
+        "photoLoaded": false
+      },
+      "actual": {
+        "panels": 2,
+        "legacy": 0,
+        "blank": true,
+        "care": true,
+        "points": 0,
+        "chart": 2,
+        "compact": false,
+        "careRows": 0,
+        "hero": 260,
+        "text": "‹ 健康管理\n健康總結\n本週回顧\n本月回顧\n空白檔案 · 11/13 — 12/12\n本月回顧\n生理狀態平均分\n11/13 – 12/12 · 有效評分 N/A\nN/A\n平均分\n期間趨勢\n心肺狀態\nN/A\n睡眠\nN/A\n精力與恢復\nN/A\n\n這30天還沒有足夠的有效量測，暫時不顯示健康分數。\n\n身體節奏平均分\n11/13 – 12/12 · 有效評分 N/A\nN/A\n平均分\n期間趨勢\n放鬆與平穩度\nN/A\n心搏節奏穩定度\nN/A\n日常健康紀錄\n點擊單筆查看原始紀錄\n✚ 用藥記錄\n0 筆\n\n此期間沒有紀錄\n\n▤ 體檢報告\n0 筆\n\n此期間沒有紀錄\n\n◈ 疫苗記錄\n0 筆\n\n此期間沒有紀錄"
+      }
+    },
+    {
+      "name": "zht summary back",
+      "status": "PASS"
+    },
+    {
+      "name": "zh summary 7 days",
+      "status": "FAIL",
+      "visual": {
+        "empty": false,
+        "text": "‹ 健康管理\n健康总结\n本周回顾\n本月回顾\n空白档案 · 12/06 — 12/12\n本周回顾\n生理状态平均分\n12/06 – 12/12 · 有效评分 N/A\nN/A\n平均分\n期间趋势\n心肺状态\nN/A\n睡眠\nN/A\n精力与恢复\nN/A\n\n这7天还没有足够的有效测量，暂时不显示健康分数。\n\n身体节奏平均分\n12/06 – 12/12 · 有效评分 N/A\nN/A\n平均分\n期间趋势\n放松与平稳度\nN/A\n心搏节奏稳定度\nN/A\n日常健康记录\n点击单笔查看原始记录\n✚ 用药记录\n0 笔\n\n此期间没",
+        "docOverflow": false,
+        "mainOverflow": false,
+        "clipped": [],
+        "contrast": [],
+        "colors": {
+          "rgb(102, 84, 217)": 1,
+          "rgb(32, 40, 58)": 1,
+          "rgb(87, 78, 193)": 1,
+          "rgb(93, 99, 117)": 1,
+          "rgb(232, 243, 250)": 1,
+          "rgb(255, 255, 255)": 1,
+          "rgb(38, 54, 77)": 2,
+          "rgb(105, 117, 130)": 2,
+          "rgb(98, 110, 128)": 2,
+          "rgb(107, 116, 133)": 2,
+          "rgb(96, 113, 139)": 5,
+          "rgb(130, 99, 45)": 1,
+          "rgb(40, 57, 82)": 1,
+          "rgb(107, 117, 131)": 1,
+          "rgb(48, 65, 93)": 3,
+          "rgb(70, 103, 138)": 3,
+          "rgb(108, 117, 129)": 3
+        },
+        "bodyBackground": "rgba(0, 0, 0, 0)",
+        "mainBackground": "rgba(0, 0, 0, 0)",
+        "meterCount": 0,
+        "photo": null,
+        "photoLoaded": false
+      },
+      "actual": {
+        "panels": 2,
+        "legacy": 0,
+        "blank": true,
+        "care": true,
+        "points": 0,
+        "chart": 2,
+        "compact": false,
+        "careRows": 0,
+        "hero": 260,
+        "text": "‹ 健康管理\n健康总结\n本周回顾\n本月回顾\n空白档案 · 12/06 — 12/12\n本周回顾\n生理状态平均分\n12/06 – 12/12 · 有效评分 N/A\nN/A\n平均分\n期间趋势\n心肺状态\nN/A\n睡眠\nN/A\n精力与恢复\nN/A\n\n这7天还没有足够的有效测量，暂时不显示健康分数。\n\n身体节奏平均分\n12/06 – 12/12 · 有效评分 N/A\nN/A\n平均分\n期间趋势\n放松与平稳度\nN/A\n心搏节奏稳定度\nN/A\n日常健康记录\n点击单笔查看原始记录\n✚ 用药记录\n0 笔\n\n此期间没有记录\n\n▤ 体检报告\n0 笔\n\n此期间没有记录\n\n◈ 疫苗记录\n0 笔\n\n此期间没有记录"
+      }
+    },
+    {
+      "name": "zh summary 30 days",
+      "status": "FAIL",
+      "visual": {
+        "empty": false,
+        "text": "‹ 健康管理\n健康总结\n本周回顾\n本月回顾\n空白档案 · 11/13 — 12/12\n本月回顾\n生理状态平均分\n11/13 – 12/12 · 有效评分 N/A\nN/A\n平均分\n期间趋势\n心肺状态\nN/A\n睡眠\nN/A\n精力与恢复\nN/A\n\n这30天还没有足够的有效测量，暂时不显示健康分数。\n\n身体节奏平均分\n11/13 – 12/12 · 有效评分 N/A\nN/A\n平均分\n期间趋势\n放松与平稳度\nN/A\n心搏节奏稳定度\nN/A\n日常健康记录\n点击单笔查看原始记录\n✚ 用药记录\n0 笔\n\n此期间",
+        "docOverflow": false,
+        "mainOverflow": false,
+        "clipped": [],
+        "contrast": [],
+        "colors": {
+          "rgb(102, 84, 217)": 1,
+          "rgb(32, 40, 58)": 1,
+          "rgb(93, 99, 117)": 1,
+          "rgb(87, 78, 193)": 1,
+          "rgb(232, 243, 250)": 1,
+          "rgb(255, 255, 255)": 1,
+          "rgb(38, 54, 77)": 2,
+          "rgb(105, 117, 130)": 2,
+          "rgb(98, 110, 128)": 2,
+          "rgb(107, 116, 133)": 2,
+          "rgb(96, 113, 139)": 5,
+          "rgb(130, 99, 45)": 1,
+          "rgb(40, 57, 82)": 1,
+          "rgb(107, 117, 131)": 1,
+          "rgb(48, 65, 93)": 3,
+          "rgb(70, 103, 138)": 3,
+          "rgb(108, 117, 129)": 3
+        },
+        "bodyBackground": "rgba(0, 0, 0, 0)",
+        "mainBackground": "rgba(0, 0, 0, 0)",
+        "meterCount": 0,
+        "photo": null,
+        "photoLoaded": false
+      },
+      "actual": {
+        "panels": 2,
+        "legacy": 0,
+        "blank": true,
+        "care": true,
+        "points": 0,
+        "chart": 2,
+        "compact": false,
+        "careRows": 0,
+        "hero": 260,
+        "text": "‹ 健康管理\n健康总结\n本周回顾\n本月回顾\n空白档案 · 11/13 — 12/12\n本月回顾\n生理状态平均分\n11/13 – 12/12 · 有效评分 N/A\nN/A\n平均分\n期间趋势\n心肺状态\nN/A\n睡眠\nN/A\n精力与恢复\nN/A\n\n这30天还没有足够的有效测量，暂时不显示健康分数。\n\n身体节奏平均分\n11/13 – 12/12 · 有效评分 N/A\nN/A\n平均分\n期间趋势\n放松与平稳度\nN/A\n心搏节奏稳定度\nN/A\n日常健康记录\n点击单笔查看原始记录\n✚ 用药记录\n0 笔\n\n此期间没有记录\n\n▤ 体检报告\n0 笔\n\n此期间没有记录\n\n◈ 疫苗记录\n0 笔\n\n此期间没有记录"
+      }
+    },
+    {
+      "name": "zh summary back",
+      "status": "PASS"
+    },
+    {
+      "name": "en summary 7 days",
+      "status": "FAIL",
+      "visual": {
+        "empty": false,
+        "text": "‹ Health\nHealth Review\nWeekly Review\nMonthly Review\nNo pet yet · 12/06 — 12/12\nWeekly Review\nPhysiological status · average\n12/06 – 12/12 · Valid scores N/A\nN/A\nAverage\nPeriod trend\nHeart & Breathing\nN/A\nSleep & rest\nN/A\nEnergy & Recovery\nN/A\n\nNo val",
+        "docOverflow": false,
+        "mainOverflow": false,
+        "clipped": [],
+        "contrast": [],
+        "colors": {
+          "rgb(102, 84, 217)": 1,
+          "rgb(32, 40, 58)": 1,
+          "rgb(87, 78, 193)": 1,
+          "rgb(93, 99, 117)": 1,
+          "rgb(232, 243, 250)": 1,
+          "rgb(255, 255, 255)": 1,
+          "rgb(38, 54, 77)": 2,
+          "rgb(105, 117, 130)": 2,
+          "rgb(98, 110, 128)": 2,
+          "rgb(107, 116, 133)": 2,
+          "rgb(96, 113, 139)": 5,
+          "rgb(130, 99, 45)": 1,
+          "rgb(40, 57, 82)": 1,
+          "rgb(107, 117, 131)": 1,
+          "rgb(48, 65, 93)": 3,
+          "rgb(70, 103, 138)": 3,
+          "rgb(108, 117, 129)": 3
+        },
+        "bodyBackground": "rgba(0, 0, 0, 0)",
+        "mainBackground": "rgba(0, 0, 0, 0)",
+        "meterCount": 0,
+        "photo": null,
+        "photoLoaded": false
+      },
+      "actual": {
+        "panels": 2,
+        "legacy": 0,
+        "blank": true,
+        "care": true,
+        "points": 0,
+        "chart": 2,
+        "compact": false,
+        "careRows": 0,
+        "hero": 260,
+        "text": "‹ Health\nHealth Review\nWeekly Review\nMonthly Review\nNo pet yet · 12/06 — 12/12\nWeekly Review\nPhysiological status · average\n12/06 – 12/12 · Valid scores N/A\nN/A\nAverage\nPeriod trend\nHeart & Breathing\nN/A\nSleep & rest\nN/A\nEnergy & Recovery\nN/A\n\nNo valid readings in these 7 days yet, so there is no health score to show.\n\nBody rhythm · average\n12/06 – 12/12 · Valid scores N/A\nN/A\nAverage\nPeriod trend\nRelaxation\nN/A\nRhythm stability\nN/A\nDaily health records\nTap a record for details\n✚ Medication\n0 records\n\nNo records this period\n\n▤ Examination reports\n0 records\n\nNo records this period\n\n◈ Vaccinations\n0 records\n\nNo records this period"
+      }
+    },
+    {
+      "name": "en summary 30 days",
+      "status": "FAIL",
+      "visual": {
+        "empty": false,
+        "text": "‹ Health\nHealth Review\nWeekly Review\nMonthly Review\nNo pet yet · 11/13 — 12/12\nMonthly Review\nPhysiological status · average\n11/13 – 12/12 · Valid scores N/A\nN/A\nAverage\nPeriod trend\nHeart & Breathing\nN/A\nSleep & rest\nN/A\nEnergy & Recovery\nN/A\n\nNo va",
+        "docOverflow": false,
+        "mainOverflow": false,
+        "clipped": [],
+        "contrast": [],
+        "colors": {
+          "rgb(102, 84, 217)": 1,
+          "rgb(32, 40, 58)": 1,
+          "rgb(93, 99, 117)": 1,
+          "rgb(87, 78, 193)": 1,
+          "rgb(232, 243, 250)": 1,
+          "rgb(255, 255, 255)": 1,
+          "rgb(38, 54, 77)": 2,
+          "rgb(105, 117, 130)": 2,
+          "rgb(98, 110, 128)": 2,
+          "rgb(107, 116, 133)": 2,
+          "rgb(96, 113, 139)": 5,
+          "rgb(130, 99, 45)": 1,
+          "rgb(40, 57, 82)": 1,
+          "rgb(107, 117, 131)": 1,
+          "rgb(48, 65, 93)": 3,
+          "rgb(70, 103, 138)": 3,
+          "rgb(108, 117, 129)": 3
+        },
+        "bodyBackground": "rgba(0, 0, 0, 0)",
+        "mainBackground": "rgba(0, 0, 0, 0)",
+        "meterCount": 0,
+        "photo": null,
+        "photoLoaded": false
+      },
+      "actual": {
+        "panels": 2,
+        "legacy": 0,
+        "blank": true,
+        "care": true,
+        "points": 0,
+        "chart": 2,
+        "compact": false,
+        "careRows": 0,
+        "hero": 260,
+        "text": "‹ Health\nHealth Review\nWeekly Review\nMonthly Review\nNo pet yet · 11/13 — 12/12\nMonthly Review\nPhysiological status · average\n11/13 – 12/12 · Valid scores N/A\nN/A\nAverage\nPeriod trend\nHeart & Breathing\nN/A\nSleep & rest\nN/A\nEnergy & Recovery\nN/A\n\nNo valid readings in these 30 days yet, so there is no health score to show.\n\nBody rhythm · average\n11/13 – 12/12 · Valid scores N/A\nN/A\nAverage\nPeriod trend\nRelaxation\nN/A\nRhythm stability\nN/A\nDaily health records\nTap a record for details\n✚ Medication\n0 records\n\nNo records this period\n\n▤ Examination reports\n0 records\n\nNo records this period\n\n◈ Vaccinations\n0 records\n\nNo records this period"
+      }
+    },
+    {
+      "name": "en summary back",
+      "status": "PASS"
+    },
+    {
+      "name": "ko summary 7 days",
+      "status": "FAIL",
+      "visual": {
+        "empty": false,
+        "text": "‹ 건강 관리\n건강 요약\n주간 회고\n월간 회고\n빈 프로필 · 12/06 — 12/12\n이번 주 회고\n생리 상태 평균\n12/06 – 12/12 · 유효 점수 N/A\nN/A\n평균\n기간 추세\n심폐 상태\nN/A\n수면\nN/A\n활력과 회복\nN/A\n\n최근 7일 동안 유효한 측정이 없어 건강 점수를 표시할 수 없습니다.\n\n몸의 리듬 평균\n12/06 – 12/12 · 유효 점수 N/A\nN/A\n평균\n기간 추세\n휴식 안정\nN/A\n심박 리듬 안정\nN/A\n일상 건강 ",
+        "docOverflow": false,
+        "mainOverflow": false,
+        "clipped": [],
+        "contrast": [],
+        "colors": {
+          "rgb(102, 84, 217)": 1,
+          "rgb(32, 40, 58)": 1,
+          "rgb(87, 78, 193)": 1,
+          "rgb(93, 99, 117)": 1,
+          "rgb(232, 243, 250)": 1,
+          "rgb(255, 255, 255)": 1,
+          "rgb(38, 54, 77)": 2,
+          "rgb(105, 117, 130)": 2,
+          "rgb(98, 110, 128)": 2,
+          "rgb(107, 116, 133)": 2,
+          "rgb(96, 113, 139)": 5,
+          "rgb(130, 99, 45)": 1,
+          "rgb(40, 57, 82)": 1,
+          "rgb(107, 117, 131)": 1,
+          "rgb(48, 65, 93)": 3,
+          "rgb(70, 103, 138)": 3,
+          "rgb(108, 117, 129)": 3
+        },
+        "bodyBackground": "rgba(0, 0, 0, 0)",
+        "mainBackground": "rgba(0, 0, 0, 0)",
+        "meterCount": 0,
+        "photo": null,
+        "photoLoaded": false
+      },
+      "actual": {
+        "panels": 2,
+        "legacy": 0,
+        "blank": true,
+        "care": true,
+        "points": 0,
+        "chart": 2,
+        "compact": false,
+        "careRows": 0,
+        "hero": 260,
+        "text": "‹ 건강 관리\n건강 요약\n주간 회고\n월간 회고\n빈 프로필 · 12/06 — 12/12\n이번 주 회고\n생리 상태 평균\n12/06 – 12/12 · 유효 점수 N/A\nN/A\n평균\n기간 추세\n심폐 상태\nN/A\n수면\nN/A\n활력과 회복\nN/A\n\n최근 7일 동안 유효한 측정이 없어 건강 점수를 표시할 수 없습니다.\n\n몸의 리듬 평균\n12/06 – 12/12 · 유효 점수 N/A\nN/A\n평균\n기간 추세\n휴식 안정\nN/A\n심박 리듬 안정\nN/A\n일상 건강 기록\n기록을 눌러 상세 보기\n✚ 복약\n0 건\n\n이번 기간 기록 없음\n\n▤ 검진 보고서\n0 건\n\n이번 기간 기록 없음\n\n◈ 예방접종\n0 건\n\n이번 기간 기록 없음"
+      }
+    },
+    {
+      "name": "ko summary 30 days",
+      "status": "FAIL",
+      "visual": {
+        "empty": false,
+        "text": "‹ 건강 관리\n건강 요약\n주간 회고\n월간 회고\n빈 프로필 · 11/13 — 12/12\n이번 달 회고\n생리 상태 평균\n11/13 – 12/12 · 유효 점수 N/A\nN/A\n평균\n기간 추세\n심폐 상태\nN/A\n수면\nN/A\n활력과 회복\nN/A\n\n최근 30일 동안 유효한 측정이 없어 건강 점수를 표시할 수 없습니다.\n\n몸의 리듬 평균\n11/13 – 12/12 · 유효 점수 N/A\nN/A\n평균\n기간 추세\n휴식 안정\nN/A\n심박 리듬 안정\nN/A\n일상 건강",
+        "docOverflow": false,
+        "mainOverflow": false,
+        "clipped": [],
+        "contrast": [],
+        "colors": {
+          "rgb(102, 84, 217)": 1,
+          "rgb(32, 40, 58)": 1,
+          "rgb(93, 99, 117)": 1,
+          "rgb(87, 78, 193)": 1,
+          "rgb(232, 243, 250)": 1,
+          "rgb(255, 255, 255)": 1,
+          "rgb(38, 54, 77)": 2,
+          "rgb(105, 117, 130)": 2,
+          "rgb(98, 110, 128)": 2,
+          "rgb(107, 116, 133)": 2,
+          "rgb(96, 113, 139)": 5,
+          "rgb(130, 99, 45)": 1,
+          "rgb(40, 57, 82)": 1,
+          "rgb(107, 117, 131)": 1,
+          "rgb(48, 65, 93)": 3,
+          "rgb(70, 103, 138)": 3,
+          "rgb(108, 117, 129)": 3
+        },
+        "bodyBackground": "rgba(0, 0, 0, 0)",
+        "mainBackground": "rgba(0, 0, 0, 0)",
+        "meterCount": 0,
+        "photo": null,
+        "photoLoaded": false
+      },
+      "actual": {
+        "panels": 2,
+        "legacy": 0,
+        "blank": true,
+        "care": true,
+        "points": 0,
+        "chart": 2,
+        "compact": false,
+        "careRows": 0,
+        "hero": 260,
+        "text": "‹ 건강 관리\n건강 요약\n주간 회고\n월간 회고\n빈 프로필 · 11/13 — 12/12\n이번 달 회고\n생리 상태 평균\n11/13 – 12/12 · 유효 점수 N/A\nN/A\n평균\n기간 추세\n심폐 상태\nN/A\n수면\nN/A\n활력과 회복\nN/A\n\n최근 30일 동안 유효한 측정이 없어 건강 점수를 표시할 수 없습니다.\n\n몸의 리듬 평균\n11/13 – 12/12 · 유효 점수 N/A\nN/A\n평균\n기간 추세\n휴식 안정\nN/A\n심박 리듬 안정\nN/A\n일상 건강 기록\n기록을 눌러 상세 보기\n✚ 복약\n0 건\n\n이번 기간 기록 없음\n\n▤ 검진 보고서\n0 건\n\n이번 기간 기록 없음\n\n◈ 예방접종\n0 건\n\n이번 기간 기록 없음"
+      }
+    },
+    {
+      "name": "ko summary back",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "requests_failed": [],
+  "console_errors": [],
+  "complete": true
+}

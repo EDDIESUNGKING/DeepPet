@@ -41,7 +41,7 @@ new zht-health-med PASS
 new zht-health-vaccines PASS
 new zht-health-deworming PASS
 new zht-health-recovery-care PASS
-new zht-health-summary PASS
+new zht-health-summary REVIEW
 new zht-health-reports PASS
 new zht-health-vet-report PASS
 new zht-me-store PASS
@@ -79,7 +79,7 @@ new zh-health-med PASS
 new zh-health-vaccines PASS
 new zh-health-deworming PASS
 new zh-health-recovery-care PASS
-new zh-health-summary PASS
+new zh-health-summary REVIEW
 new zh-health-reports PASS
 new zh-health-vet-report PASS
 new zh-me-store PASS
@@ -117,7 +117,7 @@ new en-health-med PASS
 new en-health-vaccines PASS
 new en-health-deworming PASS
 new en-health-recovery-care PASS
-new en-health-summary PASS
+new en-health-summary REVIEW
 new en-health-reports PASS
 new en-health-vet-report PASS
 new en-me-store PASS
@@ -155,7 +155,7 @@ new ko-health-med PASS
 new ko-health-vaccines PASS
 new ko-health-deworming PASS
 new ko-health-recovery-care PASS
-new ko-health-summary PASS
+new ko-health-summary REVIEW
 new ko-health-reports PASS
 new ko-health-vet-report PASS
 new ko-me-store PASS

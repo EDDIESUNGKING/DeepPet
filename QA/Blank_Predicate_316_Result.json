@@ -1,0 +1,33 @@
+{
+  "scope": "Chromium actual QA predicate against isolated DOM; not whole app",
+  "rows": [
+    {
+      "name": "actual blank template",
+      "status": "PASS"
+    },
+    {
+      "name": "wrong pet state",
+      "status": "PASS"
+    },
+    {
+      "name": "connected device",
+      "status": "PASS"
+    },
+    {
+      "name": "GPS still active",
+      "status": "PASS"
+    },
+    {
+      "name": "inactive blank selector",
+      "status": "PASS"
+    },
+    {
+      "name": "missing blank hero",
+      "status": "PASS"
+    },
+    {
+      "name": "legacy valid blank template",
+      "status": "PASS"
+    }
+  ]
+}

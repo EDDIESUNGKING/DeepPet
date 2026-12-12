@@ -1,0 +1,5 @@
+V10.321
+V10.320 actual local QA: 39 PASS, one SLOW (LAFA normal vet 1216 ms), two MEASURED, no errors.
+Only scope of runtime change: fully prepared, fixed internal LAFA report synchronous read reuse. No persisted HTML or report caching; no real user/SDK path or score changes.
+Run QA/Run_DeepPet_321_Remaining_QA.cmd on complete project. Tests retain 1000 ms budget. Repeated normal report entry and 1/7/30 day periods; full report root required.
+23 isolated call-count/output tests + 25 blank route isolated Chromium + 9 core + 10 rest regression passed. Full app not run here: walkthrough-274.js and walkthrough-owner-data-274.js absent from recovered sources. Actual performance not yet certified.

@@ -325,9 +325,16 @@ function dayCacheKey(d){
 }
 const fixtureViewByModel259=new WeakMap();
 function viewFor(model,date){const v=model&&fixtureViewByModel259.get(model);return v?.date===date?v:null;}
+// V10.318: fixed internal gallery, one synchronous render only. Real-owner
+// reads and background preparation still validate the original key on every call.
+const fixedRenderReads318=new WeakMap();
+function fixedReadFrame318(){try{if(typeof dpFrameBundles==='undefined'||!dpFrameBundles||state.emptyPreview||Number(state.dog)!==0||root.DeepPetInternalPartner313!==true||!showroomLafa())return null;const id=state.devicesByPet?.['0']?.connectedId,active=state.connectedId;if(state.dpExternalPublic||(id&&!/^DP-VIRTUAL-/.test(id))||(active&&!/^DP-VIRTUAL-/.test(active)))return null;let memo=fixedRenderReads318.get(dpFrameBundles);if(!memo){memo=new Map();fixedRenderReads318.set(dpFrameBundles,memo);}return memo;}catch{return null;}}
 function dayScores(d){
+ const frame=fixedReadFrame318();if(frame?.has(d))return frame.get(d);
  const cacheKey=dayCacheKey(d);
- const cached=unifiedDayCache.get(d);if(cached?.key===cacheKey)return cached.value;
+ const cached=unifiedDayCache.get(d);if(cached?.key===cacheKey){frame?.set(d,cached.value);return cached.value;}
+ // A cache miss can rebuild a baseline anchor; discard all prior frame reads.
+ frame?.clear();
  const cacheValue=v=>{if(v.fixtureView)fixtureViewByModel259.set(v.unified,v.fixtureView);unifiedDayCache.delete(d);unifiedDayCache.set(d,{key:dayCacheKey(d),value:v});while(unifiedDayCache.size>64)unifiedDayCache.delete(unifiedDayCache.keys().next().value);return v;};
  // Exact offline results may be reused ONLY while the bundled data, physical
  // profile, stored baseline anchors and owner journal still match the inputs.
@@ -577,5 +584,5 @@ function acceptBackground(result,revision){backgroundRejectReason259=null;if(rev
  fixtureViewByModel259.set(m,value.fixtureView);unifiedDayCache.delete(result.date);unifiedDayCache.set(result.date,{key:dayCacheKey(result.date),value});while(unifiedDayCache.size>64)unifiedDayCache.delete(unifiedDayCache.keys().next().value);return true;}
 
 root.DeepPetMiloAdaptiveScores=Object.freeze({version:'10.199-owner-journal',get dates(){return refreshDates().filter(d=>d<=today()&&(!showroomLafa()||usesFixture(d)))},historyRows:h.length,liveMinutes:new Set(live.map(r=>r.ts.slice(0,16))).size,liveRateRows:live.length,
- peekDay:d=>{const c=unifiedDayCache.get(d);return c?.key===dayCacheKey(d)?c.value:null},usesFixture,viewFor,backgroundRevision,backgroundPlan,acceptBackground,backgroundRejectReason:()=>backgroundRejectReason259,storageStatus:()=>storageStatus,exportJournal,importJournal,dayScores,dayRows:(date)=>displayRows(date).map(x=>({...x,...(Array.isArray(x.secondOffsets)?{secondOffsets:x.secondOffsets.slice()}:{})})),recordedDayRows:(date)=>inDay(date).map(x=>({...x,...(Array.isArray(x.secondOffsets)?{secondOffsets:x.secondOffsets.slice()}:{})})),baselineStage:(d)=>dayScores(d).baseline,lastRelevant,validPeriodDay,period,computeHRV,pushQualifiedHRV,qualifiedHRVStatus,latestQualifiedHRV,currentVitalSnapshot,ingestMeasurements,observed,activeTransitions,reconcileLinkedScores,segmentOverlapMinutes});
+ peekDay:d=>{const frame=fixedReadFrame318();if(frame?.has(d))return frame.get(d);const c=unifiedDayCache.get(d);if(c?.key===dayCacheKey(d)){frame?.set(d,c.value);return c.value;}return null},usesFixture,viewFor,backgroundRevision,backgroundPlan,acceptBackground,backgroundRejectReason:()=>backgroundRejectReason259,storageStatus:()=>storageStatus,exportJournal,importJournal,dayScores,dayRows:(date)=>displayRows(date).map(x=>({...x,...(Array.isArray(x.secondOffsets)?{secondOffsets:x.secondOffsets.slice()}:{})})),recordedDayRows:(date)=>inDay(date).map(x=>({...x,...(Array.isArray(x.secondOffsets)?{secondOffsets:x.secondOffsets.slice()}:{})})),baselineStage:(d)=>dayScores(d).baseline,lastRelevant,validPeriodDay,period,computeHRV,pushQualifiedHRV,qualifiedHRVStatus,latestQualifiedHRV,currentVitalSnapshot,ingestMeasurements,observed,activeTransitions,reconcileLinkedScores,segmentOverlapMinutes});
 })(window);

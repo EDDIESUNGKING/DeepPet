@@ -1,0 +1,877 @@
+{
+  "version": "10.323",
+  "scope": "actual native templates with controlled inputs, isolated Chromium; no complete application",
+  "rows": [
+    {
+      "name": "zht blank 7d 320px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 0,
+        "hero": 117,
+        "mean": [
+          "N/A",
+          "N/A"
+        ],
+        "title": "生理狀態平均分",
+        "emptyPrompt": "尚無有效評分"
+      }
+    },
+    {
+      "name": "zht blank 7d 390px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 0,
+        "hero": 126,
+        "mean": [
+          "N/A",
+          "N/A"
+        ],
+        "title": "生理狀態平均分",
+        "emptyPrompt": "尚無有效評分"
+      }
+    },
+    {
+      "name": "zht blank 7d 430px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 0,
+        "hero": 126,
+        "mean": [
+          "N/A",
+          "N/A"
+        ],
+        "title": "生理狀態平均分",
+        "emptyPrompt": "尚無有效評分"
+      }
+    },
+    {
+      "name": "zht blank 30d 320px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 0,
+        "hero": 117,
+        "mean": [
+          "N/A",
+          "N/A"
+        ],
+        "title": "生理狀態平均分",
+        "emptyPrompt": "尚無有效評分"
+      }
+    },
+    {
+      "name": "zht blank 30d 390px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 0,
+        "hero": 126,
+        "mean": [
+          "N/A",
+          "N/A"
+        ],
+        "title": "生理狀態平均分",
+        "emptyPrompt": "尚無有效評分"
+      }
+    },
+    {
+      "name": "zht blank 30d 430px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 0,
+        "hero": 126,
+        "mean": [
+          "N/A",
+          "N/A"
+        ],
+        "title": "生理狀態平均分",
+        "emptyPrompt": "尚無有效評分"
+      }
+    },
+    {
+      "name": "zht LAFA 7d 320px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 14,
+        "hero": 260,
+        "mean": [
+          "63",
+          "84"
+        ],
+        "title": "生理狀態平均分",
+        "emptyPrompt": "點擊圖上任何日期查看該天分數"
+      }
+    },
+    {
+      "name": "zht LAFA 7d 390px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 14,
+        "hero": 260,
+        "mean": [
+          "63",
+          "84"
+        ],
+        "title": "生理狀態平均分",
+        "emptyPrompt": "點擊圖上任何日期查看該天分數"
+      }
+    },
+    {
+      "name": "zht LAFA 7d 430px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 14,
+        "hero": 260,
+        "mean": [
+          "63",
+          "84"
+        ],
+        "title": "生理狀態平均分",
+        "emptyPrompt": "點擊圖上任何日期查看該天分數"
+      }
+    },
+    {
+      "name": "zht LAFA 30d 320px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 60,
+        "hero": 260,
+        "mean": [
+          "63",
+          "84"
+        ],
+        "title": "生理狀態平均分",
+        "emptyPrompt": "點擊圖上任何日期查看該天分數"
+      }
+    },
+    {
+      "name": "zht LAFA 30d 390px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 60,
+        "hero": 260,
+        "mean": [
+          "63",
+          "84"
+        ],
+        "title": "生理狀態平均分",
+        "emptyPrompt": "點擊圖上任何日期查看該天分數"
+      }
+    },
+    {
+      "name": "zht LAFA 30d 430px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 60,
+        "hero": 260,
+        "mean": [
+          "63",
+          "84"
+        ],
+        "title": "生理狀態平均分",
+        "emptyPrompt": "點擊圖上任何日期查看該天分數"
+      }
+    },
+    {
+      "name": "zh blank 7d 320px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 0,
+        "hero": 117,
+        "mean": [
+          "N/A",
+          "N/A"
+        ],
+        "title": "生理状态平均分",
+        "emptyPrompt": "暂无有效评分"
+      }
+    },
+    {
+      "name": "zh blank 7d 390px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 0,
+        "hero": 126,
+        "mean": [
+          "N/A",
+          "N/A"
+        ],
+        "title": "生理状态平均分",
+        "emptyPrompt": "暂无有效评分"
+      }
+    },
+    {
+      "name": "zh blank 7d 430px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 0,
+        "hero": 126,
+        "mean": [
+          "N/A",
+          "N/A"
+        ],
+        "title": "生理状态平均分",
+        "emptyPrompt": "暂无有效评分"
+      }
+    },
+    {
+      "name": "zh blank 30d 320px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 0,
+        "hero": 117,
+        "mean": [
+          "N/A",
+          "N/A"
+        ],
+        "title": "生理状态平均分",
+        "emptyPrompt": "暂无有效评分"
+      }
+    },
+    {
+      "name": "zh blank 30d 390px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 0,
+        "hero": 126,
+        "mean": [
+          "N/A",
+          "N/A"
+        ],
+        "title": "生理状态平均分",
+        "emptyPrompt": "暂无有效评分"
+      }
+    },
+    {
+      "name": "zh blank 30d 430px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 0,
+        "hero": 126,
+        "mean": [
+          "N/A",
+          "N/A"
+        ],
+        "title": "生理状态平均分",
+        "emptyPrompt": "暂无有效评分"
+      }
+    },
+    {
+      "name": "zh LAFA 7d 320px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 14,
+        "hero": 260,
+        "mean": [
+          "63",
+          "84"
+        ],
+        "title": "生理状态平均分",
+        "emptyPrompt": "点击图上任一日期查看当天分数"
+      }
+    },
+    {
+      "name": "zh LAFA 7d 390px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 14,
+        "hero": 260,
+        "mean": [
+          "63",
+          "84"
+        ],
+        "title": "生理状态平均分",
+        "emptyPrompt": "点击图上任一日期查看当天分数"
+      }
+    },
+    {
+      "name": "zh LAFA 7d 430px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 14,
+        "hero": 260,
+        "mean": [
+          "63",
+          "84"
+        ],
+        "title": "生理状态平均分",
+        "emptyPrompt": "点击图上任一日期查看当天分数"
+      }
+    },
+    {
+      "name": "zh LAFA 30d 320px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 60,
+        "hero": 260,
+        "mean": [
+          "63",
+          "84"
+        ],
+        "title": "生理状态平均分",
+        "emptyPrompt": "点击图上任一日期查看当天分数"
+      }
+    },
+    {
+      "name": "zh LAFA 30d 390px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 60,
+        "hero": 260,
+        "mean": [
+          "63",
+          "84"
+        ],
+        "title": "生理状态平均分",
+        "emptyPrompt": "点击图上任一日期查看当天分数"
+      }
+    },
+    {
+      "name": "zh LAFA 30d 430px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 60,
+        "hero": 260,
+        "mean": [
+          "63",
+          "84"
+        ],
+        "title": "生理状态平均分",
+        "emptyPrompt": "点击图上任一日期查看当天分数"
+      }
+    },
+    {
+      "name": "en blank 7d 320px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 0,
+        "hero": 109,
+        "mean": [
+          "N/A",
+          "N/A"
+        ],
+        "title": "Physiological status · average",
+        "emptyPrompt": "No valid scores yet"
+      }
+    },
+    {
+      "name": "en blank 7d 390px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 0,
+        "hero": 117,
+        "mean": [
+          "N/A",
+          "N/A"
+        ],
+        "title": "Physiological status · average",
+        "emptyPrompt": "No valid scores yet"
+      }
+    },
+    {
+      "name": "en blank 7d 430px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 0,
+        "hero": 117,
+        "mean": [
+          "N/A",
+          "N/A"
+        ],
+        "title": "Physiological status · average",
+        "emptyPrompt": "No valid scores yet"
+      }
+    },
+    {
+      "name": "en blank 30d 320px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 0,
+        "hero": 109,
+        "mean": [
+          "N/A",
+          "N/A"
+        ],
+        "title": "Physiological status · average",
+        "emptyPrompt": "No valid scores yet"
+      }
+    },
+    {
+      "name": "en blank 30d 390px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 0,
+        "hero": 117,
+        "mean": [
+          "N/A",
+          "N/A"
+        ],
+        "title": "Physiological status · average",
+        "emptyPrompt": "No valid scores yet"
+      }
+    },
+    {
+      "name": "en blank 30d 430px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 0,
+        "hero": 117,
+        "mean": [
+          "N/A",
+          "N/A"
+        ],
+        "title": "Physiological status · average",
+        "emptyPrompt": "No valid scores yet"
+      }
+    },
+    {
+      "name": "en LAFA 7d 320px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 14,
+        "hero": 260,
+        "mean": [
+          "63",
+          "84"
+        ],
+        "title": "Physiological status · average",
+        "emptyPrompt": "Tap a date to see its exact score"
+      }
+    },
+    {
+      "name": "en LAFA 7d 390px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 14,
+        "hero": 260,
+        "mean": [
+          "63",
+          "84"
+        ],
+        "title": "Physiological status · average",
+        "emptyPrompt": "Tap a date to see its exact score"
+      }
+    },
+    {
+      "name": "en LAFA 7d 430px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 14,
+        "hero": 260,
+        "mean": [
+          "63",
+          "84"
+        ],
+        "title": "Physiological status · average",
+        "emptyPrompt": "Tap a date to see its exact score"
+      }
+    },
+    {
+      "name": "en LAFA 30d 320px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 60,
+        "hero": 260,
+        "mean": [
+          "63",
+          "84"
+        ],
+        "title": "Physiological status · average",
+        "emptyPrompt": "Tap a date to see its exact score"
+      }
+    },
+    {
+      "name": "en LAFA 30d 390px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 60,
+        "hero": 260,
+        "mean": [
+          "63",
+          "84"
+        ],
+        "title": "Physiological status · average",
+        "emptyPrompt": "Tap a date to see its exact score"
+      }
+    },
+    {
+      "name": "en LAFA 30d 430px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 60,
+        "hero": 260,
+        "mean": [
+          "63",
+          "84"
+        ],
+        "title": "Physiological status · average",
+        "emptyPrompt": "Tap a date to see its exact score"
+      }
+    },
+    {
+      "name": "ko blank 7d 320px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 0,
+        "hero": 117,
+        "mean": [
+          "N/A",
+          "N/A"
+        ],
+        "title": "생리 상태 평균",
+        "emptyPrompt": "유효 점수가 아직 없습니다"
+      }
+    },
+    {
+      "name": "ko blank 7d 390px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 0,
+        "hero": 126,
+        "mean": [
+          "N/A",
+          "N/A"
+        ],
+        "title": "생리 상태 평균",
+        "emptyPrompt": "유효 점수가 아직 없습니다"
+      }
+    },
+    {
+      "name": "ko blank 7d 430px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 0,
+        "hero": 126,
+        "mean": [
+          "N/A",
+          "N/A"
+        ],
+        "title": "생리 상태 평균",
+        "emptyPrompt": "유효 점수가 아직 없습니다"
+      }
+    },
+    {
+      "name": "ko blank 30d 320px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 0,
+        "hero": 117,
+        "mean": [
+          "N/A",
+          "N/A"
+        ],
+        "title": "생리 상태 평균",
+        "emptyPrompt": "유효 점수가 아직 없습니다"
+      }
+    },
+    {
+      "name": "ko blank 30d 390px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 0,
+        "hero": 126,
+        "mean": [
+          "N/A",
+          "N/A"
+        ],
+        "title": "생리 상태 평균",
+        "emptyPrompt": "유효 점수가 아직 없습니다"
+      }
+    },
+    {
+      "name": "ko blank 30d 430px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 0,
+        "hero": 126,
+        "mean": [
+          "N/A",
+          "N/A"
+        ],
+        "title": "생리 상태 평균",
+        "emptyPrompt": "유효 점수가 아직 없습니다"
+      }
+    },
+    {
+      "name": "ko LAFA 7d 320px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 14,
+        "hero": 260,
+        "mean": [
+          "63",
+          "84"
+        ],
+        "title": "생리 상태 평균",
+        "emptyPrompt": "날짜를 선택하세요"
+      }
+    },
+    {
+      "name": "ko LAFA 7d 390px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 14,
+        "hero": 260,
+        "mean": [
+          "63",
+          "84"
+        ],
+        "title": "생리 상태 평균",
+        "emptyPrompt": "날짜를 선택하세요"
+      }
+    },
+    {
+      "name": "ko LAFA 7d 430px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 14,
+        "hero": 260,
+        "mean": [
+          "63",
+          "84"
+        ],
+        "title": "생리 상태 평균",
+        "emptyPrompt": "날짜를 선택하세요"
+      }
+    },
+    {
+      "name": "ko LAFA 30d 320px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 60,
+        "hero": 260,
+        "mean": [
+          "63",
+          "84"
+        ],
+        "title": "생리 상태 평균",
+        "emptyPrompt": "날짜를 선택하세요"
+      }
+    },
+    {
+      "name": "ko LAFA 30d 390px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 60,
+        "hero": 260,
+        "mean": [
+          "63",
+          "84"
+        ],
+        "title": "생리 상태 평균",
+        "emptyPrompt": "날짜를 선택하세요"
+      }
+    },
+    {
+      "name": "ko LAFA 30d 430px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 60,
+        "hero": 260,
+        "mean": [
+          "63",
+          "84"
+        ],
+        "title": "생리 상태 평균",
+        "emptyPrompt": "날짜를 선택하세요"
+      }
+    },
+    {
+      "name": "no browser errors",
+      "status": "PASS",
+      "actual": []
+    }
+  ],
+  "passed": 49,
+  "failed": 0
+}

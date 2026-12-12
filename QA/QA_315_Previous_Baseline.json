@@ -1,0 +1,1632 @@
+{
+  "version": "10.315",
+  "source_archive_sha256": "5a66e641dcb5e4a70d5eeddc72b95654a39d7578576e301f41085c6e4517b778",
+  "prior_visual_all_pass": true,
+  "passed_timed_operations": [
+    {
+      "name": "cold Get Start shell",
+      "status": "PASS",
+      "ms": 113,
+      "boot": {
+        "started": 242,
+        "requestedAt": 2706.5999999940395,
+        "cacheReadyAt": 245.90000000596046,
+        "completeAt": 2706.9000000059605,
+        "executed": [
+          "assets/js/milo-adaptive-scores.js?v=10.315",
+          "assets/js/hrv-segment-decoder.js?v=10.315",
+          "assets/js/milo-wave-hrv-qc.js?v=10.315",
+          "assets/js/short-window-provenance-ui.js?v=10.315",
+          "assets/js/lafa-canonical-detail.js?v=10.315",
+          "assets/js/lafa-date-ledger.js?v=10.315",
+          "assets/js/lafa-source-label.js?v=10.315",
+          "assets/js/hrv-backtrack-ui.js?v=10.315",
+          "assets/js/alert-day-focus.js?v=10.315",
+          "inline",
+          "inline",
+          "assets/js/gallery-worker-source.js?v=10.315",
+          "assets/js/release-206.js?v=10.315",
+          "assets/js/dated-summary.js?v=10.315",
+          "assets/js/gallery-async.js?v=10.315",
+          "assets/js/investor-disclosure.js?v=10.315",
+          "assets/js/deep-guidance-216.js?v=10.315",
+          "assets/js/deep-layout-217.js?v=10.315",
+          "assets/js/deep-layout-222.js?v=10.315",
+          "assets/js/consumer-223.js?v=10.315",
+          "assets/js/profile-care-224.js?v=10.315",
+          "assets/js/profile-permissions-227.js?v=10.315",
+          "inline",
+          "assets/js/consumer-copy-231.js?v=10.315",
+          "assets/js/sleep-layout-235.js?v=10.315",
+          "assets/js/deep-context-238.js?v=10.315",
+          "assets/js/device-input-238.js?v=10.315",
+          "assets/js/deep-health-239.js?v=10.315",
+          "assets/js/deep-health-240.js?v=10.315",
+          "assets/js/health-depth-245.js?v=10.315",
+          "assets/js/today-summary-236.js?v=10.315",
+          "assets/js/health-routing-239.js?v=10.315",
+          "assets/js/event-followup-240.js?v=10.315",
+          "assets/js/health-depth-245-ui.js?v=10.315",
+          "assets/js/lafa-background-258.js?v=10.315",
+          "assets/js/interaction-layout-261.js?v=10.315",
+          "assets/js/avatar-scores-267.js?v=10.315",
+          "assets/js/professional-268.js?v=10.315",
+          "assets/js/polish-269.js?v=10.315",
+          "assets/js/locale-270.js?v=10.315",
+          "assets/js/owner-route-273.js?v=10.315",
+          "assets/js/visual-282.js?v=10.315",
+          "assets/js/release-final-268.js?v=10.315",
+          "assets/js/refine-275.js?v=10.315",
+          "assets/js/simple-276.js?v=10.315",
+          "assets/js/final-simple-277.js?v=10.315",
+          "assets/js/usability-280.js?v=10.315",
+          "assets/js/explain-283.js?v=10.315",
+          "assets/js/care-completion-286.js?v=10.315",
+          "assets/js/owner-safety-288.js?v=10.315",
+          "assets/js/personal-guide-289.js?v=10.315",
+          "assets/js/new-user-guide-290.js?v=10.315",
+          "assets/js/experience-295.js?v=10.315",
+          "assets/js/presentation-299.js?v=10.315",
+          "assets/js/interface-301.js?v=10.315",
+          "assets/js/interface-303.js?v=10.315",
+          "assets/js/finish-312.js?v=10.315"
+        ],
+        "stageTimings": [
+          {
+            "src": "assets/js/milo-adaptive-scores.js?v=10.315",
+            "elapsed": 3.2000000178813934
+          },
+          {
+            "src": "assets/js/hrv-segment-decoder.js?v=10.315",
+            "elapsed": 3.2000000178813934
+          },
+          {
+            "src": "assets/js/milo-wave-hrv-qc.js?v=10.315",
+            "elapsed": 3.600000023841858
+          },
+          {
+            "src": "assets/js/short-window-provenance-ui.js?v=10.315",
+            "elapsed": 3.7000000178813934
+          },
+          {
+            "src": "assets/js/lafa-canonical-detail.js?v=10.315",
+            "elapsed": 3.699999988079071
+          },
+          {
+            "src": "assets/js/lafa-date-ledger.js?v=10.315",
+            "elapsed": 0.19999998807907104
+          },
+          {
+            "src": "assets/js/lafa-source-label.js?v=10.315",
+            "elapsed": 0.20000001788139343
+          },
+          {
+            "src": "assets/js/hrv-backtrack-ui.js?v=10.315",
+            "elapsed": 0.20000001788139343
+          },
+          {
+            "src": "assets/js/alert-day-focus.js?v=10.315",
+            "elapsed": 0.10000002384185791
+          },
+          {
+            "src": "assets/js/gallery-worker-source.js?v=10.315",
+            "elapsed": 0.29999998211860657
+          },
+          {
+            "src": "assets/js/release-206.js?v=10.315",
+            "elapsed": 0.29999998211860657
+          },
+          {
+            "src": "assets/js/dated-summary.js?v=10.315",
+            "elapsed": 0.30000001192092896
+          },
+          {
+            "src": "assets/js/gallery-async.js?v=10.315",
+            "elapsed": 0.30000001192092896
+          },
+          {
+            "src": "assets/js/investor-disclosure.js?v=10.315",
+            "elapsed": 0.30000001192092896
+          },
+          {
+            "src": "assets/js/deep-guidance-216.js?v=10.315",
+            "elapsed": 0.29999998211860657
+          },
+          {
+            "src": "assets/js/deep-layout-217.js?v=10.315",
+            "elapsed": 0.19999998807907104
+          },
+          {
+            "src": "assets/js/deep-layout-222.js?v=10.315",
+            "elapsed": 0.19999998807907104
+          },
+          {
+            "src": "assets/js/consumer-223.js?v=10.315",
+            "elapsed": 0.29999998211860657
+          },
+          {
+            "src": "assets/js/profile-care-224.js?v=10.315",
+            "elapsed": 0.19999998807907104
+          },
+          {
+            "src": "assets/js/profile-permissions-227.js?v=10.315",
+            "elapsed": 0.3999999761581421
+          },
+          {
+            "src": "assets/js/consumer-copy-231.js?v=10.315",
+            "elapsed": 2.2999999821186066
+          },
+          {
+            "src": "assets/js/sleep-layout-235.js?v=10.315",
+            "elapsed": 2.199999988079071
+          },
+          {
+            "src": "assets/js/deep-context-238.js?v=10.315",
+            "elapsed": 2.2999999821186066
+          },
+          {
+            "src": "assets/js/device-input-238.js?v=10.315",
+            "elapsed": 2.2999999821186066
+          },
+          {
+            "src": "assets/js/deep-health-239.js?v=10.315",
+            "elapsed": 2.2999999821186066
+          },
+          {
+            "src": "assets/js/deep-health-240.js?v=10.315",
+            "elapsed": 0.30000001192092896
+          },
+          {
+            "src": "assets/js/health-depth-245.js?v=10.315",
+            "elapsed": 0.20000001788139343
+          },
+          {
+            "src": "assets/js/today-summary-236.js?v=10.315",
+            "elapsed": 0.20000001788139343
+          },
+          {
+            "src": "assets/js/health-routing-239.js?v=10.315",
+            "elapsed": 0.30000001192092896
+          },
+          {
+            "src": "assets/js/event-followup-240.js?v=10.315",
+            "elapsed": 0.19999998807907104
+          },
+          {
+            "src": "assets/js/health-depth-245-ui.js?v=10.315",
+            "elapsed": 0.699999988079071
+          },
+          {
+            "src": "assets/js/lafa-background-258.js?v=10.315",
+            "elapsed": 5.5
+          },
+          {
+            "src": "assets/js/interaction-layout-261.js?v=10.315",
+            "elapsed": 5.799999982118607
+          },
+          {
+            "src": "assets/js/avatar-scores-267.js?v=10.315",
+            "elapsed": 5.699999988079071
+          },
+          {
+            "src": "assets/js/professional-268.js?v=10.315",
+            "elapsed": 5.9000000059604645
+          },
+          {
+            "src": "assets/js/polish-269.js?v=10.315",
+            "elapsed": 5.9000000059604645
+          },
+          {
+            "src": "assets/js/locale-270.js?v=10.315",
+            "elapsed": 6.800000011920929
+          },
+          {
+            "src": "assets/js/owner-route-273.js?v=10.315",
+            "elapsed": 6.800000011920929
+          },
+          {
+            "src": "assets/js/visual-282.js?v=10.315",
+            "elapsed": 7
+          },
+          {
+            "src": "assets/js/release-final-268.js?v=10.315",
+            "elapsed": 9.100000023841858
+          },
+          {
+            "src": "assets/js/refine-275.js?v=10.315",
+            "elapsed": 5.0999999940395355
+          },
+          {
+            "src": "assets/js/simple-276.js?v=10.315",
+            "elapsed": 8
+          },
+          {
+            "src": "assets/js/final-simple-277.js?v=10.315",
+            "elapsed": 8
+          },
+          {
+            "src": "assets/js/usability-280.js?v=10.315",
+            "elapsed": 8
+          },
+          {
+            "src": "assets/js/explain-283.js?v=10.315",
+            "elapsed": 10.200000017881393
+          },
+          {
+            "src": "assets/js/care-completion-286.js?v=10.315",
+            "elapsed": 6.5
+          },
+          {
+            "src": "assets/js/owner-safety-288.js?v=10.315",
+            "elapsed": 6.800000011920929
+          },
+          {
+            "src": "assets/js/personal-guide-289.js?v=10.315",
+            "elapsed": 7
+          },
+          {
+            "src": "assets/js/new-user-guide-290.js?v=10.315",
+            "elapsed": 7.0999999940395355
+          },
+          {
+            "src": "assets/js/experience-295.js?v=10.315",
+            "elapsed": 7.299999982118607
+          },
+          {
+            "src": "assets/js/presentation-299.js?v=10.315",
+            "elapsed": 4.300000011920929
+          },
+          {
+            "src": "assets/js/interface-301.js?v=10.315",
+            "elapsed": 5.4000000059604645
+          },
+          {
+            "src": "assets/js/interface-303.js?v=10.315",
+            "elapsed": 5.300000011920929
+          },
+          {
+            "src": "assets/js/finish-312.js?v=10.315",
+            "elapsed": 5.299999982118607
+          }
+        ],
+        "modulesReadyAt": 302.69999998807907,
+        "homeReadyAt": 2497.699999988079,
+        "firstContentPending": false,
+        "clickToReadyMs": 0.30000001192092896,
+        "seed": {
+          "accepted": 30,
+          "remaining": 0,
+          "reason": null,
+          "decodeMs": 350.9999999701977,
+          "acceptMs": 46.800000071525574
+        },
+        "error": null
+      }
+    },
+    {
+      "name": "cold Get Start full content",
+      "status": "PASS",
+      "ms": 207
+    },
+    {
+      "name": "tab home",
+      "status": "PASS",
+      "ms": 464,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "home",
+        "detail": null,
+        "range": 1,
+        "deepType": 0,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "select LAFA",
+      "status": "PASS",
+      "ms": 49,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "home",
+        "detail": null,
+        "range": 1,
+        "deepType": 0,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "tab deep",
+      "status": "PASS",
+      "ms": 395,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "deep",
+        "detail": null,
+        "range": 1,
+        "deepType": 0,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "tab health",
+      "status": "PASS",
+      "ms": 214,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "health",
+        "detail": null,
+        "range": 1,
+        "deepType": 0,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "tab me",
+      "status": "PASS",
+      "ms": 199,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "me",
+        "detail": null,
+        "range": 1,
+        "deepType": 0,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "tab home",
+      "status": "PASS",
+      "ms": 413,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "home",
+        "detail": null,
+        "range": 1,
+        "deepType": 0,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "tab deep",
+      "status": "PASS",
+      "ms": 199,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "deep",
+        "detail": null,
+        "range": 1,
+        "deepType": 0,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "tab health",
+      "status": "PASS",
+      "ms": 99,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "health",
+        "detail": null,
+        "range": 1,
+        "deepType": 0,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "tab me",
+      "status": "PASS",
+      "ms": 132,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "me",
+        "detail": null,
+        "range": 1,
+        "deepType": 0,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "tab home",
+      "status": "PASS",
+      "ms": 398,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "home",
+        "detail": null,
+        "range": 1,
+        "deepType": 0,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "tab deep",
+      "status": "PASS",
+      "ms": 216,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "deep",
+        "detail": null,
+        "range": 1,
+        "deepType": 0,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "LAFA category 0",
+      "status": "PASS",
+      "ms": 199,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "deep",
+        "detail": null,
+        "range": 1,
+        "deepType": 0,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "LAFA category 0 period 7",
+      "status": "PASS",
+      "ms": 199,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "deep",
+        "detail": null,
+        "range": 7,
+        "deepType": 0,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "LAFA category 0 period 30",
+      "status": "PASS",
+      "ms": 248,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "deep",
+        "detail": null,
+        "range": 30,
+        "deepType": 0,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "LAFA category 0 period 1",
+      "status": "PASS",
+      "ms": 216,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "deep",
+        "detail": null,
+        "range": 1,
+        "deepType": 0,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "LAFA category 0 trend 7",
+      "status": "PASS",
+      "ms": 149,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "deep",
+        "detail": null,
+        "range": 7,
+        "deepType": 0,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "LAFA category 0 return daily",
+      "status": "PASS",
+      "ms": 216,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "deep",
+        "detail": null,
+        "range": 1,
+        "deepType": 0,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "LAFA category 0 trend 30",
+      "status": "PASS",
+      "ms": 214,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "deep",
+        "detail": null,
+        "range": 30,
+        "deepType": 0,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "LAFA category 0 return daily",
+      "status": "PASS",
+      "ms": 214,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "deep",
+        "detail": null,
+        "range": 1,
+        "deepType": 0,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "LAFA category 0 calendar range",
+      "status": "PASS",
+      "ms": 164,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "deep",
+        "detail": null,
+        "range": 7,
+        "deepType": 0,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "LAFA category 0 calendar date 2026-11-22",
+      "status": "PASS",
+      "ms": 148,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "deep",
+        "detail": null,
+        "range": 1,
+        "deepType": 0,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "LAFA category 0 calendar return",
+      "status": "PASS",
+      "ms": 132,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "deep",
+        "detail": null,
+        "range": 7,
+        "deepType": 0,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "tab deep",
+      "status": "PASS",
+      "ms": 132,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "deep",
+        "detail": null,
+        "range": 7,
+        "deepType": 0,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "LAFA category 1",
+      "status": "PASS",
+      "ms": 132,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "deep",
+        "detail": null,
+        "range": 7,
+        "deepType": 1,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "LAFA category 1 period 7",
+      "status": "PASS",
+      "ms": 115,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "deep",
+        "detail": null,
+        "range": 7,
+        "deepType": 1,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "LAFA category 1 period 30",
+      "status": "PASS",
+      "ms": 166,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "deep",
+        "detail": null,
+        "range": 30,
+        "deepType": 1,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "LAFA category 1 period 1",
+      "status": "PASS",
+      "ms": 147,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "deep",
+        "detail": null,
+        "range": 1,
+        "deepType": 1,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "LAFA category 1 trend 7",
+      "status": "PASS",
+      "ms": 115,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "deep",
+        "detail": null,
+        "range": 7,
+        "deepType": 1,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "LAFA category 1 return daily",
+      "status": "PASS",
+      "ms": 115,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "deep",
+        "detail": null,
+        "range": 1,
+        "deepType": 1,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "LAFA category 1 trend 30",
+      "status": "PASS",
+      "ms": 148,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "deep",
+        "detail": null,
+        "range": 30,
+        "deepType": 1,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "LAFA category 1 return daily",
+      "status": "PASS",
+      "ms": 130,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "deep",
+        "detail": null,
+        "range": 1,
+        "deepType": 1,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "LAFA category 1 calendar range",
+      "status": "PASS",
+      "ms": 115,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "deep",
+        "detail": null,
+        "range": 7,
+        "deepType": 1,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "LAFA category 1 calendar date 2026-11-16",
+      "status": "PASS",
+      "ms": 97,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "deep",
+        "detail": "dp905-sleep-day",
+        "range": 7,
+        "deepType": 1,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "LAFA category 1 calendar return",
+      "status": "PASS",
+      "ms": 99,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "deep",
+        "detail": null,
+        "range": 7,
+        "deepType": 1,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "tab deep",
+      "status": "PASS",
+      "ms": 98,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "deep",
+        "detail": null,
+        "range": 7,
+        "deepType": 1,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "LAFA category 2",
+      "status": "PASS",
+      "ms": 248,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "deep",
+        "detail": null,
+        "range": 7,
+        "deepType": 2,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "LAFA category 2 period 7",
+      "status": "PASS",
+      "ms": 198,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "deep",
+        "detail": null,
+        "range": 7,
+        "deepType": 2,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "LAFA category 2 period 30",
+      "status": "PASS",
+      "ms": 265,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "deep",
+        "detail": null,
+        "range": 30,
+        "deepType": 2,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "LAFA category 2 period 1",
+      "status": "PASS",
+      "ms": 166,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "deep",
+        "detail": null,
+        "range": 1,
+        "deepType": 2,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "LAFA category 2 trend 7",
+      "status": "PASS",
+      "ms": 199,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "deep",
+        "detail": null,
+        "range": 7,
+        "deepType": 2,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "LAFA category 2 return daily",
+      "status": "PASS",
+      "ms": 165,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "deep",
+        "detail": null,
+        "range": 1,
+        "deepType": 2,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "LAFA category 2 trend 30",
+      "status": "PASS",
+      "ms": 231,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "deep",
+        "detail": null,
+        "range": 30,
+        "deepType": 2,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "LAFA category 2 return daily",
+      "status": "PASS",
+      "ms": 165,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "deep",
+        "detail": null,
+        "range": 1,
+        "deepType": 2,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "LAFA category 2 calendar range",
+      "status": "PASS",
+      "ms": 199,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "deep",
+        "detail": null,
+        "range": 7,
+        "deepType": 2,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "LAFA category 2 calendar date 2026-11-16",
+      "status": "PASS",
+      "ms": 164,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "deep",
+        "detail": null,
+        "range": 1,
+        "deepType": 2,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "LAFA category 2 calendar return",
+      "status": "PASS",
+      "ms": 200,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "deep",
+        "detail": null,
+        "range": 7,
+        "deepType": 2,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "tab deep",
+      "status": "PASS",
+      "ms": 181,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "deep",
+        "detail": null,
+        "range": 7,
+        "deepType": 2,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "tab health",
+      "status": "PASS",
+      "ms": 113,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "health",
+        "detail": null,
+        "range": 7,
+        "deepType": 2,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "LAFA health food",
+      "status": "PASS",
+      "ms": 115,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "health",
+        "detail": "food",
+        "range": 7,
+        "deepType": 2,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "LAFA health food back",
+      "status": "PASS",
+      "ms": 98,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "health",
+        "detail": null,
+        "range": 7,
+        "deepType": 2,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "LAFA health med",
+      "status": "PASS",
+      "ms": 82,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "health",
+        "detail": "med",
+        "range": 7,
+        "deepType": 2,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "LAFA health med back",
+      "status": "PASS",
+      "ms": 81,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "health",
+        "detail": null,
+        "range": 7,
+        "deepType": 2,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "LAFA health vaccines",
+      "status": "PASS",
+      "ms": 81,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "health",
+        "detail": "vaccines",
+        "range": 7,
+        "deepType": 2,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "LAFA health vaccines back",
+      "status": "PASS",
+      "ms": 99,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "health",
+        "detail": null,
+        "range": 7,
+        "deepType": 2,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "LAFA health deworming",
+      "status": "PASS",
+      "ms": 133,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "health",
+        "detail": "deworming",
+        "range": 7,
+        "deepType": 2,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "LAFA health deworming back",
+      "status": "PASS",
+      "ms": 82,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "health",
+        "detail": null,
+        "range": 7,
+        "deepType": 2,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "LAFA health recovery-care",
+      "status": "PASS",
+      "ms": 98,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "health",
+        "detail": "recovery-care",
+        "range": 7,
+        "deepType": 2,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "LAFA health recovery-care back",
+      "status": "PASS",
+      "ms": 100,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "health",
+        "detail": null,
+        "range": 7,
+        "deepType": 2,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "LAFA health summary",
+      "status": "PASS",
+      "ms": 165,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "health",
+        "detail": "summary",
+        "range": 7,
+        "deepType": 2,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "LAFA health summary back",
+      "status": "PASS",
+      "ms": 97,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "health",
+        "detail": null,
+        "range": 7,
+        "deepType": 2,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "LAFA health reports",
+      "status": "PASS",
+      "ms": 63,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "health",
+        "detail": "dp921-list",
+        "range": 7,
+        "deepType": 2,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "LAFA health reports back",
+      "status": "PASS",
+      "ms": 99,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "health",
+        "detail": null,
+        "range": 7,
+        "deepType": 2,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "LAFA health vet-report",
+      "status": "PASS",
+      "ms": 481,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "health",
+        "detail": "vet-report",
+        "range": 7,
+        "deepType": 2,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "LAFA health vet-report back",
+      "status": "PASS",
+      "ms": 148,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "health",
+        "detail": null,
+        "range": 7,
+        "deepType": 2,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "tab me",
+      "status": "PASS",
+      "ms": 149,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "me",
+        "detail": null,
+        "range": 7,
+        "deepType": 2,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "heart moment",
+      "status": "PASS",
+      "ms": 115,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "me",
+        "detail": null,
+        "range": 7,
+        "deepType": 2,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "warm reload Get Start shell",
+      "status": "PASS",
+      "ms": 49,
+      "boot": {
+        "started": 275.39999997615814,
+        "requestedAt": 2048.399999976158,
+        "cacheReadyAt": 277.5,
+        "completeAt": 2048.899999976158,
+        "executed": [
+          "assets/js/milo-adaptive-scores.js?v=10.315",
+          "assets/js/hrv-segment-decoder.js?v=10.315",
+          "assets/js/milo-wave-hrv-qc.js?v=10.315",
+          "assets/js/short-window-provenance-ui.js?v=10.315",
+          "assets/js/lafa-canonical-detail.js?v=10.315",
+          "assets/js/lafa-date-ledger.js?v=10.315",
+          "assets/js/lafa-source-label.js?v=10.315",
+          "assets/js/hrv-backtrack-ui.js?v=10.315",
+          "assets/js/alert-day-focus.js?v=10.315",
+          "inline",
+          "inline",
+          "assets/js/gallery-worker-source.js?v=10.315",
+          "assets/js/release-206.js?v=10.315",
+          "assets/js/dated-summary.js?v=10.315",
+          "assets/js/gallery-async.js?v=10.315",
+          "assets/js/investor-disclosure.js?v=10.315",
+          "assets/js/deep-guidance-216.js?v=10.315",
+          "assets/js/deep-layout-217.js?v=10.315",
+          "assets/js/deep-layout-222.js?v=10.315",
+          "assets/js/consumer-223.js?v=10.315",
+          "assets/js/profile-care-224.js?v=10.315",
+          "assets/js/profile-permissions-227.js?v=10.315",
+          "inline",
+          "assets/js/consumer-copy-231.js?v=10.315",
+          "assets/js/sleep-layout-235.js?v=10.315",
+          "assets/js/deep-context-238.js?v=10.315",
+          "assets/js/device-input-238.js?v=10.315",
+          "assets/js/deep-health-239.js?v=10.315",
+          "assets/js/deep-health-240.js?v=10.315",
+          "assets/js/health-depth-245.js?v=10.315",
+          "assets/js/today-summary-236.js?v=10.315",
+          "assets/js/health-routing-239.js?v=10.315",
+          "assets/js/event-followup-240.js?v=10.315",
+          "assets/js/health-depth-245-ui.js?v=10.315",
+          "assets/js/lafa-background-258.js?v=10.315",
+          "assets/js/interaction-layout-261.js?v=10.315",
+          "assets/js/avatar-scores-267.js?v=10.315",
+          "assets/js/professional-268.js?v=10.315",
+          "assets/js/polish-269.js?v=10.315",
+          "assets/js/locale-270.js?v=10.315",
+          "assets/js/owner-route-273.js?v=10.315",
+          "assets/js/visual-282.js?v=10.315",
+          "assets/js/release-final-268.js?v=10.315",
+          "assets/js/refine-275.js?v=10.315",
+          "assets/js/simple-276.js?v=10.315",
+          "assets/js/final-simple-277.js?v=10.315",
+          "assets/js/usability-280.js?v=10.315",
+          "assets/js/explain-283.js?v=10.315",
+          "assets/js/care-completion-286.js?v=10.315",
+          "assets/js/owner-safety-288.js?v=10.315",
+          "assets/js/personal-guide-289.js?v=10.315",
+          "assets/js/new-user-guide-290.js?v=10.315",
+          "assets/js/experience-295.js?v=10.315",
+          "assets/js/presentation-299.js?v=10.315",
+          "assets/js/interface-301.js?v=10.315",
+          "assets/js/interface-303.js?v=10.315",
+          "assets/js/finish-312.js?v=10.315"
+        ],
+        "stageTimings": [
+          {
+            "src": "assets/js/milo-adaptive-scores.js?v=10.315",
+            "elapsed": 3.800000011920929
+          },
+          {
+            "src": "assets/js/hrv-segment-decoder.js?v=10.315",
+            "elapsed": 4.0999999940395355
+          },
+          {
+            "src": "assets/js/milo-wave-hrv-qc.js?v=10.315",
+            "elapsed": 5.5999999940395355
+          },
+          {
+            "src": "assets/js/short-window-provenance-ui.js?v=10.315",
+            "elapsed": 6.5
+          },
+          {
+            "src": "assets/js/lafa-canonical-detail.js?v=10.315",
+            "elapsed": 7.200000017881393
+          },
+          {
+            "src": "assets/js/lafa-date-ledger.js?v=10.315",
+            "elapsed": 0.7000000178813934
+          },
+          {
+            "src": "assets/js/lafa-source-label.js?v=10.315",
+            "elapsed": 0.800000011920929
+          },
+          {
+            "src": "assets/js/hrv-backtrack-ui.js?v=10.315",
+            "elapsed": 1
+          },
+          {
+            "src": "assets/js/alert-day-focus.js?v=10.315",
+            "elapsed": 1
+          },
+          {
+            "src": "assets/js/gallery-worker-source.js?v=10.315",
+            "elapsed": 2.4000000059604645
+          },
+          {
+            "src": "assets/js/release-206.js?v=10.315",
+            "elapsed": 2.7999999821186066
+          },
+          {
+            "src": "assets/js/dated-summary.js?v=10.315",
+            "elapsed": 3.0999999940395355
+          },
+          {
+            "src": "assets/js/gallery-async.js?v=10.315",
+            "elapsed": 3.7999999821186066
+          },
+          {
+            "src": "assets/js/investor-disclosure.js?v=10.315",
+            "elapsed": 3.7999999821186066
+          },
+          {
+            "src": "assets/js/deep-guidance-216.js?v=10.315",
+            "elapsed": 3
+          },
+          {
+            "src": "assets/js/deep-layout-217.js?v=10.315",
+            "elapsed": 3.2000000178813934
+          },
+          {
+            "src": "assets/js/deep-layout-222.js?v=10.315",
+            "elapsed": 3.2999999821186066
+          },
+          {
+            "src": "assets/js/consumer-223.js?v=10.315",
+            "elapsed": 3.5
+          },
+          {
+            "src": "assets/js/profile-care-224.js?v=10.315",
+            "elapsed": 3.7999999821186066
+          },
+          {
+            "src": "assets/js/profile-permissions-227.js?v=10.315",
+            "elapsed": 0.29999998211860657
+          },
+          {
+            "src": "assets/js/consumer-copy-231.js?v=10.315",
+            "elapsed": 4.5
+          },
+          {
+            "src": "assets/js/sleep-layout-235.js?v=10.315",
+            "elapsed": 4.5999999940395355
+          },
+          {
+            "src": "assets/js/deep-context-238.js?v=10.315",
+            "elapsed": 4.899999976158142
+          },
+          {
+            "src": "assets/js/device-input-238.js?v=10.315",
+            "elapsed": 4.9000000059604645
+          },
+          {
+            "src": "assets/js/deep-health-239.js?v=10.315",
+            "elapsed": 5.199999988079071
+          },
+          {
+            "src": "assets/js/deep-health-240.js?v=10.315",
+            "elapsed": 0.5
+          },
+          {
+            "src": "assets/js/health-depth-245.js?v=10.315",
+            "elapsed": 0.6000000238418579
+          },
+          {
+            "src": "assets/js/today-summary-236.js?v=10.315",
+            "elapsed": 1.0999999940395355
+          },
+          {
+            "src": "assets/js/health-routing-239.js?v=10.315",
+            "elapsed": 1.2999999821186066
+          },
+          {
+            "src": "assets/js/event-followup-240.js?v=10.315",
+            "elapsed": 1.399999976158142
+          },
+          {
+            "src": "assets/js/health-depth-245-ui.js?v=10.315",
+            "elapsed": 1.300000011920929
+          },
+          {
+            "src": "assets/js/lafa-background-258.js?v=10.315",
+            "elapsed": 2.2000000178813934
+          },
+          {
+            "src": "assets/js/interaction-layout-261.js?v=10.315",
+            "elapsed": 3.2000000178813934
+          },
+          {
+            "src": "assets/js/avatar-scores-267.js?v=10.315",
+            "elapsed": 3.0999999940395355
+          },
+          {
+            "src": "assets/js/professional-268.js?v=10.315",
+            "elapsed": 3.9000000059604645
+          },
+          {
+            "src": "assets/js/polish-269.js?v=10.315",
+            "elapsed": 2.2000000178813934
+          },
+          {
+            "src": "assets/js/locale-270.js?v=10.315",
+            "elapsed": 4.4000000059604645
+          },
+          {
+            "src": "assets/js/owner-route-273.js?v=10.315",
+            "elapsed": 4.299999982118607
+          },
+          {
+            "src": "assets/js/visual-282.js?v=10.315",
+            "elapsed": 4.9000000059604645
+          },
+          {
+            "src": "assets/js/release-final-268.js?v=10.315",
+            "elapsed": 5.4000000059604645
+          },
+          {
+            "src": "assets/js/refine-275.js?v=10.315",
+            "elapsed": 1.300000011920929
+          },
+          {
+            "src": "assets/js/simple-276.js?v=10.315",
+            "elapsed": 1.600000023841858
+          },
+          {
+            "src": "assets/js/final-simple-277.js?v=10.315",
+            "elapsed": 1.800000011920929
+          },
+          {
+            "src": "assets/js/usability-280.js?v=10.315",
+            "elapsed": 2.0999999940395355
+          },
+          {
+            "src": "assets/js/explain-283.js?v=10.315",
+            "elapsed": 2.7000000178813934
+          },
+          {
+            "src": "assets/js/care-completion-286.js?v=10.315",
+            "elapsed": 2.699999988079071
+          },
+          {
+            "src": "assets/js/owner-safety-288.js?v=10.315",
+            "elapsed": 3.300000011920929
+          },
+          {
+            "src": "assets/js/personal-guide-289.js?v=10.315",
+            "elapsed": 4.0999999940395355
+          },
+          {
+            "src": "assets/js/new-user-guide-290.js?v=10.315",
+            "elapsed": 4.0999999940395355
+          },
+          {
+            "src": "assets/js/experience-295.js?v=10.315",
+            "elapsed": 4.5
+          },
+          {
+            "src": "assets/js/presentation-299.js?v=10.315",
+            "elapsed": 1
+          },
+          {
+            "src": "assets/js/interface-301.js?v=10.315",
+            "elapsed": 1.0999999940395355
+          },
+          {
+            "src": "assets/js/interface-303.js?v=10.315",
+            "elapsed": 1.300000011920929
+          },
+          {
+            "src": "assets/js/finish-312.js?v=10.315",
+            "elapsed": 1.600000023841858
+          }
+        ],
+        "modulesReadyAt": 337.5,
+        "homeReadyAt": 1744,
+        "firstContentPending": false,
+        "clickToReadyMs": 0.5,
+        "seed": {
+          "accepted": 0,
+          "reason": "existing-cache"
+        },
+        "error": null
+      }
+    },
+    {
+      "name": "warm reload Get Start full content",
+      "status": "PASS",
+      "ms": 99
+    }
+  ],
+  "prior_failed_operations": [
+    "heart moment back",
+    "LAFA open language en",
+    "tab me",
+    "LAFA open language ko",
+    "tab me",
+    "LAFA open language zh",
+    "tab me",
+    "LAFA open language zht",
+    "tab me",
+    "tab home",
+    "select New User",
+    "tab home",
+    "warm New User to LAFA",
+    "other gallery pet",
+    "other gallery pet to LAFA"
+  ],
+  "fixture_return_check": {
+    "scope": "actual v10270_patch.js and CSS; simulated legacy close callback, no complete application",
+    "languages": [
+      "zht",
+      "zh",
+      "en",
+      "ko"
+    ],
+    "pass": 4
+  },
+  "complete_app_retest": "not executed here; missing two historical walkthrough files"
+}

@@ -1,0 +1,35 @@
+{
+  "version": "10.322",
+  "base": "10.321 installed full project",
+  "scope": "UI and presentation patch only",
+  "tests": {
+    "native_template_and_trend_isolated": {
+      "pass": 71,
+      "total": 71
+    },
+    "internal_copy_layout_isolated": {
+      "pass": 120,
+      "total": 120
+    },
+    "core_formula": {
+      "pass": 9,
+      "total": 9
+    },
+    "rest_energy_recovery": {
+      "pass": 10,
+      "total": 10
+    }
+  },
+  "missing_originals_in_reconstruction": [
+    "assets/js/walkthrough-274.js",
+    "assets/js/walkthrough-owner-data-274.js"
+  ],
+  "full_app_322_not_run": true,
+  "performance_322_not_verified": true,
+  "previous_actual_321": {
+    "pass": 47,
+    "fail": 0,
+    "measured": 8
+  },
+  "release_ready": false
+}

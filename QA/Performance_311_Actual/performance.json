@@ -1,320 +1,345 @@
 {
-  "version": "10.314",
+  "version": "10.322",
   "scope": "complete local app; real input to content-ready paint",
   "budget_ms": 1000,
   "rows": [
     {
-      "name": "cold network+DOM",
+      "name": "cold 1 network+DOM",
       "status": "MEASURED",
-      "ms": 1136
+      "ms": 436
     },
     {
-      "name": "cold Get Start shell",
-      "status": "SLOW",
-      "ms": 6108,
+      "name": "cold 1 Get Start shell",
+      "status": "PASS",
+      "ms": 132,
       "boot": {
-        "started": 1112,
-        "requestedAt": 2717.7000000178814,
-        "cacheReadyAt": 1122.9000000059605,
-        "completeAt": 8121.200000017881,
+        "started": 409.10000002384186,
+        "requestedAt": 3098.7000000178814,
+        "cacheReadyAt": 416.2000000178814,
+        "completeAt": 3099.300000011921,
         "executed": [
-          "assets/js/milo-adaptive-scores.js?v=10.313",
-          "assets/js/hrv-segment-decoder.js?v=10.313",
-          "assets/js/milo-wave-hrv-qc.js?v=10.313",
-          "assets/js/short-window-provenance-ui.js?v=10.313",
-          "assets/js/lafa-canonical-detail.js?v=10.313",
-          "assets/js/lafa-date-ledger.js?v=10.313",
-          "assets/js/lafa-source-label.js?v=10.313",
-          "assets/js/hrv-backtrack-ui.js?v=10.313",
-          "assets/js/alert-day-focus.js?v=10.313",
+          "assets/js/milo-adaptive-scores.js?v=10.319",
+          "assets/js/hrv-segment-decoder.js?v=10.315",
+          "assets/js/milo-wave-hrv-qc.js?v=10.315",
+          "assets/js/short-window-provenance-ui.js?v=10.315",
+          "assets/js/lafa-canonical-detail.js?v=10.315",
+          "assets/js/lafa-date-ledger.js?v=10.315",
+          "assets/js/lafa-source-label.js?v=10.315",
+          "assets/js/hrv-backtrack-ui.js?v=10.315",
+          "assets/js/alert-day-focus.js?v=10.315",
           "inline",
           "inline",
-          "assets/js/gallery-worker-source.js?v=10.313",
-          "assets/js/release-206.js?v=10.313",
-          "assets/js/dated-summary.js?v=10.313",
-          "assets/js/gallery-async.js?v=10.313",
-          "assets/js/investor-disclosure.js?v=10.313",
-          "assets/js/deep-guidance-216.js?v=10.313",
-          "assets/js/deep-layout-217.js?v=10.313",
-          "assets/js/deep-layout-222.js?v=10.313",
-          "assets/js/consumer-223.js?v=10.313",
-          "assets/js/profile-care-224.js?v=10.313",
-          "assets/js/profile-permissions-227.js?v=10.313",
+          "assets/js/gallery-worker-source.js?v=10.315",
+          "assets/js/release-206.js?v=10.315",
+          "assets/js/dated-summary.js?v=10.315",
+          "assets/js/gallery-async.js?v=10.315",
+          "assets/js/investor-disclosure.js?v=10.315",
+          "assets/js/deep-guidance-216.js?v=10.315",
+          "assets/js/deep-layout-217.js?v=10.315",
+          "assets/js/deep-layout-222.js?v=10.315",
+          "assets/js/consumer-223.js?v=10.315",
+          "assets/js/profile-care-224.js?v=10.315",
+          "assets/js/profile-permissions-227.js?v=10.315",
           "inline",
-          "assets/js/consumer-copy-231.js?v=10.313",
-          "assets/js/sleep-layout-235.js?v=10.313",
-          "assets/js/deep-context-238.js?v=10.313",
-          "assets/js/device-input-238.js?v=10.313",
-          "assets/js/deep-health-239.js?v=10.313",
-          "assets/js/deep-health-240.js?v=10.313",
-          "assets/js/health-depth-245.js?v=10.313",
-          "assets/js/today-summary-236.js?v=10.313",
-          "assets/js/health-routing-239.js?v=10.313",
-          "assets/js/event-followup-240.js?v=10.313",
-          "assets/js/health-depth-245-ui.js?v=10.313",
-          "assets/js/lafa-background-258.js?v=10.313",
-          "assets/js/interaction-layout-261.js?v=10.313",
-          "assets/js/avatar-scores-267.js?v=10.313",
-          "assets/js/professional-268.js?v=10.313",
-          "assets/js/polish-269.js?v=10.313",
-          "assets/js/locale-270.js?v=10.313",
-          "assets/js/owner-route-273.js?v=10.313",
-          "assets/js/visual-282.js?v=10.313",
-          "assets/js/release-final-268.js?v=10.313",
-          "assets/js/refine-275.js?v=10.313",
-          "assets/js/simple-276.js?v=10.313",
-          "assets/js/final-simple-277.js?v=10.313",
-          "assets/js/usability-280.js?v=10.313",
-          "assets/js/explain-283.js?v=10.313",
-          "assets/js/care-completion-286.js?v=10.313",
-          "assets/js/owner-safety-288.js?v=10.313",
-          "assets/js/personal-guide-289.js?v=10.313",
-          "assets/js/new-user-guide-290.js?v=10.313",
-          "assets/js/experience-295.js?v=10.313",
-          "assets/js/presentation-299.js?v=10.313",
-          "assets/js/interface-301.js?v=10.313",
-          "assets/js/interface-303.js?v=10.313",
-          "assets/js/finish-312.js?v=10.313"
+          "assets/js/consumer-copy-231.js?v=10.315",
+          "assets/js/sleep-layout-235.js?v=10.315",
+          "assets/js/deep-context-238.js?v=10.315",
+          "assets/js/device-input-238.js?v=10.315",
+          "assets/js/deep-health-239.js?v=10.315",
+          "assets/js/deep-health-240.js?v=10.315",
+          "assets/js/health-depth-245.js?v=10.315",
+          "assets/js/today-summary-236.js?v=10.322",
+          "assets/js/health-routing-239.js?v=10.315",
+          "assets/js/event-followup-240.js?v=10.315",
+          "assets/js/health-depth-245-ui.js?v=10.315",
+          "assets/js/lafa-background-258.js?v=10.315",
+          "assets/js/interaction-layout-261.js?v=10.315",
+          "assets/js/avatar-scores-267.js?v=10.315",
+          "assets/js/professional-268.js?v=10.315",
+          "assets/js/polish-269.js?v=10.315",
+          "assets/js/locale-270.js?v=10.315",
+          "assets/js/owner-route-273.js?v=10.315",
+          "assets/js/visual-282.js?v=10.315",
+          "assets/js/release-final-268.js?v=10.315",
+          "assets/js/refine-275.js?v=10.315",
+          "assets/js/simple-276.js?v=10.322",
+          "assets/js/final-simple-277.js?v=10.319",
+          "assets/js/usability-280.js?v=10.315",
+          "assets/js/explain-283.js?v=10.315",
+          "assets/js/care-completion-286.js?v=10.315",
+          "assets/js/owner-safety-288.js?v=10.315",
+          "assets/js/personal-guide-289.js?v=10.315",
+          "assets/js/new-user-guide-290.js?v=10.315",
+          "assets/js/experience-295.js?v=10.315",
+          "assets/js/presentation-299.js?v=10.319",
+          "assets/js/interface-301.js?v=10.315",
+          "assets/js/interface-303.js?v=10.322",
+          "assets/js/finish-312.js?v=10.319",
+          "assets/js/vet-empty-320.js?v=10.320",
+          "assets/js/vet-performance-321.js?v=10.322"
         ],
         "stageTimings": [
           {
-            "src": "assets/js/milo-adaptive-scores.js?v=10.313",
-            "elapsed": 2
+            "src": "assets/js/milo-adaptive-scores.js?v=10.319",
+            "elapsed": 5.800000011920929
           },
           {
-            "src": "assets/js/hrv-segment-decoder.js?v=10.313",
-            "elapsed": 1.9000000059604645
+            "src": "assets/js/hrv-segment-decoder.js?v=10.315",
+            "elapsed": 5.5999999940395355
           },
           {
-            "src": "assets/js/milo-wave-hrv-qc.js?v=10.313",
-            "elapsed": 4.0999999940395355
+            "src": "assets/js/milo-wave-hrv-qc.js?v=10.315",
+            "elapsed": 6.4000000059604645
           },
           {
-            "src": "assets/js/short-window-provenance-ui.js?v=10.313",
-            "elapsed": 4.0999999940395355
+            "src": "assets/js/short-window-provenance-ui.js?v=10.315",
+            "elapsed": 6.4000000059604645
           },
           {
-            "src": "assets/js/lafa-canonical-detail.js?v=10.313",
-            "elapsed": 4.300000011920929
+            "src": "assets/js/lafa-canonical-detail.js?v=10.315",
+            "elapsed": 6.5999999940395355
           },
           {
-            "src": "assets/js/lafa-date-ledger.js?v=10.313",
-            "elapsed": 0.5999999940395355
-          },
-          {
-            "src": "assets/js/lafa-source-label.js?v=10.313",
-            "elapsed": 0.5
-          },
-          {
-            "src": "assets/js/hrv-backtrack-ui.js?v=10.313",
-            "elapsed": 0.5999999940395355
-          },
-          {
-            "src": "assets/js/alert-day-focus.js?v=10.313",
-            "elapsed": 0.5
-          },
-          {
-            "src": "assets/js/gallery-worker-source.js?v=10.313",
-            "elapsed": 0.5
-          },
-          {
-            "src": "assets/js/release-206.js?v=10.313",
+            "src": "assets/js/lafa-date-ledger.js?v=10.315",
             "elapsed": 0.4000000059604645
           },
           {
-            "src": "assets/js/dated-summary.js?v=10.313",
-            "elapsed": 0.5
-          },
-          {
-            "src": "assets/js/gallery-async.js?v=10.313",
-            "elapsed": 0.5
-          },
-          {
-            "src": "assets/js/investor-disclosure.js?v=10.313",
-            "elapsed": 0.5
-          },
-          {
-            "src": "assets/js/deep-guidance-216.js?v=10.313",
-            "elapsed": 0.20000001788139343
-          },
-          {
-            "src": "assets/js/deep-layout-217.js?v=10.313",
+            "src": "assets/js/lafa-source-label.js?v=10.315",
             "elapsed": 0.30000001192092896
           },
           {
-            "src": "assets/js/deep-layout-222.js?v=10.313",
+            "src": "assets/js/hrv-backtrack-ui.js?v=10.315",
             "elapsed": 0.30000001192092896
           },
           {
-            "src": "assets/js/consumer-223.js?v=10.313",
-            "elapsed": 0.19999998807907104
+            "src": "assets/js/alert-day-focus.js?v=10.315",
+            "elapsed": 0.30000001192092896
           },
           {
-            "src": "assets/js/profile-care-224.js?v=10.313",
+            "src": "assets/js/gallery-worker-source.js?v=10.315",
+            "elapsed": 0.5
+          },
+          {
+            "src": "assets/js/release-206.js?v=10.315",
+            "elapsed": 0.4000000059604645
+          },
+          {
+            "src": "assets/js/dated-summary.js?v=10.315",
+            "elapsed": 0.3999999761581421
+          },
+          {
+            "src": "assets/js/gallery-async.js?v=10.315",
+            "elapsed": 0.5
+          },
+          {
+            "src": "assets/js/investor-disclosure.js?v=10.315",
+            "elapsed": 0.5999999940395355
+          },
+          {
+            "src": "assets/js/deep-guidance-216.js?v=10.315",
+            "elapsed": 0.4000000059604645
+          },
+          {
+            "src": "assets/js/deep-layout-217.js?v=10.315",
+            "elapsed": 0.30000001192092896
+          },
+          {
+            "src": "assets/js/deep-layout-222.js?v=10.315",
+            "elapsed": 0.4000000059604645
+          },
+          {
+            "src": "assets/js/consumer-223.js?v=10.315",
+            "elapsed": 0.4000000059604645
+          },
+          {
+            "src": "assets/js/profile-care-224.js?v=10.315",
+            "elapsed": 0.30000001192092896
+          },
+          {
+            "src": "assets/js/profile-permissions-227.js?v=10.315",
+            "elapsed": 0.5999999940395355
+          },
+          {
+            "src": "assets/js/consumer-copy-231.js?v=10.315",
+            "elapsed": 3.300000011920929
+          },
+          {
+            "src": "assets/js/sleep-layout-235.js?v=10.315",
+            "elapsed": 3.300000011920929
+          },
+          {
+            "src": "assets/js/deep-context-238.js?v=10.315",
+            "elapsed": 3.4000000059604645
+          },
+          {
+            "src": "assets/js/device-input-238.js?v=10.315",
+            "elapsed": 3.4000000059604645
+          },
+          {
+            "src": "assets/js/deep-health-239.js?v=10.315",
+            "elapsed": 3.5
+          },
+          {
+            "src": "assets/js/deep-health-240.js?v=10.315",
+            "elapsed": 0.5
+          },
+          {
+            "src": "assets/js/health-depth-245.js?v=10.315",
             "elapsed": 0.29999998211860657
           },
           {
-            "src": "assets/js/profile-permissions-227.js?v=10.313",
-            "elapsed": 0.20000001788139343
-          },
-          {
-            "src": "assets/js/consumer-copy-231.js?v=10.313",
-            "elapsed": 4
-          },
-          {
-            "src": "assets/js/sleep-layout-235.js?v=10.313",
-            "elapsed": 4
-          },
-          {
-            "src": "assets/js/deep-context-238.js?v=10.313",
-            "elapsed": 4.0999999940395355
-          },
-          {
-            "src": "assets/js/device-input-238.js?v=10.313",
-            "elapsed": 4.0999999940395355
-          },
-          {
-            "src": "assets/js/deep-health-239.js?v=10.313",
-            "elapsed": 4.200000017881393
-          },
-          {
-            "src": "assets/js/deep-health-240.js?v=10.313",
-            "elapsed": 0.5
-          },
-          {
-            "src": "assets/js/health-depth-245.js?v=10.313",
-            "elapsed": 0.30000001192092896
-          },
-          {
-            "src": "assets/js/today-summary-236.js?v=10.313",
+            "src": "assets/js/today-summary-236.js?v=10.322",
             "elapsed": 0.4000000059604645
           },
           {
-            "src": "assets/js/health-routing-239.js?v=10.313",
+            "src": "assets/js/health-routing-239.js?v=10.315",
             "elapsed": 0.4000000059604645
           },
           {
-            "src": "assets/js/event-followup-240.js?v=10.313",
-            "elapsed": 0.5
+            "src": "assets/js/event-followup-240.js?v=10.315",
+            "elapsed": 0.4000000059604645
           },
           {
-            "src": "assets/js/health-depth-245-ui.js?v=10.313",
-            "elapsed": 1.4000000059604645
+            "src": "assets/js/health-depth-245-ui.js?v=10.315",
+            "elapsed": 1.199999988079071
           },
           {
-            "src": "assets/js/lafa-background-258.js?v=10.313",
-            "elapsed": 57.20000001788139
+            "src": "assets/js/lafa-background-258.js?v=10.315",
+            "elapsed": 7.9000000059604645
           },
           {
-            "src": "assets/js/interaction-layout-261.js?v=10.313",
-            "elapsed": 56.599999994039536
+            "src": "assets/js/interaction-layout-261.js?v=10.315",
+            "elapsed": 8.300000011920929
           },
           {
-            "src": "assets/js/avatar-scores-267.js?v=10.313",
-            "elapsed": 56.599999994039536
+            "src": "assets/js/avatar-scores-267.js?v=10.315",
+            "elapsed": 8.200000017881393
           },
           {
-            "src": "assets/js/professional-268.js?v=10.313",
-            "elapsed": 56.900000005960464
+            "src": "assets/js/professional-268.js?v=10.315",
+            "elapsed": 8.299999982118607
           },
           {
-            "src": "assets/js/polish-269.js?v=10.313",
-            "elapsed": 32.30000001192093
+            "src": "assets/js/polish-269.js?v=10.315",
+            "elapsed": 7
           },
           {
-            "src": "assets/js/locale-270.js?v=10.313",
-            "elapsed": 33.099999994039536
+            "src": "assets/js/locale-270.js?v=10.315",
+            "elapsed": 11.399999976158142
           },
           {
-            "src": "assets/js/owner-route-273.js?v=10.313",
-            "elapsed": 32.900000005960464
+            "src": "assets/js/owner-route-273.js?v=10.315",
+            "elapsed": 11.400000005960464
           },
           {
-            "src": "assets/js/visual-282.js?v=10.313",
-            "elapsed": 33
+            "src": "assets/js/visual-282.js?v=10.315",
+            "elapsed": 11.5
           },
           {
-            "src": "assets/js/release-final-268.js?v=10.313",
-            "elapsed": 33
+            "src": "assets/js/release-final-268.js?v=10.315",
+            "elapsed": 11.5
           },
           {
-            "src": "assets/js/refine-275.js?v=10.313",
-            "elapsed": 54.30000001192093
+            "src": "assets/js/refine-275.js?v=10.315",
+            "elapsed": 7.699999988079071
           },
           {
-            "src": "assets/js/simple-276.js?v=10.313",
-            "elapsed": 54.19999998807907
+            "src": "assets/js/simple-276.js?v=10.322",
+            "elapsed": 30.900000005960464
           },
           {
-            "src": "assets/js/final-simple-277.js?v=10.313",
-            "elapsed": 54.099999994039536
+            "src": "assets/js/final-simple-277.js?v=10.319",
+            "elapsed": 31
           },
           {
-            "src": "assets/js/usability-280.js?v=10.313",
+            "src": "assets/js/usability-280.js?v=10.315",
+            "elapsed": 30.900000005960464
+          },
+          {
+            "src": "assets/js/explain-283.js?v=10.315",
+            "elapsed": 31.900000005960464
+          },
+          {
+            "src": "assets/js/care-completion-286.js?v=10.315",
+            "elapsed": 52.599999994039536
+          },
+          {
+            "src": "assets/js/owner-safety-288.js?v=10.315",
+            "elapsed": 53.30000001192093
+          },
+          {
+            "src": "assets/js/personal-guide-289.js?v=10.315",
+            "elapsed": 53.80000001192093
+          },
+          {
+            "src": "assets/js/new-user-guide-290.js?v=10.315",
             "elapsed": 54
           },
           {
-            "src": "assets/js/explain-283.js?v=10.313",
-            "elapsed": 55
+            "src": "assets/js/experience-295.js?v=10.315",
+            "elapsed": 54.69999998807907
           },
           {
-            "src": "assets/js/care-completion-286.js?v=10.313",
-            "elapsed": 39.89999997615814
+            "src": "assets/js/presentation-299.js?v=10.319",
+            "elapsed": 18.899999976158142
           },
           {
-            "src": "assets/js/owner-safety-288.js?v=10.313",
-            "elapsed": 40.19999998807907
+            "src": "assets/js/interface-301.js?v=10.315",
+            "elapsed": 35.5
           },
           {
-            "src": "assets/js/personal-guide-289.js?v=10.313",
-            "elapsed": 40.400000005960464
+            "src": "assets/js/interface-303.js?v=10.322",
+            "elapsed": 35.60000002384186
           },
           {
-            "src": "assets/js/new-user-guide-290.js?v=10.313",
-            "elapsed": 40.19999998807907
+            "src": "assets/js/finish-312.js?v=10.319",
+            "elapsed": 35.69999998807907
           },
           {
-            "src": "assets/js/experience-295.js?v=10.313",
-            "elapsed": 58.30000001192093
+            "src": "assets/js/vet-empty-320.js?v=10.320",
+            "elapsed": 35.69999998807907
           },
           {
-            "src": "assets/js/presentation-299.js?v=10.313",
-            "elapsed": 43.20000001788139
-          },
-          {
-            "src": "assets/js/interface-301.js?v=10.313",
-            "elapsed": 43.099999994039536
-          },
-          {
-            "src": "assets/js/interface-303.js?v=10.313",
-            "elapsed": 43.10000002384186
-          },
-          {
-            "src": "assets/js/finish-312.js?v=10.313",
-            "elapsed": 43.29999998211861
+            "src": "assets/js/vet-performance-321.js?v=10.322",
+            "elapsed": 12.600000023841858
           }
         ],
-        "modulesReadyAt": 1391.6000000238419,
-        "homeReadyAt": 8120.5,
+        "modulesReadyAt": 602.6000000238419,
+        "homeReadyAt": 2711.800000011921,
         "firstContentPending": false,
-        "clickToReadyMs": 5403.5,
+        "clickToReadyMs": 0.5999999940395355,
         "seed": {
           "accepted": 30,
           "remaining": 0,
-          "reason": null
+          "reason": null,
+          "decodeMs": 351.3999999165535,
+          "acceptMs": 79
         },
+        "seedStartedAt": 602.6000000238419,
+        "seedReadyAt": 1072,
+        "renderStartedAt": 1072.300000011921,
+        "renderReturnedAt": 2643.4000000059605,
+        "renderMs": 1571.0999999940395,
         "error": null
       }
     },
     {
-      "name": "cold Get Start full content",
-      "status": "SLOW",
-      "ms": 6198
+      "name": "cold 1 Get Start full content",
+      "status": "PASS",
+      "ms": 182
+    },
+    {
+      "name": "cold 1 pre-click preparation",
+      "status": "MEASURED",
+      "ms": 2303,
+      "render_ms": 1571.0999999940395
     },
     {
       "name": "tab home",
-      "status": "SLOW",
-      "ms": 1065,
+      "status": "PASS",
+      "ms": 347,
+      "attempt_ms": 396,
+      "automation_overhead_ms": 49,
       "budget_ms": 1000,
       "state": {
         "tab": "home",
@@ -324,12 +349,15 @@
         "pet": 0,
         "empty": false,
         "lang": "zht"
-      }
+      },
+      "switch_trace": []
     },
     {
       "name": "select LAFA",
       "status": "PASS",
       "ms": 32,
+      "attempt_ms": 103,
+      "automation_overhead_ms": 71,
       "budget_ms": 1000,
       "state": {
         "tab": "home",
@@ -339,12 +367,15 @@
         "pet": 0,
         "empty": false,
         "lang": "zht"
-      }
+      },
+      "switch_trace": []
     },
     {
       "name": "tab deep",
-      "status": "SLOW",
-      "ms": 1233,
+      "status": "PASS",
+      "ms": 536,
+      "attempt_ms": 595,
+      "automation_overhead_ms": 59,
       "budget_ms": 1000,
       "state": {
         "tab": "deep",
@@ -354,12 +385,15 @@
         "pet": 0,
         "empty": false,
         "lang": "zht"
-      }
+      },
+      "switch_trace": []
     },
     {
       "name": "tab health",
       "status": "PASS",
-      "ms": 348,
+      "ms": 164,
+      "attempt_ms": 214,
+      "automation_overhead_ms": 50,
       "budget_ms": 1000,
       "state": {
         "tab": "health",
@@ -369,12 +403,15 @@
         "pet": 0,
         "empty": false,
         "lang": "zht"
-      }
+      },
+      "switch_trace": []
     },
     {
       "name": "tab me",
       "status": "PASS",
-      "ms": 465,
+      "ms": 382,
+      "attempt_ms": 428,
+      "automation_overhead_ms": 46,
       "budget_ms": 1000,
       "state": {
         "tab": "me",
@@ -384,12 +421,15 @@
         "pet": 0,
         "empty": false,
         "lang": "zht"
-      }
+      },
+      "switch_trace": []
     },
     {
       "name": "tab home",
-      "status": "SLOW",
-      "ms": 1065,
+      "status": "PASS",
+      "ms": 232,
+      "attempt_ms": 298,
+      "automation_overhead_ms": 66,
       "budget_ms": 1000,
       "state": {
         "tab": "home",
@@ -399,72 +439,15 @@
         "pet": 0,
         "empty": false,
         "lang": "zht"
-      }
+      },
+      "switch_trace": []
     },
     {
       "name": "tab deep",
-      "status": "PASS",
-      "ms": 582,
-      "budget_ms": 1000,
-      "state": {
-        "tab": "deep",
-        "detail": null,
-        "range": 1,
-        "deepType": 0,
-        "pet": 0,
-        "empty": false,
-        "lang": "zht"
-      }
-    },
-    {
-      "name": "tab health",
-      "status": "PASS",
-      "ms": 165,
-      "budget_ms": 1000,
-      "state": {
-        "tab": "health",
-        "detail": null,
-        "range": 1,
-        "deepType": 0,
-        "pet": 0,
-        "empty": false,
-        "lang": "zht"
-      }
-    },
-    {
-      "name": "tab me",
       "status": "PASS",
       "ms": 315,
-      "budget_ms": 1000,
-      "state": {
-        "tab": "me",
-        "detail": null,
-        "range": 1,
-        "deepType": 0,
-        "pet": 0,
-        "empty": false,
-        "lang": "zht"
-      }
-    },
-    {
-      "name": "tab home",
-      "status": "SLOW",
-      "ms": 1032,
-      "budget_ms": 1000,
-      "state": {
-        "tab": "home",
-        "detail": null,
-        "range": 1,
-        "deepType": 0,
-        "pet": 0,
-        "empty": false,
-        "lang": "zht"
-      }
-    },
-    {
-      "name": "tab deep",
-      "status": "PASS",
-      "ms": 516,
+      "attempt_ms": 363,
+      "automation_overhead_ms": 48,
       "budget_ms": 1000,
       "state": {
         "tab": "deep",
@@ -474,12 +457,87 @@
         "pet": 0,
         "empty": false,
         "lang": "zht"
-      }
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "tab health",
+      "status": "PASS",
+      "ms": 82,
+      "attempt_ms": 128,
+      "automation_overhead_ms": 46,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "health",
+        "detail": null,
+        "range": 1,
+        "deepType": 0,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "tab me",
+      "status": "PASS",
+      "ms": 166,
+      "attempt_ms": 215,
+      "automation_overhead_ms": 49,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "me",
+        "detail": null,
+        "range": 1,
+        "deepType": 0,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "tab home",
+      "status": "PASS",
+      "ms": 330,
+      "attempt_ms": 395,
+      "automation_overhead_ms": 65,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "home",
+        "detail": null,
+        "range": 1,
+        "deepType": 0,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "tab deep",
+      "status": "PASS",
+      "ms": 313,
+      "attempt_ms": 374,
+      "automation_overhead_ms": 61,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "deep",
+        "detail": null,
+        "range": 1,
+        "deepType": 0,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      },
+      "switch_trace": []
     },
     {
       "name": "LAFA category 0",
       "status": "PASS",
-      "ms": 565,
+      "ms": 266,
+      "attempt_ms": 312,
+      "automation_overhead_ms": 46,
       "budget_ms": 1000,
       "state": {
         "tab": "deep",
@@ -489,12 +547,15 @@
         "pet": 0,
         "empty": false,
         "lang": "zht"
-      }
+      },
+      "switch_trace": []
     },
     {
       "name": "LAFA category 0 period 7",
       "status": "PASS",
-      "ms": 500,
+      "ms": 283,
+      "attempt_ms": 329,
+      "automation_overhead_ms": 46,
       "budget_ms": 1000,
       "state": {
         "tab": "deep",
@@ -504,12 +565,15 @@
         "pet": 0,
         "empty": false,
         "lang": "zht"
-      }
+      },
+      "switch_trace": []
     },
     {
       "name": "LAFA category 0 period 30",
       "status": "PASS",
-      "ms": 531,
+      "ms": 183,
+      "attempt_ms": 229,
+      "automation_overhead_ms": 46,
       "budget_ms": 1000,
       "state": {
         "tab": "deep",
@@ -519,12 +583,15 @@
         "pet": 0,
         "empty": false,
         "lang": "zht"
-      }
+      },
+      "switch_trace": []
     },
     {
       "name": "LAFA category 0 period 1",
       "status": "PASS",
-      "ms": 563,
+      "ms": 198,
+      "attempt_ms": 245,
+      "automation_overhead_ms": 47,
       "budget_ms": 1000,
       "state": {
         "tab": "deep",
@@ -534,12 +601,15 @@
         "pet": 0,
         "empty": false,
         "lang": "zht"
-      }
+      },
+      "switch_trace": []
     },
     {
       "name": "LAFA category 0 trend 7",
       "status": "PASS",
-      "ms": 364,
+      "ms": 166,
+      "attempt_ms": 214,
+      "automation_overhead_ms": 48,
       "budget_ms": 1000,
       "state": {
         "tab": "deep",
@@ -549,12 +619,15 @@
         "pet": 0,
         "empty": false,
         "lang": "zht"
-      }
+      },
+      "switch_trace": []
     },
     {
       "name": "LAFA category 0 return daily",
       "status": "PASS",
-      "ms": 594,
+      "ms": 182,
+      "attempt_ms": 229,
+      "automation_overhead_ms": 47,
       "budget_ms": 1000,
       "state": {
         "tab": "deep",
@@ -564,12 +637,15 @@
         "pet": 0,
         "empty": false,
         "lang": "zht"
-      }
+      },
+      "switch_trace": []
     },
     {
       "name": "LAFA category 0 trend 30",
       "status": "PASS",
-      "ms": 499,
+      "ms": 183,
+      "attempt_ms": 230,
+      "automation_overhead_ms": 47,
       "budget_ms": 1000,
       "state": {
         "tab": "deep",
@@ -579,12 +655,15 @@
         "pet": 0,
         "empty": false,
         "lang": "zht"
-      }
+      },
+      "switch_trace": []
     },
     {
       "name": "LAFA category 0 return daily",
       "status": "PASS",
-      "ms": 532,
+      "ms": 282,
+      "attempt_ms": 327,
+      "automation_overhead_ms": 45,
       "budget_ms": 1000,
       "state": {
         "tab": "deep",
@@ -594,12 +673,15 @@
         "pet": 0,
         "empty": false,
         "lang": "zht"
-      }
+      },
+      "switch_trace": []
     },
     {
       "name": "LAFA category 0 calendar range",
       "status": "PASS",
-      "ms": 330,
+      "ms": 132,
+      "attempt_ms": 177,
+      "automation_overhead_ms": 45,
       "budget_ms": 1000,
       "state": {
         "tab": "deep",
@@ -609,47 +691,87 @@
         "pet": 0,
         "empty": false,
         "lang": "zht"
-      }
+      },
+      "switch_trace": []
     },
     {
       "name": "LAFA category 0 calendar date 2026-11-22",
-      "status": "FAIL",
-      "error": "Page.wait_for_function: Timeout 15000ms exceeded."
+      "status": "PASS",
+      "ms": 282,
+      "attempt_ms": 331,
+      "automation_overhead_ms": 49,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "deep",
+        "detail": null,
+        "range": 1,
+        "deepType": 0,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "LAFA category 0 calendar return",
+      "status": "PASS",
+      "ms": 216,
+      "attempt_ms": 288,
+      "automation_overhead_ms": 72,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "deep",
+        "detail": null,
+        "range": 7,
+        "deepType": 0,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      },
+      "switch_trace": []
     },
     {
       "name": "tab deep",
       "status": "PASS",
-      "ms": 199,
+      "ms": 165,
+      "attempt_ms": 213,
+      "automation_overhead_ms": 48,
       "budget_ms": 1000,
       "state": {
         "tab": "deep",
         "detail": null,
-        "range": 1,
+        "range": 7,
         "deepType": 0,
         "pet": 0,
         "empty": false,
         "lang": "zht"
-      }
+      },
+      "switch_trace": []
     },
     {
       "name": "LAFA category 1",
       "status": "PASS",
-      "ms": 298,
+      "ms": 165,
+      "attempt_ms": 215,
+      "automation_overhead_ms": 50,
       "budget_ms": 1000,
       "state": {
         "tab": "deep",
         "detail": null,
-        "range": 1,
+        "range": 7,
         "deepType": 1,
         "pet": 0,
         "empty": false,
         "lang": "zht"
-      }
+      },
+      "switch_trace": []
     },
     {
       "name": "LAFA category 1 period 7",
       "status": "PASS",
-      "ms": 199,
+      "ms": 99,
+      "attempt_ms": 149,
+      "automation_overhead_ms": 50,
       "budget_ms": 1000,
       "state": {
         "tab": "deep",
@@ -659,12 +781,15 @@
         "pet": 0,
         "empty": false,
         "lang": "zht"
-      }
+      },
+      "switch_trace": []
     },
     {
       "name": "LAFA category 1 period 30",
       "status": "PASS",
-      "ms": 266,
+      "ms": 199,
+      "attempt_ms": 242,
+      "automation_overhead_ms": 43,
       "budget_ms": 1000,
       "state": {
         "tab": "deep",
@@ -674,12 +799,15 @@
         "pet": 0,
         "empty": false,
         "lang": "zht"
-      }
+      },
+      "switch_trace": []
     },
     {
       "name": "LAFA category 1 period 1",
       "status": "PASS",
-      "ms": 198,
+      "ms": 182,
+      "attempt_ms": 229,
+      "automation_overhead_ms": 47,
       "budget_ms": 1000,
       "state": {
         "tab": "deep",
@@ -689,12 +817,15 @@
         "pet": 0,
         "empty": false,
         "lang": "zht"
-      }
+      },
+      "switch_trace": []
     },
     {
       "name": "LAFA category 1 trend 7",
       "status": "PASS",
-      "ms": 165,
+      "ms": 99,
+      "attempt_ms": 145,
+      "automation_overhead_ms": 46,
       "budget_ms": 1000,
       "state": {
         "tab": "deep",
@@ -704,12 +835,15 @@
         "pet": 0,
         "empty": false,
         "lang": "zht"
-      }
+      },
+      "switch_trace": []
     },
     {
       "name": "LAFA category 1 return daily",
       "status": "PASS",
-      "ms": 165,
+      "ms": 182,
+      "attempt_ms": 231,
+      "automation_overhead_ms": 49,
       "budget_ms": 1000,
       "state": {
         "tab": "deep",
@@ -719,12 +853,15 @@
         "pet": 0,
         "empty": false,
         "lang": "zht"
-      }
+      },
+      "switch_trace": []
     },
     {
       "name": "LAFA category 1 trend 30",
       "status": "PASS",
-      "ms": 198,
+      "ms": 296,
+      "attempt_ms": 357,
+      "automation_overhead_ms": 61,
       "budget_ms": 1000,
       "state": {
         "tab": "deep",
@@ -734,12 +871,15 @@
         "pet": 0,
         "empty": false,
         "lang": "zht"
-      }
+      },
+      "switch_trace": []
     },
     {
       "name": "LAFA category 1 return daily",
       "status": "PASS",
-      "ms": 166,
+      "ms": 115,
+      "attempt_ms": 159,
+      "automation_overhead_ms": 44,
       "budget_ms": 1000,
       "state": {
         "tab": "deep",
@@ -749,12 +889,15 @@
         "pet": 0,
         "empty": false,
         "lang": "zht"
-      }
+      },
+      "switch_trace": []
     },
     {
       "name": "LAFA category 1 calendar range",
       "status": "PASS",
-      "ms": 166,
+      "ms": 99,
+      "attempt_ms": 159,
+      "automation_overhead_ms": 60,
       "budget_ms": 1000,
       "state": {
         "tab": "deep",
@@ -764,12 +907,15 @@
         "pet": 0,
         "empty": false,
         "lang": "zht"
-      }
+      },
+      "switch_trace": []
     },
     {
       "name": "LAFA category 1 calendar date 2026-11-16",
       "status": "PASS",
-      "ms": 167,
+      "ms": 113,
+      "attempt_ms": 164,
+      "automation_overhead_ms": 51,
       "budget_ms": 1000,
       "state": {
         "tab": "deep",
@@ -779,12 +925,15 @@
         "pet": 0,
         "empty": false,
         "lang": "zht"
-      }
+      },
+      "switch_trace": []
     },
     {
       "name": "LAFA category 1 calendar return",
       "status": "PASS",
-      "ms": 133,
+      "ms": 215,
+      "attempt_ms": 262,
+      "automation_overhead_ms": 47,
       "budget_ms": 1000,
       "state": {
         "tab": "deep",
@@ -794,12 +943,15 @@
         "pet": 0,
         "empty": false,
         "lang": "zht"
-      }
+      },
+      "switch_trace": []
     },
     {
       "name": "tab deep",
       "status": "PASS",
-      "ms": 166,
+      "ms": 116,
+      "attempt_ms": 165,
+      "automation_overhead_ms": 49,
       "budget_ms": 1000,
       "state": {
         "tab": "deep",
@@ -809,12 +961,15 @@
         "pet": 0,
         "empty": false,
         "lang": "zht"
-      }
+      },
+      "switch_trace": []
     },
     {
       "name": "LAFA category 2",
       "status": "PASS",
-      "ms": 364,
+      "ms": 299,
+      "attempt_ms": 346,
+      "automation_overhead_ms": 47,
       "budget_ms": 1000,
       "state": {
         "tab": "deep",
@@ -824,12 +979,15 @@
         "pet": 0,
         "empty": false,
         "lang": "zht"
-      }
+      },
+      "switch_trace": []
     },
     {
       "name": "LAFA category 2 period 7",
       "status": "PASS",
-      "ms": 331,
+      "ms": 232,
+      "attempt_ms": 280,
+      "automation_overhead_ms": 48,
       "budget_ms": 1000,
       "state": {
         "tab": "deep",
@@ -839,12 +997,15 @@
         "pet": 0,
         "empty": false,
         "lang": "zht"
-      }
+      },
+      "switch_trace": []
     },
     {
       "name": "LAFA category 2 period 30",
       "status": "PASS",
-      "ms": 433,
+      "ms": 182,
+      "attempt_ms": 232,
+      "automation_overhead_ms": 50,
       "budget_ms": 1000,
       "state": {
         "tab": "deep",
@@ -854,12 +1015,15 @@
         "pet": 0,
         "empty": false,
         "lang": "zht"
-      }
+      },
+      "switch_trace": []
     },
     {
       "name": "LAFA category 2 period 1",
       "status": "PASS",
-      "ms": 266,
+      "ms": 132,
+      "attempt_ms": 179,
+      "automation_overhead_ms": 47,
       "budget_ms": 1000,
       "state": {
         "tab": "deep",
@@ -869,12 +1033,15 @@
         "pet": 0,
         "empty": false,
         "lang": "zht"
-      }
+      },
+      "switch_trace": []
     },
     {
       "name": "LAFA category 2 trend 7",
       "status": "PASS",
-      "ms": 296,
+      "ms": 149,
+      "attempt_ms": 198,
+      "automation_overhead_ms": 49,
       "budget_ms": 1000,
       "state": {
         "tab": "deep",
@@ -884,12 +1051,15 @@
         "pet": 0,
         "empty": false,
         "lang": "zht"
-      }
+      },
+      "switch_trace": []
     },
     {
       "name": "LAFA category 2 return daily",
       "status": "PASS",
-      "ms": 298,
+      "ms": 215,
+      "attempt_ms": 276,
+      "automation_overhead_ms": 61,
       "budget_ms": 1000,
       "state": {
         "tab": "deep",
@@ -899,12 +1069,15 @@
         "pet": 0,
         "empty": false,
         "lang": "zht"
-      }
+      },
+      "switch_trace": []
     },
     {
       "name": "LAFA category 2 trend 30",
       "status": "PASS",
-      "ms": 365,
+      "ms": 330,
+      "attempt_ms": 401,
+      "automation_overhead_ms": 71,
       "budget_ms": 1000,
       "state": {
         "tab": "deep",
@@ -914,12 +1087,15 @@
         "pet": 0,
         "empty": false,
         "lang": "zht"
-      }
+      },
+      "switch_trace": []
     },
     {
       "name": "LAFA category 2 return daily",
       "status": "PASS",
-      "ms": 232,
+      "ms": 282,
+      "attempt_ms": 332,
+      "automation_overhead_ms": 50,
       "budget_ms": 1000,
       "state": {
         "tab": "deep",
@@ -929,12 +1105,15 @@
         "pet": 0,
         "empty": false,
         "lang": "zht"
-      }
+      },
+      "switch_trace": []
     },
     {
       "name": "LAFA category 2 calendar range",
       "status": "PASS",
-      "ms": 299,
+      "ms": 199,
+      "attempt_ms": 246,
+      "automation_overhead_ms": 47,
       "budget_ms": 1000,
       "state": {
         "tab": "deep",
@@ -944,17 +1123,15 @@
         "pet": 0,
         "empty": false,
         "lang": "zht"
-      }
+      },
+      "switch_trace": []
     },
     {
       "name": "LAFA category 2 calendar date 2026-11-16",
-      "status": "FAIL",
-      "error": "Page.wait_for_function: Timeout 15000ms exceeded."
-    },
-    {
-      "name": "tab deep",
       "status": "PASS",
-      "ms": 230,
+      "ms": 199,
+      "attempt_ms": 245,
+      "automation_overhead_ms": 46,
       "budget_ms": 1000,
       "state": {
         "tab": "deep",
@@ -964,12 +1141,998 @@
         "pet": 0,
         "empty": false,
         "lang": "zht"
-      }
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "LAFA category 2 calendar return",
+      "status": "PASS",
+      "ms": 297,
+      "attempt_ms": 359,
+      "automation_overhead_ms": 62,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "deep",
+        "detail": null,
+        "range": 7,
+        "deepType": 2,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "tab deep",
+      "status": "PASS",
+      "ms": 165,
+      "attempt_ms": 226,
+      "automation_overhead_ms": 61,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "deep",
+        "detail": null,
+        "range": 7,
+        "deepType": 2,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      },
+      "switch_trace": []
     },
     {
       "name": "tab health",
       "status": "PASS",
-      "ms": 131,
+      "ms": 132,
+      "attempt_ms": 181,
+      "automation_overhead_ms": 49,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "health",
+        "detail": null,
+        "range": 7,
+        "deepType": 2,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "LAFA health food",
+      "status": "PASS",
+      "ms": 99,
+      "attempt_ms": 146,
+      "automation_overhead_ms": 47,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "health",
+        "detail": "food",
+        "range": 7,
+        "deepType": 2,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "LAFA health food back",
+      "status": "PASS",
+      "ms": 99,
+      "attempt_ms": 146,
+      "automation_overhead_ms": 47,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "health",
+        "detail": null,
+        "range": 7,
+        "deepType": 2,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "LAFA health med",
+      "status": "PASS",
+      "ms": 116,
+      "attempt_ms": 164,
+      "automation_overhead_ms": 48,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "health",
+        "detail": "med",
+        "range": 7,
+        "deepType": 2,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "LAFA health med back",
+      "status": "PASS",
+      "ms": 83,
+      "attempt_ms": 131,
+      "automation_overhead_ms": 48,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "health",
+        "detail": null,
+        "range": 7,
+        "deepType": 2,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "LAFA health vaccines",
+      "status": "PASS",
+      "ms": 116,
+      "attempt_ms": 161,
+      "automation_overhead_ms": 45,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "health",
+        "detail": "vaccines",
+        "range": 7,
+        "deepType": 2,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "LAFA health vaccines back",
+      "status": "PASS",
+      "ms": 82,
+      "attempt_ms": 131,
+      "automation_overhead_ms": 49,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "health",
+        "detail": null,
+        "range": 7,
+        "deepType": 2,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "LAFA health deworming",
+      "status": "PASS",
+      "ms": 165,
+      "attempt_ms": 215,
+      "automation_overhead_ms": 50,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "health",
+        "detail": "deworming",
+        "range": 7,
+        "deepType": 2,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "LAFA health deworming back",
+      "status": "PASS",
+      "ms": 148,
+      "attempt_ms": 196,
+      "automation_overhead_ms": 48,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "health",
+        "detail": null,
+        "range": 7,
+        "deepType": 2,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "LAFA health recovery-care",
+      "status": "PASS",
+      "ms": 148,
+      "attempt_ms": 192,
+      "automation_overhead_ms": 44,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "health",
+        "detail": "recovery-care",
+        "range": 7,
+        "deepType": 2,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "LAFA health recovery-care back",
+      "status": "PASS",
+      "ms": 115,
+      "attempt_ms": 160,
+      "automation_overhead_ms": 45,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "health",
+        "detail": null,
+        "range": 7,
+        "deepType": 2,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "LAFA health summary",
+      "status": "PASS",
+      "ms": 266,
+      "attempt_ms": 313,
+      "automation_overhead_ms": 47,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "health",
+        "detail": "summary",
+        "range": 7,
+        "deepType": 2,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "LAFA health summary back",
+      "status": "PASS",
+      "ms": 99,
+      "attempt_ms": 149,
+      "automation_overhead_ms": 50,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "health",
+        "detail": null,
+        "range": 7,
+        "deepType": 2,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "LAFA health reports",
+      "status": "PASS",
+      "ms": 66,
+      "attempt_ms": 114,
+      "automation_overhead_ms": 48,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "health",
+        "detail": "dp921-list",
+        "range": 7,
+        "deepType": 2,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "LAFA health reports back",
+      "status": "PASS",
+      "ms": 82,
+      "attempt_ms": 129,
+      "automation_overhead_ms": 47,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "health",
+        "detail": null,
+        "range": 7,
+        "deepType": 2,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "LAFA health vet-report",
+      "status": "PASS",
+      "ms": 364,
+      "attempt_ms": 413,
+      "automation_overhead_ms": 49,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "health",
+        "detail": "vet-report",
+        "range": 7,
+        "deepType": 2,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "LAFA health vet-report back",
+      "status": "PASS",
+      "ms": 82,
+      "attempt_ms": 132,
+      "automation_overhead_ms": 50,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "health",
+        "detail": null,
+        "range": 7,
+        "deepType": 2,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "tab me",
+      "status": "PASS",
+      "ms": 185,
+      "attempt_ms": 233,
+      "automation_overhead_ms": 48,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "me",
+        "detail": null,
+        "range": 7,
+        "deepType": 2,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "heart moment",
+      "status": "PASS",
+      "ms": 101,
+      "attempt_ms": 177,
+      "automation_overhead_ms": 76,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "me",
+        "detail": null,
+        "range": 7,
+        "deepType": 2,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "heart moment back",
+      "status": "PASS",
+      "ms": 163,
+      "attempt_ms": 232,
+      "automation_overhead_ms": 69,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "me",
+        "detail": null,
+        "range": 7,
+        "deepType": 2,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "LAFA open language en",
+      "status": "PASS",
+      "ms": 124,
+      "attempt_ms": 188,
+      "automation_overhead_ms": 64,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "me",
+        "detail": null,
+        "range": 7,
+        "deepType": 2,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "LAFA choose language en",
+      "status": "PASS",
+      "ms": 163,
+      "attempt_ms": 247,
+      "automation_overhead_ms": 84,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "me",
+        "detail": null,
+        "range": 7,
+        "deepType": 2,
+        "pet": 0,
+        "empty": false,
+        "lang": "en"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "LAFA open language ko",
+      "status": "PASS",
+      "ms": 64,
+      "attempt_ms": 128,
+      "automation_overhead_ms": 64,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "me",
+        "detail": null,
+        "range": 7,
+        "deepType": 2,
+        "pet": 0,
+        "empty": false,
+        "lang": "en"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "LAFA choose language ko",
+      "status": "PASS",
+      "ms": 199,
+      "attempt_ms": 2281,
+      "automation_overhead_ms": 2082,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "me",
+        "detail": null,
+        "range": 7,
+        "deepType": 2,
+        "pet": 0,
+        "empty": false,
+        "lang": "ko"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "LAFA open language zh",
+      "status": "PASS",
+      "ms": 82,
+      "attempt_ms": 148,
+      "automation_overhead_ms": 66,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "me",
+        "detail": null,
+        "range": 7,
+        "deepType": 2,
+        "pet": 0,
+        "empty": false,
+        "lang": "ko"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "LAFA choose language zh",
+      "status": "PASS",
+      "ms": 266,
+      "attempt_ms": 345,
+      "automation_overhead_ms": 79,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "me",
+        "detail": null,
+        "range": 7,
+        "deepType": 2,
+        "pet": 0,
+        "empty": false,
+        "lang": "zh"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "LAFA open language zht",
+      "status": "PASS",
+      "ms": 49,
+      "attempt_ms": 126,
+      "automation_overhead_ms": 77,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "me",
+        "detail": null,
+        "range": 7,
+        "deepType": 2,
+        "pet": 0,
+        "empty": false,
+        "lang": "zh"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "LAFA choose language zht",
+      "status": "PASS",
+      "ms": 147,
+      "attempt_ms": 211,
+      "automation_overhead_ms": 64,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "me",
+        "detail": null,
+        "range": 7,
+        "deepType": 2,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "tab home",
+      "status": "PASS",
+      "ms": 264,
+      "attempt_ms": 341,
+      "automation_overhead_ms": 77,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "home",
+        "detail": null,
+        "range": 7,
+        "deepType": 2,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "select New User",
+      "status": "PASS",
+      "ms": 97,
+      "attempt_ms": 148,
+      "automation_overhead_ms": 51,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "home",
+        "detail": null,
+        "range": 1,
+        "deepType": 0,
+        "pet": 0,
+        "empty": true,
+        "lang": "zht"
+      },
+      "switch_trace": [
+        {
+          "serial": 1,
+          "blank": true,
+          "requested": null,
+          "start": 29019,
+          "phase": "rendered",
+          "activationMs": 1,
+          "renderMs": 50,
+          "elapsed": 51,
+          "state": {
+            "empty": true,
+            "dog": 0,
+            "tab": "home",
+            "detail": null,
+            "connected": false,
+            "gps": false
+          }
+        }
+      ]
+    },
+    {
+      "name": "New User data isolation",
+      "status": "PASS",
+      "actual": {
+        "days": 0,
+        "features": 0,
+        "quality": false,
+        "capture": true
+      }
+    },
+    {
+      "name": "tab deep",
+      "status": "PASS",
+      "ms": 97,
+      "attempt_ms": 143,
+      "automation_overhead_ms": 46,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "deep",
+        "detail": null,
+        "range": 1,
+        "deepType": 0,
+        "pet": 0,
+        "empty": true,
+        "lang": "zht"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "tab health",
+      "status": "PASS",
+      "ms": 80,
+      "attempt_ms": 132,
+      "automation_overhead_ms": 52,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "health",
+        "detail": null,
+        "range": 1,
+        "deepType": 0,
+        "pet": 0,
+        "empty": true,
+        "lang": "zht"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "tab me",
+      "status": "PASS",
+      "ms": 97,
+      "attempt_ms": 144,
+      "automation_overhead_ms": 47,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "me",
+        "detail": null,
+        "range": 1,
+        "deepType": 0,
+        "pet": 0,
+        "empty": true,
+        "lang": "zht"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "tab home",
+      "status": "PASS",
+      "ms": 99,
+      "attempt_ms": 146,
+      "automation_overhead_ms": 47,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "home",
+        "detail": null,
+        "range": 1,
+        "deepType": 0,
+        "pet": 0,
+        "empty": true,
+        "lang": "zht"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "tab deep",
+      "status": "PASS",
+      "ms": 73,
+      "attempt_ms": 129,
+      "automation_overhead_ms": 56,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "deep",
+        "detail": null,
+        "range": 1,
+        "deepType": 0,
+        "pet": 0,
+        "empty": true,
+        "lang": "zht"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "tab health",
+      "status": "PASS",
+      "ms": 81,
+      "attempt_ms": 130,
+      "automation_overhead_ms": 49,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "health",
+        "detail": null,
+        "range": 1,
+        "deepType": 0,
+        "pet": 0,
+        "empty": true,
+        "lang": "zht"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "tab me",
+      "status": "PASS",
+      "ms": 66,
+      "attempt_ms": 112,
+      "automation_overhead_ms": 46,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "me",
+        "detail": null,
+        "range": 1,
+        "deepType": 0,
+        "pet": 0,
+        "empty": true,
+        "lang": "zht"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "tab home",
+      "status": "PASS",
+      "ms": 83,
+      "attempt_ms": 214,
+      "automation_overhead_ms": 131,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "home",
+        "detail": null,
+        "range": 1,
+        "deepType": 0,
+        "pet": 0,
+        "empty": true,
+        "lang": "zht"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "tab deep",
+      "status": "PASS",
+      "ms": 81,
+      "attempt_ms": 130,
+      "automation_overhead_ms": 49,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "deep",
+        "detail": null,
+        "range": 1,
+        "deepType": 0,
+        "pet": 0,
+        "empty": true,
+        "lang": "zht"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "New User category 0",
+      "status": "PASS",
+      "ms": 65,
+      "attempt_ms": 111,
+      "automation_overhead_ms": 46,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "deep",
+        "detail": null,
+        "range": 1,
+        "deepType": 0,
+        "pet": 0,
+        "empty": true,
+        "lang": "zht"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "New User category 0 period 7",
+      "status": "PASS",
+      "ms": 116,
+      "attempt_ms": 165,
+      "automation_overhead_ms": 49,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "deep",
+        "detail": null,
+        "range": 7,
+        "deepType": 0,
+        "pet": 0,
+        "empty": true,
+        "lang": "zht"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "New User category 0 period 30",
+      "status": "PASS",
+      "ms": 81,
+      "attempt_ms": 128,
+      "automation_overhead_ms": 47,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "deep",
+        "detail": null,
+        "range": 30,
+        "deepType": 0,
+        "pet": 0,
+        "empty": true,
+        "lang": "zht"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "New User category 0 period 1",
+      "status": "PASS",
+      "ms": 98,
+      "attempt_ms": 144,
+      "automation_overhead_ms": 46,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "deep",
+        "detail": null,
+        "range": 1,
+        "deepType": 0,
+        "pet": 0,
+        "empty": true,
+        "lang": "zht"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "New User category 1",
+      "status": "PASS",
+      "ms": 98,
+      "attempt_ms": 144,
+      "automation_overhead_ms": 46,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "deep",
+        "detail": null,
+        "range": 1,
+        "deepType": 1,
+        "pet": 0,
+        "empty": true,
+        "lang": "zht"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "New User category 1 period 7",
+      "status": "PASS",
+      "ms": 80,
+      "attempt_ms": 127,
+      "automation_overhead_ms": 47,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "deep",
+        "detail": null,
+        "range": 7,
+        "deepType": 1,
+        "pet": 0,
+        "empty": true,
+        "lang": "zht"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "New User category 1 period 30",
+      "status": "PASS",
+      "ms": 98,
+      "attempt_ms": 147,
+      "automation_overhead_ms": 49,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "deep",
+        "detail": null,
+        "range": 30,
+        "deepType": 1,
+        "pet": 0,
+        "empty": true,
+        "lang": "zht"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "New User category 1 period 1",
+      "status": "PASS",
+      "ms": 81,
+      "attempt_ms": 130,
+      "automation_overhead_ms": 49,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "deep",
+        "detail": null,
+        "range": 1,
+        "deepType": 1,
+        "pet": 0,
+        "empty": true,
+        "lang": "zht"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "New User category 2",
+      "status": "PASS",
+      "ms": 114,
+      "attempt_ms": 162,
+      "automation_overhead_ms": 48,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "deep",
+        "detail": null,
+        "range": 1,
+        "deepType": 2,
+        "pet": 0,
+        "empty": true,
+        "lang": "zht"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "New User category 2 period 7",
+      "status": "PASS",
+      "ms": 81,
+      "attempt_ms": 128,
+      "automation_overhead_ms": 47,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "deep",
+        "detail": null,
+        "range": 7,
+        "deepType": 2,
+        "pet": 0,
+        "empty": true,
+        "lang": "zht"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "New User category 2 period 30",
+      "status": "PASS",
+      "ms": 81,
+      "attempt_ms": 128,
+      "automation_overhead_ms": 47,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "deep",
+        "detail": null,
+        "range": 30,
+        "deepType": 2,
+        "pet": 0,
+        "empty": true,
+        "lang": "zht"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "New User category 2 period 1",
+      "status": "PASS",
+      "ms": 82,
+      "attempt_ms": 132,
+      "automation_overhead_ms": 50,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "deep",
+        "detail": null,
+        "range": 1,
+        "deepType": 2,
+        "pet": 0,
+        "empty": true,
+        "lang": "zht"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "tab health",
+      "status": "PASS",
+      "ms": 97,
+      "attempt_ms": 145,
+      "automation_overhead_ms": 48,
       "budget_ms": 1000,
       "state": {
         "tab": "health",
@@ -977,14 +2140,71 @@
         "range": 1,
         "deepType": 2,
         "pet": 0,
-        "empty": false,
+        "empty": true,
         "lang": "zht"
-      }
+      },
+      "switch_trace": []
     },
     {
-      "name": "LAFA health food",
+      "name": "New User health vet-report",
       "status": "PASS",
-      "ms": 198,
+      "ms": 65,
+      "attempt_ms": 112,
+      "automation_overhead_ms": 47,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "health",
+        "detail": "vet-empty",
+        "range": 1,
+        "deepType": 2,
+        "pet": 0,
+        "empty": true,
+        "lang": "zht"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "New User health vet-report back",
+      "status": "PASS",
+      "ms": 66,
+      "attempt_ms": 115,
+      "automation_overhead_ms": 49,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "health",
+        "detail": null,
+        "range": 1,
+        "deepType": 2,
+        "pet": 0,
+        "empty": true,
+        "lang": "zht"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "tab health",
+      "status": "PASS",
+      "ms": 81,
+      "attempt_ms": 130,
+      "automation_overhead_ms": 49,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "health",
+        "detail": null,
+        "range": 1,
+        "deepType": 2,
+        "pet": 0,
+        "empty": true,
+        "lang": "zht"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "New User health food",
+      "status": "PASS",
+      "ms": 81,
+      "attempt_ms": 130,
+      "automation_overhead_ms": 49,
       "budget_ms": 1000,
       "state": {
         "tab": "health",
@@ -992,14 +2212,17 @@
         "range": 1,
         "deepType": 2,
         "pet": 0,
-        "empty": false,
+        "empty": true,
         "lang": "zht"
-      }
+      },
+      "switch_trace": []
     },
     {
-      "name": "LAFA health food back",
+      "name": "New User health food back",
       "status": "PASS",
-      "ms": 132,
+      "ms": 98,
+      "attempt_ms": 147,
+      "automation_overhead_ms": 49,
       "budget_ms": 1000,
       "state": {
         "tab": "health",
@@ -1007,14 +2230,17 @@
         "range": 1,
         "deepType": 2,
         "pet": 0,
-        "empty": false,
+        "empty": true,
         "lang": "zht"
-      }
+      },
+      "switch_trace": []
     },
     {
-      "name": "LAFA health med",
+      "name": "New User health med",
       "status": "PASS",
-      "ms": 165,
+      "ms": 81,
+      "attempt_ms": 143,
+      "automation_overhead_ms": 62,
       "budget_ms": 1000,
       "state": {
         "tab": "health",
@@ -1022,14 +2248,17 @@
         "range": 1,
         "deepType": 2,
         "pet": 0,
-        "empty": false,
+        "empty": true,
         "lang": "zht"
-      }
+      },
+      "switch_trace": []
     },
     {
-      "name": "LAFA health med back",
+      "name": "New User health med back",
       "status": "PASS",
-      "ms": 132,
+      "ms": 66,
+      "attempt_ms": 109,
+      "automation_overhead_ms": 43,
       "budget_ms": 1000,
       "state": {
         "tab": "health",
@@ -1037,14 +2266,17 @@
         "range": 1,
         "deepType": 2,
         "pet": 0,
-        "empty": false,
+        "empty": true,
         "lang": "zht"
-      }
+      },
+      "switch_trace": []
     },
     {
-      "name": "LAFA health vaccines",
+      "name": "New User health vaccines",
       "status": "PASS",
-      "ms": 131,
+      "ms": 50,
+      "attempt_ms": 99,
+      "automation_overhead_ms": 49,
       "budget_ms": 1000,
       "state": {
         "tab": "health",
@@ -1052,14 +2284,17 @@
         "range": 1,
         "deepType": 2,
         "pet": 0,
-        "empty": false,
+        "empty": true,
         "lang": "zht"
-      }
+      },
+      "switch_trace": []
     },
     {
-      "name": "LAFA health vaccines back",
+      "name": "New User health vaccines back",
       "status": "PASS",
-      "ms": 132,
+      "ms": 66,
+      "attempt_ms": 112,
+      "automation_overhead_ms": 46,
       "budget_ms": 1000,
       "state": {
         "tab": "health",
@@ -1067,14 +2302,17 @@
         "range": 1,
         "deepType": 2,
         "pet": 0,
-        "empty": false,
+        "empty": true,
         "lang": "zht"
-      }
+      },
+      "switch_trace": []
     },
     {
-      "name": "LAFA health deworming",
+      "name": "New User health deworming",
       "status": "PASS",
-      "ms": 165,
+      "ms": 83,
+      "attempt_ms": 128,
+      "automation_overhead_ms": 45,
       "budget_ms": 1000,
       "state": {
         "tab": "health",
@@ -1082,14 +2320,17 @@
         "range": 1,
         "deepType": 2,
         "pet": 0,
-        "empty": false,
+        "empty": true,
         "lang": "zht"
-      }
+      },
+      "switch_trace": []
     },
     {
-      "name": "LAFA health deworming back",
+      "name": "New User health deworming back",
       "status": "PASS",
-      "ms": 132,
+      "ms": 66,
+      "attempt_ms": 115,
+      "automation_overhead_ms": 49,
       "budget_ms": 1000,
       "state": {
         "tab": "health",
@@ -1097,14 +2338,17 @@
         "range": 1,
         "deepType": 2,
         "pet": 0,
-        "empty": false,
+        "empty": true,
         "lang": "zht"
-      }
+      },
+      "switch_trace": []
     },
     {
-      "name": "LAFA health recovery-care",
+      "name": "New User health recovery-care",
       "status": "PASS",
-      "ms": 132,
+      "ms": 49,
+      "attempt_ms": 99,
+      "automation_overhead_ms": 50,
       "budget_ms": 1000,
       "state": {
         "tab": "health",
@@ -1112,14 +2356,17 @@
         "range": 1,
         "deepType": 2,
         "pet": 0,
-        "empty": false,
+        "empty": true,
         "lang": "zht"
-      }
+      },
+      "switch_trace": []
     },
     {
-      "name": "LAFA health recovery-care back",
+      "name": "New User health recovery-care back",
       "status": "PASS",
-      "ms": 132,
+      "ms": 66,
+      "attempt_ms": 115,
+      "automation_overhead_ms": 49,
       "budget_ms": 1000,
       "state": {
         "tab": "health",
@@ -1127,14 +2374,17 @@
         "range": 1,
         "deepType": 2,
         "pet": 0,
-        "empty": false,
+        "empty": true,
         "lang": "zht"
-      }
+      },
+      "switch_trace": []
     },
     {
-      "name": "LAFA health summary",
+      "name": "New User health summary",
       "status": "PASS",
-      "ms": 233,
+      "ms": 99,
+      "attempt_ms": 148,
+      "automation_overhead_ms": 49,
       "budget_ms": 1000,
       "state": {
         "tab": "health",
@@ -1142,14 +2392,17 @@
         "range": 1,
         "deepType": 2,
         "pet": 0,
-        "empty": false,
+        "empty": true,
         "lang": "zht"
-      }
+      },
+      "switch_trace": []
     },
     {
-      "name": "LAFA health summary back",
+      "name": "New User health summary back",
       "status": "PASS",
-      "ms": 129,
+      "ms": 66,
+      "attempt_ms": 116,
+      "automation_overhead_ms": 50,
       "budget_ms": 1000,
       "state": {
         "tab": "health",
@@ -1157,19 +2410,35 @@
         "range": 1,
         "deepType": 2,
         "pet": 0,
-        "empty": false,
+        "empty": true,
         "lang": "zht"
-      }
+      },
+      "switch_trace": []
     },
     {
-      "name": "LAFA health reports",
-      "status": "FAIL",
-      "error": "No visible enabled control: [data-action=\"health-detail\"][data-page=\"reports\"],[data-action=\"empty-open-health\"][data-page=\"reports\"]"
-    },
-    {
-      "name": "tab health",
+      "name": "New User health reports",
       "status": "PASS",
-      "ms": 132,
+      "ms": 48,
+      "attempt_ms": 96,
+      "automation_overhead_ms": 48,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "health",
+        "detail": "dp921-list",
+        "range": 1,
+        "deepType": 2,
+        "pet": 0,
+        "empty": true,
+        "lang": "zht"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "New User health reports back",
+      "status": "PASS",
+      "ms": 65,
+      "attempt_ms": 114,
+      "automation_overhead_ms": 49,
       "budget_ms": 1000,
       "state": {
         "tab": "health",
@@ -1177,44 +2446,17 @@
         "range": 1,
         "deepType": 2,
         "pet": 0,
-        "empty": false,
+        "empty": true,
         "lang": "zht"
-      }
-    },
-    {
-      "name": "LAFA health vet-report",
-      "status": "PASS",
-      "ms": 599,
-      "budget_ms": 1000,
-      "state": {
-        "tab": "health",
-        "detail": "vet-report",
-        "range": 1,
-        "deepType": 2,
-        "pet": 0,
-        "empty": false,
-        "lang": "zht"
-      }
-    },
-    {
-      "name": "LAFA health vet-report back",
-      "status": "PASS",
-      "ms": 166,
-      "budget_ms": 1000,
-      "state": {
-        "tab": "health",
-        "detail": null,
-        "range": 1,
-        "deepType": 2,
-        "pet": 0,
-        "empty": false,
-        "lang": "zht"
-      }
+      },
+      "switch_trace": []
     },
     {
       "name": "tab me",
       "status": "PASS",
-      "ms": 266,
+      "ms": 97,
+      "attempt_ms": 146,
+      "automation_overhead_ms": 49,
       "budget_ms": 1000,
       "state": {
         "tab": "me",
@@ -1222,51 +2464,1019 @@
         "range": 1,
         "deepType": 2,
         "pet": 0,
+        "empty": true,
+        "lang": "zht"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "New User open language en",
+      "status": "PASS",
+      "ms": 48,
+      "attempt_ms": 97,
+      "automation_overhead_ms": 49,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "me",
+        "detail": null,
+        "range": 1,
+        "deepType": 2,
+        "pet": 0,
+        "empty": true,
+        "lang": "zht"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "New User choose language en",
+      "status": "PASS",
+      "ms": 97,
+      "attempt_ms": 145,
+      "automation_overhead_ms": 48,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "me",
+        "detail": null,
+        "range": 1,
+        "deepType": 2,
+        "pet": 0,
+        "empty": true,
+        "lang": "en"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "New User open language ko",
+      "status": "PASS",
+      "ms": 48,
+      "attempt_ms": 94,
+      "automation_overhead_ms": 46,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "me",
+        "detail": null,
+        "range": 1,
+        "deepType": 2,
+        "pet": 0,
+        "empty": true,
+        "lang": "en"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "New User choose language ko",
+      "status": "PASS",
+      "ms": 131,
+      "attempt_ms": 2107,
+      "automation_overhead_ms": 1976,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "me",
+        "detail": null,
+        "range": 1,
+        "deepType": 2,
+        "pet": 0,
+        "empty": true,
+        "lang": "ko"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "New User open language zh",
+      "status": "PASS",
+      "ms": 33,
+      "attempt_ms": 82,
+      "automation_overhead_ms": 49,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "me",
+        "detail": null,
+        "range": 1,
+        "deepType": 2,
+        "pet": 0,
+        "empty": true,
+        "lang": "ko"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "New User choose language zh",
+      "status": "PASS",
+      "ms": 181,
+      "attempt_ms": 228,
+      "automation_overhead_ms": 47,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "me",
+        "detail": null,
+        "range": 1,
+        "deepType": 2,
+        "pet": 0,
+        "empty": true,
+        "lang": "zh"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "New User open language zht",
+      "status": "PASS",
+      "ms": 48,
+      "attempt_ms": 97,
+      "automation_overhead_ms": 49,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "me",
+        "detail": null,
+        "range": 1,
+        "deepType": 2,
+        "pet": 0,
+        "empty": true,
+        "lang": "zh"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "New User choose language zht",
+      "status": "PASS",
+      "ms": 82,
+      "attempt_ms": 127,
+      "automation_overhead_ms": 45,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "me",
+        "detail": null,
+        "range": 1,
+        "deepType": 2,
+        "pet": 0,
+        "empty": true,
+        "lang": "zht"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "tab home",
+      "status": "PASS",
+      "ms": 98,
+      "attempt_ms": 155,
+      "automation_overhead_ms": 57,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "home",
+        "detail": null,
+        "range": 1,
+        "deepType": 2,
+        "pet": 0,
+        "empty": true,
+        "lang": "zht"
+      },
+      "switch_trace": []
+    },
+    {
+      "name": "warm New User to LAFA",
+      "status": "PASS",
+      "ms": 282,
+      "attempt_ms": 333,
+      "automation_overhead_ms": 51,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "home",
+        "detail": null,
+        "range": 1,
+        "deepType": 0,
+        "pet": 0,
         "empty": false,
         "lang": "zht"
+      },
+      "switch_trace": [
+        {
+          "serial": 2,
+          "blank": false,
+          "requested": 0,
+          "start": 40934.70000001788,
+          "phase": "rendered",
+          "activationMs": 1,
+          "renderMs": 220,
+          "elapsed": 221,
+          "state": {
+            "empty": false,
+            "dog": 0,
+            "tab": "home",
+            "detail": null,
+            "connected": true,
+            "gps": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "other gallery pet",
+      "status": "PASS",
+      "ms": 218,
+      "attempt_ms": 288,
+      "automation_overhead_ms": 70,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "home",
+        "detail": null,
+        "range": 1,
+        "deepType": 0,
+        "pet": 1,
+        "empty": false,
+        "lang": "zht"
+      },
+      "switch_trace": [
+        {
+          "serial": 3,
+          "blank": false,
+          "requested": 1,
+          "start": 41499.70000001788,
+          "phase": "rendered",
+          "activationMs": 0,
+          "renderMs": 165,
+          "elapsed": 166,
+          "state": {
+            "empty": false,
+            "dog": 1,
+            "tab": "home",
+            "detail": null,
+            "connected": true,
+            "gps": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "other gallery pet to LAFA",
+      "status": "PASS",
+      "ms": 247,
+      "attempt_ms": 297,
+      "automation_overhead_ms": 50,
+      "budget_ms": 1000,
+      "state": {
+        "tab": "home",
+        "detail": null,
+        "range": 1,
+        "deepType": 0,
+        "pet": 0,
+        "empty": false,
+        "lang": "zht"
+      },
+      "switch_trace": [
+        {
+          "serial": 4,
+          "blank": false,
+          "requested": 0,
+          "start": 42051.5,
+          "phase": "rendered",
+          "activationMs": 0,
+          "renderMs": 196,
+          "elapsed": 196,
+          "state": {
+            "empty": false,
+            "dog": 0,
+            "tab": "home",
+            "detail": null,
+            "connected": true,
+            "gps": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "warm reload network+DOM",
+      "status": "MEASURED",
+      "ms": 273
+    },
+    {
+      "name": "warm reload Get Start shell",
+      "status": "PASS",
+      "ms": 66,
+      "boot": {
+        "started": 260.80000001192093,
+        "requestedAt": 2458.0999999940395,
+        "cacheReadyAt": 263.40000000596046,
+        "completeAt": 2458.5999999940395,
+        "executed": [
+          "assets/js/milo-adaptive-scores.js?v=10.319",
+          "assets/js/hrv-segment-decoder.js?v=10.315",
+          "assets/js/milo-wave-hrv-qc.js?v=10.315",
+          "assets/js/short-window-provenance-ui.js?v=10.315",
+          "assets/js/lafa-canonical-detail.js?v=10.315",
+          "assets/js/lafa-date-ledger.js?v=10.315",
+          "assets/js/lafa-source-label.js?v=10.315",
+          "assets/js/hrv-backtrack-ui.js?v=10.315",
+          "assets/js/alert-day-focus.js?v=10.315",
+          "inline",
+          "inline",
+          "assets/js/gallery-worker-source.js?v=10.315",
+          "assets/js/release-206.js?v=10.315",
+          "assets/js/dated-summary.js?v=10.315",
+          "assets/js/gallery-async.js?v=10.315",
+          "assets/js/investor-disclosure.js?v=10.315",
+          "assets/js/deep-guidance-216.js?v=10.315",
+          "assets/js/deep-layout-217.js?v=10.315",
+          "assets/js/deep-layout-222.js?v=10.315",
+          "assets/js/consumer-223.js?v=10.315",
+          "assets/js/profile-care-224.js?v=10.315",
+          "assets/js/profile-permissions-227.js?v=10.315",
+          "inline",
+          "assets/js/consumer-copy-231.js?v=10.315",
+          "assets/js/sleep-layout-235.js?v=10.315",
+          "assets/js/deep-context-238.js?v=10.315",
+          "assets/js/device-input-238.js?v=10.315",
+          "assets/js/deep-health-239.js?v=10.315",
+          "assets/js/deep-health-240.js?v=10.315",
+          "assets/js/health-depth-245.js?v=10.315",
+          "assets/js/today-summary-236.js?v=10.322",
+          "assets/js/health-routing-239.js?v=10.315",
+          "assets/js/event-followup-240.js?v=10.315",
+          "assets/js/health-depth-245-ui.js?v=10.315",
+          "assets/js/lafa-background-258.js?v=10.315",
+          "assets/js/interaction-layout-261.js?v=10.315",
+          "assets/js/avatar-scores-267.js?v=10.315",
+          "assets/js/professional-268.js?v=10.315",
+          "assets/js/polish-269.js?v=10.315",
+          "assets/js/locale-270.js?v=10.315",
+          "assets/js/owner-route-273.js?v=10.315",
+          "assets/js/visual-282.js?v=10.315",
+          "assets/js/release-final-268.js?v=10.315",
+          "assets/js/refine-275.js?v=10.315",
+          "assets/js/simple-276.js?v=10.322",
+          "assets/js/final-simple-277.js?v=10.319",
+          "assets/js/usability-280.js?v=10.315",
+          "assets/js/explain-283.js?v=10.315",
+          "assets/js/care-completion-286.js?v=10.315",
+          "assets/js/owner-safety-288.js?v=10.315",
+          "assets/js/personal-guide-289.js?v=10.315",
+          "assets/js/new-user-guide-290.js?v=10.315",
+          "assets/js/experience-295.js?v=10.315",
+          "assets/js/presentation-299.js?v=10.319",
+          "assets/js/interface-301.js?v=10.315",
+          "assets/js/interface-303.js?v=10.322",
+          "assets/js/finish-312.js?v=10.319",
+          "assets/js/vet-empty-320.js?v=10.320",
+          "assets/js/vet-performance-321.js?v=10.322"
+        ],
+        "stageTimings": [
+          {
+            "src": "assets/js/milo-adaptive-scores.js?v=10.319",
+            "elapsed": 3.2999999821186066
+          },
+          {
+            "src": "assets/js/hrv-segment-decoder.js?v=10.315",
+            "elapsed": 3.5
+          },
+          {
+            "src": "assets/js/milo-wave-hrv-qc.js?v=10.315",
+            "elapsed": 4.299999982118607
+          },
+          {
+            "src": "assets/js/short-window-provenance-ui.js?v=10.315",
+            "elapsed": 5.0999999940395355
+          },
+          {
+            "src": "assets/js/lafa-canonical-detail.js?v=10.315",
+            "elapsed": 5.9000000059604645
+          },
+          {
+            "src": "assets/js/lafa-date-ledger.js?v=10.315",
+            "elapsed": 0.5999999940395355
+          },
+          {
+            "src": "assets/js/lafa-source-label.js?v=10.315",
+            "elapsed": 0.699999988079071
+          },
+          {
+            "src": "assets/js/hrv-backtrack-ui.js?v=10.315",
+            "elapsed": 0.9000000059604645
+          },
+          {
+            "src": "assets/js/alert-day-focus.js?v=10.315",
+            "elapsed": 0.9000000059604645
+          },
+          {
+            "src": "assets/js/gallery-worker-source.js?v=10.315",
+            "elapsed": 2.7999999821186066
+          },
+          {
+            "src": "assets/js/release-206.js?v=10.315",
+            "elapsed": 3.4000000059604645
+          },
+          {
+            "src": "assets/js/dated-summary.js?v=10.315",
+            "elapsed": 3.5999999940395355
+          },
+          {
+            "src": "assets/js/gallery-async.js?v=10.315",
+            "elapsed": 4.4000000059604645
+          },
+          {
+            "src": "assets/js/investor-disclosure.js?v=10.315",
+            "elapsed": 4.5
+          },
+          {
+            "src": "assets/js/deep-guidance-216.js?v=10.315",
+            "elapsed": 2.699999988079071
+          },
+          {
+            "src": "assets/js/deep-layout-217.js?v=10.315",
+            "elapsed": 2.699999988079071
+          },
+          {
+            "src": "assets/js/deep-layout-222.js?v=10.315",
+            "elapsed": 2.800000011920929
+          },
+          {
+            "src": "assets/js/consumer-223.js?v=10.315",
+            "elapsed": 3.4000000059604645
+          },
+          {
+            "src": "assets/js/profile-care-224.js?v=10.315",
+            "elapsed": 3.5999999940395355
+          },
+          {
+            "src": "assets/js/profile-permissions-227.js?v=10.315",
+            "elapsed": 0.30000001192092896
+          },
+          {
+            "src": "assets/js/consumer-copy-231.js?v=10.315",
+            "elapsed": 2.5
+          },
+          {
+            "src": "assets/js/sleep-layout-235.js?v=10.315",
+            "elapsed": 2.5999999940395355
+          },
+          {
+            "src": "assets/js/deep-context-238.js?v=10.315",
+            "elapsed": 2.9000000059604645
+          },
+          {
+            "src": "assets/js/device-input-238.js?v=10.315",
+            "elapsed": 3.0999999940395355
+          },
+          {
+            "src": "assets/js/deep-health-239.js?v=10.315",
+            "elapsed": 3.4000000059604645
+          },
+          {
+            "src": "assets/js/deep-health-240.js?v=10.315",
+            "elapsed": 0.5
+          },
+          {
+            "src": "assets/js/health-depth-245.js?v=10.315",
+            "elapsed": 0.699999988079071
+          },
+          {
+            "src": "assets/js/today-summary-236.js?v=10.322",
+            "elapsed": 1.199999988079071
+          },
+          {
+            "src": "assets/js/health-routing-239.js?v=10.315",
+            "elapsed": 1.2000000178813934
+          },
+          {
+            "src": "assets/js/event-followup-240.js?v=10.315",
+            "elapsed": 1.4000000059604645
+          },
+          {
+            "src": "assets/js/health-depth-245-ui.js?v=10.315",
+            "elapsed": 0.800000011920929
+          },
+          {
+            "src": "assets/js/lafa-background-258.js?v=10.315",
+            "elapsed": 0.9000000059604645
+          },
+          {
+            "src": "assets/js/interaction-layout-261.js?v=10.315",
+            "elapsed": 1
+          },
+          {
+            "src": "assets/js/avatar-scores-267.js?v=10.315",
+            "elapsed": 1.5
+          },
+          {
+            "src": "assets/js/professional-268.js?v=10.315",
+            "elapsed": 1.5999999940395355
+          },
+          {
+            "src": "assets/js/polish-269.js?v=10.315",
+            "elapsed": 1.300000011920929
+          },
+          {
+            "src": "assets/js/locale-270.js?v=10.315",
+            "elapsed": 2.800000011920929
+          },
+          {
+            "src": "assets/js/owner-route-273.js?v=10.315",
+            "elapsed": 2.699999988079071
+          },
+          {
+            "src": "assets/js/visual-282.js?v=10.315",
+            "elapsed": 2.699999988079071
+          },
+          {
+            "src": "assets/js/release-final-268.js?v=10.315",
+            "elapsed": 3.0999999940395355
+          },
+          {
+            "src": "assets/js/refine-275.js?v=10.315",
+            "elapsed": 1.0999999940395355
+          },
+          {
+            "src": "assets/js/simple-276.js?v=10.322",
+            "elapsed": 5.5999999940395355
+          },
+          {
+            "src": "assets/js/final-simple-277.js?v=10.319",
+            "elapsed": 5.9000000059604645
+          },
+          {
+            "src": "assets/js/usability-280.js?v=10.315",
+            "elapsed": 6.0999999940395355
+          },
+          {
+            "src": "assets/js/explain-283.js?v=10.315",
+            "elapsed": 6.799999982118607
+          },
+          {
+            "src": "assets/js/care-completion-286.js?v=10.315",
+            "elapsed": 1.5
+          },
+          {
+            "src": "assets/js/owner-safety-288.js?v=10.315",
+            "elapsed": 1.600000023841858
+          },
+          {
+            "src": "assets/js/personal-guide-289.js?v=10.315",
+            "elapsed": 2.0999999940395355
+          },
+          {
+            "src": "assets/js/new-user-guide-290.js?v=10.315",
+            "elapsed": 2.199999988079071
+          },
+          {
+            "src": "assets/js/experience-295.js?v=10.315",
+            "elapsed": 2.5999999940395355
+          },
+          {
+            "src": "assets/js/presentation-299.js?v=10.319",
+            "elapsed": 1
+          },
+          {
+            "src": "assets/js/interface-301.js?v=10.315",
+            "elapsed": 1.2000000178813934
+          },
+          {
+            "src": "assets/js/interface-303.js?v=10.322",
+            "elapsed": 4.4000000059604645
+          },
+          {
+            "src": "assets/js/finish-312.js?v=10.319",
+            "elapsed": 4.699999988079071
+          },
+          {
+            "src": "assets/js/vet-empty-320.js?v=10.320",
+            "elapsed": 4.699999988079071
+          },
+          {
+            "src": "assets/js/vet-performance-321.js?v=10.322",
+            "elapsed": 0.4000000059604645
+          }
+        ],
+        "modulesReadyAt": 317,
+        "homeReadyAt": 2327.2000000178814,
+        "firstContentPending": false,
+        "clickToReadyMs": 0.5,
+        "seed": {
+          "accepted": 30,
+          "remaining": 0,
+          "reason": null,
+          "decodeMs": 226.09999999403954,
+          "acceptMs": 31.700000047683716
+        },
+        "seedStartedAt": 317,
+        "seedReadyAt": 644,
+        "renderStartedAt": 644.0999999940395,
+        "renderReturnedAt": 2261.5999999940395,
+        "renderMs": 1617.5,
+        "error": null
       }
     },
     {
-      "name": "heart moment",
-      "status": "FAIL",
-      "error": "Page.wait_for_function: Timeout 15000ms exceeded."
+      "name": "warm reload Get Start full content",
+      "status": "PASS",
+      "ms": 131
     },
     {
-      "name": "LAFA open language en",
-      "status": "FAIL",
-      "error": "Locator.tap: Timeout 10000ms exceeded.\nCall log:\n  - waiting for locator(\"[data-action=\\\"language-detail\\\"]\").first\n    - locator resolved to <button class=\"menu-item\" data-action=\"language-detail\">…</button>\n  - attempting tap action\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n    - done scrolling\n    - <img alt=\"LAFA\" id=\"dp54-photo\" decoding=\"async\" draggable=\"false\" class=\"dp54-photo\" src=\"assets/owner/lafa_heart_sitting.webp\"/> from <div id=\"dp-story-panel\" class=\"open dp-heart-full dp54-full\">…</div> subtree intercepts pointer events\n  - retrying tap action\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n    - done scrolling\n    - <div class=\"hm-value\">…</div> from <div id=\"dp-story-panel\" class"
-    },
-    {
-      "name": "tab me",
-      "status": "FAIL",
-      "error": "Locator.tap: Timeout 10000ms exceeded.\nCall log:\n  - waiting for locator(\".bottom-nav [data-action=\\\"nav\\\"][data-page=\\\"me\\\"]\").first\n    - locator resolved to <button data-page=\"me\" aria-label=\"我的\" data-action=\"nav\" aria-current=\"page\" class=\"nav-button active\">…</button>\n  - attempting tap action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <img alt=\"LAFA\" id=\"dp54-photo\" decoding=\"async\" draggable=\"false\" class=\"dp54-photo\" src=\"assets/owner/lafa_heart_sitting.webp\"/> from <div id=\"dp-story-panel\" class=\"open dp-heart-full dp54-full\">…</div> subtree intercepts pointer events\n    - retrying tap action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view "
-    },
-    {
-      "name": "LAFA open language ko",
-      "status": "FAIL",
-      "error": "Locator.tap: Timeout 10000ms exceeded.\nCall log:\n  - waiting for locator(\"[data-action=\\\"language-detail\\\"]\").first\n    - locator resolved to <button class=\"menu-item\" data-action=\"language-detail\">…</button>\n  - attempting tap action\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n    - done scrolling\n    - <img alt=\"LAFA\" id=\"dp54-photo\" decoding=\"async\" draggable=\"false\" class=\"dp54-photo\" src=\"assets/owner/lafa_heart_sitting.webp\"/> from <div id=\"dp-story-panel\" class=\"open dp-heart-full dp54-full\">…</div> subtree intercepts pointer events\n  - retrying tap action\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed\n    - done scrolling\n    - <div class=\"hm-value\">…</div> from <div id=\"dp-story-panel\" class"
-    },
-    {
-      "name": "tab me",
-      "status": "FAIL",
-      "error": "Locator.tap: Timeout 10000ms exceeded.\nCall log:\n  - waiting for locator(\".bottom-nav [data-action=\\\"nav\\\"][data-page=\\\"me\\\"]\").first\n    - locator resolved to <button data-page=\"me\" aria-label=\"我的\" data-action=\"nav\" aria-current=\"page\" class=\"nav-button active\">…</button>\n  - attempting tap action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <img alt=\"LAFA\" id=\"dp54-photo\" decoding=\"async\" draggable=\"false\" class=\"dp54-photo\" src=\"assets/owner/lafa_heart_sitting.webp\"/> from <div id=\"dp-story-panel\" class=\"open dp-heart-full dp54-full\">…</div> subtree intercepts pointer events\n    - retrying tap action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view "
-    },
-    {
-      "name": "LAFA open language zh",
-      "status": "FAIL",
-      "error": "Locator.tap: Timeout 10000ms exceeded.\nCall log:\n  - waiting for locator(\"[data-action=\\\"language-detail\\\"]\").first\n    - locator resolved to <button class=\"menu-item\" data-action=\"language-detail\">…</button>\n  - attempting tap action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div class=\"hm-value\">…</div> from <div id=\"dp-story-panel\" class=\"open dp-heart-full dp54-full\">…</div> subtree intercepts pointer events\n    - retrying tap action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <img alt=\"LAFA\" id=\"dp54-photo\" decoding=\"async\" draggable=\"false\" class=\"dp54-photo\" src=\"assets/owner/lafa_heart_sitting.we"
-    },
-    {
-      "name": "tab me",
-      "status": "FAIL",
-      "error": "Locator.tap: Timeout 10000ms exceeded.\nCall log:\n  - waiting for locator(\".bottom-nav [data-action=\\\"nav\\\"][data-page=\\\"me\\\"]\").first\n    - locator resolved to <button data-page=\"me\" aria-label=\"我的\" data-action=\"nav\" aria-current=\"page\" class=\"nav-button active\">…</button>\n  - attempting tap action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <img alt=\"LAFA\" id=\"dp54-photo\" decoding=\"async\" draggable=\"false\" class=\"dp54-photo\" src=\"assets/owner/lafa_heart_sitting.webp\"/> from <div id=\"dp-story-panel\" class=\"open dp-heart-full dp54-full\">…</div> subtree intercepts pointer events\n    - retrying tap action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view "
-    },
-    {
-      "name": "LAFA open language zht",
-      "status": "FAIL",
-      "error": "Locator.tap: Timeout 10000ms exceeded.\nCall log:\n  - waiting for locator(\"[data-action=\\\"language-detail\\\"]\").first\n    - locator resolved to <button class=\"menu-item\" data-action=\"language-detail\">…</button>\n  - attempting tap action\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <div class=\"hm-value\">…</div> from <div id=\"dp-story-panel\" class=\"open dp-heart-full dp54-full\">…</div> subtree intercepts pointer events\n    - retrying tap action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is visible, enabled and stable\n      - scrolling into view if needed\n      - done scrolling\n      - <img alt=\"LAFA\" id=\"dp54-photo\" decoding=\"async\" draggable=\"false\" class=\"dp54-photo\" src=\"assets/owner/lafa_heart_sitting.we"
+      "name": "warm reload pre-click preparation",
+      "status": "MEASURED",
+      "ms": 2066,
+      "render_ms": 1617.5
     }
   ],
   "errors": [],
-  "complete": false
+  "complete": true,
+  "remaining_only": false,
+  "qa_revision": "319-r1",
+  "cold_long_tasks": [
+    {
+      "start": 335.10000002384186,
+      "duration": 55
+    },
+    {
+      "start": 1064.2000000178814,
+      "duration": 1591
+    },
+    {
+      "start": 2656.100000023842,
+      "duration": 50
+    },
+    {
+      "start": 3415.9000000059605,
+      "duration": 263
+    },
+    {
+      "start": 4099.5,
+      "duration": 378
+    },
+    {
+      "start": 4715.200000017881,
+      "duration": 125
+    },
+    {
+      "start": 4963.300000011921,
+      "duration": 299
+    },
+    {
+      "start": 5713.9000000059605,
+      "duration": 182
+    },
+    {
+      "start": 6048.300000011921,
+      "duration": 272
+    },
+    {
+      "start": 6481.600000023842,
+      "duration": 50
+    },
+    {
+      "start": 6647.300000011921,
+      "duration": 108
+    },
+    {
+      "start": 6949.5,
+      "duration": 254
+    },
+    {
+      "start": 7436,
+      "duration": 259
+    },
+    {
+      "start": 7830.700000017881,
+      "duration": 213
+    },
+    {
+      "start": 8179.100000023842,
+      "duration": 223
+    },
+    {
+      "start": 8563.800000011921,
+      "duration": 129
+    },
+    {
+      "start": 8848.700000017881,
+      "duration": 142
+    },
+    {
+      "start": 9146,
+      "duration": 111
+    },
+    {
+      "start": 9414.200000017881,
+      "duration": 131
+    },
+    {
+      "start": 9696.300000011921,
+      "duration": 131
+    },
+    {
+      "start": 9983.200000017881,
+      "duration": 221
+    },
+    {
+      "start": 10363.40000000596,
+      "duration": 88
+    },
+    {
+      "start": 10597.200000017881,
+      "duration": 238
+    },
+    {
+      "start": 11079.700000017881,
+      "duration": 171
+    },
+    {
+      "start": 11398.300000011921,
+      "duration": 123
+    },
+    {
+      "start": 11647.5,
+      "duration": 129
+    },
+    {
+      "start": 11913.100000023842,
+      "duration": 51
+    },
+    {
+      "start": 12130.600000023842,
+      "duration": 147
+    },
+    {
+      "start": 12446.300000011921,
+      "duration": 130
+    },
+    {
+      "start": 12730.5,
+      "duration": 53
+    },
+    {
+      "start": 12933,
+      "duration": 130
+    },
+    {
+      "start": 13267.200000017881,
+      "duration": 229
+    },
+    {
+      "start": 13663.5,
+      "duration": 76
+    },
+    {
+      "start": 13898.90000000596,
+      "duration": 56
+    },
+    {
+      "start": 14100.40000000596,
+      "duration": 74
+    },
+    {
+      "start": 14297.100000023842,
+      "duration": 162
+    },
+    {
+      "start": 14597.600000023842,
+      "duration": 82
+    },
+    {
+      "start": 14796.200000017881,
+      "duration": 257
+    },
+    {
+      "start": 15196.90000000596,
+      "duration": 185
+    },
+    {
+      "start": 15514,
+      "duration": 137
+    },
+    {
+      "start": 15831.100000023842,
+      "duration": 96
+    },
+    {
+      "start": 16062.90000000596,
+      "duration": 108
+    },
+    {
+      "start": 16346.40000000596,
+      "duration": 159
+    },
+    {
+      "start": 16733.40000000596,
+      "duration": 283
+    },
+    {
+      "start": 17164.40000000596,
+      "duration": 210
+    },
+    {
+      "start": 17563.40000000596,
+      "duration": 160
+    },
+    {
+      "start": 17880.20000001788,
+      "duration": 149
+    },
+    {
+      "start": 18215.80000001192,
+      "duration": 234
+    },
+    {
+      "start": 18647.80000001192,
+      "duration": 130
+    },
+    {
+      "start": 18896.40000000596,
+      "duration": 106
+    },
+    {
+      "start": 19112.70000001788,
+      "duration": 67
+    },
+    {
+      "start": 19330,
+      "duration": 67
+    },
+    {
+      "start": 19512.600000023842,
+      "duration": 85
+    },
+    {
+      "start": 19946.20000001788,
+      "duration": 75
+    },
+    {
+      "start": 20314.100000023842,
+      "duration": 111
+    },
+    {
+      "start": 20599.40000000596,
+      "duration": 111
+    },
+    {
+      "start": 20865,
+      "duration": 108
+    },
+    {
+      "start": 21131.100000023842,
+      "duration": 72
+    },
+    {
+      "start": 21330.40000000596,
+      "duration": 213
+    },
+    {
+      "start": 21679.90000000596,
+      "duration": 59
+    },
+    {
+      "start": 21863.80000001192,
+      "duration": 52
+    },
+    {
+      "start": 22013.100000023842,
+      "duration": 52
+    },
+    {
+      "start": 22182,
+      "duration": 316
+    },
+    {
+      "start": 22629.40000000596,
+      "duration": 51
+    },
+    {
+      "start": 22796.5,
+      "duration": 132
+    },
+    {
+      "start": 23319.100000023842,
+      "duration": 109
+    },
+    {
+      "start": 23948.600000023842,
+      "duration": 125
+    },
+    {
+      "start": 26679.600000023842,
+      "duration": 163
+    },
+    {
+      "start": 27562.600000023842,
+      "duration": 219
+    },
+    {
+      "start": 28381.30000001192,
+      "duration": 99
+    },
+    {
+      "start": 28664.40000000596,
+      "duration": 223
+    },
+    {
+      "start": 29015.40000000596,
+      "duration": 62
+    },
+    {
+      "start": 29214.600000023842,
+      "duration": 66
+    },
+    {
+      "start": 29399.20000001788,
+      "duration": 53
+    },
+    {
+      "start": 29565.70000001788,
+      "duration": 56
+    },
+    {
+      "start": 29747.20000001788,
+      "duration": 57
+    },
+    {
+      "start": 30529.20000001788,
+      "duration": 50
+    },
+    {
+      "start": 31047.100000023842,
+      "duration": 63
+    },
+    {
+      "start": 31464.20000001788,
+      "duration": 53
+    },
+    {
+      "start": 31664.100000023842,
+      "duration": 59
+    },
+    {
+      "start": 32032.70000001788,
+      "duration": 56
+    },
+    {
+      "start": 32415.600000023842,
+      "duration": 65
+    },
+    {
+      "start": 33181.80000001192,
+      "duration": 50
+    },
+    {
+      "start": 33998.5,
+      "duration": 59
+    },
+    {
+      "start": 34231.80000001192,
+      "duration": 50
+    },
+    {
+      "start": 35495.5,
+      "duration": 55
+    },
+    {
+      "start": 36149.80000001192,
+      "duration": 54
+    },
+    {
+      "start": 36697.60000002384,
+      "duration": 62
+    },
+    {
+      "start": 39215.60000002384,
+      "duration": 90
+    },
+    {
+      "start": 39897.70000001788,
+      "duration": 146
+    },
+    {
+      "start": 40546.40000000596,
+      "duration": 51
+    },
+    {
+      "start": 40748.5,
+      "duration": 58
+    },
+    {
+      "start": 40933.90000000596,
+      "duration": 234
+    },
+    {
+      "start": 41498.80000001192,
+      "duration": 176
+    },
+    {
+      "start": 42050.60000002384,
+      "duration": 209
+    }
+  ],
+  "long_tasks": [
+    {
+      "start": 37.5,
+      "duration": 108
+    },
+    {
+      "start": 195.90000000596046,
+      "duration": 54
+    },
+    {
+      "start": 329.80000001192093,
+      "duration": 55
+    },
+    {
+      "start": 639.4000000059605,
+      "duration": 1645
+    }
+  ],
+  "all_under_one_second": true
 }

@@ -1,0 +1,10 @@
+{
+  "scope": "actual 30 packed fixture rows and production cache adapter; instrumented IndexedDB stub, not full browser timing",
+  "accepted": 30,
+  "identicalScores": 30,
+  "transactionsBeforeFlush": 0,
+  "transactionsAfterFlush": 1,
+  "puts": 30,
+  "keyScans": 1,
+  "blankAndPublicRejected": true
+}

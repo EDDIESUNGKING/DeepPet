@@ -68,3 +68,15 @@
 #app .dp850-score-panel .dp850-mean .dp-dotted-meter[style*="#d58b2d"] .dp-dot-meter-center strong,
 #app .dp850-score-panel .dp850-mean .dp-dotted-meter[style*="#d58b2d"] .dp-dot-meter-center small{color:#99550d!important;-webkit-text-fill-color:#99550d!important}
 #app .dp283-free-shipping{color:#176d45!important;-webkit-text-fill-color:#176d45!important}
+
+/* V10.322: wider true-series preview, same 0–100 scale, calendar icon when no history. */
+#app .app-main .dp-owner-deep .dp303-trend-card{min-height:108px!important;gap:5px 4px!important;}
+#app .app-main .dp-owner-deep .dp303-trend-card .dp303-trend-art{display:block;width:100%;height:44px;max-width:144px;justify-self:start;}
+#app .app-main .dp-owner-deep .dp303-trend-card .dp303-trend-art[data-series="none"]{width:64px;height:38px;}
+#app .app-main .dp-owner-deep .dp303-trend-copy{line-height:1.35;}
+#app .dp-food-overview .food-hero b{font-variant-numeric:tabular-nums;}
+
+#app .dp-food-overview[data-dp322-no-target="true"] .food-progress{display:none!important;}
+/* Internal partner overview: the whole card remains a button with a header chevron.
+   Avoid a second navigation label in its footer; leave owner/report detail untouched. */
+body.dp313-internal #app button.dp928-model-card[data-action="dp925-wellness-open"]:has(.dp928-model-arrow) .dp928-model-foot{display:none!important;}

@@ -1,0 +1,23 @@
+{
+  "scope": "isolated cache replay; no live browser or IndexedDB I/O",
+  "runs": [
+    {
+      "label": "314",
+      "ms": 1970,
+      "plans": 32,
+      "accepted": 30,
+      "remaining": 0
+    },
+    {
+      "label": "315",
+      "ms": 798,
+      "plans": 2,
+      "accepted": 30,
+      "remaining": 0,
+      "decodeMs": 499.8138089999984,
+      "acceptMs": 296.26774999999907
+    }
+  ],
+  "identicalDailyValues": 30,
+  "blankAndPublicRejected": true
+}

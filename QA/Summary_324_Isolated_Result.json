@@ -1,0 +1,997 @@
+{
+  "version": "10.324",
+  "scope": "actual native templates with controlled inputs, isolated Chromium; no complete application",
+  "rows": [
+    {
+      "name": "zht blank 7d 320px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 0,
+        "points": 0,
+        "hero": 75.5,
+        "reads": 0,
+        "careRows": 3,
+        "text": "11/22 – 11/28\n\n尚無有效量測，暫不顯示健康分數。\n\n生理狀態平均分\n\n心肺狀態、睡眠、精力與恢復\n\n—\n身體節奏平均分\n\n放鬆與平穩度、心搏節奏穩定度\n\n—\n日常健康紀錄\n✚ 用藥紀錄\n0 筆\n▤ 體檢報告\n0 筆\n◈ 疫苗紀錄\n0 筆",
+        "overflow": false,
+        "mean": [],
+        "title": "生理狀態平均分",
+        "emptyPrompt": null
+      }
+    },
+    {
+      "name": "zht blank 7d 390px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 0,
+        "points": 0,
+        "hero": 75.5,
+        "reads": 0,
+        "careRows": 3,
+        "text": "11/22 – 11/28\n\n尚無有效量測，暫不顯示健康分數。\n\n生理狀態平均分\n\n心肺狀態、睡眠、精力與恢復\n\n—\n身體節奏平均分\n\n放鬆與平穩度、心搏節奏穩定度\n\n—\n日常健康紀錄\n✚ 用藥紀錄\n0 筆\n▤ 體檢報告\n0 筆\n◈ 疫苗紀錄\n0 筆",
+        "overflow": false,
+        "mean": [],
+        "title": "生理狀態平均分",
+        "emptyPrompt": null
+      }
+    },
+    {
+      "name": "zht blank 7d 430px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 0,
+        "points": 0,
+        "hero": 75.5,
+        "reads": 0,
+        "careRows": 3,
+        "text": "11/22 – 11/28\n\n尚無有效量測，暫不顯示健康分數。\n\n生理狀態平均分\n\n心肺狀態、睡眠、精力與恢復\n\n—\n身體節奏平均分\n\n放鬆與平穩度、心搏節奏穩定度\n\n—\n日常健康紀錄\n✚ 用藥紀錄\n0 筆\n▤ 體檢報告\n0 筆\n◈ 疫苗紀錄\n0 筆",
+        "overflow": false,
+        "mean": [],
+        "title": "生理狀態平均分",
+        "emptyPrompt": null
+      }
+    },
+    {
+      "name": "zht blank 30d 320px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 0,
+        "points": 0,
+        "hero": 75.5,
+        "reads": 0,
+        "careRows": 3,
+        "text": "10/30 – 11/28\n\n尚無有效量測，暫不顯示健康分數。\n\n生理狀態平均分\n\n心肺狀態、睡眠、精力與恢復\n\n—\n身體節奏平均分\n\n放鬆與平穩度、心搏節奏穩定度\n\n—\n日常健康紀錄\n✚ 用藥紀錄\n0 筆\n▤ 體檢報告\n0 筆\n◈ 疫苗紀錄\n0 筆",
+        "overflow": false,
+        "mean": [],
+        "title": "生理狀態平均分",
+        "emptyPrompt": null
+      }
+    },
+    {
+      "name": "zht blank 30d 390px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 0,
+        "points": 0,
+        "hero": 75.5,
+        "reads": 0,
+        "careRows": 3,
+        "text": "10/30 – 11/28\n\n尚無有效量測，暫不顯示健康分數。\n\n生理狀態平均分\n\n心肺狀態、睡眠、精力與恢復\n\n—\n身體節奏平均分\n\n放鬆與平穩度、心搏節奏穩定度\n\n—\n日常健康紀錄\n✚ 用藥紀錄\n0 筆\n▤ 體檢報告\n0 筆\n◈ 疫苗紀錄\n0 筆",
+        "overflow": false,
+        "mean": [],
+        "title": "生理狀態平均分",
+        "emptyPrompt": null
+      }
+    },
+    {
+      "name": "zht blank 30d 430px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 0,
+        "points": 0,
+        "hero": 75.5,
+        "reads": 0,
+        "careRows": 3,
+        "text": "10/30 – 11/28\n\n尚無有效量測，暫不顯示健康分數。\n\n生理狀態平均分\n\n心肺狀態、睡眠、精力與恢復\n\n—\n身體節奏平均分\n\n放鬆與平穩度、心搏節奏穩定度\n\n—\n日常健康紀錄\n✚ 用藥紀錄\n0 筆\n▤ 體檢報告\n0 筆\n◈ 疫苗紀錄\n0 筆",
+        "overflow": false,
+        "mean": [],
+        "title": "生理狀態平均分",
+        "emptyPrompt": null
+      }
+    },
+    {
+      "name": "zht LAFA 7d 320px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 14,
+        "hero": 260,
+        "reads": 1,
+        "careRows": 0,
+        "text": "LAFA · 11/22 — 11/28\n本週回顧\n生理狀態平均分\n11/22 – 11/28 · 有效評分 7/7\n63\n平均分\n期間趨勢 · 點擊日期查看數值\n0\n20\n40\n60\n80\n100\n11-22\n11-23\n11-24\n11-25\n11-26\n11-27\n11-28\n點擊圖上任何日期查看該天分數\n心肺狀態\n78/100\n睡眠狀態\n91/100\n精力與恢復\n46/100\n身體節奏平均分\n11/22 – 11/28 · 有效評分 7/7\n84\n平均分\n期間趨勢 · 點擊日期查看數值\n0\n20\n40\n60\n80\n100\n11-22\n11-23\n11-24\n11-25\n11-26\n11-27\n11-28\n點擊圖上任何日期查看該天分數\n放鬆與平穩度\n81/100\n心搏節奏穩定度\n90/100\n日常健康紀錄\n點擊單筆查看原始紀錄\n✚ 用藥記錄\n0 筆\n\n此期間沒有紀錄\n\n▤ 體檢報告\n0 筆\n\n此期間沒有紀錄\n\n◈ 疫苗記錄\n0 筆\n\n此期間沒有紀錄",
+        "overflow": false,
+        "mean": [
+          "63",
+          "84"
+        ],
+        "title": "生理狀態平均分",
+        "emptyPrompt": "點擊圖上任何日期查看該天分數"
+      }
+    },
+    {
+      "name": "zht LAFA 7d 390px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 14,
+        "hero": 260,
+        "reads": 1,
+        "careRows": 0,
+        "text": "LAFA · 11/22 — 11/28\n本週回顧\n生理狀態平均分\n11/22 – 11/28 · 有效評分 7/7\n63\n平均分\n期間趨勢 · 點擊日期查看數值\n0\n20\n40\n60\n80\n100\n11-22\n11-23\n11-24\n11-25\n11-26\n11-27\n11-28\n點擊圖上任何日期查看該天分數\n心肺狀態\n78/100\n睡眠狀態\n91/100\n精力與恢復\n46/100\n身體節奏平均分\n11/22 – 11/28 · 有效評分 7/7\n84\n平均分\n期間趨勢 · 點擊日期查看數值\n0\n20\n40\n60\n80\n100\n11-22\n11-23\n11-24\n11-25\n11-26\n11-27\n11-28\n點擊圖上任何日期查看該天分數\n放鬆與平穩度\n81/100\n心搏節奏穩定度\n90/100\n日常健康紀錄\n點擊單筆查看原始紀錄\n✚ 用藥記錄\n0 筆\n\n此期間沒有紀錄\n\n▤ 體檢報告\n0 筆\n\n此期間沒有紀錄\n\n◈ 疫苗記錄\n0 筆\n\n此期間沒有紀錄",
+        "overflow": false,
+        "mean": [
+          "63",
+          "84"
+        ],
+        "title": "生理狀態平均分",
+        "emptyPrompt": "點擊圖上任何日期查看該天分數"
+      }
+    },
+    {
+      "name": "zht LAFA 7d 430px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 14,
+        "hero": 260,
+        "reads": 1,
+        "careRows": 0,
+        "text": "LAFA · 11/22 — 11/28\n本週回顧\n生理狀態平均分\n11/22 – 11/28 · 有效評分 7/7\n63\n平均分\n期間趨勢 · 點擊日期查看數值\n0\n20\n40\n60\n80\n100\n11-22\n11-23\n11-24\n11-25\n11-26\n11-27\n11-28\n點擊圖上任何日期查看該天分數\n心肺狀態\n78/100\n睡眠狀態\n91/100\n精力與恢復\n46/100\n身體節奏平均分\n11/22 – 11/28 · 有效評分 7/7\n84\n平均分\n期間趨勢 · 點擊日期查看數值\n0\n20\n40\n60\n80\n100\n11-22\n11-23\n11-24\n11-25\n11-26\n11-27\n11-28\n點擊圖上任何日期查看該天分數\n放鬆與平穩度\n81/100\n心搏節奏穩定度\n90/100\n日常健康紀錄\n點擊單筆查看原始紀錄\n✚ 用藥記錄\n0 筆\n\n此期間沒有紀錄\n\n▤ 體檢報告\n0 筆\n\n此期間沒有紀錄\n\n◈ 疫苗記錄\n0 筆\n\n此期間沒有紀錄",
+        "overflow": false,
+        "mean": [
+          "63",
+          "84"
+        ],
+        "title": "生理狀態平均分",
+        "emptyPrompt": "點擊圖上任何日期查看該天分數"
+      }
+    },
+    {
+      "name": "zht LAFA 30d 320px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 60,
+        "hero": 260,
+        "reads": 1,
+        "careRows": 0,
+        "text": "LAFA · 10/30 — 11/28\n本月回顧\n生理狀態平均分\n10/30 – 11/28 · 有效評分 30/30\n63\n平均分\n期間趨勢 · 點擊日期查看數值\n0\n20\n40\n60\n80\n100\n10-30\n10-31\n11-01\n11-02\n11-03\n11-04\n11-05\n11-06\n11-07\n11-08\n11-09\n11-10\n11-11\n11-12\n11-13\n11-14\n11-15\n11-16\n11-17\n11-18\n11-19\n11-20\n11-21\n11-22\n11-23\n11-24\n11-25\n11-26\n11-27\n11-28\n點擊圖上任何日期查看該天分數\n心肺狀態\n78/100\n睡眠狀態\n91/100\n精力與恢復\n46/100\n身體節奏平均分\n10/30 – 11/28 · 有效評分 30/30\n84\n平均分\n期間趨勢 · 點擊日期查看數值\n0\n20\n40\n60\n80\n100\n10-30\n10-31\n11-01\n11-02\n11-03\n11-04\n11-05\n11-06\n11-07\n11-08\n11-09\n11-10\n11-11\n11-12\n11-13\n11-14\n11-15\n11-16\n11-17\n11-18\n11-19\n11-20\n11-21\n11-22\n11-23\n11-24\n11-25\n11-26\n11-27\n11-28\n點擊圖上任何日期查看該天分數\n放鬆與平穩度\n81/100\n心搏節奏穩定度\n90/100\n日常健康紀錄\n點擊單筆查看原始紀錄\n✚ 用藥記錄\n0 筆\n\n此期間沒有紀錄\n\n▤ 體檢報告\n0 筆\n\n此期間沒有紀錄\n\n◈ 疫苗記錄\n0 筆\n\n此期間沒有紀錄",
+        "overflow": false,
+        "mean": [
+          "63",
+          "84"
+        ],
+        "title": "生理狀態平均分",
+        "emptyPrompt": "點擊圖上任何日期查看該天分數"
+      }
+    },
+    {
+      "name": "zht LAFA 30d 390px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 60,
+        "hero": 260,
+        "reads": 1,
+        "careRows": 0,
+        "text": "LAFA · 10/30 — 11/28\n本月回顧\n生理狀態平均分\n10/30 – 11/28 · 有效評分 30/30\n63\n平均分\n期間趨勢 · 點擊日期查看數值\n0\n20\n40\n60\n80\n100\n10-30\n10-31\n11-01\n11-02\n11-03\n11-04\n11-05\n11-06\n11-07\n11-08\n11-09\n11-10\n11-11\n11-12\n11-13\n11-14\n11-15\n11-16\n11-17\n11-18\n11-19\n11-20\n11-21\n11-22\n11-23\n11-24\n11-25\n11-26\n11-27\n11-28\n點擊圖上任何日期查看該天分數\n心肺狀態\n78/100\n睡眠狀態\n91/100\n精力與恢復\n46/100\n身體節奏平均分\n10/30 – 11/28 · 有效評分 30/30\n84\n平均分\n期間趨勢 · 點擊日期查看數值\n0\n20\n40\n60\n80\n100\n10-30\n10-31\n11-01\n11-02\n11-03\n11-04\n11-05\n11-06\n11-07\n11-08\n11-09\n11-10\n11-11\n11-12\n11-13\n11-14\n11-15\n11-16\n11-17\n11-18\n11-19\n11-20\n11-21\n11-22\n11-23\n11-24\n11-25\n11-26\n11-27\n11-28\n點擊圖上任何日期查看該天分數\n放鬆與平穩度\n81/100\n心搏節奏穩定度\n90/100\n日常健康紀錄\n點擊單筆查看原始紀錄\n✚ 用藥記錄\n0 筆\n\n此期間沒有紀錄\n\n▤ 體檢報告\n0 筆\n\n此期間沒有紀錄\n\n◈ 疫苗記錄\n0 筆\n\n此期間沒有紀錄",
+        "overflow": false,
+        "mean": [
+          "63",
+          "84"
+        ],
+        "title": "生理狀態平均分",
+        "emptyPrompt": "點擊圖上任何日期查看該天分數"
+      }
+    },
+    {
+      "name": "zht LAFA 30d 430px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 60,
+        "hero": 260,
+        "reads": 1,
+        "careRows": 0,
+        "text": "LAFA · 10/30 — 11/28\n本月回顧\n生理狀態平均分\n10/30 – 11/28 · 有效評分 30/30\n63\n平均分\n期間趨勢 · 點擊日期查看數值\n0\n20\n40\n60\n80\n100\n10-30\n10-31\n11-01\n11-02\n11-03\n11-04\n11-05\n11-06\n11-07\n11-08\n11-09\n11-10\n11-11\n11-12\n11-13\n11-14\n11-15\n11-16\n11-17\n11-18\n11-19\n11-20\n11-21\n11-22\n11-23\n11-24\n11-25\n11-26\n11-27\n11-28\n點擊圖上任何日期查看該天分數\n心肺狀態\n78/100\n睡眠狀態\n91/100\n精力與恢復\n46/100\n身體節奏平均分\n10/30 – 11/28 · 有效評分 30/30\n84\n平均分\n期間趨勢 · 點擊日期查看數值\n0\n20\n40\n60\n80\n100\n10-30\n10-31\n11-01\n11-02\n11-03\n11-04\n11-05\n11-06\n11-07\n11-08\n11-09\n11-10\n11-11\n11-12\n11-13\n11-14\n11-15\n11-16\n11-17\n11-18\n11-19\n11-20\n11-21\n11-22\n11-23\n11-24\n11-25\n11-26\n11-27\n11-28\n點擊圖上任何日期查看該天分數\n放鬆與平穩度\n81/100\n心搏節奏穩定度\n90/100\n日常健康紀錄\n點擊單筆查看原始紀錄\n✚ 用藥記錄\n0 筆\n\n此期間沒有紀錄\n\n▤ 體檢報告\n0 筆\n\n此期間沒有紀錄\n\n◈ 疫苗記錄\n0 筆\n\n此期間沒有紀錄",
+        "overflow": false,
+        "mean": [
+          "63",
+          "84"
+        ],
+        "title": "生理狀態平均分",
+        "emptyPrompt": "點擊圖上任何日期查看該天分數"
+      }
+    },
+    {
+      "name": "zh blank 7d 320px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 0,
+        "points": 0,
+        "hero": 75.5,
+        "reads": 0,
+        "careRows": 3,
+        "text": "11/22 – 11/28\n\n暂无有效测量，暂不显示健康分数。\n\n生理状态平均分\n\n心肺状态、睡眠、精力与恢复\n\n—\n身体节奏平均分\n\n放松与平稳度、心搏节奏稳定度\n\n—\n日常健康记录\n✚ 用药记录\n0 笔\n▤ 体检报告\n0 笔\n◈ 疫苗记录\n0 笔",
+        "overflow": false,
+        "mean": [],
+        "title": "生理状态平均分",
+        "emptyPrompt": null
+      }
+    },
+    {
+      "name": "zh blank 7d 390px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 0,
+        "points": 0,
+        "hero": 75.5,
+        "reads": 0,
+        "careRows": 3,
+        "text": "11/22 – 11/28\n\n暂无有效测量，暂不显示健康分数。\n\n生理状态平均分\n\n心肺状态、睡眠、精力与恢复\n\n—\n身体节奏平均分\n\n放松与平稳度、心搏节奏稳定度\n\n—\n日常健康记录\n✚ 用药记录\n0 笔\n▤ 体检报告\n0 笔\n◈ 疫苗记录\n0 笔",
+        "overflow": false,
+        "mean": [],
+        "title": "生理状态平均分",
+        "emptyPrompt": null
+      }
+    },
+    {
+      "name": "zh blank 7d 430px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 0,
+        "points": 0,
+        "hero": 75.5,
+        "reads": 0,
+        "careRows": 3,
+        "text": "11/22 – 11/28\n\n暂无有效测量，暂不显示健康分数。\n\n生理状态平均分\n\n心肺状态、睡眠、精力与恢复\n\n—\n身体节奏平均分\n\n放松与平稳度、心搏节奏稳定度\n\n—\n日常健康记录\n✚ 用药记录\n0 笔\n▤ 体检报告\n0 笔\n◈ 疫苗记录\n0 笔",
+        "overflow": false,
+        "mean": [],
+        "title": "生理状态平均分",
+        "emptyPrompt": null
+      }
+    },
+    {
+      "name": "zh blank 30d 320px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 0,
+        "points": 0,
+        "hero": 75.5,
+        "reads": 0,
+        "careRows": 3,
+        "text": "10/30 – 11/28\n\n暂无有效测量，暂不显示健康分数。\n\n生理状态平均分\n\n心肺状态、睡眠、精力与恢复\n\n—\n身体节奏平均分\n\n放松与平稳度、心搏节奏稳定度\n\n—\n日常健康记录\n✚ 用药记录\n0 笔\n▤ 体检报告\n0 笔\n◈ 疫苗记录\n0 笔",
+        "overflow": false,
+        "mean": [],
+        "title": "生理状态平均分",
+        "emptyPrompt": null
+      }
+    },
+    {
+      "name": "zh blank 30d 390px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 0,
+        "points": 0,
+        "hero": 75.5,
+        "reads": 0,
+        "careRows": 3,
+        "text": "10/30 – 11/28\n\n暂无有效测量，暂不显示健康分数。\n\n生理状态平均分\n\n心肺状态、睡眠、精力与恢复\n\n—\n身体节奏平均分\n\n放松与平稳度、心搏节奏稳定度\n\n—\n日常健康记录\n✚ 用药记录\n0 笔\n▤ 体检报告\n0 笔\n◈ 疫苗记录\n0 笔",
+        "overflow": false,
+        "mean": [],
+        "title": "生理状态平均分",
+        "emptyPrompt": null
+      }
+    },
+    {
+      "name": "zh blank 30d 430px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 0,
+        "points": 0,
+        "hero": 75.5,
+        "reads": 0,
+        "careRows": 3,
+        "text": "10/30 – 11/28\n\n暂无有效测量，暂不显示健康分数。\n\n生理状态平均分\n\n心肺状态、睡眠、精力与恢复\n\n—\n身体节奏平均分\n\n放松与平稳度、心搏节奏稳定度\n\n—\n日常健康记录\n✚ 用药记录\n0 笔\n▤ 体检报告\n0 笔\n◈ 疫苗记录\n0 笔",
+        "overflow": false,
+        "mean": [],
+        "title": "生理状态平均分",
+        "emptyPrompt": null
+      }
+    },
+    {
+      "name": "zh LAFA 7d 320px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 14,
+        "hero": 260,
+        "reads": 1,
+        "careRows": 0,
+        "text": "LAFA · 11/22 — 11/28\n本周回顾\n生理状态平均分\n11/22 – 11/28 · 有效评分 7/7\n63\n平均分\n期间趋势 · 点击日期查看数值\n0\n20\n40\n60\n80\n100\n11-22\n11-23\n11-24\n11-25\n11-26\n11-27\n11-28\n点击图上任一日期查看当天分数\n心肺状态\n78/100\n睡眠状态\n91/100\n精力與恢復\n46/100\n身体節奏平均分\n11/22 – 11/28 · 有效评分 7/7\n84\n平均分\n期间趋势 · 点击日期查看数值\n0\n20\n40\n60\n80\n100\n11-22\n11-23\n11-24\n11-25\n11-26\n11-27\n11-28\n点击图上任一日期查看当天分数\n放鬆與平穩度\n81/100\n心搏節奏穩定度\n90/100\n日常健康记录\n點擊單筆查看原始记录\n✚ 用藥記錄\n0 筆\n\n此期間沒有记录\n\n▤ 体檢報告\n0 筆\n\n此期間沒有记录\n\n◈ 疫苗記錄\n0 筆\n\n此期間沒有记录",
+        "overflow": false,
+        "mean": [
+          "63",
+          "84"
+        ],
+        "title": "生理状态平均分",
+        "emptyPrompt": "点击图上任一日期查看当天分数"
+      }
+    },
+    {
+      "name": "zh LAFA 7d 390px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 14,
+        "hero": 260,
+        "reads": 1,
+        "careRows": 0,
+        "text": "LAFA · 11/22 — 11/28\n本周回顾\n生理状态平均分\n11/22 – 11/28 · 有效评分 7/7\n63\n平均分\n期间趋势 · 点击日期查看数值\n0\n20\n40\n60\n80\n100\n11-22\n11-23\n11-24\n11-25\n11-26\n11-27\n11-28\n点击图上任一日期查看当天分数\n心肺状态\n78/100\n睡眠状态\n91/100\n精力與恢復\n46/100\n身体節奏平均分\n11/22 – 11/28 · 有效评分 7/7\n84\n平均分\n期间趋势 · 点击日期查看数值\n0\n20\n40\n60\n80\n100\n11-22\n11-23\n11-24\n11-25\n11-26\n11-27\n11-28\n点击图上任一日期查看当天分数\n放鬆與平穩度\n81/100\n心搏節奏穩定度\n90/100\n日常健康记录\n點擊單筆查看原始记录\n✚ 用藥記錄\n0 筆\n\n此期間沒有记录\n\n▤ 体檢報告\n0 筆\n\n此期間沒有记录\n\n◈ 疫苗記錄\n0 筆\n\n此期間沒有记录",
+        "overflow": false,
+        "mean": [
+          "63",
+          "84"
+        ],
+        "title": "生理状态平均分",
+        "emptyPrompt": "点击图上任一日期查看当天分数"
+      }
+    },
+    {
+      "name": "zh LAFA 7d 430px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 14,
+        "hero": 260,
+        "reads": 1,
+        "careRows": 0,
+        "text": "LAFA · 11/22 — 11/28\n本周回顾\n生理状态平均分\n11/22 – 11/28 · 有效评分 7/7\n63\n平均分\n期间趋势 · 点击日期查看数值\n0\n20\n40\n60\n80\n100\n11-22\n11-23\n11-24\n11-25\n11-26\n11-27\n11-28\n点击图上任一日期查看当天分数\n心肺状态\n78/100\n睡眠状态\n91/100\n精力與恢復\n46/100\n身体節奏平均分\n11/22 – 11/28 · 有效评分 7/7\n84\n平均分\n期间趋势 · 点击日期查看数值\n0\n20\n40\n60\n80\n100\n11-22\n11-23\n11-24\n11-25\n11-26\n11-27\n11-28\n点击图上任一日期查看当天分数\n放鬆與平穩度\n81/100\n心搏節奏穩定度\n90/100\n日常健康记录\n點擊單筆查看原始记录\n✚ 用藥記錄\n0 筆\n\n此期間沒有记录\n\n▤ 体檢報告\n0 筆\n\n此期間沒有记录\n\n◈ 疫苗記錄\n0 筆\n\n此期間沒有记录",
+        "overflow": false,
+        "mean": [
+          "63",
+          "84"
+        ],
+        "title": "生理状态平均分",
+        "emptyPrompt": "点击图上任一日期查看当天分数"
+      }
+    },
+    {
+      "name": "zh LAFA 30d 320px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 60,
+        "hero": 260,
+        "reads": 1,
+        "careRows": 0,
+        "text": "LAFA · 10/30 — 11/28\n本月回顾\n生理状态平均分\n10/30 – 11/28 · 有效评分 30/30\n63\n平均分\n期间趋势 · 点击日期查看数值\n0\n20\n40\n60\n80\n100\n10-30\n10-31\n11-01\n11-02\n11-03\n11-04\n11-05\n11-06\n11-07\n11-08\n11-09\n11-10\n11-11\n11-12\n11-13\n11-14\n11-15\n11-16\n11-17\n11-18\n11-19\n11-20\n11-21\n11-22\n11-23\n11-24\n11-25\n11-26\n11-27\n11-28\n点击图上任一日期查看当天分数\n心肺状态\n78/100\n睡眠状态\n91/100\n精力與恢復\n46/100\n身体節奏平均分\n10/30 – 11/28 · 有效评分 30/30\n84\n平均分\n期间趋势 · 点击日期查看数值\n0\n20\n40\n60\n80\n100\n10-30\n10-31\n11-01\n11-02\n11-03\n11-04\n11-05\n11-06\n11-07\n11-08\n11-09\n11-10\n11-11\n11-12\n11-13\n11-14\n11-15\n11-16\n11-17\n11-18\n11-19\n11-20\n11-21\n11-22\n11-23\n11-24\n11-25\n11-26\n11-27\n11-28\n点击图上任一日期查看当天分数\n放鬆與平穩度\n81/100\n心搏節奏穩定度\n90/100\n日常健康记录\n點擊單筆查看原始记录\n✚ 用藥記錄\n0 筆\n\n此期間沒有记录\n\n▤ 体檢報告\n0 筆\n\n此期間沒有记录\n\n◈ 疫苗記錄\n0 筆\n\n此期間沒有记录",
+        "overflow": false,
+        "mean": [
+          "63",
+          "84"
+        ],
+        "title": "生理状态平均分",
+        "emptyPrompt": "点击图上任一日期查看当天分数"
+      }
+    },
+    {
+      "name": "zh LAFA 30d 390px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 60,
+        "hero": 260,
+        "reads": 1,
+        "careRows": 0,
+        "text": "LAFA · 10/30 — 11/28\n本月回顾\n生理状态平均分\n10/30 – 11/28 · 有效评分 30/30\n63\n平均分\n期间趋势 · 点击日期查看数值\n0\n20\n40\n60\n80\n100\n10-30\n10-31\n11-01\n11-02\n11-03\n11-04\n11-05\n11-06\n11-07\n11-08\n11-09\n11-10\n11-11\n11-12\n11-13\n11-14\n11-15\n11-16\n11-17\n11-18\n11-19\n11-20\n11-21\n11-22\n11-23\n11-24\n11-25\n11-26\n11-27\n11-28\n点击图上任一日期查看当天分数\n心肺状态\n78/100\n睡眠状态\n91/100\n精力與恢復\n46/100\n身体節奏平均分\n10/30 – 11/28 · 有效评分 30/30\n84\n平均分\n期间趋势 · 点击日期查看数值\n0\n20\n40\n60\n80\n100\n10-30\n10-31\n11-01\n11-02\n11-03\n11-04\n11-05\n11-06\n11-07\n11-08\n11-09\n11-10\n11-11\n11-12\n11-13\n11-14\n11-15\n11-16\n11-17\n11-18\n11-19\n11-20\n11-21\n11-22\n11-23\n11-24\n11-25\n11-26\n11-27\n11-28\n点击图上任一日期查看当天分数\n放鬆與平穩度\n81/100\n心搏節奏穩定度\n90/100\n日常健康记录\n點擊單筆查看原始记录\n✚ 用藥記錄\n0 筆\n\n此期間沒有记录\n\n▤ 体檢報告\n0 筆\n\n此期間沒有记录\n\n◈ 疫苗記錄\n0 筆\n\n此期間沒有记录",
+        "overflow": false,
+        "mean": [
+          "63",
+          "84"
+        ],
+        "title": "生理状态平均分",
+        "emptyPrompt": "点击图上任一日期查看当天分数"
+      }
+    },
+    {
+      "name": "zh LAFA 30d 430px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 60,
+        "hero": 260,
+        "reads": 1,
+        "careRows": 0,
+        "text": "LAFA · 10/30 — 11/28\n本月回顾\n生理状态平均分\n10/30 – 11/28 · 有效评分 30/30\n63\n平均分\n期间趋势 · 点击日期查看数值\n0\n20\n40\n60\n80\n100\n10-30\n10-31\n11-01\n11-02\n11-03\n11-04\n11-05\n11-06\n11-07\n11-08\n11-09\n11-10\n11-11\n11-12\n11-13\n11-14\n11-15\n11-16\n11-17\n11-18\n11-19\n11-20\n11-21\n11-22\n11-23\n11-24\n11-25\n11-26\n11-27\n11-28\n点击图上任一日期查看当天分数\n心肺状态\n78/100\n睡眠状态\n91/100\n精力與恢復\n46/100\n身体節奏平均分\n10/30 – 11/28 · 有效评分 30/30\n84\n平均分\n期间趋势 · 点击日期查看数值\n0\n20\n40\n60\n80\n100\n10-30\n10-31\n11-01\n11-02\n11-03\n11-04\n11-05\n11-06\n11-07\n11-08\n11-09\n11-10\n11-11\n11-12\n11-13\n11-14\n11-15\n11-16\n11-17\n11-18\n11-19\n11-20\n11-21\n11-22\n11-23\n11-24\n11-25\n11-26\n11-27\n11-28\n点击图上任一日期查看当天分数\n放鬆與平穩度\n81/100\n心搏節奏穩定度\n90/100\n日常健康记录\n點擊單筆查看原始记录\n✚ 用藥記錄\n0 筆\n\n此期間沒有记录\n\n▤ 体檢報告\n0 筆\n\n此期間沒有记录\n\n◈ 疫苗記錄\n0 筆\n\n此期間沒有记录",
+        "overflow": false,
+        "mean": [
+          "63",
+          "84"
+        ],
+        "title": "生理状态平均分",
+        "emptyPrompt": "点击图上任一日期查看当天分数"
+      }
+    },
+    {
+      "name": "en blank 7d 320px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 0,
+        "points": 0,
+        "hero": 95,
+        "reads": 0,
+        "careRows": 3,
+        "text": "11/22 – 11/28\n\nNo valid readings yet. Health scores are unavailable.\n\nPhysiological status · average\n\nHeart & breathing, sleep, energy & recovery\n\n—\nBody rhythm · average\n\nRelaxation and rhythm stability\n\n—\nDaily health records\n✚ Medication\n0 records\n▤ Examination reports\n0 records\n◈ Vaccinations\n0 records",
+        "overflow": false,
+        "mean": [],
+        "title": "Physiological status · average",
+        "emptyPrompt": null
+      }
+    },
+    {
+      "name": "en blank 7d 390px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 0,
+        "points": 0,
+        "hero": 75.5,
+        "reads": 0,
+        "careRows": 3,
+        "text": "11/22 – 11/28\n\nNo valid readings yet. Health scores are unavailable.\n\nPhysiological status · average\n\nHeart & breathing, sleep, energy & recovery\n\n—\nBody rhythm · average\n\nRelaxation and rhythm stability\n\n—\nDaily health records\n✚ Medication\n0 records\n▤ Examination reports\n0 records\n◈ Vaccinations\n0 records",
+        "overflow": false,
+        "mean": [],
+        "title": "Physiological status · average",
+        "emptyPrompt": null
+      }
+    },
+    {
+      "name": "en blank 7d 430px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 0,
+        "points": 0,
+        "hero": 75.5,
+        "reads": 0,
+        "careRows": 3,
+        "text": "11/22 – 11/28\n\nNo valid readings yet. Health scores are unavailable.\n\nPhysiological status · average\n\nHeart & breathing, sleep, energy & recovery\n\n—\nBody rhythm · average\n\nRelaxation and rhythm stability\n\n—\nDaily health records\n✚ Medication\n0 records\n▤ Examination reports\n0 records\n◈ Vaccinations\n0 records",
+        "overflow": false,
+        "mean": [],
+        "title": "Physiological status · average",
+        "emptyPrompt": null
+      }
+    },
+    {
+      "name": "en blank 30d 320px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 0,
+        "points": 0,
+        "hero": 95,
+        "reads": 0,
+        "careRows": 3,
+        "text": "10/30 – 11/28\n\nNo valid readings yet. Health scores are unavailable.\n\nPhysiological status · average\n\nHeart & breathing, sleep, energy & recovery\n\n—\nBody rhythm · average\n\nRelaxation and rhythm stability\n\n—\nDaily health records\n✚ Medication\n0 records\n▤ Examination reports\n0 records\n◈ Vaccinations\n0 records",
+        "overflow": false,
+        "mean": [],
+        "title": "Physiological status · average",
+        "emptyPrompt": null
+      }
+    },
+    {
+      "name": "en blank 30d 390px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 0,
+        "points": 0,
+        "hero": 75.5,
+        "reads": 0,
+        "careRows": 3,
+        "text": "10/30 – 11/28\n\nNo valid readings yet. Health scores are unavailable.\n\nPhysiological status · average\n\nHeart & breathing, sleep, energy & recovery\n\n—\nBody rhythm · average\n\nRelaxation and rhythm stability\n\n—\nDaily health records\n✚ Medication\n0 records\n▤ Examination reports\n0 records\n◈ Vaccinations\n0 records",
+        "overflow": false,
+        "mean": [],
+        "title": "Physiological status · average",
+        "emptyPrompt": null
+      }
+    },
+    {
+      "name": "en blank 30d 430px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 0,
+        "points": 0,
+        "hero": 75.5,
+        "reads": 0,
+        "careRows": 3,
+        "text": "10/30 – 11/28\n\nNo valid readings yet. Health scores are unavailable.\n\nPhysiological status · average\n\nHeart & breathing, sleep, energy & recovery\n\n—\nBody rhythm · average\n\nRelaxation and rhythm stability\n\n—\nDaily health records\n✚ Medication\n0 records\n▤ Examination reports\n0 records\n◈ Vaccinations\n0 records",
+        "overflow": false,
+        "mean": [],
+        "title": "Physiological status · average",
+        "emptyPrompt": null
+      }
+    },
+    {
+      "name": "en LAFA 7d 320px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 14,
+        "hero": 260,
+        "reads": 1,
+        "careRows": 0,
+        "text": "LAFA · 11/22 — 11/28\nWeekly Review\nPhysiological status · average\n11/22 – 11/28 · Valid scores 7/7\n63\nAverage\nPeriod trend · tap any date\n0\n20\n40\n60\n80\n100\n11-22\n11-23\n11-24\n11-25\n11-26\n11-27\n11-28\nTap a date to see its exact score\nHeart & breathing\n78/100\nSleep & rest\n91/100\nEnergy & Recovery\n46/100\nBody rhythm · average\n11/22 – 11/28 · Valid scores 7/7\n84\nAverage\nPeriod trend · tap any date\n0\n20\n40\n60\n80\n100\n11-22\n11-23\n11-24\n11-25\n11-26\n11-27\n11-28\nTap a date to see its exact score\nRelaxation\n81/100\nRhythm stability\n90/100\nDaily health records\nTap a record for details\n✚ Medication\n0 records\n\nNo records this period\n\n▤ Examination reports\n0 records\n\nNo records this period\n\n◈ Vaccinations\n0 records\n\nNo records this period",
+        "overflow": false,
+        "mean": [
+          "63",
+          "84"
+        ],
+        "title": "Physiological status · average",
+        "emptyPrompt": "Tap a date to see its exact score"
+      }
+    },
+    {
+      "name": "en LAFA 7d 390px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 14,
+        "hero": 260,
+        "reads": 1,
+        "careRows": 0,
+        "text": "LAFA · 11/22 — 11/28\nWeekly Review\nPhysiological status · average\n11/22 – 11/28 · Valid scores 7/7\n63\nAverage\nPeriod trend · tap any date\n0\n20\n40\n60\n80\n100\n11-22\n11-23\n11-24\n11-25\n11-26\n11-27\n11-28\nTap a date to see its exact score\nHeart & breathing\n78/100\nSleep & rest\n91/100\nEnergy & Recovery\n46/100\nBody rhythm · average\n11/22 – 11/28 · Valid scores 7/7\n84\nAverage\nPeriod trend · tap any date\n0\n20\n40\n60\n80\n100\n11-22\n11-23\n11-24\n11-25\n11-26\n11-27\n11-28\nTap a date to see its exact score\nRelaxation\n81/100\nRhythm stability\n90/100\nDaily health records\nTap a record for details\n✚ Medication\n0 records\n\nNo records this period\n\n▤ Examination reports\n0 records\n\nNo records this period\n\n◈ Vaccinations\n0 records\n\nNo records this period",
+        "overflow": false,
+        "mean": [
+          "63",
+          "84"
+        ],
+        "title": "Physiological status · average",
+        "emptyPrompt": "Tap a date to see its exact score"
+      }
+    },
+    {
+      "name": "en LAFA 7d 430px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 14,
+        "hero": 260,
+        "reads": 1,
+        "careRows": 0,
+        "text": "LAFA · 11/22 — 11/28\nWeekly Review\nPhysiological status · average\n11/22 – 11/28 · Valid scores 7/7\n63\nAverage\nPeriod trend · tap any date\n0\n20\n40\n60\n80\n100\n11-22\n11-23\n11-24\n11-25\n11-26\n11-27\n11-28\nTap a date to see its exact score\nHeart & breathing\n78/100\nSleep & rest\n91/100\nEnergy & Recovery\n46/100\nBody rhythm · average\n11/22 – 11/28 · Valid scores 7/7\n84\nAverage\nPeriod trend · tap any date\n0\n20\n40\n60\n80\n100\n11-22\n11-23\n11-24\n11-25\n11-26\n11-27\n11-28\nTap a date to see its exact score\nRelaxation\n81/100\nRhythm stability\n90/100\nDaily health records\nTap a record for details\n✚ Medication\n0 records\n\nNo records this period\n\n▤ Examination reports\n0 records\n\nNo records this period\n\n◈ Vaccinations\n0 records\n\nNo records this period",
+        "overflow": false,
+        "mean": [
+          "63",
+          "84"
+        ],
+        "title": "Physiological status · average",
+        "emptyPrompt": "Tap a date to see its exact score"
+      }
+    },
+    {
+      "name": "en LAFA 30d 320px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 60,
+        "hero": 260,
+        "reads": 1,
+        "careRows": 0,
+        "text": "LAFA · 10/30 — 11/28\nMonthly Review\nPhysiological status · average\n10/30 – 11/28 · Valid scores 30/30\n63\nAverage\nPeriod trend · tap any date\n0\n20\n40\n60\n80\n100\n10-30\n10-31\n11-01\n11-02\n11-03\n11-04\n11-05\n11-06\n11-07\n11-08\n11-09\n11-10\n11-11\n11-12\n11-13\n11-14\n11-15\n11-16\n11-17\n11-18\n11-19\n11-20\n11-21\n11-22\n11-23\n11-24\n11-25\n11-26\n11-27\n11-28\nTap a date to see its exact score\nHeart & breathing\n78/100\nSleep & rest\n91/100\nEnergy & Recovery\n46/100\nBody rhythm · average\n10/30 – 11/28 · Valid scores 30/30\n84\nAverage\nPeriod trend · tap any date\n0\n20\n40\n60\n80\n100\n10-30\n10-31\n11-01\n11-02\n11-03\n11-04\n11-05\n11-06\n11-07\n11-08\n11-09\n11-10\n11-11\n11-12\n11-13\n11-14\n11-15\n11-16\n11-17\n11-18\n11-19\n11-20\n11-21\n11-22\n11-23\n11-24\n11-25\n11-26\n11-27\n11-28\nTap a date to see its exact score\nRelaxation\n81/100\nRhythm stability\n90/100\nDaily health records\nTap a record for details\n✚ Medication\n0 records\n\nNo records this period\n\n▤ Examination reports\n0 records\n\nNo records this period\n\n◈ Vaccinations\n0 records\n\nNo records this period",
+        "overflow": false,
+        "mean": [
+          "63",
+          "84"
+        ],
+        "title": "Physiological status · average",
+        "emptyPrompt": "Tap a date to see its exact score"
+      }
+    },
+    {
+      "name": "en LAFA 30d 390px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 60,
+        "hero": 260,
+        "reads": 1,
+        "careRows": 0,
+        "text": "LAFA · 10/30 — 11/28\nMonthly Review\nPhysiological status · average\n10/30 – 11/28 · Valid scores 30/30\n63\nAverage\nPeriod trend · tap any date\n0\n20\n40\n60\n80\n100\n10-30\n10-31\n11-01\n11-02\n11-03\n11-04\n11-05\n11-06\n11-07\n11-08\n11-09\n11-10\n11-11\n11-12\n11-13\n11-14\n11-15\n11-16\n11-17\n11-18\n11-19\n11-20\n11-21\n11-22\n11-23\n11-24\n11-25\n11-26\n11-27\n11-28\nTap a date to see its exact score\nHeart & breathing\n78/100\nSleep & rest\n91/100\nEnergy & Recovery\n46/100\nBody rhythm · average\n10/30 – 11/28 · Valid scores 30/30\n84\nAverage\nPeriod trend · tap any date\n0\n20\n40\n60\n80\n100\n10-30\n10-31\n11-01\n11-02\n11-03\n11-04\n11-05\n11-06\n11-07\n11-08\n11-09\n11-10\n11-11\n11-12\n11-13\n11-14\n11-15\n11-16\n11-17\n11-18\n11-19\n11-20\n11-21\n11-22\n11-23\n11-24\n11-25\n11-26\n11-27\n11-28\nTap a date to see its exact score\nRelaxation\n81/100\nRhythm stability\n90/100\nDaily health records\nTap a record for details\n✚ Medication\n0 records\n\nNo records this period\n\n▤ Examination reports\n0 records\n\nNo records this period\n\n◈ Vaccinations\n0 records\n\nNo records this period",
+        "overflow": false,
+        "mean": [
+          "63",
+          "84"
+        ],
+        "title": "Physiological status · average",
+        "emptyPrompt": "Tap a date to see its exact score"
+      }
+    },
+    {
+      "name": "en LAFA 30d 430px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 60,
+        "hero": 260,
+        "reads": 1,
+        "careRows": 0,
+        "text": "LAFA · 10/30 — 11/28\nMonthly Review\nPhysiological status · average\n10/30 – 11/28 · Valid scores 30/30\n63\nAverage\nPeriod trend · tap any date\n0\n20\n40\n60\n80\n100\n10-30\n10-31\n11-01\n11-02\n11-03\n11-04\n11-05\n11-06\n11-07\n11-08\n11-09\n11-10\n11-11\n11-12\n11-13\n11-14\n11-15\n11-16\n11-17\n11-18\n11-19\n11-20\n11-21\n11-22\n11-23\n11-24\n11-25\n11-26\n11-27\n11-28\nTap a date to see its exact score\nHeart & breathing\n78/100\nSleep & rest\n91/100\nEnergy & Recovery\n46/100\nBody rhythm · average\n10/30 – 11/28 · Valid scores 30/30\n84\nAverage\nPeriod trend · tap any date\n0\n20\n40\n60\n80\n100\n10-30\n10-31\n11-01\n11-02\n11-03\n11-04\n11-05\n11-06\n11-07\n11-08\n11-09\n11-10\n11-11\n11-12\n11-13\n11-14\n11-15\n11-16\n11-17\n11-18\n11-19\n11-20\n11-21\n11-22\n11-23\n11-24\n11-25\n11-26\n11-27\n11-28\nTap a date to see its exact score\nRelaxation\n81/100\nRhythm stability\n90/100\nDaily health records\nTap a record for details\n✚ Medication\n0 records\n\nNo records this period\n\n▤ Examination reports\n0 records\n\nNo records this period\n\n◈ Vaccinations\n0 records\n\nNo records this period",
+        "overflow": false,
+        "mean": [
+          "63",
+          "84"
+        ],
+        "title": "Physiological status · average",
+        "emptyPrompt": "Tap a date to see its exact score"
+      }
+    },
+    {
+      "name": "ko blank 7d 320px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 0,
+        "points": 0,
+        "hero": 75.5,
+        "reads": 0,
+        "careRows": 3,
+        "text": "11/22 – 11/28\n\n유효한 측정이 없어 건강 점수를 표시할 수 없습니다.\n\n생리 상태 평균\n\n심폐 상태, 수면, 활력과 회복\n\n—\n몸의 리듬 평균\n\n휴식 안정, 심박 리듬 안정\n\n—\n일상 건강 기록\n✚ 복약\n0 건\n▤ 검진 보고서\n0 건\n◈ 예방접종\n0 건",
+        "overflow": false,
+        "mean": [],
+        "title": "생리 상태 평균",
+        "emptyPrompt": null
+      }
+    },
+    {
+      "name": "ko blank 7d 390px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 0,
+        "points": 0,
+        "hero": 75.5,
+        "reads": 0,
+        "careRows": 3,
+        "text": "11/22 – 11/28\n\n유효한 측정이 없어 건강 점수를 표시할 수 없습니다.\n\n생리 상태 평균\n\n심폐 상태, 수면, 활력과 회복\n\n—\n몸의 리듬 평균\n\n휴식 안정, 심박 리듬 안정\n\n—\n일상 건강 기록\n✚ 복약\n0 건\n▤ 검진 보고서\n0 건\n◈ 예방접종\n0 건",
+        "overflow": false,
+        "mean": [],
+        "title": "생리 상태 평균",
+        "emptyPrompt": null
+      }
+    },
+    {
+      "name": "ko blank 7d 430px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 0,
+        "points": 0,
+        "hero": 75.5,
+        "reads": 0,
+        "careRows": 3,
+        "text": "11/22 – 11/28\n\n유효한 측정이 없어 건강 점수를 표시할 수 없습니다.\n\n생리 상태 평균\n\n심폐 상태, 수면, 활력과 회복\n\n—\n몸의 리듬 평균\n\n휴식 안정, 심박 리듬 안정\n\n—\n일상 건강 기록\n✚ 복약\n0 건\n▤ 검진 보고서\n0 건\n◈ 예방접종\n0 건",
+        "overflow": false,
+        "mean": [],
+        "title": "생리 상태 평균",
+        "emptyPrompt": null
+      }
+    },
+    {
+      "name": "ko blank 30d 320px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 0,
+        "points": 0,
+        "hero": 75.5,
+        "reads": 0,
+        "careRows": 3,
+        "text": "10/30 – 11/28\n\n유효한 측정이 없어 건강 점수를 표시할 수 없습니다.\n\n생리 상태 평균\n\n심폐 상태, 수면, 활력과 회복\n\n—\n몸의 리듬 평균\n\n휴식 안정, 심박 리듬 안정\n\n—\n일상 건강 기록\n✚ 복약\n0 건\n▤ 검진 보고서\n0 건\n◈ 예방접종\n0 건",
+        "overflow": false,
+        "mean": [],
+        "title": "생리 상태 평균",
+        "emptyPrompt": null
+      }
+    },
+    {
+      "name": "ko blank 30d 390px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 0,
+        "points": 0,
+        "hero": 75.5,
+        "reads": 0,
+        "careRows": 3,
+        "text": "10/30 – 11/28\n\n유효한 측정이 없어 건강 점수를 표시할 수 없습니다.\n\n생리 상태 평균\n\n심폐 상태, 수면, 활력과 회복\n\n—\n몸의 리듬 평균\n\n휴식 안정, 심박 리듬 안정\n\n—\n일상 건강 기록\n✚ 복약\n0 건\n▤ 검진 보고서\n0 건\n◈ 예방접종\n0 건",
+        "overflow": false,
+        "mean": [],
+        "title": "생리 상태 평균",
+        "emptyPrompt": null
+      }
+    },
+    {
+      "name": "ko blank 30d 430px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 0,
+        "points": 0,
+        "hero": 75.5,
+        "reads": 0,
+        "careRows": 3,
+        "text": "10/30 – 11/28\n\n유효한 측정이 없어 건강 점수를 표시할 수 없습니다.\n\n생리 상태 평균\n\n심폐 상태, 수면, 활력과 회복\n\n—\n몸의 리듬 평균\n\n휴식 안정, 심박 리듬 안정\n\n—\n일상 건강 기록\n✚ 복약\n0 건\n▤ 검진 보고서\n0 건\n◈ 예방접종\n0 건",
+        "overflow": false,
+        "mean": [],
+        "title": "생리 상태 평균",
+        "emptyPrompt": null
+      }
+    },
+    {
+      "name": "ko LAFA 7d 320px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 14,
+        "hero": 260,
+        "reads": 1,
+        "careRows": 0,
+        "text": "LAFA · 11/22 — 11/28\n이번 주 회고\n생리 상태 평균\n11/22 – 11/28 · 유효 점수 7/7\n63\n평균\n기간 추세\n0\n20\n40\n60\n80\n100\n11-22\n11-23\n11-24\n11-25\n11-26\n11-27\n11-28\n날짜를 선택하세요\n심폐 상태\n78/100\n수면\n91/100\n활력과 회복\n46/100\n몸의 리듬 평균\n11/22 – 11/28 · 유효 점수 7/7\n84\n평균\n기간 추세\n0\n20\n40\n60\n80\n100\n11-22\n11-23\n11-24\n11-25\n11-26\n11-27\n11-28\n날짜를 선택하세요\n휴식 안정\n81/100\n심박 리듬 안정\n90/100\n일상 건강 기록\n기록을 눌러 상세 보기\n✚ 복약\n0 건\n\n이번 기간 기록 없음\n\n▤ 검진 보고서\n0 건\n\n이번 기간 기록 없음\n\n◈ 예방접종\n0 건\n\n이번 기간 기록 없음",
+        "overflow": false,
+        "mean": [
+          "63",
+          "84"
+        ],
+        "title": "생리 상태 평균",
+        "emptyPrompt": "날짜를 선택하세요"
+      }
+    },
+    {
+      "name": "ko LAFA 7d 390px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 14,
+        "hero": 260,
+        "reads": 1,
+        "careRows": 0,
+        "text": "LAFA · 11/22 — 11/28\n이번 주 회고\n생리 상태 평균\n11/22 – 11/28 · 유효 점수 7/7\n63\n평균\n기간 추세\n0\n20\n40\n60\n80\n100\n11-22\n11-23\n11-24\n11-25\n11-26\n11-27\n11-28\n날짜를 선택하세요\n심폐 상태\n78/100\n수면\n91/100\n활력과 회복\n46/100\n몸의 리듬 평균\n11/22 – 11/28 · 유효 점수 7/7\n84\n평균\n기간 추세\n0\n20\n40\n60\n80\n100\n11-22\n11-23\n11-24\n11-25\n11-26\n11-27\n11-28\n날짜를 선택하세요\n휴식 안정\n81/100\n심박 리듬 안정\n90/100\n일상 건강 기록\n기록을 눌러 상세 보기\n✚ 복약\n0 건\n\n이번 기간 기록 없음\n\n▤ 검진 보고서\n0 건\n\n이번 기간 기록 없음\n\n◈ 예방접종\n0 건\n\n이번 기간 기록 없음",
+        "overflow": false,
+        "mean": [
+          "63",
+          "84"
+        ],
+        "title": "생리 상태 평균",
+        "emptyPrompt": "날짜를 선택하세요"
+      }
+    },
+    {
+      "name": "ko LAFA 7d 430px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 14,
+        "hero": 260,
+        "reads": 1,
+        "careRows": 0,
+        "text": "LAFA · 11/22 — 11/28\n이번 주 회고\n생리 상태 평균\n11/22 – 11/28 · 유효 점수 7/7\n63\n평균\n기간 추세\n0\n20\n40\n60\n80\n100\n11-22\n11-23\n11-24\n11-25\n11-26\n11-27\n11-28\n날짜를 선택하세요\n심폐 상태\n78/100\n수면\n91/100\n활력과 회복\n46/100\n몸의 리듬 평균\n11/22 – 11/28 · 유효 점수 7/7\n84\n평균\n기간 추세\n0\n20\n40\n60\n80\n100\n11-22\n11-23\n11-24\n11-25\n11-26\n11-27\n11-28\n날짜를 선택하세요\n휴식 안정\n81/100\n심박 리듬 안정\n90/100\n일상 건강 기록\n기록을 눌러 상세 보기\n✚ 복약\n0 건\n\n이번 기간 기록 없음\n\n▤ 검진 보고서\n0 건\n\n이번 기간 기록 없음\n\n◈ 예방접종\n0 건\n\n이번 기간 기록 없음",
+        "overflow": false,
+        "mean": [
+          "63",
+          "84"
+        ],
+        "title": "생리 상태 평균",
+        "emptyPrompt": "날짜를 선택하세요"
+      }
+    },
+    {
+      "name": "ko LAFA 30d 320px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 60,
+        "hero": 260,
+        "reads": 1,
+        "careRows": 0,
+        "text": "LAFA · 10/30 — 11/28\n이번 달 회고\n생리 상태 평균\n10/30 – 11/28 · 유효 점수 30/30\n63\n평균\n기간 추세\n0\n20\n40\n60\n80\n100\n10-30\n10-31\n11-01\n11-02\n11-03\n11-04\n11-05\n11-06\n11-07\n11-08\n11-09\n11-10\n11-11\n11-12\n11-13\n11-14\n11-15\n11-16\n11-17\n11-18\n11-19\n11-20\n11-21\n11-22\n11-23\n11-24\n11-25\n11-26\n11-27\n11-28\n날짜를 선택하세요\n심폐 상태\n78/100\n수면\n91/100\n활력과 회복\n46/100\n몸의 리듬 평균\n10/30 – 11/28 · 유효 점수 30/30\n84\n평균\n기간 추세\n0\n20\n40\n60\n80\n100\n10-30\n10-31\n11-01\n11-02\n11-03\n11-04\n11-05\n11-06\n11-07\n11-08\n11-09\n11-10\n11-11\n11-12\n11-13\n11-14\n11-15\n11-16\n11-17\n11-18\n11-19\n11-20\n11-21\n11-22\n11-23\n11-24\n11-25\n11-26\n11-27\n11-28\n날짜를 선택하세요\n휴식 안정\n81/100\n심박 리듬 안정\n90/100\n일상 건강 기록\n기록을 눌러 상세 보기\n✚ 복약\n0 건\n\n이번 기간 기록 없음\n\n▤ 검진 보고서\n0 건\n\n이번 기간 기록 없음\n\n◈ 예방접종\n0 건\n\n이번 기간 기록 없음",
+        "overflow": false,
+        "mean": [
+          "63",
+          "84"
+        ],
+        "title": "생리 상태 평균",
+        "emptyPrompt": "날짜를 선택하세요"
+      }
+    },
+    {
+      "name": "ko LAFA 30d 390px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 60,
+        "hero": 260,
+        "reads": 1,
+        "careRows": 0,
+        "text": "LAFA · 10/30 — 11/28\n이번 달 회고\n생리 상태 평균\n10/30 – 11/28 · 유효 점수 30/30\n63\n평균\n기간 추세\n0\n20\n40\n60\n80\n100\n10-30\n10-31\n11-01\n11-02\n11-03\n11-04\n11-05\n11-06\n11-07\n11-08\n11-09\n11-10\n11-11\n11-12\n11-13\n11-14\n11-15\n11-16\n11-17\n11-18\n11-19\n11-20\n11-21\n11-22\n11-23\n11-24\n11-25\n11-26\n11-27\n11-28\n날짜를 선택하세요\n심폐 상태\n78/100\n수면\n91/100\n활력과 회복\n46/100\n몸의 리듬 평균\n10/30 – 11/28 · 유효 점수 30/30\n84\n평균\n기간 추세\n0\n20\n40\n60\n80\n100\n10-30\n10-31\n11-01\n11-02\n11-03\n11-04\n11-05\n11-06\n11-07\n11-08\n11-09\n11-10\n11-11\n11-12\n11-13\n11-14\n11-15\n11-16\n11-17\n11-18\n11-19\n11-20\n11-21\n11-22\n11-23\n11-24\n11-25\n11-26\n11-27\n11-28\n날짜를 선택하세요\n휴식 안정\n81/100\n심박 리듬 안정\n90/100\n일상 건강 기록\n기록을 눌러 상세 보기\n✚ 복약\n0 건\n\n이번 기간 기록 없음\n\n▤ 검진 보고서\n0 건\n\n이번 기간 기록 없음\n\n◈ 예방접종\n0 건\n\n이번 기간 기록 없음",
+        "overflow": false,
+        "mean": [
+          "63",
+          "84"
+        ],
+        "title": "생리 상태 평균",
+        "emptyPrompt": "날짜를 선택하세요"
+      }
+    },
+    {
+      "name": "ko LAFA 30d 430px",
+      "status": "PASS",
+      "actual": {
+        "legacy": 0,
+        "panels": 2,
+        "care": 1,
+        "charts": 2,
+        "points": 60,
+        "hero": 260,
+        "reads": 1,
+        "careRows": 0,
+        "text": "LAFA · 10/30 — 11/28\n이번 달 회고\n생리 상태 평균\n10/30 – 11/28 · 유효 점수 30/30\n63\n평균\n기간 추세\n0\n20\n40\n60\n80\n100\n10-30\n10-31\n11-01\n11-02\n11-03\n11-04\n11-05\n11-06\n11-07\n11-08\n11-09\n11-10\n11-11\n11-12\n11-13\n11-14\n11-15\n11-16\n11-17\n11-18\n11-19\n11-20\n11-21\n11-22\n11-23\n11-24\n11-25\n11-26\n11-27\n11-28\n날짜를 선택하세요\n심폐 상태\n78/100\n수면\n91/100\n활력과 회복\n46/100\n몸의 리듬 평균\n10/30 – 11/28 · 유효 점수 30/30\n84\n평균\n기간 추세\n0\n20\n40\n60\n80\n100\n10-30\n10-31\n11-01\n11-02\n11-03\n11-04\n11-05\n11-06\n11-07\n11-08\n11-09\n11-10\n11-11\n11-12\n11-13\n11-14\n11-15\n11-16\n11-17\n11-18\n11-19\n11-20\n11-21\n11-22\n11-23\n11-24\n11-25\n11-26\n11-27\n11-28\n날짜를 선택하세요\n휴식 안정\n81/100\n심박 리듬 안정\n90/100\n일상 건강 기록\n기록을 눌러 상세 보기\n✚ 복약\n0 건\n\n이번 기간 기록 없음\n\n▤ 검진 보고서\n0 건\n\n이번 기간 기록 없음\n\n◈ 예방접종\n0 건\n\n이번 기간 기록 없음",
+        "overflow": false,
+        "mean": [
+          "63",
+          "84"
+        ],
+        "title": "생리 상태 평균",
+        "emptyPrompt": "날짜를 선택하세요"
+      }
+    },
+    {
+      "name": "no browser errors",
+      "status": "PASS",
+      "actual": []
+    }
+  ],
+  "passed": 49,
+  "failed": 0
+}

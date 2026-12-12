@@ -35,7 +35,7 @@ const protectedText='script,style,input,textarea,select,[contenteditable=true],[
 function cleanup(app){if(!gallery())return;
  for(const el of qa('[data-dp-investor-disclosure],[data-lafa-source],.dp217-source-chip,.dp223-provenance:not(.dp235-missing-recovery),.dp283-replay-label,.dp268-daily-source,.dp269-data-status',app))el.remove();
  // Exact, stand-alone labels only. Do not remove substantive safety text or user-authored notes.
- for(const el of qa('p,small,span,div,em',app)){if(el.childElementCount||el.closest(protectedText))continue;const t=el.textContent.trim();if(boiler.test(t)||simpleSource.test(t)||/^HRV\s*(?:上午|下午|早上|夜間|夜间)?\s*有效逐[波搏](?:[數数][據据]|[資资][料料])?[.。]?$/i.test(t)||/^(?:HRV\s*(?:上午|下午|早上|夜間|夜间|AM|PM)?[^。\n]{0,32}(?:有效逐波|有效逐搏|逐波數據|逐波数据|valid beat[- ]to[- ]beat)|Including measurement data|Includes measurement data|Major records?)(?:[。.]?)$/i.test(t)){if(!el.dataset.dp298Suppressed){el.dataset.dp298Suppressed='1';el.hidden=true;}}}
+ for(const el of qa('p,small,span,div,em',app)){if(el.childElementCount)continue;const t=el.textContent.trim();if(!t)continue;if(boiler.test(t)||simpleSource.test(t)||/^HRV\s*(?:上午|下午|早上|夜間|夜间)?\s*有效逐[波搏](?:[數数][據据]|[資资][料料])?[.。]?$/i.test(t)||/^(?:HRV\s*(?:上午|下午|早上|夜間|夜间|AM|PM)?[^。\n]{0,32}(?:有效逐波|有效逐搏|逐波數據|逐波数据|valid beat[- ]to[- ]beat)|Including measurement data|Includes measurement data|Major records?)(?:[。.]?)$/i.test(t)){if(!el.dataset.dp298Suppressed&&!el.closest(protectedText)){el.dataset.dp298Suppressed='1';el.hidden=true;}}}
  // Stop presenting an illustrative animated waveform as a live sensor feed.
  for(const sec of qa('[data-dp204-live="preview"]',app)){set(q('header b',sec),L('心肺波形','心肺波形','Heart & breathing waveform','심폐 파형'));set(q('header small',sec),L('預載波形','预载波形','Preset waveform','기본 파형'));}
 }
@@ -47,8 +47,9 @@ function rings(app){const p=Number(state.dog),d=iso(localDate());if(!state.empty
 
 function sync(){if(root.__dpBooting||root.__dp299Switching||state.dpExternalPublic)return;const app=q('#app');if(!app)return;app.dataset.dp298Page=state.tab;app.dataset.dp298Deep=String(state.deepType??0);app.classList.toggle('dp298-gallery',gallery());hero(app);locationCard(app);modeContext(app);rings(app);cleanup(app);const overlay=q('#overlay-root');if(overlay)cleanup(overlay);const moment=q('#dp-story-panel.open');if(moment)cleanup(moment);}
 root.DeepPetPresentation298=Object.freeze({gallery,useVirtual,preset,imageFor,sync,virtual});
-const prev=render;render=function(...args){if(root.__dp299Switching)return;if(!root.__dpBooting)preset();const ret=prev.apply(this,args);sync();return ret;};
-const prevModal=renderModal;renderModal=function(...args){const ret=prevModal.apply(this,args);sync();return ret;};
+let renderDepth317=0;
+const prev=render;render=function(...args){if(root.__dp299Switching)return;if(!root.__dpBooting)preset();renderDepth317++;try{const ret=prev.apply(this,args);sync();return ret;}finally{renderDepth317--;}};
+const prevModal=renderModal;renderModal=function(...args){const ret=prevModal.apply(this,args);if(renderDepth317===0)sync();return ret;};
 // Never pass a virtual identifier to a real transport or keep it across a real owner transition.
 const previousAction=onAction;onAction=function(target){const a=target?.dataset?.action;if(presentation()&&a==='dp204-disconnect'){const key=String(state.dog);state.connected=false;state.connectedId='';state.gpsEnabled=false;state.geofenceEnabled=false;state.devicesByPet[key]={connected:false,connectedId:'',deviceType:null,gpsEnabled:false,geofenceEnabled:false,dp298OptOut:true};state.modal='';render(true);return;}return previousAction.apply(this,arguments);};
 sync();

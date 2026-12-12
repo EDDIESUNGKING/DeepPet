@@ -33,17 +33,20 @@ function provenance(app,main){
  for(const host of [main,document.getElementById('overlay-root'),document.getElementById('dp-story-panel')]){
   if(!host)continue;
   for(const el of qa(host,'p,small,span,div,em')){
-   if(el.childElementCount||el.closest(protectedSelector)||el.closest('button,a,[role=button]'))continue;
+   if(el.childElementCount)continue;
    const t=el.textContent.trim();if(!t)continue;
    let next=t;for(const [from,to] of replacements){if(from.includes(t)){next=L(...to);break;}}
    // Exact warning suffix on archived event, retain its date and actual values.
    if(el.matches('.dp288-event .dp288-muted'))next=next.replace(/\s*·\s*(?:Demo or unconfirmed-source event, not a live medical alert\.|展示／來源未確認的事件，不是即時醫療警報。|演示／来源未确认的事件，不是实时医疗警报。|데모 또는 출처 미확인 이벤트로 실시간 의료 경보가 아닙니다\.|[^·]*(?:非(?:即[時时]|[實实][時时])警[報报]|非[實实][測测]事件|실시간.*아님)[^·]*)$/i,'');
+   const hide=sourceOnly.test(next),marked=el.classList.contains('dp313-source-only');
+   if(next===t&&hide===marked)continue;
+   if(el.closest(protectedSelector)||el.closest('button,a,[role=button]'))continue;
    if(next!==t)el.textContent=next;
-   el.classList.toggle('dp313-source-only',sourceOnly.test(next));
+   if(hide!==marked)el.classList.toggle('dp313-source-only',hide);
   }
  }
 }
 let busy=false;function sync(){if(busy||root.__dpBooting||root.__dp299Switching||typeof state==='undefined')return;const app=document.getElementById('app'),main=q(app,'#main-scroll')||q(app,'.app-main');if(!main)return;busy=true;try{provenance(app,main);concise(main);}finally{busy=false;}}
-root.DeepPetFinish312=Object.freeze({sync,concise,provenance,internal});if(typeof render==='function'){const old=render;render=function(...args){const r=old.apply(this,args);sync();return r;};}if(typeof renderModal==='function'){const old=renderModal;renderModal=function(...args){const r=old.apply(this,args);sync();return r;};}
+let renderDepth317=0;root.DeepPetFinish312=Object.freeze({sync,concise,provenance,internal});if(typeof render==='function'){const old=render;render=function(...args){renderDepth317++;try{const r=old.apply(this,args);sync();return r;}finally{renderDepth317--;}};}if(typeof renderModal==='function'){const old=renderModal;renderModal=function(...args){const r=old.apply(this,args);if(renderDepth317===0)sync();return r;};}
 let scheduled=false;const observer=new MutationObserver(records=>{if(scheduled||!records.some(r=>r.type==='characterData'||r.addedNodes.length))return;scheduled=true;requestAnimationFrame(()=>{scheduled=false;sync();});});for(const host of [document.getElementById('app'),document.getElementById('overlay-root'),document.getElementById('dp-story-panel')])if(host)observer.observe(host,{childList:true,subtree:true,characterData:true});
 })(window);

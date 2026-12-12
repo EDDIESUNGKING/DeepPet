@@ -1,0 +1,117 @@
+{
+  "scope": "exact source functions with isolated DOM/data stubs; synthetic markup benchmark, not full app timing",
+  "results": [
+    {
+      "name": "zht vet-empty dispatch bypasses obsolete view",
+      "status": "PASS"
+    },
+    {
+      "name": "zht vet-report dispatch bypasses obsolete view",
+      "status": "PASS"
+    },
+    {
+      "name": "zh vet-empty dispatch bypasses obsolete view",
+      "status": "PASS"
+    },
+    {
+      "name": "zh vet-report dispatch bypasses obsolete view",
+      "status": "PASS"
+    },
+    {
+      "name": "en vet-empty dispatch bypasses obsolete view",
+      "status": "PASS"
+    },
+    {
+      "name": "en vet-report dispatch bypasses obsolete view",
+      "status": "PASS"
+    },
+    {
+      "name": "ko vet-empty dispatch bypasses obsolete view",
+      "status": "PASS"
+    },
+    {
+      "name": "ko vet-report dispatch bypasses obsolete view",
+      "status": "PASS"
+    },
+    {
+      "name": "real/nonblank vet route unchanged",
+      "status": "PASS"
+    },
+    {
+      "name": "other tabs and external public excluded",
+      "status": "PASS"
+    },
+    {
+      "name": "toTraditional map has no ASCII substitutions",
+      "status": "PASS"
+    },
+    {
+      "name": "toTraditional all 65536 UTF-16 units identical",
+      "status": "PASS"
+    },
+    {
+      "name": "toTraditional markup, emoji and null identical",
+      "status": "PASS"
+    },
+    {
+      "name": "toSimplified map has no ASCII substitutions",
+      "status": "PASS"
+    },
+    {
+      "name": "toSimplified all 65536 UTF-16 units identical",
+      "status": "PASS"
+    },
+    {
+      "name": "toSimplified markup, emoji and null identical",
+      "status": "PASS"
+    },
+    {
+      "name": "same fixed frame reuses validated score",
+      "status": "PASS"
+    },
+    {
+      "name": "new frame validates updated score",
+      "status": "PASS"
+    },
+    {
+      "name": "blank validates every read",
+      "status": "PASS"
+    },
+    {
+      "name": "other pet validates every read",
+      "status": "PASS"
+    },
+    {
+      "name": "physical device validates every read",
+      "status": "PASS"
+    },
+    {
+      "name": "not internal validates every read",
+      "status": "PASS"
+    },
+    {
+      "name": "external public validates every read",
+      "status": "PASS"
+    },
+    {
+      "name": "no frame validates every read",
+      "status": "PASS"
+    },
+    {
+      "name": "cache miss returns null not invented score",
+      "status": "PASS"
+    }
+  ],
+  "timings": {
+    "toTraditional": {
+      "sample_utf16": 244000,
+      "old_median_ms": 24.274217999999962,
+      "new_median_ms": 4.514336000000014
+    },
+    "toSimplified": {
+      "sample_utf16": 244000,
+      "old_median_ms": 16.806116999999972,
+      "new_median_ms": 1.7663539999999784
+    }
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "scope": "actual report page and base report-data functions plus exact adapter; isolated deterministic providers; no full app timing",
+  "rows": [
+    {
+      "name": "zht 1d identical report and reduced duplicate reads",
+      "status": "PASS"
+    },
+    {
+      "name": "zht 7d identical report and reduced duplicate reads",
+      "status": "PASS"
+    },
+    {
+      "name": "zht 30d identical report and reduced duplicate reads",
+      "status": "PASS"
+    },
+    {
+      "name": "zh 1d identical report and reduced duplicate reads",
+      "status": "PASS"
+    },
+    {
+      "name": "zh 7d identical report and reduced duplicate reads",
+      "status": "PASS"
+    },
+    {
+      "name": "zh 30d identical report and reduced duplicate reads",
+      "status": "PASS"
+    },
+    {
+      "name": "en 1d identical report and reduced duplicate reads",
+      "status": "PASS"
+    },
+    {
+      "name": "en 7d identical report and reduced duplicate reads",
+      "status": "PASS"
+    },
+    {
+      "name": "en 30d identical report and reduced duplicate reads",
+      "status": "PASS"
+    },
+    {
+      "name": "ko 1d identical report and reduced duplicate reads",
+      "status": "PASS"
+    },
+    {
+      "name": "ko 7d identical report and reduced duplicate reads",
+      "status": "PASS"
+    },
+    {
+      "name": "ko 30d identical report and reduced duplicate reads",
+      "status": "PASS"
+    },
+    {
+      "name": "new user original output, no reuse",
+      "status": "PASS"
+    },
+    {
+      "name": "other pet original output, no reuse",
+      "status": "PASS"
+    },
+    {
+      "name": "real original output, no reuse",
+      "status": "PASS"
+    },
+    {
+      "name": "external original output, no reuse",
+      "status": "PASS"
+    },
+    {
+      "name": "not built in original output, no reuse",
+      "status": "PASS"
+    },
+    {
+      "name": "not internal original output, no reuse",
+      "status": "PASS"
+    },
+    {
+      "name": "unprepared original output, no reuse",
+      "status": "PASS"
+    },
+    {
+      "name": "other route original output, no reuse",
+      "status": "PASS"
+    },
+    {
+      "name": "new report recomputes fresh reads",
+      "status": "PASS"
+    },
+    {
+      "name": "functions restored even on exception",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid quality never memoized",
+      "status": "PASS"
+    }
+  ]
+}

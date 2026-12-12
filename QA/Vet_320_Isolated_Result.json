@@ -1,0 +1,105 @@
+{
+  "scope": "real Chromium exact adapter; legacy renderer isolated",
+  "rows": [
+    {
+      "name": "zht vet-empty terminal rendering",
+      "status": "PASS"
+    },
+    {
+      "name": "zht vet-report terminal rendering",
+      "status": "PASS"
+    },
+    {
+      "name": "zht old captured renderer repaired",
+      "status": "PASS"
+    },
+    {
+      "name": "zht controls visible",
+      "status": "PASS"
+    },
+    {
+      "name": "zht canonical route no data",
+      "status": "PASS"
+    },
+    {
+      "name": "zh vet-empty terminal rendering",
+      "status": "PASS"
+    },
+    {
+      "name": "zh vet-report terminal rendering",
+      "status": "PASS"
+    },
+    {
+      "name": "zh old captured renderer repaired",
+      "status": "PASS"
+    },
+    {
+      "name": "zh controls visible",
+      "status": "PASS"
+    },
+    {
+      "name": "zh canonical route no data",
+      "status": "PASS"
+    },
+    {
+      "name": "en vet-empty terminal rendering",
+      "status": "PASS"
+    },
+    {
+      "name": "en vet-report terminal rendering",
+      "status": "PASS"
+    },
+    {
+      "name": "en old captured renderer repaired",
+      "status": "PASS"
+    },
+    {
+      "name": "en controls visible",
+      "status": "PASS"
+    },
+    {
+      "name": "en canonical route no data",
+      "status": "PASS"
+    },
+    {
+      "name": "ko vet-empty terminal rendering",
+      "status": "PASS"
+    },
+    {
+      "name": "ko vet-report terminal rendering",
+      "status": "PASS"
+    },
+    {
+      "name": "ko old captured renderer repaired",
+      "status": "PASS"
+    },
+    {
+      "name": "ko controls visible",
+      "status": "PASS"
+    },
+    {
+      "name": "ko canonical route no data",
+      "status": "PASS"
+    },
+    {
+      "name": "nonblank unchanged",
+      "status": "PASS"
+    },
+    {
+      "name": "other tab unchanged",
+      "status": "PASS"
+    },
+    {
+      "name": "other health route unchanged",
+      "status": "PASS"
+    },
+    {
+      "name": "external public unchanged",
+      "status": "PASS"
+    },
+    {
+      "name": "navigation and modal outside guard",
+      "status": "PASS"
+    }
+  ]
+}

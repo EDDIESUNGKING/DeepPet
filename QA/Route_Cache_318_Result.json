@@ -1,0 +1,81 @@
+{
+  "scope": "exact extracted source with controlled dependencies; not full app timing",
+  "results": [
+    {
+      "name": "blank vet browse is permitted",
+      "status": "PASS"
+    },
+    {
+      "name": "blank vet does not permit export",
+      "status": "PASS"
+    },
+    {
+      "name": "blank vet cannot bypass a different tab",
+      "status": "PASS"
+    },
+    {
+      "name": "blank vet cannot bypass active modal",
+      "status": "PASS"
+    },
+    {
+      "name": "existing nonblank rules unchanged",
+      "status": "PASS"
+    },
+    {
+      "name": "blank vet detail actual renderer contains only empty state and back/add controls",
+      "status": "PASS"
+    },
+    {
+      "name": "back remains browseable",
+      "status": "PASS"
+    },
+    {
+      "name": "fixed render reads existing exact value once per date",
+      "status": "PASS"
+    },
+    {
+      "name": "a new frame validates current cached value again",
+      "status": "PASS"
+    },
+    {
+      "name": "cache miss clears frame reads",
+      "status": "PASS"
+    },
+    {
+      "name": "no frame always validates original key",
+      "status": "PASS"
+    },
+    {
+      "name": "blank always validates original key",
+      "status": "PASS"
+    },
+    {
+      "name": "different pet always validates original key",
+      "status": "PASS"
+    },
+    {
+      "name": "physical device always validates original key",
+      "status": "PASS"
+    },
+    {
+      "name": "active physical device always validates original key",
+      "status": "PASS"
+    },
+    {
+      "name": "external public always validates original key",
+      "status": "PASS"
+    },
+    {
+      "name": "not internal always validates original key",
+      "status": "PASS"
+    },
+    {
+      "name": "not fixed showcase always validates original key",
+      "status": "PASS"
+    },
+    {
+      "name": "original blank vet action enters empty route",
+      "status": "PASS"
+    }
+  ]
+}

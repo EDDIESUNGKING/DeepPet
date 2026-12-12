@@ -1,0 +1,630 @@
+{
+  "mode": "lafa",
+  "version": "10.323",
+  "smoke": false,
+  "rows": [
+    {
+      "name": "original 5 slides responsive",
+      "status": "PASS"
+    },
+    {
+      "name": "actual startup",
+      "status": "PASS",
+      "build": "10.323",
+      "initial": {
+        "empty": false,
+        "dog": 0,
+        "lang": "zht"
+      }
+    },
+    {
+      "name": "explicit LAFA profile",
+      "status": "PASS"
+    },
+    {
+      "name": "actual pet selector None",
+      "status": "PASS",
+      "actual": {
+        "dog": 0,
+        "empty": true,
+        "connected": false,
+        "ring": "watch",
+        "blank_isolation": {
+          "days": 0,
+          "features": 0,
+          "quality": false,
+          "capture": true
+        },
+        "elapsed_seconds": 0.255,
+        "trace": {
+          "serial": 1,
+          "blank": true,
+          "requested": null,
+          "start": 7063.5,
+          "phase": "rendered",
+          "activationMs": 1,
+          "renderMs": 94,
+          "elapsed": 95,
+          "state": {
+            "empty": true,
+            "dog": 0,
+            "tab": "home",
+            "detail": null,
+            "connected": false,
+            "gps": false
+          }
+        }
+      }
+    },
+    {
+      "name": "actual pet selector 0",
+      "status": "PASS",
+      "actual": {
+        "dog": 0,
+        "empty": false,
+        "connected": true,
+        "ring": "watch",
+        "elapsed_seconds": 0.918,
+        "trace": {
+          "serial": 2,
+          "blank": false,
+          "requested": 0,
+          "start": 7511.5,
+          "phase": "rendered",
+          "activationMs": 1,
+          "renderMs": 565,
+          "elapsed": 566,
+          "state": {
+            "empty": false,
+            "dog": 0,
+            "tab": "home",
+            "detail": null,
+            "connected": true,
+            "gps": true
+          }
+        }
+      }
+    },
+    {
+      "name": "actual pet selector None",
+      "status": "PASS",
+      "actual": {
+        "dog": 0,
+        "empty": true,
+        "connected": false,
+        "ring": "watch",
+        "blank_isolation": {
+          "days": 0,
+          "features": 0,
+          "quality": false,
+          "capture": true
+        },
+        "elapsed_seconds": 0.448,
+        "trace": {
+          "serial": 3,
+          "blank": true,
+          "requested": null,
+          "start": 8496.5,
+          "phase": "rendered",
+          "activationMs": 0,
+          "renderMs": 59,
+          "elapsed": 59,
+          "state": {
+            "empty": true,
+            "dog": 0,
+            "tab": "home",
+            "detail": null,
+            "connected": false,
+            "gps": false
+          }
+        }
+      }
+    },
+    {
+      "name": "actual pet selector 1",
+      "status": "PASS",
+      "actual": {
+        "dog": 1,
+        "empty": false,
+        "connected": true,
+        "ring": "watch",
+        "elapsed_seconds": 0.911,
+        "trace": {
+          "serial": 4,
+          "blank": false,
+          "requested": 1,
+          "start": 8931.09999999404,
+          "phase": "rendered",
+          "activationMs": 1,
+          "renderMs": 42,
+          "elapsed": 43,
+          "state": {
+            "empty": false,
+            "dog": 1,
+            "tab": "home",
+            "detail": null,
+            "connected": true,
+            "gps": true
+          }
+        }
+      }
+    },
+    {
+      "name": "actual pet selector 0",
+      "status": "PASS",
+      "actual": {
+        "dog": 0,
+        "empty": false,
+        "connected": true,
+        "ring": "watch",
+        "elapsed_seconds": 0.978,
+        "trace": {
+          "serial": 5,
+          "blank": false,
+          "requested": 0,
+          "start": 9913.09999999404,
+          "phase": "rendered",
+          "activationMs": 1,
+          "renderMs": 558,
+          "elapsed": 559,
+          "state": {
+            "empty": false,
+            "dog": 0,
+            "tab": "home",
+            "detail": null,
+            "connected": true,
+            "gps": true
+          }
+        }
+      }
+    },
+    {
+      "name": "zht summary 7 days",
+      "status": "PASS",
+      "visual": {
+        "empty": false,
+        "text": "‹ 健康管理\n健康總結\n本週回顧\n本月回顧\nLAFA · 11/22 — 11/28\n本週回顧\n生理狀態平均分\n11/22 – 11/28 · 有效評分 7/7\n67\n/100\n平均分\n期間趨勢 · 點擊日期查看數值\n0\n20\n40\n60\n80\n100\n11/22\n11/23\n11/24\n11/25\n11/26\n11/27\n11/28\n心肺狀態\n86/100\n睡眠\n96/100\n精力與恢復\n48/100\n\n這項分數偏低，但目前缺少可核對的主要波動原因；不能把分數當作診斷。\n\n先做：先調整活動與休",
+        "docOverflow": false,
+        "mainOverflow": false,
+        "clipped": [],
+        "contrast": [],
+        "colors": {
+          "rgb(102, 84, 217)": 1,
+          "rgb(32, 40, 58)": 1,
+          "rgb(87, 78, 193)": 1,
+          "rgb(93, 99, 117)": 1,
+          "rgb(232, 243, 250)": 1,
+          "rgb(255, 255, 255)": 1,
+          "rgb(38, 54, 77)": 2,
+          "rgb(105, 117, 130)": 2,
+          "rgb(153, 85, 13)": 2,
+          "rgb(107, 116, 133)": 2,
+          "rgb(96, 113, 139)": 5,
+          "rgb(85, 101, 123)": 5,
+          "rgb(51, 75, 91)": 2,
+          "rgb(60, 123, 111)": 2,
+          "rgb(89, 107, 125)": 7,
+          "rgb(47, 111, 228)": 1,
+          "rgb(89, 101, 120)": 1,
+          "rgb(40, 57, 82)": 1,
+          "rgb(107, 117, 131)": 1,
+          "rgb(48, 65, 93)": 3,
+          "rgb(70, 103, 138)": 3,
+          "rgb(97, 113, 137)": 3,
+          "rgb(49, 66, 93)": 3,
+          "rgb(93, 114, 139)": 3,
+          "rgb(108, 117, 129)": 1
+        },
+        "bodyBackground": "rgba(0, 0, 0, 0)",
+        "mainBackground": "rgba(0, 0, 0, 0)",
+        "meterCount": 0,
+        "photo": null,
+        "photoLoaded": false
+      },
+      "actual": {
+        "panels": 2,
+        "legacy": 0,
+        "blank": false,
+        "care": true,
+        "points": 14,
+        "chart": 2,
+        "hero": 260,
+        "text": "‹ 健康管理\n健康總結\n本週回顧\n本月回顧\nLAFA · 11/22 — 11/28\n本週回顧\n生理狀態平均分\n11/22 – 11/28 · 有效評分 7/7\n67\n/100\n平均分\n期間趨勢 · 點擊日期查看數值\n0\n20\n40\n60\n80\n100\n11/22\n11/23\n11/24\n11/25\n11/26\n11/27\n11/28\n心肺狀態\n86/100\n睡眠\n96/100\n精力與恢復\n48/100\n\n這項分數偏低，但目前缺少可核對的主要波動原因；不能把分數當作診斷。\n\n先做：先調整活動與休息，再看恢復變化。\n\n查看詳細原因與改善\n›\n身體節奏平均分\n11/22 – 11/28 · 有效評分 7/7\n89\n/100\n平均分\n期間趨勢 · 點擊日期查看數值\n0\n20\n40\n60\n80\n100\n11/22\n11/23\n11/24\n11/25\n11/26\n11/27\n11/28\n放鬆與平穩度\n86/100\n心搏節奏穩定度\n93/100\n\n放鬆與平穩度略有偏低。\n\n先做：保持安靜環境並確認項圈貼合，再看休息時的數據。\n\n查看詳細原因與改善\n›\n日常健康紀錄\n點擊單筆查看原始紀錄\n✚ 用藥記錄\n2 筆\n11/27\n關節營養補充品\n↗\n11/24\n腸胃益生菌\n↗\n▤ 體檢報告\n0 筆\n\n此期間沒有紀錄\n\n◈ 疫苗記錄\n1 筆\n11/23\n狂犬病疫苗\n↗"
+      }
+    },
+    {
+      "name": "zht summary 30 days",
+      "status": "PASS",
+      "visual": {
+        "empty": false,
+        "text": "‹ 健康管理\n健康總結\n本週回顧\n本月回顧\nLAFA · 10/30 — 11/28\n本月回顧\n生理狀態平均分\n10/30 – 11/28 · 有效評分 30/30\n68\n/100\n平均分\n期間趨勢 · 點擊日期查看數值\n0\n20\n40\n60\n80\n100\n10/30\n10/31\n11/01\n11/02\n11/03\n11/04\n11/05\n11/06\n11/07\n11/08\n11/09\n11/10\n11/11\n11/12\n11/13\n11/14\n11/15\n11/16\n11/17\n11/18\n1",
+        "docOverflow": false,
+        "mainOverflow": false,
+        "clipped": [],
+        "contrast": [],
+        "colors": {
+          "rgb(102, 84, 217)": 1,
+          "rgb(32, 40, 58)": 1,
+          "rgb(93, 99, 117)": 1,
+          "rgb(87, 78, 193)": 1,
+          "rgb(232, 243, 250)": 1,
+          "rgb(255, 255, 255)": 1,
+          "rgb(38, 54, 77)": 2,
+          "rgb(105, 117, 130)": 2,
+          "rgb(153, 85, 13)": 2,
+          "rgb(107, 116, 133)": 2,
+          "rgb(96, 113, 139)": 5,
+          "rgb(85, 101, 123)": 5,
+          "rgb(51, 75, 91)": 2,
+          "rgb(60, 123, 111)": 2,
+          "rgb(89, 107, 125)": 7,
+          "rgb(36, 165, 108)": 1,
+          "rgb(89, 101, 120)": 1,
+          "rgb(40, 57, 82)": 1,
+          "rgb(107, 117, 131)": 1,
+          "rgb(48, 65, 93)": 3,
+          "rgb(70, 103, 138)": 3,
+          "rgb(97, 113, 137)": 11,
+          "rgb(49, 66, 93)": 11,
+          "rgb(93, 114, 139)": 11
+        },
+        "bodyBackground": "rgba(0, 0, 0, 0)",
+        "mainBackground": "rgba(0, 0, 0, 0)",
+        "meterCount": 0,
+        "photo": null,
+        "photoLoaded": false
+      },
+      "actual": {
+        "panels": 2,
+        "legacy": 0,
+        "blank": false,
+        "care": true,
+        "points": 60,
+        "chart": 2,
+        "hero": 260,
+        "text": "‹ 健康管理\n健康總結\n本週回顧\n本月回顧\nLAFA · 10/30 — 11/28\n本月回顧\n生理狀態平均分\n10/30 – 11/28 · 有效評分 30/30\n68\n/100\n平均分\n期間趨勢 · 點擊日期查看數值\n0\n20\n40\n60\n80\n100\n10/30\n10/31\n11/01\n11/02\n11/03\n11/04\n11/05\n11/06\n11/07\n11/08\n11/09\n11/10\n11/11\n11/12\n11/13\n11/14\n11/15\n11/16\n11/17\n11/18\n11/19\n11/20\n11/21\n11/22\n11/23\n11/24\n11/25\n11/26\n11/27\n11/28\n心肺狀態\n87/100\n睡眠\n96/100\n精力與恢復\n48/100\n\n這項分數偏低，但目前缺少可核對的主要波動原因；不能把分數當作診斷。\n\n先做：先調整活動與休息，再看恢復變化。\n\n查看詳細原因與改善\n›\n身體節奏平均分\n10/30 – 11/28 · 有效評分 30/30\n90\n/100\n平均分\n期間趨勢 · 點擊日期查看數值\n0\n20\n40\n60\n80\n100\n10/30\n10/31\n11/01\n11/02\n11/03\n11/04\n11/05\n11/06\n11/07\n11/08\n11/09\n11/10\n11/11\n11/12\n11/13\n11/14\n11/15\n11/16\n11/17\n11/18\n11/19\n11/20\n11/21\n11/22\n11/23\n11/24\n11/25\n11/26\n11/27\n11/28\n放鬆與平穩度\n87/100\n心搏節奏穩定度\n92/100\n\n這段期間整體狀態良好。\n\n先做：維持現在的生活節奏即可。\n\n查看詳細原因與改善\n›\n日常健康紀錄\n點擊單筆查看原始紀錄\n✚ 用藥記錄\n8 筆\n11/27\n關節營養補充品\n↗\n11/24\n腸胃益生菌\n↗\n11/21\n皮膚營養補充品\n↗\n11/18\n關節營養補充品\n↗\n11/14\n腸胃益生菌\n↗\n11/10\n皮膚營養補充品\n↗\n11/06\n關節營養補充品\n↗\n11/01\n腸胃益生菌\n↗\n▤ 體檢報告\n1 筆\n11/20\nDeepPet · 參考紀錄（非實際檢驗）\n↗\n◈ 疫苗記錄\n2 筆\n11/23\n狂犬病疫苗\n↗\n11/07\n犬核心綜合疫苗\n↗"
+      }
+    },
+    {
+      "name": "zht summary back",
+      "status": "PASS"
+    },
+    {
+      "name": "zh summary 7 days",
+      "status": "PASS",
+      "visual": {
+        "empty": false,
+        "text": "‹ 健康管理\n健康总结\n本周回顾\n本月回顾\nLAFA · 11/22 — 11/28\n本周回顾\n生理状态平均分\n11/22 – 11/28 · 有效评分 7/7\n67\n/100\n平均分\n期间趋势 · 点击日期查看数值\n0\n20\n40\n60\n80\n100\n11/22\n11/23\n11/24\n11/25\n11/26\n11/27\n11/28\n心肺状态\n86/100\n睡眠\n96/100\n精力与恢复\n48/100\n\n这项分数偏低，但目前缺少可核对的主要波动原因；不能把分数当作诊断。\n\n先做：先调整活动与休",
+        "docOverflow": false,
+        "mainOverflow": false,
+        "clipped": [],
+        "contrast": [],
+        "colors": {
+          "rgb(102, 84, 217)": 1,
+          "rgb(32, 40, 58)": 1,
+          "rgb(87, 78, 193)": 1,
+          "rgb(93, 99, 117)": 1,
+          "rgb(232, 243, 250)": 1,
+          "rgb(255, 255, 255)": 1,
+          "rgb(38, 54, 77)": 2,
+          "rgb(105, 117, 130)": 2,
+          "rgb(153, 85, 13)": 2,
+          "rgb(107, 116, 133)": 2,
+          "rgb(96, 113, 139)": 5,
+          "rgb(85, 101, 123)": 5,
+          "rgb(51, 75, 91)": 2,
+          "rgb(60, 123, 111)": 2,
+          "rgb(89, 107, 125)": 7,
+          "rgb(47, 111, 228)": 1,
+          "rgb(89, 101, 120)": 1,
+          "rgb(40, 57, 82)": 1,
+          "rgb(107, 117, 131)": 1,
+          "rgb(48, 65, 93)": 3,
+          "rgb(70, 103, 138)": 3,
+          "rgb(97, 113, 137)": 3,
+          "rgb(49, 66, 93)": 3,
+          "rgb(93, 114, 139)": 3,
+          "rgb(108, 117, 129)": 1
+        },
+        "bodyBackground": "rgba(0, 0, 0, 0)",
+        "mainBackground": "rgba(0, 0, 0, 0)",
+        "meterCount": 0,
+        "photo": null,
+        "photoLoaded": false
+      },
+      "actual": {
+        "panels": 2,
+        "legacy": 0,
+        "blank": false,
+        "care": true,
+        "points": 14,
+        "chart": 2,
+        "hero": 260,
+        "text": "‹ 健康管理\n健康总结\n本周回顾\n本月回顾\nLAFA · 11/22 — 11/28\n本周回顾\n生理状态平均分\n11/22 – 11/28 · 有效评分 7/7\n67\n/100\n平均分\n期间趋势 · 点击日期查看数值\n0\n20\n40\n60\n80\n100\n11/22\n11/23\n11/24\n11/25\n11/26\n11/27\n11/28\n心肺状态\n86/100\n睡眠\n96/100\n精力与恢复\n48/100\n\n这项分数偏低，但目前缺少可核对的主要波动原因；不能把分数当作诊断。\n\n先做：先调整活动与休息，再看恢复变化。\n\n查看详细原因与改善\n›\n身体节奏平均分\n11/22 – 11/28 · 有效评分 7/7\n89\n/100\n平均分\n期间趋势 · 点击日期查看数值\n0\n20\n40\n60\n80\n100\n11/22\n11/23\n11/24\n11/25\n11/26\n11/27\n11/28\n放松与平稳度\n86/100\n心搏节奏稳定度\n93/100\n\n放松与平稳度略有偏低。\n\n先做：保持安静环境并确认项圈贴合，再看休息时的数据。\n\n查看详细原因与改善\n›\n日常健康记录\n点击单笔查看原始记录\n✚ 用药记录\n2 笔\n11/27\n关节营养补充品\n↗\n11/24\n肠胃益生菌\n↗\n▤ 体检报告\n0 笔\n\n此期间没有记录\n\n◈ 疫苗记录\n1 笔\n11/23\n狂犬病疫苗\n↗"
+      }
+    },
+    {
+      "name": "zh summary 30 days",
+      "status": "PASS",
+      "visual": {
+        "empty": false,
+        "text": "‹ 健康管理\n健康总结\n本周回顾\n本月回顾\nLAFA · 10/30 — 11/28\n本月回顾\n生理状态平均分\n10/30 – 11/28 · 有效评分 30/30\n68\n/100\n平均分\n期间趋势 · 点击日期查看数值\n0\n20\n40\n60\n80\n100\n10/30\n10/31\n11/01\n11/02\n11/03\n11/04\n11/05\n11/06\n11/07\n11/08\n11/09\n11/10\n11/11\n11/12\n11/13\n11/14\n11/15\n11/16\n11/17\n11/18\n1",
+        "docOverflow": false,
+        "mainOverflow": false,
+        "clipped": [],
+        "contrast": [],
+        "colors": {
+          "rgb(102, 84, 217)": 1,
+          "rgb(32, 40, 58)": 1,
+          "rgb(93, 99, 117)": 1,
+          "rgb(87, 78, 193)": 1,
+          "rgb(232, 243, 250)": 1,
+          "rgb(255, 255, 255)": 1,
+          "rgb(38, 54, 77)": 2,
+          "rgb(105, 117, 130)": 2,
+          "rgb(153, 85, 13)": 2,
+          "rgb(107, 116, 133)": 2,
+          "rgb(96, 113, 139)": 5,
+          "rgb(85, 101, 123)": 5,
+          "rgb(51, 75, 91)": 2,
+          "rgb(60, 123, 111)": 2,
+          "rgb(89, 107, 125)": 7,
+          "rgb(36, 165, 108)": 1,
+          "rgb(89, 101, 120)": 1,
+          "rgb(40, 57, 82)": 1,
+          "rgb(107, 117, 131)": 1,
+          "rgb(48, 65, 93)": 3,
+          "rgb(70, 103, 138)": 3,
+          "rgb(97, 113, 137)": 11,
+          "rgb(49, 66, 93)": 11,
+          "rgb(93, 114, 139)": 11
+        },
+        "bodyBackground": "rgba(0, 0, 0, 0)",
+        "mainBackground": "rgba(0, 0, 0, 0)",
+        "meterCount": 0,
+        "photo": null,
+        "photoLoaded": false
+      },
+      "actual": {
+        "panels": 2,
+        "legacy": 0,
+        "blank": false,
+        "care": true,
+        "points": 60,
+        "chart": 2,
+        "hero": 260,
+        "text": "‹ 健康管理\n健康总结\n本周回顾\n本月回顾\nLAFA · 10/30 — 11/28\n本月回顾\n生理状态平均分\n10/30 – 11/28 · 有效评分 30/30\n68\n/100\n平均分\n期间趋势 · 点击日期查看数值\n0\n20\n40\n60\n80\n100\n10/30\n10/31\n11/01\n11/02\n11/03\n11/04\n11/05\n11/06\n11/07\n11/08\n11/09\n11/10\n11/11\n11/12\n11/13\n11/14\n11/15\n11/16\n11/17\n11/18\n11/19\n11/20\n11/21\n11/22\n11/23\n11/24\n11/25\n11/26\n11/27\n11/28\n心肺状态\n87/100\n睡眠\n96/100\n精力与恢复\n48/100\n\n这项分数偏低，但目前缺少可核对的主要波动原因；不能把分数当作诊断。\n\n先做：先调整活动与休息，再看恢复变化。\n\n查看详细原因与改善\n›\n身体节奏平均分\n10/30 – 11/28 · 有效评分 30/30\n90\n/100\n平均分\n期间趋势 · 点击日期查看数值\n0\n20\n40\n60\n80\n100\n10/30\n10/31\n11/01\n11/02\n11/03\n11/04\n11/05\n11/06\n11/07\n11/08\n11/09\n11/10\n11/11\n11/12\n11/13\n11/14\n11/15\n11/16\n11/17\n11/18\n11/19\n11/20\n11/21\n11/22\n11/23\n11/24\n11/25\n11/26\n11/27\n11/28\n放松与平稳度\n87/100\n心搏节奏稳定度\n92/100\n\n这段期间整体状态良好。\n\n先做：维持现在的生活节奏即可。\n\n查看详细原因与改善\n›\n日常健康记录\n点击单笔查看原始记录\n✚ 用药记录\n8 笔\n11/27\n关节营养补充品\n↗\n11/24\n肠胃益生菌\n↗\n11/21\n皮肤营养补充品\n↗\n11/18\n关节营养补充品\n↗\n11/14\n肠胃益生菌\n↗\n11/10\n皮肤营养补充品\n↗\n11/06\n关节营养补充品\n↗\n11/01\n肠胃益生菌\n↗\n▤ 体检报告\n1 笔\n11/20\nDeepPet · 参考记录（非实际检验）\n↗\n◈ 疫苗记录\n2 笔\n11/23\n狂犬病疫苗\n↗\n11/07\n犬核心综合疫苗\n↗"
+      }
+    },
+    {
+      "name": "zh summary back",
+      "status": "PASS"
+    },
+    {
+      "name": "en summary 7 days",
+      "status": "PASS",
+      "visual": {
+        "empty": false,
+        "text": "‹ Health\nHealth Review\nWeekly Review\nMonthly Review\nLAFA · 11/22 — 11/28\nWeekly Review\nPhysiological status · average\n11/22 – 11/28 · Valid scores 7/7\n67\n/100\nAverage\nPeriod trend · tap any date\n0\n20\n40\n60\n80\n100\n11/22\n11/23\n11/24\n11/25\n11/26\n11/27\n1",
+        "docOverflow": false,
+        "mainOverflow": false,
+        "clipped": [],
+        "contrast": [],
+        "colors": {
+          "rgb(102, 84, 217)": 1,
+          "rgb(32, 40, 58)": 1,
+          "rgb(87, 78, 193)": 1,
+          "rgb(93, 99, 117)": 1,
+          "rgb(232, 243, 250)": 1,
+          "rgb(255, 255, 255)": 1,
+          "rgb(38, 54, 77)": 2,
+          "rgb(105, 117, 130)": 2,
+          "rgb(153, 85, 13)": 2,
+          "rgb(107, 116, 133)": 2,
+          "rgb(96, 113, 139)": 5,
+          "rgb(85, 101, 123)": 5,
+          "rgb(51, 75, 91)": 2,
+          "rgb(60, 123, 111)": 2,
+          "rgb(89, 107, 125)": 7,
+          "rgb(47, 111, 228)": 1,
+          "rgb(89, 101, 120)": 1,
+          "rgb(40, 57, 82)": 1,
+          "rgb(107, 117, 131)": 1,
+          "rgb(48, 65, 93)": 3,
+          "rgb(70, 103, 138)": 3,
+          "rgb(97, 113, 137)": 3,
+          "rgb(49, 66, 93)": 3,
+          "rgb(93, 114, 139)": 3,
+          "rgb(108, 117, 129)": 1
+        },
+        "bodyBackground": "rgba(0, 0, 0, 0)",
+        "mainBackground": "rgba(0, 0, 0, 0)",
+        "meterCount": 0,
+        "photo": null,
+        "photoLoaded": false
+      },
+      "actual": {
+        "panels": 2,
+        "legacy": 0,
+        "blank": false,
+        "care": true,
+        "points": 14,
+        "chart": 2,
+        "hero": 260,
+        "text": "‹ Health\nHealth Review\nWeekly Review\nMonthly Review\nLAFA · 11/22 — 11/28\nWeekly Review\nPhysiological status · average\n11/22 – 11/28 · Valid scores 7/7\n67\n/100\nAverage\nPeriod trend · tap any date\n0\n20\n40\n60\n80\n100\n11/22\n11/23\n11/24\n11/25\n11/26\n11/27\n11/28\nHeart & Breathing\n86/100\nSleep & rest\n96/100\nEnergy & Recovery\n48/100\n\nThe score is low, but the readings do not yet establish which change drove it.\n\nNext: Balance activity and rest, then check recovery.\n\nWhy and how to improve\n›\nBody rhythm · average\n11/22 – 11/28 · Valid scores 7/7\n89\n/100\nAverage\nPeriod trend · tap any date\n0\n20\n40\n60\n80\n100\n11/22\n11/23\n11/24\n11/25\n11/26\n11/27\n11/28\nRelaxation\n86/100\nRhythm stability\n93/100\n\nRest & steadiness is mildly lower.\n\nNext: Keep a quiet environment, check fit and compare resting readings.\n\nWhy and how to improve\n›\nDaily health records\nTap a record for details\n✚ Medication\n2 records\n11/27\nJoint support supplement\n↗\n11/24\nDigestive probiotic\n↗\n▤ Examination reports\n0 records\n\nNo records this period\n\n◈ Vaccinations\n1 record\n11/23\nRabies vaccine\n↗"
+      }
+    },
+    {
+      "name": "en summary 30 days",
+      "status": "PASS",
+      "visual": {
+        "empty": false,
+        "text": "‹ Health\nHealth Review\nWeekly Review\nMonthly Review\nLAFA · 10/30 — 11/28\nMonthly Review\nPhysiological status · average\n10/30 – 11/28 · Valid scores 30/30\n68\n/100\nAverage\nPeriod trend · tap any date\n0\n20\n40\n60\n80\n100\n10/30\n10/31\n11/01\n11/02\n11/03\n11/0",
+        "docOverflow": false,
+        "mainOverflow": false,
+        "clipped": [],
+        "contrast": [],
+        "colors": {
+          "rgb(102, 84, 217)": 1,
+          "rgb(32, 40, 58)": 1,
+          "rgb(93, 99, 117)": 1,
+          "rgb(87, 78, 193)": 1,
+          "rgb(232, 243, 250)": 1,
+          "rgb(255, 255, 255)": 1,
+          "rgb(38, 54, 77)": 2,
+          "rgb(105, 117, 130)": 2,
+          "rgb(153, 85, 13)": 2,
+          "rgb(107, 116, 133)": 2,
+          "rgb(96, 113, 139)": 5,
+          "rgb(85, 101, 123)": 5,
+          "rgb(51, 75, 91)": 2,
+          "rgb(60, 123, 111)": 2,
+          "rgb(89, 107, 125)": 7,
+          "rgb(36, 165, 108)": 1,
+          "rgb(89, 101, 120)": 1,
+          "rgb(40, 57, 82)": 1,
+          "rgb(107, 117, 131)": 1,
+          "rgb(48, 65, 93)": 3,
+          "rgb(70, 103, 138)": 3,
+          "rgb(97, 113, 137)": 11,
+          "rgb(49, 66, 93)": 11,
+          "rgb(93, 114, 139)": 11
+        },
+        "bodyBackground": "rgba(0, 0, 0, 0)",
+        "mainBackground": "rgba(0, 0, 0, 0)",
+        "meterCount": 0,
+        "photo": null,
+        "photoLoaded": false
+      },
+      "actual": {
+        "panels": 2,
+        "legacy": 0,
+        "blank": false,
+        "care": true,
+        "points": 60,
+        "chart": 2,
+        "hero": 260,
+        "text": "‹ Health\nHealth Review\nWeekly Review\nMonthly Review\nLAFA · 10/30 — 11/28\nMonthly Review\nPhysiological status · average\n10/30 – 11/28 · Valid scores 30/30\n68\n/100\nAverage\nPeriod trend · tap any date\n0\n20\n40\n60\n80\n100\n10/30\n10/31\n11/01\n11/02\n11/03\n11/04\n11/05\n11/06\n11/07\n11/08\n11/09\n11/10\n11/11\n11/12\n11/13\n11/14\n11/15\n11/16\n11/17\n11/18\n11/19\n11/20\n11/21\n11/22\n11/23\n11/24\n11/25\n11/26\n11/27\n11/28\nHeart & Breathing\n87/100\nSleep & rest\n96/100\nEnergy & Recovery\n48/100\n\nThe score is low, but the readings do not yet establish which change drove it.\n\nNext: Balance activity and rest, then check recovery.\n\nWhy and how to improve\n›\nBody rhythm · average\n10/30 – 11/28 · Valid scores 30/30\n90\n/100\nAverage\nPeriod trend · tap any date\n0\n20\n40\n60\n80\n100\n10/30\n10/31\n11/01\n11/02\n11/03\n11/04\n11/05\n11/06\n11/07\n11/08\n11/09\n11/10\n11/11\n11/12\n11/13\n11/14\n11/15\n11/16\n11/17\n11/18\n11/19\n11/20\n11/21\n11/22\n11/23\n11/24\n11/25\n11/26\n11/27\n11/28\nRelaxation\n87/100\nRhythm stability\n92/100\n\nOverall readings are favorable in this period.\n\nNext: Keep the familiar routine.\n\nWhy and how to improve\n›\nDaily health records\nTap a record for details\n✚ Medication\n8 records\n11/27\nJoint support supplement\n↗\n11/24\nDigestive probio"
+      }
+    },
+    {
+      "name": "en summary back",
+      "status": "PASS"
+    },
+    {
+      "name": "ko summary 7 days",
+      "status": "PASS",
+      "visual": {
+        "empty": false,
+        "text": "‹ 건강 관리\n건강 요약\n주간 회고\n월간 회고\nLAFA · 11/22 — 11/28\n이번 주 회고\n생리 상태 평균\n11/22 – 11/28 · 유효 점수 7/7\n67\n/100\n평균\n기간 추세\n0\n20\n40\n60\n80\n100\n11/22\n11/23\n11/24\n11/25\n11/26\n11/27\n11/28\n심폐 상태\n86/100\n수면\n96/100\n활력과 회복\n48/100\n\n점수는 낮지만 어떤 변화가 주원인인지 확인할 데이터가 부족합니다.\n\n먼저: 활동과",
+        "docOverflow": false,
+        "mainOverflow": false,
+        "clipped": [],
+        "contrast": [],
+        "colors": {
+          "rgb(102, 84, 217)": 1,
+          "rgb(32, 40, 58)": 1,
+          "rgb(87, 78, 193)": 1,
+          "rgb(93, 99, 117)": 1,
+          "rgb(232, 243, 250)": 1,
+          "rgb(255, 255, 255)": 1,
+          "rgb(38, 54, 77)": 2,
+          "rgb(105, 117, 130)": 2,
+          "rgb(153, 85, 13)": 2,
+          "rgb(107, 116, 133)": 2,
+          "rgb(96, 113, 139)": 5,
+          "rgb(85, 101, 123)": 5,
+          "rgb(51, 75, 91)": 2,
+          "rgb(60, 123, 111)": 2,
+          "rgb(89, 107, 125)": 7,
+          "rgb(47, 111, 228)": 1,
+          "rgb(89, 101, 120)": 1,
+          "rgb(40, 57, 82)": 1,
+          "rgb(107, 117, 131)": 1,
+          "rgb(48, 65, 93)": 3,
+          "rgb(70, 103, 138)": 3,
+          "rgb(97, 113, 137)": 3,
+          "rgb(49, 66, 93)": 3,
+          "rgb(93, 114, 139)": 3,
+          "rgb(108, 117, 129)": 1
+        },
+        "bodyBackground": "rgba(0, 0, 0, 0)",
+        "mainBackground": "rgba(0, 0, 0, 0)",
+        "meterCount": 0,
+        "photo": null,
+        "photoLoaded": false
+      },
+      "actual": {
+        "panels": 2,
+        "legacy": 0,
+        "blank": false,
+        "care": true,
+        "points": 14,
+        "chart": 2,
+        "hero": 260,
+        "text": "‹ 건강 관리\n건강 요약\n주간 회고\n월간 회고\nLAFA · 11/22 — 11/28\n이번 주 회고\n생리 상태 평균\n11/22 – 11/28 · 유효 점수 7/7\n67\n/100\n평균\n기간 추세\n0\n20\n40\n60\n80\n100\n11/22\n11/23\n11/24\n11/25\n11/26\n11/27\n11/28\n심폐 상태\n86/100\n수면\n96/100\n활력과 회복\n48/100\n\n점수는 낮지만 어떤 변화가 주원인인지 확인할 데이터가 부족합니다.\n\n먼저: 활동과 휴식 균형을 맞추고 회복을 확인하세요.\n\n원인과 개선 보기\n›\n몸의 리듬 평균\n11/22 – 11/28 · 유효 점수 7/7\n89\n/100\n평균\n기간 추세\n0\n20\n40\n60\n80\n100\n11/22\n11/23\n11/24\n11/25\n11/26\n11/27\n11/28\n휴식 안정\n86/100\n심박 리듬 안정\n93/100\n\n휴식과 안정도가 약간 낮습니다.\n\n먼저: 조용한 환경에서 착용과 안정 시 수치를 확인하세요.\n\n원인과 개선 보기\n›\n일상 건강 기록\n기록을 눌러 상세 보기\n✚ 복약\n2 건\n11/27\n관절 영양제\n↗\n11/24\n장 건강 유산균\n↗\n▤ 검진 보고서\n0 건\n\n이번 기간 기록 없음\n\n◈ 예방접종\n1 건\n11/23\n광견병 예방접종\n↗"
+      }
+    },
+    {
+      "name": "ko summary 30 days",
+      "status": "PASS",
+      "visual": {
+        "empty": false,
+        "text": "‹ 건강 관리\n건강 요약\n주간 회고\n월간 회고\nLAFA · 10/30 — 11/28\n이번 달 회고\n생리 상태 평균\n10/30 – 11/28 · 유효 점수 30/30\n68\n/100\n평균\n기간 추세\n0\n20\n40\n60\n80\n100\n10/30\n10/31\n11/01\n11/02\n11/03\n11/04\n11/05\n11/06\n11/07\n11/08\n11/09\n11/10\n11/11\n11/12\n11/13\n11/14\n11/15\n11/16\n11/17\n11/18\n11/",
+        "docOverflow": false,
+        "mainOverflow": false,
+        "clipped": [],
+        "contrast": [],
+        "colors": {
+          "rgb(102, 84, 217)": 1,
+          "rgb(32, 40, 58)": 1,
+          "rgb(93, 99, 117)": 1,
+          "rgb(87, 78, 193)": 1,
+          "rgb(232, 243, 250)": 1,
+          "rgb(255, 255, 255)": 1,
+          "rgb(38, 54, 77)": 2,
+          "rgb(105, 117, 130)": 2,
+          "rgb(153, 85, 13)": 2,
+          "rgb(107, 116, 133)": 2,
+          "rgb(96, 113, 139)": 5,
+          "rgb(85, 101, 123)": 5,
+          "rgb(51, 75, 91)": 2,
+          "rgb(60, 123, 111)": 2,
+          "rgb(89, 107, 125)": 7,
+          "rgb(36, 165, 108)": 1,
+          "rgb(89, 101, 120)": 1,
+          "rgb(40, 57, 82)": 1,
+          "rgb(107, 117, 131)": 1,
+          "rgb(48, 65, 93)": 3,
+          "rgb(70, 103, 138)": 3,
+          "rgb(97, 113, 137)": 11,
+          "rgb(49, 66, 93)": 11,
+          "rgb(93, 114, 139)": 11
+        },
+        "bodyBackground": "rgba(0, 0, 0, 0)",
+        "mainBackground": "rgba(0, 0, 0, 0)",
+        "meterCount": 0,
+        "photo": null,
+        "photoLoaded": false
+      },
+      "actual": {
+        "panels": 2,
+        "legacy": 0,
+        "blank": false,
+        "care": true,
+        "points": 60,
+        "chart": 2,
+        "hero": 260,
+        "text": "‹ 건강 관리\n건강 요약\n주간 회고\n월간 회고\nLAFA · 10/30 — 11/28\n이번 달 회고\n생리 상태 평균\n10/30 – 11/28 · 유효 점수 30/30\n68\n/100\n평균\n기간 추세\n0\n20\n40\n60\n80\n100\n10/30\n10/31\n11/01\n11/02\n11/03\n11/04\n11/05\n11/06\n11/07\n11/08\n11/09\n11/10\n11/11\n11/12\n11/13\n11/14\n11/15\n11/16\n11/17\n11/18\n11/19\n11/20\n11/21\n11/22\n11/23\n11/24\n11/25\n11/26\n11/27\n11/28\n심폐 상태\n87/100\n수면\n96/100\n활력과 회복\n48/100\n\n점수는 낮지만 어떤 변화가 주원인인지 확인할 데이터가 부족합니다.\n\n먼저: 활동과 휴식 균형을 맞추고 회복을 확인하세요.\n\n원인과 개선 보기\n›\n몸의 리듬 평균\n10/30 – 11/28 · 유효 점수 30/30\n90\n/100\n평균\n기간 추세\n0\n20\n40\n60\n80\n100\n10/30\n10/31\n11/01\n11/02\n11/03\n11/04\n11/05\n11/06\n11/07\n11/08\n11/09\n11/10\n11/11\n11/12\n11/13\n11/14\n11/15\n11/16\n11/17\n11/18\n11/19\n11/20\n11/21\n11/22\n11/23\n11/24\n11/25\n11/26\n11/27\n11/28\n휴식 안정\n87/100\n심박 리듬 안정\n92/100\n\n이 기간 전반적으로 좋은 상태입니다.\n\n먼저: 평소 생활을 유지하세요.\n\n원인과 개선 보기\n›\n일상 건강 기록\n기록을 눌러 상세 보기\n✚ 복약\n8 건\n11/27\n관절 영양제\n↗\n11/24\n장 건강 유산균\n↗\n11/21\n피부 영양제\n↗\n11/18\n관절 영양제\n↗\n11/14\n장 건강 유산균\n↗\n11/10\n피부 영양제\n↗\n11/06\n관절 영양제\n↗\n11/01\n장 건강 유산균\n↗\n▤ 검진 보고서\n1 건\n11/20\nDeepPet · 참고 기록 (실제 검진 아님)\n↗\n◈ 예방접종\n2 건\n11/23\n광견병 예방접종\n↗\n11/07\n반려견 기본 종합 예방접종\n↗"
+      }
+    },
+    {
+      "name": "ko summary back",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "requests_failed": [],
+  "console_errors": [],
+  "complete": true
+}

@@ -1,0 +1,31 @@
+{
+  "version": "10.324",
+  "started": "2026-12-12T15:29:44.041430+00:00",
+  "scope": "V10.324 health summary only, both profiles and four languages, real range clicks",
+  "smoke": false,
+  "missing_originals": [],
+  "clinical_or_hardware_not_verified": [
+    "DA215S protocol, rollover and true step accuracy",
+    "sleep and recovery physiological validity",
+    "production purchase URL and server sync"
+  ],
+  "runs": [
+    {
+      "name": "Browser_new",
+      "status": "FAIL_OR_REVIEW",
+      "returncode": 1,
+      "seconds": 15.1
+    },
+    {
+      "name": "Browser_lafa",
+      "status": "PASS",
+      "returncode": 0,
+      "seconds": 22.2
+    }
+  ],
+  "source_sha256": "0f0495037b0d2b8918d773d906d1282eb290abbe1e52d7339416f457bec0be78",
+  "completed": "2026-12-12T15:30:22.781057+00:00",
+  "release_ready": false,
+  "visual_checks_all_pass": false,
+  "software_checks_all_pass": false
+}
