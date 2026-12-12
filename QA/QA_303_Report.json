@@ -1,0 +1,86 @@
+{
+  "version": "10.303",
+  "prior_installed_report": {
+    "version": "10.302",
+    "software_checks_all_pass": false,
+    "runs": [
+      {
+        "name": "Test_Rest_Energy_Recovery_Boundaries.js",
+        "status": "PASS",
+        "returncode": 0,
+        "seconds": 1.0
+      },
+      {
+        "name": "Core_Formula",
+        "status": "PASS",
+        "returncode": 0,
+        "seconds": 1.0
+      },
+      {
+        "name": "Health_300",
+        "status": "FAIL_OR_REVIEW",
+        "returncode": 1,
+        "seconds": 32.0
+      },
+      {
+        "name": "Interface_301_Actual",
+        "status": "FAIL_OR_REVIEW",
+        "returncode": 1,
+        "seconds": 100.1
+      },
+      {
+        "name": "Browser_new",
+        "status": "FAIL_OR_REVIEW",
+        "returncode": 1,
+        "seconds": 34.1
+      },
+      {
+        "name": "Browser_lafa",
+        "status": "FAIL_OR_REVIEW",
+        "returncode": 1,
+        "seconds": 204.3
+      }
+    ],
+    "LAFA_30_days_12_scores": "PASS",
+    "prior_interface_failures": [
+      "actual event detail placement",
+      "event detail has matching item"
+    ]
+  },
+  "current_tests": {
+    "interface_303_isolated": {
+      "pass": 50,
+      "fail": 0
+    },
+    "health_300_isolated": {
+      "pass": 17,
+      "fail": 0
+    },
+    "interface_301_isolated": {
+      "pass": 22,
+      "fail": 0
+    },
+    "core_288": {
+      "pass": 9,
+      "fail": 0
+    },
+    "rest_recovery_boundaries": {
+      "pass": 10,
+      "fail": 0
+    }
+  },
+  "current_full_browser": "BLOCKED: Chromium ERR_BLOCKED_BY_ADMINISTRATOR, two missing original scripts walkthrough-274.js and walkthrough-owner-data-274.js. No full-app pass claimed.",
+  "core_unchanged_sha256": {
+    "assets/js/unified-deep.js": "eb5987e4e0bf691766f4a91408354afd91514df4fc601c4d84e591501de6bcb7",
+    "assets/js/milo-adaptive-scores.js": "5ad0661f86141ff83e04d60751d74046f2445c78741abecc3b5fc75c94f9f23b",
+    "assets/js/lafa-model-worker-258.js": "5ac0699723f2f4310ffb4ab36b8f2cc7ecbb74452e1f045dc2725fe05567eae7",
+    "assets/js/lafa-wave-23.js": "11fc55a86b98e5b367a234dde411dc12a45f0cce1ffcb36d645f88e2eab695f1"
+  },
+  "remaining": [
+    "cold boot and first-paint latency",
+    "all pet archives and real switching",
+    "full UI layout and contrast",
+    "actual alert click placement and matching waveform",
+    "all real device, server and clinical validations"
+  ]
+}

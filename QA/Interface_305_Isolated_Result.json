@@ -1,0 +1,304 @@
+{
+  "version": "10.306",
+  "scope": "isolated browser fixture with actual CSS and JS",
+  "rows": [
+    {
+      "name": "zht sleep 1 centered",
+      "status": "PASS",
+      "actual": 0
+    },
+    {
+      "name": "zht energy 1 center and trend",
+      "status": "PASS",
+      "actual": {
+        "delta": 0.0078125,
+        "notes": 0,
+        "paths": [
+          "M4 17 L11 11 L18 15 L25 5 L32 12 L39 8 L44 4",
+          "M4 19 L8 14 L12 17 L16 10 L20 13 L24 6 L28 11 L32 8 L36 14 L40 7 L44 4"
+        ]
+      }
+    },
+    {
+      "name": "zht sleep 7 centered",
+      "status": "PASS",
+      "actual": 0
+    },
+    {
+      "name": "zht energy 7 center and trend",
+      "status": "PASS",
+      "actual": {
+        "delta": 0.0078125,
+        "notes": 0,
+        "paths": []
+      }
+    },
+    {
+      "name": "zht sleep 30 centered",
+      "status": "PASS",
+      "actual": 0
+    },
+    {
+      "name": "zht energy 30 center and trend",
+      "status": "PASS",
+      "actual": {
+        "delta": 0.0078125,
+        "notes": 0,
+        "paths": []
+      }
+    },
+    {
+      "name": "zht food explanation",
+      "status": "PASS",
+      "actual": "以今日已保存的所有飲食紀錄計算：日期、重量、熱量各占三分之一。不是熱量達標率。 僅代表紀錄完整程度，不是健康評分。"
+    },
+    {
+      "name": "zht med explanation",
+      "status": "PASS",
+      "actual": "所有未刪除的用藥紀錄：藥名、劑量與單位、開始日期、療程與用藥時間各占25%。30天內確認目前無用藥且無有效用藥計畫為100%；不是實際服藥率。 僅代表紀錄完整程度，不是健康評分。"
+    },
+    {
+      "name": "zht vaccines explanation",
+      "status": "PASS",
+      "actual": "已接種紀錄的疫苗名稱及實際接種日期各占50%。未接種安排不算完成；不代表免疫保護程度。 僅代表紀錄完整程度，不是健康評分。"
+    },
+    {
+      "name": "zht deworming explanation",
+      "status": "PASS",
+      "actual": "所有已保存的驅蟲紀錄：產品、實際日期及有效下次日期各占三分之一；日期不明請勿猜填。 僅代表紀錄完整程度，不是健康評分。"
+    },
+    {
+      "name": "zht recovery-care explanation",
+      "status": "PASS",
+      "actual": "有進行中的恢復計畫時，今日已保存觀察為100%，尚未記錄為0%；沒有計畫不必填寫；內建寵物已有恢復歷史時顯示100%。 僅代表紀錄完整程度，不是健康評分。"
+    },
+    {
+      "name": "zh sleep 1 centered",
+      "status": "PASS",
+      "actual": 0
+    },
+    {
+      "name": "zh energy 1 center and trend",
+      "status": "PASS",
+      "actual": {
+        "delta": 0.0078125,
+        "notes": 0,
+        "paths": [
+          "M4 17 L11 11 L18 15 L25 5 L32 12 L39 8 L44 4",
+          "M4 19 L8 14 L12 17 L16 10 L20 13 L24 6 L28 11 L32 8 L36 14 L40 7 L44 4"
+        ]
+      }
+    },
+    {
+      "name": "zh sleep 7 centered",
+      "status": "PASS",
+      "actual": 0
+    },
+    {
+      "name": "zh energy 7 center and trend",
+      "status": "PASS",
+      "actual": {
+        "delta": 0.0078125,
+        "notes": 0,
+        "paths": []
+      }
+    },
+    {
+      "name": "zh sleep 30 centered",
+      "status": "PASS",
+      "actual": 0
+    },
+    {
+      "name": "zh energy 30 center and trend",
+      "status": "PASS",
+      "actual": {
+        "delta": 0.0078125,
+        "notes": 0,
+        "paths": []
+      }
+    },
+    {
+      "name": "zh food explanation",
+      "status": "PASS",
+      "actual": "以今日已保存的所有饮食记录计算：日期、重量、热量各占三分之一。不是热量达标率。 仅代表记录完整程度，不是健康评分。"
+    },
+    {
+      "name": "zh med explanation",
+      "status": "PASS",
+      "actual": "所有未删除的用药记录：药名、剂量与单位、开始日期、疗程与用药时间各占25%。30天内确认目前无用药且无有效用药计划为100%；不是实际服药率。 仅代表记录完整程度，不是健康评分。"
+    },
+    {
+      "name": "zh vaccines explanation",
+      "status": "PASS",
+      "actual": "已接种记录的疫苗名称及实际接种日期各占50%。未接种安排不算完成；不代表免疫保护程度。 仅代表记录完整程度，不是健康评分。"
+    },
+    {
+      "name": "zh deworming explanation",
+      "status": "PASS",
+      "actual": "所有已保存的驱虫记录：产品、实际日期及有效下次日期各占三分之一；日期不明请勿猜填。 仅代表记录完整程度，不是健康评分。"
+    },
+    {
+      "name": "zh recovery-care explanation",
+      "status": "PASS",
+      "actual": "有进行中的恢复计划时，今日已保存观察为100%，尚未记录为0%；没有计划不必填写；内置宠物已有恢复历史时显示100%。 仅代表记录完整程度，不是健康评分。"
+    },
+    {
+      "name": "en sleep 1 centered",
+      "status": "PASS",
+      "actual": 0
+    },
+    {
+      "name": "en energy 1 center and trend",
+      "status": "PASS",
+      "actual": {
+        "delta": 0.0078125,
+        "notes": 0,
+        "paths": [
+          "M4 17 L11 11 L18 15 L25 5 L32 12 L39 8 L44 4",
+          "M4 19 L8 14 L12 17 L16 10 L20 13 L24 6 L28 11 L32 8 L36 14 L40 7 L44 4"
+        ]
+      }
+    },
+    {
+      "name": "en sleep 7 centered",
+      "status": "PASS",
+      "actual": 0
+    },
+    {
+      "name": "en energy 7 center and trend",
+      "status": "PASS",
+      "actual": {
+        "delta": 0.0078125,
+        "notes": 0,
+        "paths": []
+      }
+    },
+    {
+      "name": "en sleep 30 centered",
+      "status": "PASS",
+      "actual": 0
+    },
+    {
+      "name": "en energy 30 center and trend",
+      "status": "PASS",
+      "actual": {
+        "delta": 0.0078125,
+        "notes": 0,
+        "paths": []
+      }
+    },
+    {
+      "name": "en food explanation",
+      "status": "PASS",
+      "actual": "All meals saved today: date, weight and calories count equally. Not calorie-target attainment. This is record completeness, not a health score."
+    },
+    {
+      "name": "en med explanation",
+      "status": "PASS",
+      "actual": "For all saved non-deleted medication records, name, dose and unit, start date, and course plus dose time each count 25%. A no-medication confirmation within 30 days and no active medication plan gives 100%. Not adherence. This is record completeness, not a health score."
+    },
+    {
+      "name": "en vaccines explanation",
+      "status": "PASS",
+      "actual": "For administered vaccines, name and actual date each count 50%. Scheduled doses do not count. Not immunity. This is record completeness, not a health score."
+    },
+    {
+      "name": "en deworming explanation",
+      "status": "PASS",
+      "actual": "All saved deworming records: product, actual date and valid next date count equally. Do not guess unknown dates. This is record completeness, not a health score."
+    },
+    {
+      "name": "en recovery-care explanation",
+      "status": "PASS",
+      "actual": "With an active plan, a saved observation today gives 100%; otherwise 0%. No plan means no entry is required; built-in pets with recovery history show 100%. This is record completeness, not a health score."
+    },
+    {
+      "name": "ko sleep 1 centered",
+      "status": "PASS",
+      "actual": 0
+    },
+    {
+      "name": "ko energy 1 center and trend",
+      "status": "PASS",
+      "actual": {
+        "delta": 0.0078125,
+        "notes": 0,
+        "paths": [
+          "M4 17 L11 11 L18 15 L25 5 L32 12 L39 8 L44 4",
+          "M4 19 L8 14 L12 17 L16 10 L20 13 L24 6 L28 11 L32 8 L36 14 L40 7 L44 4"
+        ]
+      }
+    },
+    {
+      "name": "ko sleep 7 centered",
+      "status": "PASS",
+      "actual": 0
+    },
+    {
+      "name": "ko energy 7 center and trend",
+      "status": "PASS",
+      "actual": {
+        "delta": 0.0078125,
+        "notes": 0,
+        "paths": []
+      }
+    },
+    {
+      "name": "ko sleep 30 centered",
+      "status": "PASS",
+      "actual": 0
+    },
+    {
+      "name": "ko energy 30 center and trend",
+      "status": "PASS",
+      "actual": {
+        "delta": 0.0078125,
+        "notes": 0,
+        "paths": []
+      }
+    },
+    {
+      "name": "ko food explanation",
+      "status": "PASS",
+      "actual": "오늘 저장된 모든 식사 기록의 날짜, 무게, 열량을 동일하게 평가합니다. 열량 목표 달성률이 아닙니다. 기록의 완전성을 나타내며 건강 점수가 아닙니다."
+    },
+    {
+      "name": "ko med explanation",
+      "status": "PASS",
+      "actual": "약명, 용량과 단위, 시작일, 기간과 투약 시간이 각각 25%입니다. 30일 이내 투약 없음 확인 및 진행 중인 투약 계획이 없으면 100%이며 복약 이행률이 아닙니다. 기록의 완전성을 나타내며 건강 점수가 아닙니다."
+    },
+    {
+      "name": "ko vaccines explanation",
+      "status": "PASS",
+      "actual": "접종 완료 기록의 백신명과 실제 접종일이 각각 50%입니다. 예정 접종은 제외하며 면역 수준이 아닙니다. 기록의 완전성을 나타내며 건강 점수가 아닙니다."
+    },
+    {
+      "name": "ko deworming explanation",
+      "status": "PASS",
+      "actual": "저장된 모든 구충 기록의 제품, 실제 날짜, 유효한 다음 날짜를 동일하게 평가합니다. 모르는 날짜는 추정하지 마세요. 기록의 완전성을 나타내며 건강 점수가 아닙니다."
+    },
+    {
+      "name": "ko recovery-care explanation",
+      "status": "PASS",
+      "actual": "진행 중인 회복 계획이 있으면 오늘 관찰 기록 저장 시 100%, 미기록 시 0%입니다. 계획이 없으면 기록할 필요가 없습니다. 기본 반려동물의 기존 회복 이력은 100%로 표시합니다. 기록의 완전성을 나타내며 건강 점수가 아닙니다."
+    },
+    {
+      "name": "all eligible records, no cherry picking",
+      "status": "PASS",
+      "actual": {
+        "food": 83,
+        "med": 75,
+        "vaccines": 75,
+        "deworming": 83,
+        "recovery-care": 0
+      }
+    },
+    {
+      "name": "no page errors",
+      "status": "PASS",
+      "actual": []
+    }
+  ],
+  "passed": 46,
+  "failed": 0
+}

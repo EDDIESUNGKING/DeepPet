@@ -7,14 +7,12 @@ if errorlevel 1 goto failed
 py -3 -c "import playwright" >nul 2>&1
 if errorlevel 1 py -3 -m pip install playwright
 if errorlevel 1 goto failed
-py -3 -m playwright install chromium
-if errorlevel 1 goto failed
-py -3 Run_DeepPet_Release_QA.py
+py -3 Run_DeepPet_299_QA.py
 set RC=%ERRORLEVEL%
-echo Result: "%~dp0DeepPet_RELEASE_QA_RESULT.zip"
+echo Result: "%~dp0DeepPet_QA_RESULT.zip"
 pause
 exit /b %RC%
 :failed
-echo Python or Playwright setup failed. No new result.
+echo Python or Playwright setup failed.
 pause
 exit /b 1

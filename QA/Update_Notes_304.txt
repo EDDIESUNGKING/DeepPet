@@ -1,0 +1,3 @@
+DeepPet V10.304 cumulative patch. Overlay directly on the complete V10.302 or V10.303 installation; keep existing assets/data.
+Five record progress bars: 96px, 84px on <=360px screens. Percent label left aligned; food calories before right arrow on the same centerline. No duplicate benefit prose. Existing 303 interface fixes preserved.
+120 fixture/engineering checks passed (62+17+22+9+10), not complete app acceptance. Core files unchanged. Run QA/Run_DeepPet_Release_QA.cmd once after installing 304; targeted test available via Run_DeepPet_304_QA.cmd.

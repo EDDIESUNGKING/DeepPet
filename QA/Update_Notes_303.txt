@@ -1,0 +1,6 @@
+DeepPet V10.303 cumulative update; overlay on complete V10.302 installation. Keep all original assets/data (including assets/ready).
+LAFA: warm existing exact scoring cache before first detailed showroom view; do not show the 0/8 analysis card. Built-in archives are prepared before opening the showroom when available and validated against original eligibility/date/anchor checks. Cold start still requires preparation time; unavailable sources remain unavailable and never use another pet's scores.
+Deep: compact score/risk/reason geometry; larger daily trend cards with actual qualified history where available; no 7/30 cross-period buttons; remove redundant sleep detail and duration footer; preserve primary timeline and date selection.
+Health: completion meters attach only to the five management rows, not upcoming reminder buttons. Diet calories above meter and matching arrow/inset. Home: colored steps icon.
+No physiological formula changes. All data-source/safety restrictions remain.
+QA: run QA/Run_DeepPet_303_QA.cmd for targeted installed-app check, then QA/Run_DeepPet_Release_QA.cmd for full check. Return DeepPet_303_QA_RESULT.zip or DeepPet_QA_RESULT.zip. Current 108 isolated/engineering tests passed; full browser blocked here.

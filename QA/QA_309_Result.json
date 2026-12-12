@@ -1,0 +1,57 @@
+{
+  "version": "10.309",
+  "scope": "actual source locale helper and CSS contrast calculation; not full browser regression",
+  "rows": [
+    {
+      "name": "locale 0 zh",
+      "status": "PASS",
+      "actual": "这段期间还没有可靠的测量资料，暂时无法评分。"
+    },
+    {
+      "name": "locale 0 zht",
+      "status": "PASS",
+      "actual": "這段期間還沒有可靠的測量資料，暫時無法評分。"
+    },
+    {
+      "name": "locale 0 en",
+      "status": "PASS",
+      "actual": "English"
+    },
+    {
+      "name": "locale 0 ko",
+      "status": "PASS",
+      "actual": "한국어"
+    },
+    {
+      "name": "locale 1 zh",
+      "status": "PASS",
+      "actual": "整体分数参考下方有资料的项目；你可以逐项查看原因。"
+    },
+    {
+      "name": "locale 1 zht",
+      "status": "PASS",
+      "actual": "整體分數參考下方有資料的項目；你可以逐項查看原因。"
+    },
+    {
+      "name": "locale 1 en",
+      "status": "PASS",
+      "actual": "English"
+    },
+    {
+      "name": "locale 1 ko",
+      "status": "PASS",
+      "actual": "한국어"
+    },
+    {
+      "name": "actual CSS HRV contrast",
+      "status": "PASS",
+      "actual": {
+        "bg": "#f8f9fb",
+        "fg": "#536174",
+        "ratio": 5.986594192603089
+      }
+    }
+  ],
+  "passed": 9,
+  "failed": 0
+}

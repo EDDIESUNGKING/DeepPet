@@ -1,0 +1,7 @@
+DeepPet V10.300 cumulative overlay (V10.299 + Health corrections).
+Apply over your existing complete project; do not delete original assets or data. V10.295 supersedes V10.294; its functions are included by the V10.299 base.
+Only five inline record progress meters: food, medication, vaccination, deworming, recovery. No exam/summary/vet/upcoming progress meters; no new aggregate card. Recovery with no active plan shows optional, not a treatment obligation.
+Prevention direct entry resets stale list origin; direct back goes to Health. Actual all-priorities origin still returns to its list.
+Height is recorded body-size context; existing prevention engine uses breed, age, weight and valid records. No claim that height participates in physiological score.
+17 isolated browser checks and 19 existing formula checks passed. Full APP and visual QA not completed in recovered environment. Missing original references: assets/css/final-268.css, assets/css/final-simple-277.css, assets/css/heart-immersive-267.css, assets/css/refine-275.css, assets/css/simple-276.css, assets/css/walkthrough-274.css, assets/js/release-final-268.js, assets/js/walkthrough-274.js, assets/js/walkthrough-owner-data-274.js
+Run QA/Run_Health_300_QA.cmd for targeted local check, then QA/Run_DeepPet_Release_QA.cmd when ready.

@@ -1,0 +1,70 @@
+/* V10.303 — compact, unified, responsive controls. No hidden safety states. */
+#app .dp294-step-icon{width:48px!important;height:48px!important;flex:0 0 48px!important;border-radius:15px!important;background:linear-gradient(145deg,#e5f8f5,#eae9fe)!important;box-shadow:inset 0 0 0 1px #dfe7f5!important}
+#app .dp294-step-icon svg{width:34px;height:34px;display:block}
+#app .dp294-step-copy small{color:#526176!important}#app .dp294-steps>strong{font-weight:740!important;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+#app .dp303-transition-status{padding:8px 12px;color:#526176;text-align:center;font-size:12px;background:transparent;box-shadow:none;border:none;min-height:0}
+/* Left-hand copy aligns to the score ring, not the full ring + status stack. */
+#app .app-main .dp-owner-deep.dp222-layout .dp222-child .dp222-child-head.dp303-compact-head{align-items:start!important;min-height:0!important;height:auto!important;max-height:none!important;padding:0!important;margin:0!important;gap:8px!important;grid-template-rows:auto!important}
+#app .app-main .dp-owner-deep.dp222-layout .dp222-child .dp222-copy.dp223-copy{min-height:76px!important;height:auto!important;max-height:none!important;align-content:center!important;justify-content:normal!important;align-self:start!important;row-gap:3px!important;padding:0!important;margin:0!important}
+#app .app-main .dp-owner-deep.dp222-layout .dp222-child .dp222-rail{align-self:start!important;min-height:0!important;height:auto!important;gap:2px!important;justify-content:flex-start!important;margin:0!important;padding:0!important}
+#app .app-main .dp-owner-deep.dp222-layout .dp222-child.dp303-compact-metric{min-height:0!important;height:auto!important;max-height:none!important;padding:12px!important;gap:4px!important;justify-content:flex-start!important;align-content:start!important}
+#app .app-main .dp-owner-deep .dp303-compact-metric .dp215-guidance{margin:0!important;padding:0!important;gap:4px!important;min-height:0!important;height:auto!important;justify-content:flex-start!important}
+#app .app-main .dp-owner-deep.dp222-layout .dp303-compact-metric .dp215-guidance>section{padding:5px 0!important;margin:0!important;min-height:0!important}
+#app .app-main .dp-owner-deep .dp303-compact-metric :is(.dp903-metric-left,.dp901-card-copy,.dp222-copy){justify-content:flex-start!important;max-height:none!important}
+#app .app-main .dp-owner-deep .dp303-compact-head :is(.dp903-metric-left,.dp901-card-copy){justify-content:center!important}
+#app .app-main .dp-owner-deep .dp303-compact-metric .dp215-guidance>.dp215-risk-label{margin:0 0 3px!important;padding:6px 8px!important}
+#app .app-main .dp-owner-deep .dp284-track-actions.dp303-trend-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;width:100%!important;margin:8px 0 4px!important;box-sizing:border-box}
+#app .app-main .dp-owner-deep button.dp303-trend-card{display:grid!important;grid-template-columns:minmax(0,1fr) 16px!important;grid-template-rows:auto auto!important;align-items:center!important;gap:8px 3px!important;min-height:91px!important;padding:12px 10px!important;border:1px solid var(--dp222-border,#dbe5f4)!important;background:linear-gradient(150deg,#fff,var(--dp222-tint,#f1f5fd))!important;box-shadow:0 3px 10px #26375b08!important;border-radius:15px!important;color:var(--dp222-accent,#345d9d)!important;font-size:12px!important;line-height:1.4!important;text-align:left!important;white-space:normal!important;overflow-wrap:anywhere;box-sizing:border-box;width:100%;margin:0!important}
+#app .dp303-trend-art{width:45px;height:24px;grid-column:1;grid-row:1;color:inherit}#app .dp303-trend-copy{grid-column:1;grid-row:2;font-weight:650;min-width:0}#app .dp303-trend-card>.dp303-care-chevron{grid-column:2;grid-row:1 / 3;align-self:center}
+#app .dp303-trend-card:focus-visible{outline:2px solid #315f9e;outline-offset:2px}
+#app .dp303-care-chevron{width:19px;height:19px;display:grid;place-items:center;color:#596780;flex:0 0 19px}#app .dp303-care-chevron svg{width:19px;height:19px}
+/* Exact same horizontal body width for diet, medication, vaccination, deworming and recovery. */
+#app .dp1070-health-page .dp1063-care-list .dp303-care-row,#app .dp1075-health-page .dp1063-care-list .dp303-care-row{display:flex!important;flex-direction:row!important;align-items:center!important;gap:10px!important;padding:12px 0!important;margin:0!important;width:100%!important;min-width:0!important;max-width:100%!important;min-height:0!important;height:auto!important;box-sizing:border-box!important}
+#app .dp1070-health-page .dp1063-care-list .dp303-care-row .dp1072-food-icon,#app .dp1070-health-page .dp1063-care-list .dp303-care-row .thumb{width:42px!important;height:42px!important;flex:0 0 42px!important;border-radius:12px!important}
+#app .dp1070-health-page .dp1063-care-list .dp303-care-row :is(.grow,.dp1072-food-copy){flex:1 1 0!important;min-width:0!important;width:auto!important;max-width:none!important;align-items:stretch!important;gap:3px!important}
+#app .dp1070-health-page .dp1063-care-list .dp303-care-row .dp1072-food-calories{align-self:flex-end!important;max-width:none!important;font-size:15px!important;color:#765d2e!important}
+#app .dp1070-health-page .dp1063-care-list .dp303-care-row .dp294-meter{width:100%!important;margin:2px 0 0!important}
+#app .dp1070-health-page .dp1063-care-list .dp303-care-row .dp294-meter-title{display:flex!important;align-items:baseline;justify-content:space-between!important;gap:5px!important;line-height:1.35!important}
+#app .dp1070-health-page .dp1063-care-list .dp303-care-row .dp294-meter-title>span{flex:1 1 auto;min-width:0}#app .dp1070-health-page .dp1063-care-list .dp303-care-row .dp294-meter-title>b{flex:0 0 auto}
+#app .dp1070-health-page .dp1063-care-list>.dp1072-food.dp303-care-row{background:#fff9eb!important;border:0!important;border-radius:12px!important;box-shadow:none!important;padding-left:var(--dp303-care-inset-left,12px)!important;padding-right:var(--dp303-care-inset-right,12px)!important}
+#app .dp1070-health-page .dp1063-care-list .dp303-care-row>svg:last-child{width:19px!important;flex:0 0 19px!important}
+#app .dp1059-alert-symbol{color:#a72f54!important}#app .dp936-more{color:#9d3457!important}#app .dp-owner-gps-status.active{color:#17613f!important}
+
+#app .dp1070-health-page .dp1063-care-list>.care-menu .dp303-care-row.dp1071-shared-row{gap:10px!important;padding:12px 0!important;min-height:0!important;height:auto!important}
+#app .dp1070-health-page .dp1063-care-list>.care-menu .dp303-care-row .thumb{width:42px!important;height:42px!important;flex:0 0 42px!important}
+#app .dp1070-health-page .dp1063-care-list>.care-menu .dp303-care-row .grow{align-items:stretch!important;min-width:0!important;gap:3px!important}
+#app .app-main .dp-owner-deep .dp284-track-actions.dp303-trend-grid{grid-column:1/-1!important;min-width:0!important}
+
+/* V10.304: compact five equal record-progress indicators; calories share the arrow's vertical center. */
+#app .app-main :is(.dp1070-health-page,.dp1075-health-page) .dp1063-care-list .dp303-care-row .dp294-meter{width:100%!important;max-width:100%!important;margin:5px 0 0!important;display:block!important;min-width:0!important;flex:none!important}
+#app .app-main :is(.dp1070-health-page,.dp1075-health-page) .dp1063-care-list .dp303-care-row .dp294-meter-title{display:block!important;width:auto!important;text-align:left!important;margin:0!important;line-height:1.35!important}
+#app .app-main :is(.dp1070-health-page,.dp1075-health-page) .dp1063-care-list .dp303-care-row .dp294-meter-title>b{display:inline-block!important;color:#4b477d!important;font-size:11px!important;font-weight:650!important;white-space:nowrap!important;font-variant-numeric:tabular-nums}
+#app .app-main :is(.dp1070-health-page,.dp1075-health-page) .dp1063-care-list .dp303-care-row .dp294-track{width:96px!important;max-width:100%!important;height:4px!important;margin:4px 0 1px!important;background:#e4e2ef!important}
+#app .app-main :is(.dp1070-health-page,.dp1075-health-page) .dp1063-care-list .dp303-care-row .dp300-optional{max-width:100%;font-size:11px;line-height:1.4;color:#526176!important;margin-top:4px;overflow-wrap:anywhere}
+#app .app-main .dp1070-health-page .dp1063-care-list>.dp1072-food.dp303-care-row>.dp1072-food-calories{align-self:center!important;flex:0 0 auto!important;width:auto!important;max-width:none!important;white-space:nowrap!important;font-size:14px!important;line-height:1.35!important;margin:0!important;color:#765d2e!important;font-variant-numeric:tabular-nums}
+#app .app-main .dp1070-health-page .dp1063-care-list .dp303-care-row>.dp303-care-chevron{align-self:center!important;margin:0!important}
+@media(max-width:360px){#app .app-main .dp1070-health-page .dp1063-care-list .dp303-care-row{gap:7px!important}#app .app-main .dp1070-health-page .dp1063-care-list .dp303-care-row .dp294-track{width:84px!important}#app .app-main .dp1070-health-page .dp1063-care-list>.dp1072-food.dp303-care-row>.dp1072-food-calories{font-size:12px!important}}
+
+/* 10.305: same center alignment for day, week and month. */
+#app .app-main .dp-owner-deep.dp222-layout :is(.dp305-sleep-head,.dp217-primary.dp222-main-head){align-items:center!important;grid-template-rows:auto!important;}
+#app .app-main .dp-owner-deep.dp222-layout :is(.dp305-sleep-head,.dp217-primary.dp222-main-head)>:is(.dp1054-sleep-copy,.dp217-title,.dp305-overview-copy){align-self:center!important;justify-content:center!important;align-content:center!important;min-height:0!important;height:auto!important;margin-block:0!important;}
+#app .app-main .dp-owner-deep.dp222-layout .dp305-overview-copy :is(.dp-observation-note,.dp217-source-chip,.dp223-provenance){display:none!important;}
+#app .app-main .dp-owner-deep.dp222-layout .dp305-overview-copy :is(.dp222-caption,.dp217-energy-caption){border:0!important;margin-block:3px 0!important;padding-block:0!important;}
+#app .app-main .dp-owner-deep.dp222-layout .dp305-overview-copy{border-top:0!important;border-bottom:0!important;}
+#app .dp305-record-rule{margin:12px 0;padding:8px 12px;border:1px solid #dce2ed;border-radius:12px;background:#fff;color:#47566d;font-size:12px;line-height:1.55;}
+#app .dp305-record-rule>summary{font-weight:650;cursor:pointer;}#app .dp305-record-rule>p{margin:7px 0 0;}
+
+/* V10.305: daily and period sleep share one centre alignment, including legacy overrides. */
+#app .dp-owner-deep .dp-owner-sleep .dp1048-sleep-day-head.dp1052-sleep-flow.dp305-sleep-head,#app .dp-owner-deep .dp1048-sleep-period-head.dp1052-sleep-flow.dp305-sleep-head,#app .dp-owner-deep .dp305-sleep-head,#app .dp-owner-deep .dp217-primary.dp222-main-head:has(.dp305-overview-copy){align-items:center!important;}
+#app .dp-owner-deep .dp305-sleep-head>div:first-child,#app .dp-owner-deep .dp305-sleep-head>.dp1054-sleep-copy,#app .dp-owner-deep .dp305-sleep-head>.dp1054-sleep-meter,#app .dp-owner-deep .dp217-primary.dp222-main-head>.dp305-overview-copy{align-self:center!important;justify-content:center!important;margin-block:0!important;}
+#app .dp-owner-deep .dp305-overview-copy:before,#app .dp-owner-deep .dp305-overview-copy:after{border:0!important;}
+#app .dp-owner-deep .dp305-overview-copy :is(.dp222-caption,.dp217-energy-caption,.dp901-period-notes,.dp901-overall-desc){border:0!important;padding-block:0!important;margin-block:4px 0!important;}
+
+#app .dp-owner-deep .dp305-energy-head{align-items:center!important;grid-template-rows:auto!important;}
+#app .dp-owner-deep .dp305-energy-head>.dp305-overview-copy{align-self:center!important;justify-content:center!important;min-height:0!important;height:auto!important;}
+
+/* V10.307: three contrast pairs measured by installed-app V10.306 QA. Preserve score bands and ring hue. */
+#app .dp-upcoming-care .dp-upcoming-action .grow > small{color:#66636b!important;-webkit-text-fill-color:#66636b!important}
+#app .dp850-score-panel .dp850-mean .dp-dotted-meter[style*="#d58b2d"] .dp-dot-meter-center strong,
+#app .dp850-score-panel .dp850-mean .dp-dotted-meter[style*="#d58b2d"] .dp-dot-meter-center small{color:#99550d!important;-webkit-text-fill-color:#99550d!important}
+#app .dp283-free-shipping{color:#176d45!important;-webkit-text-fill-color:#176d45!important}

@@ -1,0 +1,47 @@
+{
+  "version": "10.304",
+  "basis": "10.303 cumulative update; previous actual report 10.302",
+  "scope": "compact record completion rows; existing interface and core regression",
+  "tests": {
+    "interface_and_geometry_fixture": {
+      "pass": 62,
+      "fail": 0
+    },
+    "health_fixture": {
+      "pass": 17,
+      "fail": 0
+    },
+    "interface_301_fixture": {
+      "pass": 22,
+      "fail": 0
+    },
+    "core_formula": {
+      "pass": 9,
+      "fail": 0
+    },
+    "rest_energy_recovery_boundaries": {
+      "pass": 10,
+      "fail": 0
+    }
+  },
+  "unchanged_core_sha256": {
+    "assets/js/unified-deep.js": "eb5987e4e0bf691766f4a91408354afd91514df4fc601c4d84e591501de6bcb7",
+    "assets/js/milo-adaptive-scores.js": "5ad0661f86141ff83e04d60751d74046f2445c78741abecc3b5fc75c94f9f23b",
+    "assets/js/lafa-model-worker-258.js": "5ac0699723f2f4310ffb4ab36b8f2cc7ecbb74452e1f045dc2725fe05567eae7",
+    "assets/js/lafa-wave-23.js": "11fc55a86b98e5b367a234dde411dc12a45f0cce1ffcb36d645f88e2eab695f1"
+  },
+  "remaining_actual": [
+    "V10.304 installed-app visual regression not executed in this turn",
+    "Previous actual report V10.302: 2 event detail failures, pet selector timeout, New User blocked, contrast reviews; V10.303 changes have not yet been validated on user full installation",
+    "Cold startup, full LAFA rendering, full locale and device-profile navigation",
+    "4G protocol, measured physiology validity, production sync and purchase URLs"
+  ],
+  "design": {
+    "track_width_px": 96,
+    "narrow_track_width_px": 84,
+    "percentage": "left-aligned above short progress track",
+    "food_calories": "right side, adjacent to chevron, vertically centered",
+    "duplicate_benefit_text": "removed from visible meter, row subtitle kept, benefit retained as title",
+    "percentage_scope": "five management rows only; no duplicate percentage in upcoming reminder rows"
+  }
+}

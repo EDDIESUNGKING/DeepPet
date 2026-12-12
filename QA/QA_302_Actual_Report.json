@@ -1,0 +1,118 @@
+{
+  "version": "10.302",
+  "scope": "recovered 10.297 + cumulative 10.301 overlay; static/isolated QA, not full app release",
+  "missing_source_files": [
+    "assets/js/walkthrough-274.js",
+    "assets/js/walkthrough-owner-data-274.js"
+  ],
+  "browser_full_app": "BLOCKED: Chromium ERR_BLOCKED_BY_ADMINISTRATOR on both local HTTP and file URLs",
+  "health_isolated": {
+    "pass": 17,
+    "fail": 0
+  },
+  "interface_isolated": {
+    "pass": 22,
+    "fail": 0
+  },
+  "formula": {
+    "pass": 19,
+    "fail": 0
+  },
+  "visual": {
+    "version": "10.302",
+    "scope": "actual CSS and isolated date function; not full app",
+    "results": [
+      {
+        "name": "calendar foreground contrast dp905-cal-day dp908-solid-day none",
+        "status": "PASS",
+        "actual": 8.361056917373743
+      },
+      {
+        "name": "calendar foreground contrast dp905-cal-day dp908-solid-day normal",
+        "status": "PASS",
+        "actual": 5.5097007078509135
+      },
+      {
+        "name": "calendar foreground contrast dp905-cal-day dp908-solid-day light",
+        "status": "PASS",
+        "actual": 6.15011731549716
+      },
+      {
+        "name": "calendar foreground contrast dp905-cal-day dp908-solid-day medium",
+        "status": "PASS",
+        "actual": 5.738218490578726
+      },
+      {
+        "name": "calendar foreground contrast dp905-cal-day dp908-solid-day high",
+        "status": "PASS",
+        "actual": 6.216528671537346
+      },
+      {
+        "name": "preset date only in explicit showroom",
+        "status": "PASS",
+        "actual": null
+      },
+      {
+        "name": "new user uses actual local date",
+        "status": "PASS",
+        "actual": null
+      },
+      {
+        "name": "external profile uses actual local date",
+        "status": "PASS",
+        "actual": null
+      },
+      {
+        "name": "real device uses actual local date",
+        "status": "PASS",
+        "actual": null
+      },
+      {
+        "name": "normal mode uses actual local date",
+        "status": "PASS",
+        "actual": null
+      }
+    ]
+  },
+  "lafa_30_day_worker": {
+    "valid_days": 11,
+    "requested": 30,
+    "status": "PARTIAL_TIMEOUT",
+    "dates": [
+      "2026-10-30",
+      "2026-10-31",
+      "2026-11-01",
+      "2026-11-02",
+      "2026-11-03",
+      "2026-11-04",
+      "2026-11-05",
+      "2026-11-06",
+      "2026-11-07",
+      "2026-11-08",
+      "2026-11-09"
+    ],
+    "remaining_unverified": 19
+  },
+  "core_hash": {
+    "assets/js/unified-deep.js": {
+      "sha256": "eb5987e4e0bf691766f4a91408354afd91514df4fc601c4d84e591501de6bcb7",
+      "same_as_297": false,
+      "same_as_301": true
+    },
+    "assets/js/raw-wave-engine.js": {
+      "sha256": "5a4d9b42f0a31a0911c5a2158be3dfc88373daa7438b5ccc996cdb0274989c9e",
+      "same_as_297": true,
+      "same_as_301": null
+    },
+    "assets/js/hrv-window-policy.js": {
+      "sha256": "d4e2065df6b2cac23b7720ce210d99385aed5d0254ad3a2105f32c1d7366ef51",
+      "same_as_297": true,
+      "same_as_301": null
+    }
+  },
+  "remaining": [
+    "full actual rendered LAFA all pages and dates, 4 languages, every pet and forms",
+    "true owner account permissions, backend synchronization, report OCR, weather service",
+    "real 4G hardware and clinical validation"
+  ]
+}

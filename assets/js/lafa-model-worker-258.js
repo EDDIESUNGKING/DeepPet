@@ -52,6 +52,8 @@ window.DeepPetUnifiedHrvMath=Object.freeze({
  score(rmssd,sdnn,confidence=1,regularity=null,bpm,reference=null){const x=this.components(rmssd,sdnn,bpm,reference);return x?Math.round(Math.min(100,.6*x.rmssdIndex+.4*x.sdnnIndex)):null;},
  policy:'Newest usable endpoint, 60/30/10/5, then backtrack; masked NN gaps excluded; measurement quality never scales health score.'
 });
+// Dedicated synthetic LAFA worker only; never consumes owner telemetry.
+window.DeepPetPresentationMode299=Object.freeze({eligible:p=>p===undefined||Number(p)===0});
 importScripts('hrv-window-policy.js','raw-wave-engine.js','unified-deep.js','lafa-wave-23.js');
 const finite=Number.isFinite,score=n=>finite(n)?Math.round(Math.max(0,Math.min(100,n))):null,sampleGood=r=>finite(r.hr)&&r.hr>0&&finite(r.rr)&&r.rr>0;
 const dp143HRVCache=new WeakMap(),dpCaptureInputs=new WeakMap();let eligible=new Set();function dp143Capture(pet,date){return pet===0&&eligible.has(date)?DeepPetLafaWave23.capture(date):null;}

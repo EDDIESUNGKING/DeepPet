@@ -1,0 +1,33 @@
+#app .dp294-meter{display:block;min-width:0;width:100%;box-sizing:border-box;margin:8px 0 0;text-align:left;flex-basis:100%}#app .dp294-meter-title{display:flex;align-items:center;justify-content:space-between;gap:8px;color:#667085;font-size:10px;line-height:1.4}#app .dp294-meter-title b{color:#40475b;font-variant-numeric:tabular-nums;font-size:12px}#app .dp294-track{display:block;height:4px;border-radius:12px;background:#e9eaf0;margin:5px 0 2px;overflow:hidden}#app .dp294-track i{display:block;height:100%;background:#7665cc;border-radius:12px}
+#app .dp294-steps{display:flex;align-items:center;gap:12px;padding:13px 14px;margin:10px 0;border:1px solid #e5e8f0;border-radius:17px;background:#fff;color:#2d3546}#app .dp294-step-icon{display:grid;place-items:center;width:32px;height:32px;background:#eff1f7;color:#777e9b;border-radius:12px;font-size:20px}#app .dp294-step-copy{display:flex;flex:1;flex-direction:column;gap:3px}#app .dp294-step-copy b{font-size:13px}#app .dp294-step-copy small{font-size:10px;color:#748091}#app .dp294-steps>strong{font-size:25px;font-weight:650;font-variant-numeric:tabular-nums}
+#dp295-buy-dialog{width:min(340px,calc(100vw - 32px));border:1px solid #e0e6ef;border-radius:24px;padding:23px;color:#1d3047;background:#fff;box-shadow:0 20px 60px #19334e33;font:inherit}
+#dp295-buy-dialog::backdrop{background:#142b4566}#dp295-buy-dialog h2{font-size:22px;line-height:1.25;margin:0 0 12px}#dp295-buy-dialog p{color:#50647a;line-height:1.55;font-size:14px;margin:0 0 18px}#dp295-buy-dialog button{display:block;width:100%;border:0;border-radius:13px;padding:13px;font-weight:700;margin-top:8px}#dp295-buy-dialog .dp295-buy-store{background:#7665cc;color:white}#dp295-buy-dialog .dp295-buy-close{background:#edf2f7;color:#243b55}
+
+
+/* V10.299: original V10.292 theme restored. Only requested local adjustments. */
+#app .home-page-v30 .summary-card.dp-combined-summary,#app .home-page-v30 .summary-card.dp68-summary,#app .home-page-v30 .summary-card .summary-top,#app .home-page-v30 .summary-card .summary-day{background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;}
+#app .home-page-v30 .summary-card.dp-combined-summary,#app .home-page-v30 .summary-card.dp68-summary{padding:0!important;}
+#app .home-page-v30 .summary-card .summary-top::before,#app .home-page-v30 .summary-card .summary-top::after{content:none!important;display:none!important;}
+#app .home-hero-poster.dp298-photo{position:relative!important;overflow:hidden!important;padding:0!important;isolation:isolate;background-size:cover!important;background-position:center!important;}
+#app .home-hero-poster.dp298-photo .dp298-hero-image{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:center!important;display:block!important;transform:none!important;border-radius:inherit!important;z-index:0!important;}
+#app .home-hero-poster.dp298-photo .hero-overlay{z-index:2!important;}
+#app .home-hero-poster.dp298-photo :is(.dp1035-battery-top,.hm-home-battery){z-index:3!important;}
+#app .pet-top-strip .pet-pill[data-dp267-health-ring] img{border:2px solid var(--dp267-health-ring)!important;box-shadow:0 0 0 2px var(--dp267-health-ring)!important;}
+#app .pet-top-strip .pet-pill[data-dp267-health-ring].active img{border:2px solid var(--dp267-health-ring)!important;box-shadow:0 0 0 3px var(--dp267-health-ring)!important;}
+/* Remove redundant outer shell around the cardio card; preserve the original pink score panel and chart colors. */
+#app .app-main .dp-owner-deep.deep-theme-heart :is(.dp-owner-status-card,.dp-owner-period-card,.dp68-period-heart,.dp901-health-score),
+#app .app-main .dp-owner-deep[data-dp222-theme="cardio"] :is(.dp-owner-status-card,.dp-owner-period-card,.dp68-period-heart,.dp901-health-score){background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;}
+#app .app-main .dp-owner-deep[data-dp222-theme="cardio"] .dp-owner-status-inner{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;}
+#app .app-main .dp-owner-deep[data-dp222-theme="cardio"] .dp217-primary.dp222-main-head{width:100%!important;max-width:100%!important;margin-inline:0!important;}
+#app [data-action="garden-detail"]{display:none!important}
+#app .dp294-meter-title>span{min-width:0;overflow-wrap:anywhere}#app .dp294-meter-title>b{flex-shrink:0;white-space:nowrap}
+#app .dp298-no-med{margin:12px 0}#app .dp298-no-med button{min-height:44px;width:100%}
+
+#app .app-main .dp-owner-deep.deep-theme-heart .dp903-overview.dp903-heart:not(:has(.dp222-main-head)){background:var(--dp222-tint,#fff2f6)!important;border:1px solid var(--dp222-border,#f0d4df)!important;box-shadow:none!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;margin-inline:0!important;}
+#app .app-main .dp-owner-deep.deep-theme-heart .dp903-overview.dp903-heart:has(.dp222-main-head){background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;width:100%!important;max-width:100%!important;}
+#app .app-main .dp-owner-deep.deep-theme-heart :is(.dp68-period-overall,.dp217-primary.dp222-main-head){background:var(--dp222-tint,#fff2f6)!important;border:1px solid var(--dp222-border,#f0d4df)!important;border-radius:20px!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;margin-inline:0!important;}
+
+/* Health row progress and existing prevention annotation only. */
+#app .dp300-optional{display:block;margin-top:4px;color:#526477;font-size:11px;line-height:1.4;white-space:normal;}
+#app .dp941-prevention .dp1041-prevention-intro{color:#526477;line-height:1.55;}
+#app .dp294-meter-title{color:#526477;}

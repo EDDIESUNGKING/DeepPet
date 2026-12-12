@@ -1,0 +1,5 @@
+DeepPet V10.309 — New User contrast and locale closure
+Based on V10.308 cumulative update. Overlay existing full installation.
+Changes: actual HRV provenance note color #536174 on #f8f9fb; legacy v9.18 UI locale helper now applies existing Simplified Chinese converter. Core model and pet switch unchanged.
+Actual V10.308 local evidence: LAFA 171 PASS, New User 145 PASS/17 REVIEW, all reviews same HRV note contrast 4.43. All 11 pet selector checks PASS.
+V10.309 source checks: 9/9 passed; contrast 5.9866:1. Blank isolation 39/39 and rest/energy/recovery boundaries 10/10 passed. Full installed browser retest not performed here. Run QA/Run_DeepPet_309_Visual_QA.cmd on complete installation.

@@ -1935,13 +1935,13 @@ const JA_PHRASES={
  '精力情況':'元気の状態','活動情況':'活動の状態','兩分鐘心率恢復':'2分間の心拍回復','各項分數測算依據與指標解釋':'各スコアの算出根拠と指標の説明',
  '推估評分':'推定スコア','全天活動強度變化':'一日の活動強度の変化','分時精力推估':'時間帯別の元気の推定',
  '心肺狀態':'心肺の状態','表現很好':'とても良い','狀態穩定':'安定','稍微留意':'少し注意','需要多留意':'注意が必要',
- '生理狀態評分':'生理状態スコア','今日生理狀態評分':'今日の生理状態スコア','身體節奏分數':'身体リズムスコア','心肺 · 睡眠 · 精力':'心肺 · 睡眠 · 活力','放鬆 · 負荷 · 心搏節奏':'リラックス · 負荷 · 心拍リズム','生理狀態評分包含哪些項目？':'生理状態スコアの構成','最近14個有效監測日 · 兩項評分的綜合平均':'直近14有効測定日の総合平均','已累積有效監測日 · 兩項評分的綜合平均':'現時点の有効測定日の総合平均',
+ '身體狀態評分':'身体状態スコア','今日身體狀態評分':'今日の身体状態スコア','身體節奏分數':'身体リズムスコア','心肺 · 睡眠 · 精力':'心肺 · 睡眠 · 活力','放鬆 · 負荷 · 心搏節奏':'リラックス · 負荷 · 心拍リズム','身體狀態評分包含哪些項目？':'身体状態スコアの構成','最近14個有效監測日 · 兩項評分的綜合平均':'直近14有効測定日の総合平均','已累積有效監測日 · 兩項評分的綜合平均':'現時点の有効測定日の総合平均',
  '新增寵物':'ペットを追加','確定':'確認','連接項圈':'首輪を接続','連接項圈 · 搜尋附近設備':'首輪を接続・デバイス検索','14天健康基準':'14日間の健康基準','最近14個日曆日的記錄':'最近14日間の有効な測定日','今日的2分鐘心率恢復':'今日の2分間心拍回復','健康分數':'健康スコア','資料階段':'データ段階','已建立':'設定済み','建立中':'作成中','今日最值得知道':'今日の注目ポイント','More · 查看全部':'もっと見る','返回首頁':'ホームへ戻る','返回':'戻る','選擇要搜尋的項圈類型':'検索する首輪を選択','開始搜尋選定項圈':'検索を開始','配對項圈':'首輪をペアリング','開始配對':'ペアリング開始','選擇付款方式':'お支払い方法','收件資料':'配送先情報','收件人姓名':'受取人氏名','電子郵件':'メールアドレス','電話號碼':'電話番号','國家或地區':'国・地域','選擇國家':'国を選択','城市':'市区町村','郵遞區號':'郵便番号','送貨地址':'住所','確認模擬付款':'デモ注文を確定','取消':'キャンセル','保存':'保存','活動後兩分鐘心率恢復曲線':'活動後2分間の心拍回復','今日總結':'今日のまとめ','指標解釋與判讀備註':'指標の説明と注意事項','醫學觀察備註':'医学的な観察上の注意','下一步':'次へ','今日':'今日','3天':'3日間','7天':'7日間','14天':'14日間','30天':'30日間','上傳新報告':'新しいレポートを追加','歷史體檢報告':'過去の健康診断','新增體檢報告':'健康診断を追加','一鍵生成獸醫就診摘要':'獣医師向け要約を作成',
  '身體節奏':'身体リズム','身體節奏平均分':'身体リズムの平均スコア',
  '放鬆與平穩度':'リラックスと安定度','心搏節奏穩定度':'心拍リズムの安定度','活動與休息平衡':'活動と休息のバランス',
  '放鬆與平穩度 · 心搏節奏穩定度':'リラックスと安定度 · 心拍リズムの安定度',
  '心肺 · 睡眠 · 精力與恢復':'心肺 · 睡眠 · 活力と回復',
- '生理狀態評分看今天的心肺、睡眠和精力；身體節奏分數看休息是否平穩、心跳變化是否接近平常。':'生理状態スコアは今日の心肺・睡眠・活力を、身体リズムスコアはリラックスと安定度と心拍の変化が普段に近いかを示します。',
+ '身體狀態評分看今天的心肺、睡眠和精力；身體節奏分數看休息是否平穩、心跳變化是否接近平常。':'身体状態スコアは今日の心肺・睡眠・活力を、身体リズムスコアはリラックスと安定度と心拍の変化が普段に近いかを示します。',
  '看今天休息時是否平穩，以及心跳變化是否接近平常；會和牠過去的有效紀錄比較。':'今日のリラックスと安定度と心拍の変化が普段に近いか、これまでの有効な記録と比較します。',
  '活動與休息平衡分數偏低，可以看看最近是不是活動太多、休息不夠。':'活動と休息のバランスが低下しています。最近の活動量や休息時間を見直しましょう。'};
 const t=k=>{if(state.lang==='zht'&&k==='noteChips')return ['食慾變化','睡眠變化','比平常少動','剛看過獸醫','腸胃狀況','其他'];if(state.lang==='zht'&&k==='saveNote')return '儲存這筆紀錄';const language=LANG[state.lang]||LANG.zh;const value=Object.prototype.hasOwnProperty.call(language,k)?language[k]:Object.prototype.hasOwnProperty.call(LANG.zh,k)?LANG.zh[k]:k;return state.lang==='zht'?(Array.isArray(value)?value.map(toTraditional):typeof value==='string'?toTraditional(value):value):value;};
@@ -1966,7 +1966,7 @@ Object.assign(JA_PHRASES,{
  '開始新一輪觀察會把目前紀錄存入歷史，確定繼續嗎？':'現在の観察記録を履歴に保存して、新しい観察を開始しますか？',
  '觀察原因':'観察の理由','精神':'元気','食慾':'食欲','休息':'休息'
 });
-function localDate(){const d=(window.DeepPetWalkthrough274?.isBuiltIn?.()===true)?new Date(2026,10,28,12):new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate());}
+function localDate(){let demo=false;try{demo=window.DeepPetShowroomMode===true&&window.DeepPetWalkthrough274?.isBuiltIn?.()===true&&window.DeepPetPresentationMode299?.eligible?.()===true&&!state.emptyPreview&&!state.dpExternalPublic;}catch{}const d=demo?new Date(2026,10,28,12):new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate());}
 function dateAdd(d,n){const x=new Date(d);x.setDate(x.getDate()+n);return x;}
 function iso(d){const x=new Date(d.getTime()-d.getTimezoneOffset()*60000);return x.toISOString().slice(0,10);}
 function dpFullDate(date){const s=typeof date==='string'?date:iso(date);if(!/^\d{4}-\d{2}-\d{2}$/.test(s))return s;const [y,m,d]=s.split('-');return state.lang==='en'?`${m}/${d}/${y}`:state.lang==='ko'?`${y}.${m}.${d}`:state.lang==='ja'?`${y}/${m}/${d}`:`${y}/${m}/${d}`;}
@@ -2060,10 +2060,10 @@ if(state.dpGalleryScenarioVersion139!==1){
 state.petOverrides??={};
 if(!state.dpMiloReal130Migrated){
  const old=state.petOverrides[0]||{};
- state.petOverrides[0]={...old,name:(old.dpUserProfileSaved&&old.name?old.name:'LAFA'),nameEn:'LAFA',photo:'assets/owner/lafa_avatar.jpg',age:6,weight:55,dpOwnerReal:false,dpFixtureInvalidated:false,dpFreshPet:false,freeCare:false};
+ state.petOverrides[0]={...old,name:(old.dpUserProfileSaved&&old.name?old.name:'LAFA'),nameEn:'LAFA',photo:old.photo||'assets/owner/lafa_avatar.jpg',age:6,weight:55,dpOwnerReal:false,dpFixtureInvalidated:false,dpFreshPet:false,freeCare:false};
  state.dpMiloReal130Migrated=true;
 }else{
- state.petOverrides[0]={...(state.petOverrides[0]||{}),name:(state.petOverrides[0]?.dpUserProfileSaved&&state.petOverrides[0]?.name?state.petOverrides[0].name:'LAFA'),nameEn:'LAFA',photo:'assets/owner/lafa_avatar.jpg',dpOwnerReal:false,dpFixtureInvalidated:false,dpFreshPet:false,freeCare:false};
+ state.petOverrides[0]={...(state.petOverrides[0]||{}),name:(state.petOverrides[0]?.dpUserProfileSaved&&state.petOverrides[0]?.name?state.petOverrides[0].name:'LAFA'),nameEn:'LAFA',photo:state.petOverrides[0]?.photo||'assets/owner/lafa_avatar.jpg',dpOwnerReal:false,dpFixtureInvalidated:false,dpFreshPet:false,freeCare:false};
 }
 // V8.60: phone/browser UI locale, unless manually selected in settings.
 function dpSystemLanguage(){
@@ -2172,7 +2172,7 @@ if(firstEverLaunch||awaitingFirstProfile){state.dog=0;state.demoGallery=true;}
 const dpRestoredDogIndex=Number(state.dog);
 state.dog=Number.isInteger(dpRestoredDogIndex)&&dpRestoredDogIndex>=0&&dpRestoredDogIndex<dogs.length+state.petExtras.length?dpRestoredDogIndex:0;
 // One-time upgrade from the blank-first V8.23 demonstration: restore Milo without erasing a genuine user-created pet.
-if(state.presentationGalleryVersion!==825){if(state.emptyPreview&&!(state.petExtras||[]).length){state.emptyPreview=false;state.dog=0;}state.presentationGalleryVersion=825;}
+if(state.presentationGalleryVersion!==825){if(state.emptyPreview&&!explicitlySelectedPet&&!(state.petExtras||[]).length){state.emptyPreview=false;state.dog=0;}state.presentationGalleryVersion=825;}
 
 // Previously auto-paired demo devices were not real authorizations. Revoke
 // them rather than carrying an invented Bluetooth or GPS identity forward.
@@ -2210,7 +2210,7 @@ for(const [key,record] of Object.entries(state.devicesByPet||{})){
 if(/^DP-VIRTUAL-|^DP-(?:BT|4G)(?:-|$)/i.test(String(state.connectedId||''))){state.connected=false;state.connectedId='';state.gpsEnabled=false;state.geofenceEnabled=false;}
 state.dp1042GallerySeeded=true;state.dp204DeviceMigration=true;
 function dpRememberDevice(){state.devicesByPet??={};const key=String(state.dog),id=state.connectedId||'';
- if(state.connected===true&&id)dpLiveConnectedIds.set(key,id);else dpLiveConnectedIds.delete(key);
+ if(state.connected===true&&id&&!/^DP-VIRTUAL-/i.test(id))dpLiveConnectedIds.set(key,id);else dpLiveConnectedIds.delete(key);
  state.devicesByPet[key]={connected:!!state.connected,deviceType:state.deviceType||null,connectedName:state.connectedName||'',connectedId:id,gpsEnabled:!!state.gpsEnabled,geofenceEnabled:!!state.geofenceEnabled,
   dpPresentationOnly:/^DP-VIRTUAL-(BT|4G)-\d{3}$/.test(id)};}
 function dpLoadDevice(index){const key=String(index),d=state.devicesByPet?.[key];
@@ -2221,7 +2221,7 @@ function dpLoadDevice(index){const key=String(index),d=state.devicesByPet?.[key]
 // Persisted pairing metadata must NEVER authenticate a fresh telemetry upload.
 // Only a device actually connected in this running page can do that.
 window.DeepPetLiveRadioSession=Object.freeze({bound:(index,id)=>Number.isInteger(index)&&!!id&&!/^DP-(?:VIRTUAL-|BT(?:-|$)|4G(?:-|$))/i.test(id)&&dpLiveConnectedIds.get(String(index))===id&&state.devicesByPet?.[String(index)]?.connected===true&&state.devicesByPet?.[String(index)]?.connectedId===id,matches:(index,id)=>
- Number.isInteger(index)&&!!id&&dpLiveConnectedIds.get(String(index))===id&&
+ Number.isInteger(index)&&!!id&&!/^DP-VIRTUAL-/i.test(id)&&dpLiveConnectedIds.get(String(index))===id&&
  state.dog===index&&state.connected===true&&state.connectedId===id&&
  state.devicesByPet?.[String(index)]?.connected===true});
 // V5.1: demo baseline history is now pet-specific. Retire V5.0 test-stage overrides once.
@@ -3161,7 +3161,7 @@ function dpHealthSummary(days=state.healthSummaryDays===30?30:7){
  const careGroup=(name,values,icon)=>`<div class="dp850-care-group"><div class="dp850-care-title"><span>${icon} ${name}</span><strong>${values.length} ${label3('筆',values.length===1?'record':'records','건')}</strong></div>${values.map(dpReviewCareEntry).join('')||`<p class="dp850-empty">${label3('此期間沒有紀錄','No records this period','이번 기간 기록 없음')}</p>`}</div>`;
  const name=esc(currentDog().name),photo=esc(currentDog().photo||currentDog().avatar||''),period=days===7?label3('本週回顧','Weekly Review','이번 주 회고'):label3('本月回顧','Monthly Review','이번 달 회고');
  return `<section class="card dp850-hero" style="background-image:linear-gradient(180deg,rgba(9,20,36,.13),rgba(10,23,39,.88)),url('${photo}')"><div class="dp850-hero-kicker">DeepPet / HEALTH STORY</div><div class="dp850-hero-copy"><span>${name} · ${start.slice(5).replace('-','/')} — ${end.slice(5).replace('-','/')}</span><h2>${period}</h2><p>${label3('一段時間，兩個角度，讀懂牠的健康。','Two perspectives on your pet’s wellbeing.','두 가지 점수로 건강을 살펴봐요.')}</p></div></section>
- ${panel('01',label3('身體狀態平均分','Body status · average','몸 상태 평균'),physScore,physComponents,records.map(r=>r.phys),scoreColor(physScore),validPhysicalRecords.length)}
+ ${panel('01',label3('身體狀態平均分','Body Condition · average','몸 상태 평균'),physScore,physComponents,records.map(r=>r.phys),scoreColor(physScore),validPhysicalRecords.length)}
  ${panel('02',label3('身體節奏平均分','Body rhythm · average','몸의 리듬 평균'),rhythmScore,rhythmComponents,records.map(r=>r.rhythm),scoreColor(rhythmScore),validRhythmRecords.length)}
  <section class="card dp850-care"><div class="dp850-care-header"><div><span>DAILY HEALTH RECORDS</span><h3>${label3('日常健康紀錄','Daily health records','일상 건강 기록')}</h3></div><small>${label3('點擊單筆查看原始紀錄','Tap a record for details','기록을 눌러 상세 보기')}</small></div>
  ${careGroup(label3('用藥記錄','Medication','복약'),med,'✚')}
@@ -3191,7 +3191,11 @@ function bioEstimateFromSignals(record,d,index){
  return +Math.max(.1,d.bio + Math.max(-.23,Math.min(.23,delta)) + longTerm).toFixed(2);
 }
 let dp904RenderCache=new Map();
+// The built-in LAFA in the explicitly enabled product walkthrough is a separate
+// preset view; real bindings, external views and actual new profiles keep the original path.
+function dp301LafaWalkthrough(index=state.dog){try{if(Number(index)!==0||window.DeepPetShowroomMode!==true||state.dpExternalPublic||state.emptyPreview||window.DeepPetWalkthrough274?.isBuiltIn?.(0)!==true)return false;const a={...(allPets()[0]||{}),...(state.petOverrides?.[0]||{})},id=state.devicesByPet?.['0']?.connectedId;return !a.dpFreshPet&&!a.freeCare&&(!id||/^DP-VIRTUAL-/.test(id))&&!(state.dog===0&&state.connected===true&&state.connectedId&&!/^DP-VIRTUAL-/.test(state.connectedId));}catch{return false;}}
 function dpUsesRealMeasurements(index=state.dog){
+ if(dp301LafaWalkthrough(index))return false;
  const animal={...(allPets()[index]||{}),...(state.petOverrides?.[index]||{})};
  return index>=dogs.length||animal.dpFixtureInvalidated===true||animal.dpFreshPet===true||animal.freeCare===true;
 }
@@ -3240,6 +3244,7 @@ function dpPruneOwnerShowcaseRecords(index=state.dog){
  return changed;
 }
 function dp143WaveParameters(dogIndex){
+ if(state.emptyPreview===true)return Array.from({length:30},(_,i)=>({date:iso(dateAdd(localDate(),i-29))}));
  // The rolling 30-day fixture window must advance at local midnight even
  // when the WebApp stays open; otherwise "today" still points to yesterday.
  const dp904Key=`wave-parameters:${dogIndex}:${dpGalleryRevision(dogIndex)}`;
@@ -3440,6 +3445,7 @@ const dp143Days=new Map(),dp143Records=new Map(),dp143HRVCache=new WeakMap(),dp1
 function dpScoreProfileOverrides(pet){const cosmetic=new Set(["name","nameEn","photo","dpPhotoConfirmed","chestCm","neckCm","agePrecision"]);return Object.fromEntries(Object.entries(state.petOverrides?.[pet]||{}).filter(([k])=>!cosmetic.has(k)).sort(([a],[b])=>a.localeCompare(b)));}
 function dpGalleryRevision(pet){return iso(localDate())+"|"+String(state.baselineDaysByPet?.[pet]??"default")+"|"+JSON.stringify(dpScoreProfileOverrides(pet));}
 function dp143Capture(pet,date,keepRaw=false){
+ if(state.emptyPreview===true)return null;
  if(window.DeepPetLazyData?.isReady(pet)&&window.DeepPetLazyData?.isRendering()&&!keepRaw)return null;
  if(window.__dpGalleryAsyncGuard&&pet>0&&pet<dogs.length&&!dpUsesRealMeasurements(pet)&&window.__dpGalleryCooperativePet!==pet&&!dp143Records.has(pet+'|'+dpGalleryRevision(pet)))return null;
  if(pet===0)return window.DeepPetMiloAdaptiveScores?.usesFixture(date)?window.DeepPetLafaWave23.capture(date,keepRaw):null;
@@ -3467,7 +3473,7 @@ function dp143Capture(pet,date,keepRaw=false){
  const result={...measured,date,source:'decoded-20hz-sparse-samples'};dp143Days.delete(key);dp143Days.set(key,result);while(dp143Days.size>32)dp143Days.delete(dp143Days.keys().next().value);return keepRaw?{...result,raw}:result;
  }finally{state.dog=saved;}
 }
-function dp143Hrv(pet,date){const prepared=window.DeepPetLazyData?.hrv(pet,date);if(prepared!==undefined)return prepared;const h=dp143HrvFromCapture(dp143Capture(pet,date),date);if(!h)return h;const p={...(allPets()[pet]||{}),...(state.petOverrides?.[pet]||{})},ref=window.DeepPetUnifiedDeep.group(p);return {...h,score:window.DeepPetUnifiedHrvMath.score(h.rmssd,h.sdnn,1,h.regularity,h.nvgr,ref)};}
+function dp143Hrv(pet,date){if(state.emptyPreview===true)return null;const prepared=window.DeepPetLazyData?.hrv(pet,date);if(prepared!==undefined)return prepared;const h=dp143HrvFromCapture(dp143Capture(pet,date),date);if(!h)return h;const p={...(allPets()[pet]||{}),...(state.petOverrides?.[pet]||{})},ref=window.DeepPetUnifiedDeep.group(p);return {...h,score:window.DeepPetUnifiedHrvMath.score(h.rmssd,h.sdnn,1,h.regularity,h.nvgr,ref)};}
 function dp143HrvFromCapture(d,date){if(!d)return null;const H=window.DeepPetUnifiedHrvMath;if(!H)return null;if(dp143HRVCache.has(d))return dp143HRVCache.get(d);
  const chosen=d.hrvWindow; // Preserve the same interval-quality mask used in raw waveform measurement.
  if(!chosen){dp143HRVCache.set(d,null);return null;}
@@ -3475,6 +3481,7 @@ function dp143HrvFromCapture(d,date){if(!d)return null;const H=window.DeepPetUni
  const result={rmssd:m.rmssd,sdnn:m.sdnn,nvgr:m.bpm,coverage:m.coverage,intervalFraction:m.intervalFraction,regularity:m.regularity,rawRegularity:m.rawRegularity,respiratoryCoupling:m.respiratoryCoupling,confidence:1,qualified:true,minutes:n,windowMinutes:n,durationSec:n*60,beatCount:m.beatCount,beatTimesMs:selected,intervalMask:chosen.mask,validMinutes:chosen.validMinutes,excludedMinutes:chosen.excludedMinutes,segmented:chosen.segmented,source:'decoded-20hz-sparse-samples',provenance:'decoded-20hz-samples',score:grade,longTrendWindowMinutes:n,longTrendRmssd:m.rmssd,longTrendSdnn:m.sdnn,longTrendBeatCount:m.beatCount,historicalDate:date,start:fmt(selected[0]),end:fmt(selected.at(-1)),clockEndVerified:false};dp143HRVCache.set(d,result);return result;}
 
 function demoRecords(pet){
+ if(state.emptyPreview===true)return Array.from({length:30},(_,i)=>({date:iso(dateAdd(localDate(),i-29)),dpSignalInterrupted:true}));
  if(pet===0&&window.DeepPetWalkthrough274?.ownerRows)return window.DeepPetWalkthrough274.ownerRows();
  if(pet===0||dpUsesRealMeasurements(pet)){const key="real-calendar|"+pet+"|"+iso(localDate());if(!dp143Records.has(key))dp143Records.set(key,Array.from({length:30},(_,i)=>({date:iso(dateAdd(localDate(),i-29))})));const value=dp143Records.get(key);dp143Records.delete(key);dp143Records.set(key,value);for(const old of [...dp143Records.keys()].filter(k=>k.startsWith('real-calendar|')).slice(0,-8))dp143Records.delete(old);return value;}
  const key=pet+'|'+dpGalleryRevision(pet);if(dp143Records.has(key)){const hit=dp143Records.get(key);dp143Records.delete(key);dp143Records.set(key,hit);return hit;}
@@ -3900,6 +3907,7 @@ function dp143ContactPlan(index,dogIndex=state.dog){const d={...(allPets()[dogIn
  return q;
 }
 function qualityForDay(index,dogIndex=state.dog){
+ if(state.emptyPreview===true)return {valid:false,reasons:["no_record"],durationMin:null,contactPct:null,motionPct:null,nnIntervals:null,usableFraction:null,points:null,quiet:false,contact:"unknown",observedDayMinutes:0,limits:qualitySpec({})};
  const prepared=window.DeepPetLazyData?.quality(dogIndex,index);if(prepared)return prepared;
  const plan=dp143ContactPlan(index,dogIndex);
  if(dogIndex===0&&window.DeepPetMiloAdaptiveScores){
@@ -3944,6 +3952,7 @@ const DEMO_OBSERVATION_DAYS=[30,30,30,30,26,24,23,18,17,14,15,28,12,9,21,...Arra
 // These are synthetic showcase dates, never owner/SDK readings.
 const DEMO_WEAR_GAPS={1:[],2:[4,12,19,25],3:[6,14,22],4:[7,17],5:[8,21],6:[11,19,26],7:[15,20],8:[16,19,23,27],9:[18,22,26],10:[16,21,24],11:[8,13,20],12:[19,23],13:[22,24,26,28],14:[14,20,27]};
 function observationDays(){
+ if(dp301LafaWalkthrough()){const c=window.DeepPetMiloAdaptiveScores;return (c?.dates||[]).filter(d=>c.usesFixture(d)&&c.peekDay(d)?.unified?.observedMinutes>=15).length;}
  if(dpUsesRealMeasurements()){
   const verified=globalThis.DeepPetSignalScoring;
   const earliest=iso(dateAdd(localDate(),-45)),today=iso(localDate());
@@ -4259,6 +4268,7 @@ function unifiedGalleryInput(pet,date){
  const c=dp143Capture(pet,date);if(!c)return window.DeepPetUnifiedDeep.fromSeries(date,{});if(!dpCaptureInputs.has(c))dpCaptureInputs.set(c,window.DeepPetUnifiedDeep.fromSeries(date,c));return dpCaptureInputs.get(c);
 }
 function dp24RestForDay(dayIndex){
+ if(state.emptyPreview===true)return null;
  const pet=state.dog,rows=demoRecords(pet),i=Number(dayIndex);if(dayIndex===null||dayIndex===undefined||!Number.isInteger(i)||i<0||i>=rows.length)return null;const row=rows[i];if(!row)return null;
  if(pet===0&&window.DeepPetMiloAdaptiveScores)return window.DeepPetMiloAdaptiveScores.dayScores(row.date)?.unified?.rest??null;
  if(dpUsesRealMeasurements(pet))return window.DeepPetSignalScoring?.getDaily(pet)?.find(x=>x?.date===row.date)?.unified?.rest??null;
@@ -4817,7 +4827,7 @@ function tourMiniSvg(kind){
 }
 function tourContent(){const x=Math.min(2,Math.max(0,Number(state.tourStep)||0)),scenarios=[
  {pet:0,title:label3('平常健康時，能看到什麼？','What can you see on a normal day?','평소에는 무엇을 볼 수 있나요?'),body:label3('打開 APP 就能看懂今天過得好不好、需要注意什麼，以及 AI 生理年齡。','One glance shows how your pet is doing, what to watch, and AI biological age.','앱을 열면 오늘 컨디션과 주의할 점, AI 생체 나이를 알 수 있어요.'),items:[
-  {svg:'rings',title:label3('今日總結','Daily health & rhythm','오늘의 건강 요약'),desc:label3('生理狀態評分看今天的心肺、睡眠和精力；身體節奏分數看休息是否平穩、心跳變化是否接近平常。','Physiological status scores today’s heart, breathing, sleep and energy. Body rhythm compares rest & steadiness (58%) and heartbeat rhythm stability (42%) with usual patterns.','생리 상태 점수는 오늘의 심폐·수면·활력을, 몸의 리듬 점수는 평소와 비교한 휴식과 안정도(58%)·심박 리듬 안정도(42%)을 나타냅니다.')},
+  {svg:'rings',title:label3('今日總結','Daily health & rhythm','오늘의 건강 요약'),desc:label3('身體狀態評分看今天的心肺、睡眠和精力；身體節奏分數看休息是否平穩、心跳變化是否接近平常。','Body condition scores today’s heart, breathing, sleep and energy. Body rhythm compares rest & steadiness (58%) and heartbeat rhythm stability (42%) with usual patterns.','몸 상태 점수는 오늘의 심폐·수면·활력을, 몸의 리듬 점수는 평소와 비교한 휴식과 안정도(58%)·심박 리듬 안정도(42%)을 나타냅니다.')},
   {svg:'vitals',title:label3('精力與恢復','Energy & recovery','활력과 회복'),desc:label3('直接看到精力、恢復和放鬆與平穩度三個分數，了解今天是否有精神、活動後恢復得如何。','See energy, recovery and rest & steadiness scores to understand how your pet feels and recovers after activity.','활력·회복·휴식과 안정도 세 점수로 오늘의 상태를 쉽게 파악해요.')},
   {svg:'age',title:label3('多維度 AI 生理年齡','Multi-signal AI biological age','다차원 AI 생체 나이'),desc:label3('結合多項健康表現估算生理年齡，並和實際年齡比較；例如5.3歲比5.0歲略高。','AI estimates biological age from multiple health measures, then compares it with actual age (e.g. 5.3 vs 5.0).','다양한 건강 지표로 생체 나이를 추정하고 실제 나이와 비교해요(예: 5.3세 vs 5.0세).')}
  ]},
@@ -5148,7 +5158,7 @@ const liveHr=streamingPanel('heart','#ed5177',t('heartRate'),d.hr), liveBreath=s
  ${homePetStrip()}
  ${homeHero(d)}
 
- <section class="card summary-card dp-combined-summary dp-aurora-summary"><div class="summary-top"><div class="summary-day"><strong>${t('today')}</strong><span> · ${fmtDate(now,true)}</span></div></div><div class="dp-summary-lanes"><button class="dp-summary-lane dp-health-lane" style="--score-color:${scheme.color}" data-action="show-summary"><span class="dp-lane-meter">${dpDotScore(signalQuality().valid?scoreVal:null,'health')}</span><span class="dp-lane-copy"><strong>${label3('生理狀態評分','Physiological status score','생리 상태 점수')}</strong><span class="dp-lane-description">${summaryLines.health}</span><small>${label3('心肺 · 睡眠 · 精力與恢復','Cardio · Sleep · Energy','심폐 · 수면 · 활력·회복')}</small></span></button><button class="dp-summary-lane dp-rhythm-lane" style="--score-color:${signalQuality().valid?scoreScheme(rhythmCompositeScore()).color:'#aab0bc'}" data-action="rhythm-detail"><span class="dp-lane-meter">${dpDotScore(signalQuality().valid?rhythmCompositeScore():null,'rhythm')}</span><span class="dp-lane-copy"><strong>${label3('身體節奏分數','Body rhythm score','몸의 리듬 점수')}</strong><span class="dp-lane-description">${summaryLines.rhythm}</span><small>${label3('放鬆與平穩度 · 心搏節奏穩定度','Rest & steadiness · Heartbeat rhythm stability','휴식 안정 · 심박 안정')}</small></span></button></div></section>
+ <section class="card summary-card dp-combined-summary dp-aurora-summary"><div class="summary-top"><div class="summary-day"><strong>${t('today')}</strong><span> · ${fmtDate(now,true)}</span></div></div><div class="dp-summary-lanes"><button class="dp-summary-lane dp-health-lane" style="--score-color:${scheme.color}" data-action="show-summary"><span class="dp-lane-meter">${dpDotScore(signalQuality().valid?scoreVal:null,'health')}</span><span class="dp-lane-copy"><strong>${label3('身體狀態評分','Body condition score','몸 상태 점수')}</strong><span class="dp-lane-description">${summaryLines.health}</span><small>${label3('心肺 · 睡眠 · 精力與恢復','Cardio · Sleep · Energy','심폐 · 수면 · 활력·회복')}</small></span></button><button class="dp-summary-lane dp-rhythm-lane" style="--score-color:${signalQuality().valid?scoreScheme(rhythmCompositeScore()).color:'#aab0bc'}" data-action="rhythm-detail"><span class="dp-lane-meter">${dpDotScore(signalQuality().valid?rhythmCompositeScore():null,'rhythm')}</span><span class="dp-lane-copy"><strong>${label3('身體節奏分數','Body rhythm score','몸의 리듬 점수')}</strong><span class="dp-lane-description">${summaryLines.rhythm}</span><small>${label3('放鬆與平穩度 · 心搏節奏穩定度','Rest & steadiness · Heartbeat rhythm stability','휴식 안정 · 심박 안정')}</small></span></button></div></section>
  
  ${dp66UrgentHome()}
  ${focusCard()}
@@ -5989,6 +5999,7 @@ function dpMinutesText(min){const h=Math.floor(Math.abs(min)/60),m=Math.round(Ma
 // applied to real, adequately sampled streams once the SDK supplies them.
 const dpRecoveryCache=new Map();
 function dpRecovery2Min(date){
+ if(state.emptyPreview===true)return null;
  const pet=state.dog,U=window.DeepPetUnifiedDeep;if(!U||!window.DeepPetSignalScoring)return null;
  // Real profiles must read the exact canonical event selected by scoreDay,
  // never the gallery adapter (which has no real-pet samples).
@@ -6392,7 +6403,7 @@ function dpAllNightsPage(){
  const rows=dayRowsWithIndex(days).filter(r=>validDaySample(r,r.idx).valid);
  return `<div class="app-pad dp-all-nights-page deep-themed deep-theme-sleep"><div class="dp-independent-head"><button data-action="owner-all-nights-back">←</button><b>${label3('全部睡眠紀錄','All sleep records','전체 수면 기록')}</b></div><div class="dp-night-page-info">${label3(`最近${days}天 · ${rows.length}晚`,`Last ${days} days · ${rows.length} nights`,`최근 ${days}일 · ${rows.length}일`)}</div>${dpOwnerMultiNightTimelines(rows,days,true)}<div class="footer-space"></div></div>`;
 }
-function deepView(){if(![1,7,30].includes(state.range))state.range=7;const n=state.deepType,labels=[t('heartCategory'),t('sleepCategory'),t('activeCategory')],cp=[{accent:'#cf6684',bg:'#fff7f9',border:'#f2dce4',contrast:'#af5874'},{accent:'#52a97d',bg:'#f7fdf9',border:'#e6f3ea',contrast:'#347e60'},{accent:'#4387dc',bg:'#f2f7ff',border:'#d8e7ff',contrast:'#306da8'}][n],days=state.range,record=deepDateRows().find(x=>x.date===deepChosenDate()),tabs=[vicon('heart',20),vicon('moon',20),vicon('activity',20)];
+function deepView(){if(![1,7,30].includes(state.range))state.range=7;const n=state.deepType,labels=[t('heartCategory'),t('sleepCategory'),t('activeCategory')],cp=[{accent:'#cf6684',bg:'#fff7f9',border:'#f2dce4',contrast:'#9f4866'},{accent:'#52a97d',bg:'#f7fdf9',border:'#e6f3ea',contrast:'#347e60'},{accent:'#4387dc',bg:'#f2f7ff',border:'#d8e7ff',contrast:'#306da8'}][n],days=state.range,record=deepDateRows().find(x=>x.date===deepChosenDate()),tabs=[vicon('heart',20),vicon('moon',20),vicon('activity',20)];
  if(state.detail==='sleep-all-nights')return dpAllNightsPage();
  return `<div class="app-pad deep-themed deep-theme-${n===0?'heart':n===1?'sleep':'activity'} dp-owner-deep" style="--deep-accent:${cp.accent};--deep-soft:${cp.bg};--deep-border:${cp.border};--deep-contrast:${cp.contrast}"><div class="tabs">${labels.map((l,i)=>`<button class="tab ${n===i?'active':''}" data-action="deep-category" data-index="${i}" style="${n===i?`background:${cp.bg};color:${cp.contrast};border-color:${cp.border}`:''}"><span class="tab-icon">${tabs[i]}${dpDeepFlags().includes(i)?dpFlagDot(dpTodayDeepItems().find(x=>x.index===i)?.detail||tr('這項狀態需要留意','Needs attention','확인 필요')):''}</span>${l}</button>`).join('')}</div>${dpDeepIssueHeader(n)}<div class="segment">${[1,7,30].map(k=>`<button class="seg-btn ${days===k?'active':''}" data-action="range" data-value="${k}">${k===1?label3('單日','Day','하루'):label3(`${k}天`,`${k}D`,`${k}일`)}</button>`).join('')}</div>${deepDatePicker()}${days>1?`<p class="dp-range-quality">${label3(`最近${days}天 · ${dayRowsWithIndex(days).filter(r=>validDaySample(r,r.idx).valid).length}個有效記錄日`,`Last ${days} days · ${dayRowsWithIndex(days).filter(r=>validDaySample(r,r.idx).valid).length} valid recording days`,`최근 ${days}일 · 유효 기록 ${dayRowsWithIndex(days).filter(r=>validDaySample(r,r.idx).valid).length}일`)}</p>`:''}${days===1?(record?dpOwnerDayDetail(n,cp,record):''):dpOwnerPeriodDetail(n,cp,days)}${(days===1?(record&&validDaySample(record,record.idx).valid):dayRowsWithIndex(days).some(r=>validDaySample(r,r.idx).valid))?(n===0?'':dpMetricUsageNotes(n)):''}<div class="footer-space"></div></div>`;
 }
@@ -6643,6 +6654,7 @@ function shopItem(item,index){const kind=typeof item==='string'?item:item?.kind;
 }
 function shopPlanValue(plan){return DP_DEVICE_CATALOG['4g'][plan==='monthly'?'monthly':'yearly'];}
 function shopPlanName(plan){const v=shopPlanValue(plan);return plan==='monthly'?tr(`月繳 US$${v}／月`,`Monthly · US$${v}/mo`,`월간 US$${v}/월`):tr(`年繳 US$${v}／年`,`Annual · US$${v}/yr`,`연간 US$${v}/년`);}
+function dpReleasePurchase(){const msg=({zht:'正式購買連結尚未開通。未建立訂單或扣款。',zh:'正式购买链接尚未开通。未建立订单或扣款。',en:'Online ordering is not available yet. No order or payment has been made.',ko:'온라인 구매가 아직 제공되지 않습니다. 주문이나 결제가 이루어지지 않았습니다.'})[state.lang]||'Online ordering is not available yet.';let url=null;try{const value=window.DeepPetOfficialPurchaseURL;if(typeof value==='string'&&value.trim()){const u=new URL(value);if(u.protocol==='https:'&&!u.username&&!u.password)url=u.href;}}catch{}if(url){window.open(url,'_blank','noopener,noreferrer');return;}toast(msg);}
 function cartSummary(){const source=Array.isArray(state.shopCart)?state.shopCart:[];
  const items=source.map(shopItem).filter(Boolean);
  const hardware=items.reduce((a,item)=>a+DP_DEVICE_CATALOG[item.kind].price,0);
@@ -7025,7 +7037,7 @@ async function dpCopySocial(value){
  catch{window.prompt(label3('請複製','Copy this','복사하세요'),value);}
 }
 function dpPublicStandAloneView(){if(state.dpExternalPublic?.invalid)return `<div class="dp-social-external"><div class="dp-social-external-head"><b>DeepPet</b></div><p class="notices">${label3('公開寵物連結已失效，無法查看資料。請向主人索取新的 QR Code。','This public profile link is invalid. Ask the owner for a fresh QR code.','공개 프로필 링크가 유효하지 않습니다. 보호자에게 새로운 QR 코드를 요청하세요.')}</p></div>`;return `<div class="dp-social-external"><div class="dp-social-external-head"><b>DeepPet</b><span>${label3('公開寵物檔案','Public pet profile','반려동물 공개 프로필')}</span></div>${dpPublicCardContent(state.dpExternalPublic)}<p class="dp-social-muted">${label3('這是訪客專用的公開檔案頁。查看完畢後可關閉此頁。','This is a visitor-only public profile. Close this page when finished.','방문자용 공개 프로필입니다. 확인 후 이 페이지를 닫아 주세요.')}</p><p class="notices">${label3('這是公開資料預覽，沒有任何心肺、Deep、健康、用藥或 GPS 權限。','This public view does not grant access to Deep, health, medications or GPS.','공개 프로필에는 심층, 건강, 투약, GPS 접근 권한이 없습니다.')}</p></div>`;}
-function render(reset=false){if(!window.__dpGalleryAsyncReady&&!state.emptyPreview&&state.dog>0&&state.dog<dogs.length&&!dpUsesRealMeasurements(state.dog))return;dp904RenderCache=new Map();document.documentElement.lang=state.lang==='zht'?'zh-Hant':state.lang==='zh'?'zh-Hans':state.lang==='ko'?'ko':state.lang==='ja'?'ja':'en';plotRegistry=[];if(!state.emptyPreview){dpRememberDevice();dpSavePrivacy();dpSavePetWorkspace();}dpQueueUISave();const app=$('#app');const sc=$('.app-main');const pos=sc?.scrollTop||0;const currentView=state.dpExternalPublic?dpPublicStandAloneView():(state.tab==='home'&&state.detail==='today-all')?dpTodayMorePage():(state.tab==='me'&&state.detail==='age-detail')?dpAgeFullPage():(state.tab==='me'&&state.detail==='baseline-page')?dpBaselineStandalonePage():(state.tab==='me'&&state.detail==='chat')?chatFullPage():(state.tab==='health'&&state.detail==='vet-report')?vetFullPage():(state.tab==='me'&&['store','store-checkout','store-payment','store-success'].includes(state.detail))?storeFullPage():selectedBlank()?(state.tab==='home'?blankHomeView():state.tab==='deep'?blankDeepView():state.tab==='health'?blankHealthView():blankMeView()):dp58FreshPet()?(state.tab==='home'?dp58FreshHome():state.tab==='health'?(['dp921-list','dp921-report'].includes(state.detail)?healthDetail():dp924FreshHealthView()):dp58FreshEmptyTab()):isFreePet()?(state.tab==='home'?freeCareHomeView():state.tab==='deep'?freeCareDeepView():state.tab==='health'?freeCareHealthView():freeCareMeView()):(state.tab==='home'?homeView():state.tab==='deep'?deepView():state.tab==='health'?healthView():meView());const enhancedView=currentView;const layout=`<main class="app-main" id="main-scroll">${enhancedView}</main>${state.dpExternalPublic?'':bottomNav()}`;app.innerHTML=state.lang==='zht'?toTraditional(layout):state.lang==='zh'?toSimplified(layout):layout;$('#main-scroll').scrollTop=reset?0:pos;setupPetStrip();renderModal();if(state.tab==='me'&&state.detail==='chat'){const log=document.querySelector('.dp-chat-history');if(log)log.scrollTop=log.scrollHeight;}mountLiveWaves();}
+function render(reset=false){if(window.__dp299Switching)return;if(!window.__dpGalleryAsyncReady&&!state.emptyPreview&&state.dog>0&&state.dog<dogs.length&&!dpUsesRealMeasurements(state.dog))return;dp904RenderCache=new Map();document.documentElement.lang=state.lang==='zht'?'zh-Hant':state.lang==='zh'?'zh-Hans':state.lang==='ko'?'ko':state.lang==='ja'?'ja':'en';plotRegistry=[];if(!state.emptyPreview){dpRememberDevice();dpSavePrivacy();dpSavePetWorkspace();}dpQueueUISave();const app=$('#app');const sc=$('.app-main');const pos=sc?.scrollTop||0;const currentView=state.dpExternalPublic?dpPublicStandAloneView():(state.tab==='home'&&state.detail==='today-all')?dpTodayMorePage():(state.tab==='me'&&state.detail==='age-detail')?dpAgeFullPage():(state.tab==='me'&&state.detail==='baseline-page')?dpBaselineStandalonePage():(state.tab==='me'&&state.detail==='chat')?chatFullPage():(state.tab==='health'&&state.detail==='vet-report')?vetFullPage():(state.tab==='me'&&['store','store-checkout','store-payment','store-success'].includes(state.detail))?storeFullPage():selectedBlank()?(state.tab==='home'?blankHomeView():state.tab==='deep'?blankDeepView():state.tab==='health'?blankHealthView():blankMeView()):dp58FreshPet()?(state.tab==='home'?dp58FreshHome():state.tab==='health'?(['dp921-list','dp921-report'].includes(state.detail)?healthDetail():dp924FreshHealthView()):dp58FreshEmptyTab()):isFreePet()?(state.tab==='home'?freeCareHomeView():state.tab==='deep'?freeCareDeepView():state.tab==='health'?freeCareHealthView():freeCareMeView()):(state.tab==='home'?homeView():state.tab==='deep'?deepView():state.tab==='health'?healthView():meView());const enhancedView=currentView;const layout=`<main class="app-main" id="main-scroll">${enhancedView}</main>${state.dpExternalPublic?'':bottomNav()}`;app.innerHTML=state.lang==='zht'?toTraditional(layout):state.lang==='zh'?toSimplified(layout):layout;$('#main-scroll').scrollTop=reset?0:pos;setupPetStrip();renderModal();if(state.tab==='me'&&state.detail==='chat'){const log=document.querySelector('.dp-chat-history');if(log)log.scrollTop=log.scrollHeight;}mountLiveWaves();}
 function shareInviteCode(d=currentDog()){
  if(typeof selectedBlank==='function'&&selectedBlank())return '';
  return dpCurrentPetId();
@@ -7076,7 +7088,7 @@ if(m==='empty-collar-guide')return f(label3('連接 DeepPet 項圈','Pair a Deep
  const good=values.filter(v=>v.value>=80).sort((a,b)=>b.value-a.value);
  const concerns=attentionItems(d);
  const goodWhy=(i)=>i===0?label3(`心跳與呼吸綜合分數 ${unified.heart} 分。`,`Heart and breathing composite ${unified.heart}/100.`,`심박·호흡 종합 점수 ${unified.heart}점.`):i===1?label3(`睡眠狀態 ${unified.sleep} 分。`,`Sleep score ${unified.sleep}/100.`,`수면 점수 ${unified.sleep}점.`):label3(`精力 ${unified.energy} 分、恢復 ${unified.recovery??'—'} 分、放鬆與平穩度 ${unified.calm??'—'} 分，綜合 ${unified.energyActivity} 分。`,`Energy ${unified.energy}, recovery ${unified.recovery??'—'}, rest & steadiness ${unified.calm??'—'}; combined ${unified.energyActivity}/100.`,`활력 ${unified.energy}점, 회복 ${unified.recovery??'—'}점, 안정도 ${unified.calm??'—'}점, 종합 ${unified.energyActivity}점.`);
- return f(label3('生理狀態評分','Physiological status score','생리 상태 점수'),`<div class="summary-detail-v44"><p class="summary-detail-lead"><strong>${label3('今日生理狀態評分','Today’s physiological status score','오늘의 생리 상태 점수')}${state.lang==='en'?':':'：'} ${score(d)} / 100</strong><br>${label3('今日身體狀態只依心肺35%、睡眠30%、精力35%加權計算；當日有效變化反映在相關子項，體檢只參與長期健康模型。','Today uses cardio 35%, sleep 30%, and energy 35%. Relevant same-day changes affect the sensor sub-scores; examinations belong to long-term wellness.','심폐 35%, 수면·휴식 30%, 활력·회복 35% 가중 지수입니다.')}</p><div class="summary-three-rings">${values.map(v=>`<button class="summary-ring-item" data-action="summary-category" data-index="${v.i}" data-hint="${esc(v.label)} · ${v.value}/100 · ${esc(scoreLabel(v.value))}"><span class="summary-ring-label">${v.label}</span>${scoreRing(v.value)}<span class="summary-ring-status" style="color:${v.tone.color}">${scoreLabel(v.value)}</span></button>`).join('')}</div><section class="summary-detail-section"><h3>${label3('表現較好的地方','What looks good','좋은 부분')}</h3>${good.length?good.map(v=>`<div class="summary-finding good"><span class="finding-mark">✓</span><div>${goodWhy(v.i)}</div></div>`).join(''):`<div class="summary-finding neutral">${label3('目前尚無明顯優於基準的項目，持續觀察近期變化。','No clear strong areas yet; continue observing recent trends.','아직 뚜렷하게 좋은 영역이 없어서 추세를 더 관찰해 주세요.')}</div>`}</section><section class="summary-detail-section"><h3>${label3('需要關注的地方','What needs attention','주의할 부분')}</h3>${concerns.length?concerns.map(item=>`<button class="summary-finding concern" data-action="summary-category" data-index="${item.index}"><span class="finding-mark">!</span><div><b>${item.title}</b><p>${item.why}</p></div>${vicon('chev',16)}</button>`).join(''):`<div class="summary-finding neutral">${label3('今天沒有明顯需要優先處理的變化，維持平常的健康管理節奏即可。','No priority changes today. Maintain the usual care routine.','오늘 우선적으로 조치할 변화는 없습니다. 평소 관리를 유지해 주세요.')}</div>`}</section><p class="notices">${label3('可查看每日健康分數與近期變化。','Review today’s score and recent health trends.','오늘의 건강 점수와 최근 변화를 확인하세요.')}</p></div>`)}
+ return f(label3('身體狀態評分','Body condition score','몸 상태 점수'),`<div class="summary-detail-v44"><p class="summary-detail-lead"><strong>${label3('今日身體狀態評分','Today’s body condition score','오늘의 몸 상태 점수')}${state.lang==='en'?':':'：'} ${score(d)} / 100</strong><br>${label3('今日身體狀態只依心肺35%、睡眠30%、精力35%加權計算；當日有效變化反映在相關子項，體檢只參與長期健康模型。','Today uses cardio 35%, sleep 30%, and energy 35%. Relevant same-day changes affect the sensor sub-scores; examinations belong to long-term wellness.','심폐 35%, 수면·휴식 30%, 활력·회복 35% 가중 지수입니다.')}</p><div class="summary-three-rings">${values.map(v=>`<button class="summary-ring-item" data-action="summary-category" data-index="${v.i}" data-hint="${esc(v.label)} · ${v.value}/100 · ${esc(scoreLabel(v.value))}"><span class="summary-ring-label">${v.label}</span>${scoreRing(v.value)}<span class="summary-ring-status" style="color:${v.tone.color}">${scoreLabel(v.value)}</span></button>`).join('')}</div><section class="summary-detail-section"><h3>${label3('表現較好的地方','What looks good','좋은 부분')}</h3>${good.length?good.map(v=>`<div class="summary-finding good"><span class="finding-mark">✓</span><div>${goodWhy(v.i)}</div></div>`).join(''):`<div class="summary-finding neutral">${label3('目前尚無明顯優於基準的項目，持續觀察近期變化。','No clear strong areas yet; continue observing recent trends.','아직 뚜렷하게 좋은 영역이 없어서 추세를 더 관찰해 주세요.')}</div>`}</section><section class="summary-detail-section"><h3>${label3('需要關注的地方','What needs attention','주의할 부분')}</h3>${concerns.length?concerns.map(item=>`<button class="summary-finding concern" data-action="summary-category" data-index="${item.index}"><span class="finding-mark">!</span><div><b>${item.title}</b><p>${item.why}</p></div>${vicon('chev',16)}</button>`).join(''):`<div class="summary-finding neutral">${label3('今天沒有明顯需要優先處理的變化，維持平常的健康管理節奏即可。','No priority changes today. Maintain the usual care routine.','오늘 우선적으로 조치할 변화는 없습니다. 평소 관리를 유지해 주세요.')}</div>`}</section><p class="notices">${label3('可查看每日健康分數與近期變化。','Review today’s score and recent health trends.','오늘의 건강 점수와 최근 변화를 확인하세요.')}</p></div>`)}
 if(m==='baseline-detail')return f(label3('14 天健康基準','14-day health baseline','14일 건강 기준'),baselineDetail());
  if(m==='quality-day')return f(label3('每日量測品質','Daily recording quality','일일 측정 품질'),qualityDayDetail());
  if(m==='care-detail')return f(label3('今天怎麼陪我 · 恢復進展','Today’s care & recovery','오늘의 돌봄 및 회복'),recoveryProgressDetail());
@@ -7229,7 +7241,7 @@ async function processAvatarPhoto(file){
   const url=URL.createObjectURL(file),img=new Image();
   try{await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;img.src=url;});}finally{URL.revokeObjectURL(url);}
   if(!img.naturalWidth||!img.naturalHeight)throw Error('empty');
-  const size=512,canvas=document.createElement('canvas');canvas.width=size;canvas.height=size;
+  const size=768,canvas=document.createElement('canvas');canvas.width=size;canvas.height=size;
   const ctx=canvas.getContext('2d');const side=Math.min(img.naturalWidth,img.naturalHeight);
   ctx.drawImage(img,(img.naturalWidth-side)/2,(img.naturalHeight-side)/2,side,side,0,0,size,size);
   const src=canvas.toDataURL('image/jpeg',0.79);
@@ -7266,12 +7278,13 @@ function dp273Owner(){return dp273IsOwner(dp273OwnerIndex)?dp273OwnerIndex:0;}
 function dp273RouteOwner(tab){
  if(state.dpExternalPublic)return;
  if(tab==='me'){
+  if(state.emptyPreview)return;
   if(dp273IsOwner(state.dog)&&!state.emptyPreview){dp273OwnerIndex=state.dog;return;}
   if(state.tab!=='me')dp273BrowsePet={index:state.dog,blank:!!state.emptyPreview};
   dpActivatePet(dp273Owner());
  }else if(state.tab==='me'&&dp273BrowsePet){
   const previous=dp273BrowsePet;dp273BrowsePet=null;
-  if(previous.blank)dpActivateBlank();else dpActivatePet(previous.index);
+  if(previous.blank)dpActivateBlank();else if(previous.index!==state.dog||state.emptyPreview)dpActivatePet(previous.index);
  }
 }
 function navTo(tab,detail=null){
@@ -7600,12 +7613,12 @@ case 'shop-select-product':{const kind='4g';if(!dpRootCommit(['shopSelection','d
 case 'shop-plan':{const plan=target.dataset.plan==='monthly'?'monthly':'yearly';if(!dpRootCommit(['shopPlan','dpPetWorkspaceByPet'],()=>{state.shopPlan=plan;}))break;render();break;}
  case 'shop-add':{const kind='4g';if(!dpRootCommit(['shopCart','dpPetWorkspaceByPet'],()=>{if(!Array.isArray(state.shopCart))state.shopCart=[];state.shopCart.push({kind,plan:kind==='4g'?(state.shopPlan==='monthly'?'monthly':'yearly'):null});}))break;render();toast(tr('已加入購物車','Added to cart','장바구니에 추가했어요'));break;}
  case 'shop-remove':{const index=Number(target.dataset.index);if(!Array.isArray(state.shopCart)||!Number.isInteger(index)||index<0||index>=state.shopCart.length)break;if(!dpRootCommit(['shopCart','dpPetWorkspaceByPet'],()=>{state.shopCart.splice(index,1);}))break;render();break;}
- case 'shop-checkout':if(cartSummary().items.length)navTo('me','store-checkout');break;
+ case 'shop-checkout':if(cartSummary().items.length)dpReleasePurchase();break;
 case 'shop-back':navTo('me','store');break;
- case 'shop-continue-payment':if(cartSummary().items.length)navTo('me','store-payment');break;
+ case 'shop-continue-payment':dpReleasePurchase();break;
  case 'shop-payment-back':state.checkoutForm={name:($('#checkoutRecipient')?.value||'').trim(),email:($('#checkoutEmail')?.value||'').trim(),address:($('#checkoutAddress')?.value||'').trim(),phone:($('#checkoutPhone')?.value||'').trim(),country:($('#checkoutCountry')?.value||'').trim(),city:($('#checkoutCity')?.value||'').trim(),postal:($('#checkoutPostal')?.value||'').trim(),region:($('#checkoutRegion')?.value||'').trim(),address2:($('#checkoutAddress2')?.value||'').trim()};navTo('me','store-checkout');break;
  case 'shop-pay-method':state.checkoutForm={name:($('#checkoutRecipient')?.value||'').trim(),email:($('#checkoutEmail')?.value||'').trim(),address:($('#checkoutAddress')?.value||'').trim(),phone:($('#checkoutPhone')?.value||'').trim(),country:($('#checkoutCountry')?.value||'').trim(),city:($('#checkoutCity')?.value||'').trim(),postal:($('#checkoutPostal')?.value||'').trim(),region:($('#checkoutRegion')?.value||'').trim(),address2:($('#checkoutAddress2')?.value||'').trim()};state.checkoutMethod=target.dataset.method;render();break;
- case 'shop-submit-payment':{const name=($('#checkoutRecipient')?.value||'').trim(),email=($('#checkoutEmail')?.value||'').trim(),address=($('#checkoutAddress')?.value||'').trim();if(!state.checkoutMethod){toast(tr('請選擇付款方式','Select a payment method','결제 수단을 선택하세요'));break;}if(!name||!address||!($('#checkoutPhone')?.value||'').trim()||!($('#checkoutCountry')?.value||'').trim()||!($('#checkoutCity')?.value||'').trim()||!/^\S+@\S+\.\S+$/.test(email)){toast(tr('請填寫收件人、有效電子郵件及地址','Enter recipient, valid email and address','수령인, 이메일, 주소를 입력하세요'));break;}const summary=cartSummary();if(!summary.items.length){navTo('me','store');break;}state.checkoutForm={name,email,address,phone:($('#checkoutPhone')?.value||'').trim(),country:($('#checkoutCountry')?.value||'').trim(),city:($('#checkoutCity')?.value||'').trim(),postal:($('#checkoutPostal')?.value||'').trim(),region:($('#checkoutRegion')?.value||'').trim(),address2:($('#checkoutAddress2')?.value||'').trim()};state.checkoutOrder={id:'DP-DEMO-'+String(Date.now()).slice(-7),method:state.checkoutMethod,total:summary.now};state.shopCart=[];navTo('me','store-success');break;}
+ case 'shop-submit-payment':dpReleasePurchase();break;
  case 'shop-finish':state.checkoutOrder=null;navTo('me');break;
 case 'pick-language':if(['zh','zht','en','ko'].includes(target.dataset.lang)){const lang=target.dataset.lang;if(!dpRootCommit(['lang','dpLanguageUserOverride'],()=>{state.dpLanguageUserOverride=true;state.lang=lang;}))break;document.documentElement.lang=lang==='zht'?'zh-Hant':lang==='zh'?'zh-Hans':lang;closeModal();render(true);toast(t('saved'));}break;
  case 'garden-open-profile':{state.gardenProfileId=target.dataset.id||state.chatWith;state.gardenProfileOrigin=state.detail==='chat'||state.modal==='garden-chat'?'chat':'garden';openModal('garden-profile');break;}
@@ -7911,7 +7924,7 @@ Object.assign(JA_PHRASES,{
  '需要關注':'要確認','稍微留意':'少し注意','狀態穩定':'安定',
  '查看詳細':'詳細を表示','查看詳細數據':'詳細データを見る',
  '今日最值得知道':'今日の注目ポイント',
- '今日的身體節奏':'今日の身体リズム','生理狀態評分':'生理状態スコア',
+ '今日的身體節奏':'今日の身体リズム','身體狀態評分':'身体状態スコア',
  '身體節奏分數':'身体リズムスコア',
  '今日總結':'今日のまとめ','我的':'マイページ',
  '使用者資料':'ユーザー情報','資料來源':'データの出典',
@@ -8900,7 +8913,7 @@ async function heart(){
  const data=readData(30),today=data.rows[data.rows.length-1],history=data.rows.filter(r=>score(r)!==null);
  const observed=data.rows.filter(r=>number(r,['heart','hr','breath','rr','rmssd'])!==null);
  const selectedDay=selectHeartMomentDay(data.rows),isLafa=Number(k)===0&&!state.emptyPreview;
- let nativePortrait=isLafa&&!state.dp283CustomHeartPhotos?.[k]&&(!state.petOverrides?.[0]?.photo||state.petOverrides[0].photo==='assets/owner/lafa_avatar.jpg')?'assets/lafa_sit_v10270.png':null;
+ let nativePortrait=null;
  const isDemo=isLafa?selectedDay.source==='sdk-demo-fixture':!data.real&&!state.emptyPreview&&Number(state.dog)<dogs.length&&!p.dpFixtureInvalidated;
  const todayKey=data.dates.at(-1);
  const acquired=state.dpHeartAcquired?.[k];
@@ -8946,8 +8959,6 @@ async function heart(){
   </div>
   <div class="dp54-waves"><div class="dp54-wave-row"><span class="dp54-wavehead"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 25S2 17 2 9A6.5 6.5 0 0 1 14 5a6.5 6.5 0 0 1 12 4c0 8-12 16-12 16z"/></svg><span class="dp267-vital-title">${esc(T.hr)}</span><strong id="dp-hr-live">${initialHR===null?'—':Math.round(initialHR)}</strong><small>bpm</small></span><canvas id="dp-wave" width="470" height="65" aria-label="${T.hr}"></canvas><span class="dp54-wave-note" ${isDemo&&scoreVisible&&initialHR!==null?'hidden':''}>${locale==='en'?'No live waveform':locale==='ko'?'실시간 파형 없음':locale==='zht'?'暫無即時波形':locale==='ja'?'日次概要のみ・リアルタイム波形なし':'暂无实时波形'}</span></div>
   <div class="dp54-wave-row"><span class="dp54-wavehead dp54-breath"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 4v9c-3-5-5-6-7-6C2 7 1 11 1 16c0 5 2 8 6 8 3 0 5-2 6-6m2-14v9c3-5 5-6 7-6 4 0 5 4 5 9 0 5-2 8-6 8-3 0-5-2-6-6"/></svg><span class="dp267-vital-title">${esc(T.rr)}</span><strong id="dp-rr-live">${initialRR===null?'—':Math.round(initialRR)}</strong><small>${locale==='en'?' /min':locale==='ko'?'회/분':locale==='zh'?'次/分':'次/分'}</small></span><canvas id="dp-breathwave" width="470" height="65" aria-label="${T.rr}"></canvas><span class="dp54-wave-note" ${isDemo&&scoreVisible&&initialRR!==null?'hidden':''}>${locale==='en'?'No live waveform':locale==='ko'?'실시간 파형 없음':locale==='zht'?'暫無即時波形':locale==='ja'?'日次概要のみ・リアルタイム波形なし':'暂无实时波形'}</span></div></div>
-  <input id="dp-story-upload" class="dp54-upload-input" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/avif" aria-label="${T.takePhoto}"/>
-  <button type="button" id="dp54-upload-guide" class="dp54-upload-guide" hidden>${T.tapUpload}</button>
   </div></section>`;
  body.innerHTML=markup;
  const stage=document.getElementById('dp54-stage'),img=document.getElementById('dp54-photo');stage.dataset.recordSource=isDemo?'preloaded':data.real?'recorded':'unavailable';
@@ -8956,43 +8967,9 @@ async function heart(){
  // The currently selected pet's ordinary portrait is always shown first.
  // Slow/blocked local photo storage may upgrade this image, but can never
  // leave the screen blank while the optional expression photo is fetched.
- const safePortrait=nativePortrait||p.photo||p.avatar||'';
- const photoGuide=()=>document.getElementById('dp54-upload-guide');
- if(safePortrait){if(img.getAttribute('src')!==safePortrait)img.src=safePortrait;img.style.opacity='1';img.decoding='async';}
- img.addEventListener('error',()=>{
-  if(token!==renderToken||key()!==k)return;
-  if(nativePortrait&&img.getAttribute('src')===nativePortrait&&p.photo&&p.photo!==nativePortrait){img.src=p.photo;return;}
-  if(!nativePortrait&&safePortrait&&img.getAttribute('src')!==safePortrait){img.src=safePortrait;return;}
-  img.removeAttribute('src');stage.classList.add('dp54-no-photo');
-  const guide=photoGuide();if(guide){guide.hidden=false;guide.onclick=()=>document.getElementById('dp-story-upload')?.click();}
- });
- const photoInput=document.getElementById('dp-story-upload');
- photoInput.onchange=e=>{
-  const f=e.target.files?.[0],request=++photoChoiceSerial;
-  const owns=()=>request===photoChoiceSerial&&token===renderToken&&key()===k&&'pet:'+dpPetId(Number(k))===portraitId&&!state.emptyPreview&&!state.dpExternalPublic&&dp273IsOwner(Number(state.dog))&&panel.classList.contains('open')&&tab==='heart';
-  if(!f)return;
-  if(!['image/png','image/jpeg','image/webp','image/gif','image/avif'].includes(f.type)||f.size>12*1024*1024){if(owns())alert(T.saveFail);return;}
-  const reader=new FileReader();
-  reader.onload=()=>{
-   if(!owns())return;
-   const data=reader.result;
-   // Sequential commits guarantee that a newer choice wins even if an older
-   // IndexedDB transaction was already pending when the second file arrived.
-   portraitWriteQueue=portraitWriteQueue.catch(()=>{}).then(async()=>{
-    if(!owns())return;
-    const decoded=await load(data);
-    if(!owns())return;
-    if(!decoded.naturalWidth||!decoded.naturalHeight)throw Error('invalid image');
-    await photoSet(portraitId,data);
-    if(!owns())return;
-    state.dp283CustomHeartPhotos??={};state.dp283CustomHeartPhotos[k]=true;if(typeof persist==='function')persist();
-    await Promise.all(['happy','calm','soft','sad'].map(g=>photoDelete(`expression:${k}:${g}`)));
-    if(owns())heart();
-   }).catch(err=>{if(owns()){console.error(err);alert(T.saveFail)}});
-  };
-  reader.onerror=()=>{if(owns())alert(T.saveFail)};
-  reader.readAsDataURL(f);
- };
+ const safePortrait=(isLafa&&isDemo&&window.DeepPetPresentationMode299?.eligible?.()===true?'assets/owner/lafa_heart_sitting.webp':p.photo)||p.avatar||'assets/pet-photo-placeholder.svg';
+ img.src=safePortrait;img.style.opacity='1';img.decoding='async';
+ img.addEventListener('error',()=>{if(img.getAttribute('src')!=='assets/pet-photo-placeholder.svg')img.src='assets/pet-photo-placeholder.svg';});
  // Neither an unworn gallery day nor an unpaired owner pet may enter the
  // 60-second simulation or display made-up live heart/breath values.
  if(!scoreVisible&&!firstMeasurement){
@@ -9005,83 +8982,9 @@ async function heart(){
  }
  if(scoreVisible){const hrv=document.getElementById('dp-hrv-status');if(hrv)hrv.textContent=initialRM===null?'':({en:'Recorded',ko:'기록값',zht:'紀錄值',zh:'记录值'})[locale];const detail=document.getElementById('dp-health-detail');if(detail)detail.textContent=T[displayedGrade+'Detail'];}
  if(firstMeasurement){stage.classList.add('dp57-preview','dp58-first-measure');stage.dataset.preview='new-pet-first-reading';}
- const setSrc=async(url,{reveal=false}={})=>{
-  if(nativePortrait){if(reveal)stage.classList.add('dp54-sharp');return true;}
-  if(!url)return false;
-  const test=new Image();
-  const ok=await new Promise(resolve=>{
-   let settled=false;const finish=ok=>{if(settled)return;settled=true;clearTimeout(timer);test.onload=null;test.onerror=null;resolve(ok)};
-   const timer=setTimeout(()=>finish(false),5000);
-   test.onload=()=>finish(true);test.onerror=()=>finish(false);test.src=url;
-  });
-  if(ok&&token===renderToken&&key()===k&&img.isConnected&&panel.classList.contains('open')){if(img.getAttribute('src')!==url)img.src=url;img.style.opacity='1';if(reveal)stage.classList.add('dp54-sharp');return true}
-  return false;
- };
- const pickFile=()=>document.getElementById('dp-story-upload')?.click();
- const demoImage=(g)=>{
-  const demo={0:['LAFA',95],1:['Luna',84],2:['Coco',38],3:['Leo',22],4:['Poppy',80],5:['Nori',98],6:['Miso',77],7:['Mochi',35],8:['Kiki',17],9:['Max',87],10:['Rex',38],11:['Bella',97],12:['Dodo',61],13:['Snowy',84],14:['Nana',53]};
-  const petCase=demo[Number(k)];
-  if(!petCase)return null;
-  // One prebuilt portrait exists per pet. A mismatched facial expression is
-  // more misleading than the neutral uploaded portrait fallback.
-  if(grade(petCase[1])!==g)return null;
-  // Use the fixture's verified portrait path, not a filename reconstructed
-  // from the score. This keeps image replacements consistent across Home,
-  // the profile picker, and Heart Moments.
-  return dogs[Number(k)]?.photo||null;
- };
- const stableStored=await photoGet(portraitId);if(token!==renderToken||key()!==k||'pet:'+dpPetId(Number(k))!==portraitId)return;
- const stored=stableStored||((Number(k)<dogs.length&&(isLafa||state.dp283CustomHeartPhotos?.[k]))?await photoGet(k):null);if(token!==renderToken||key()!==k||'pet:'+dpPetId(Number(k))!==portraitId)return;
- if(stored){nativePortrait=null;img.removeAttribute('data-dp283-portrait');}
- const basePhoto=stored||state.petOverrides?.[Number(k)]?.photo||safePortrait;
- let selectedImageUrl=null;
- if(scoreVisible&&displayedGrade){
-  if(precomputed&&!stored&&!state.petOverrides?.[Number(k)]?.photo){selectedImageUrl=demoImage(grade(defaultScore));}
-  // No personal animation provider is configured. Retain the owner's actual photo.
- }
- if(token!==renderToken||key()!==k||!panel.classList.contains('open'))return;
- if(selectedImageUrl){const ok=await setSrc(selectedImageUrl,{reveal:true});if(ok){finalImage=img;}else selectedImageUrl=null;}
- if(!selectedImageUrl){const fallback=basePhoto; if(fallback) await setSrc(fallback,{reveal:scoreVisible});if(scoreVisible&&!p.dpFreshPet){stage.classList.add('dp54-unready');if(token===renderToken&&key()===k){const hint=document.getElementById('dp54-hint');if(hint)hint.textContent=recordHint;}}}
- if(token!==renderToken||key()!==k||!panel.classList.contains('open')||!img.isConnected)return;
- initialImage=img;
- if(!img.getAttribute('src')){stage.classList.add('dp54-no-photo');document.getElementById('dp54-upload-guide').hidden=false;document.getElementById('dp54-upload-guide').onclick=pickFile;}
- const setHint=(txt)=>{if(token!==renderToken||key()!==k)return;const el=document.getElementById('dp54-hint');if(el)el.textContent=scoreVisible?[recordHint,txt].filter(Boolean).join(' · '):txt};
- async function generateExpression(scoreValue,allowPrompt=true){
-  if(!basePhoto||token!==renderToken)return false;
-  if(!precomputed||stored||state.petOverrides?.[Number(k)]?.photo){await setSrc(basePhoto,{reveal:true});return false;}
-  const sourcePhotoSerial=photoChoiceSerial;
-  const g=grade(scoreValue);
-  const cached=await photoGet(`expression:${k}:${g}`);
-  if(cached){const success=await setSrc(cached,{reveal:true});if(success){finalImage=img;stage.classList.remove('dp54-unready');setHint('');return true}}
-  if(precomputed&&!stored){const success=await setSrc(demoImage(g),{reveal:true});if(success){finalImage=img;stage.classList.remove('dp54-unready');setHint('');return true}}
-  if(location.protocol==='file:'){
-   const ok=await setSrc(basePhoto,{reveal:true});if(token!==renderToken||key()!==k)return false;
-   if(ok){finalImage=img;stage.classList.remove('dp54-unready');}setHint(T.aiOff);return false;
-  }
-  // The key remains on the server; never send an uploaded pet's face without consent.
-  if(allowPrompt&&!state.dpImageCloudConsent){
-   if(!window.confirm(T.approve)){stage.classList.add('dp54-unready');setHint('');return false;}
-   state.dpImageCloudConsent=true;if(typeof persist==='function')persist();
-  }
-  awaitingGeneration=true;stage.classList.add('dp54-unready');setHint(T.aiWait);
-  try{
-   const original=basePhoto;
-   let input=original;
-   // Normalize to JPEG and bound payload size. Uploaded images may be larger than a function request limit.
-   const sourceImg=await load(original);
-   if(token!==renderToken||key()!==k||sourcePhotoSerial!==photoChoiceSerial||!panel.classList.contains('open'))return false;
-   const cv=document.createElement('canvas'),sc=Math.min(1,1024/Math.max(sourceImg.width,sourceImg.height));
-   cv.width=Math.max(1,Math.round(sourceImg.width*sc));cv.height=Math.max(1,Math.round(sourceImg.height*sc));cv.getContext('2d').drawImage(sourceImg,0,0,cv.width,cv.height);input=cv.toDataURL('image/jpeg',.85);
-   const res=await fetch('/.netlify/functions/pet-expression',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({image:input,grade:g,species:p.species||'dog',petName:p.name})});
-   if(!res.ok)throw Error(`AI service ${res.status}`);
-   const json=await res.json();if(!json.image||!json.image.startsWith('data:image/'))throw Error('missing image');
-   // A late cloud response must not populate the cache for an older portrait.
-   if(token!==renderToken||key()!==k||sourcePhotoSerial!==photoChoiceSerial||!panel.classList.contains('open')||tab!=='heart')return false;
-   await photoSet(`expression:${k}:${g}`,json.image);
-   if(token===renderToken&&key()===k){const ok=await setSrc(json.image,{reveal:true});if(ok){finalImage=img;stage.classList.remove('dp54-unready');setHint('')}}
-   awaitingGeneration=false;return true;
-  }catch(err){if(token===renderToken&&key()===k&&panel.classList.contains('open')){console.warn('Expression image service unavailable:',err.message);setHint('');stage.classList.add('dp54-unready')}awaitingGeneration=false;return false;}
- }
+ const basePhoto=safePortrait;
+ initialImage=img;finalImage=img;
+ if(scoreVisible)stage.classList.add('dp54-sharp');
  // For previously measured custom pets, use their cached score and image immediately; never replay countdown.
  // Heart Moment uses the owner's selected image without cloud generation.
  const liveStart=performance.now(),measureTime=60000;
@@ -9155,7 +9058,7 @@ async function heart(){
     state.dpHeartAcquired??={};state.dpHeartAcquired[k]={date:todayKey,score:resultScore,heart:hr,breath:rr,rmssd:initialRM,simulated:!data.real};if(typeof persist==='function')persist();
     stage.classList.add('dp54-sharp');
     if(firstMeasurement){stage.classList.remove('dp58-first-measure');stage.classList.add('dp58-first-done');}
-    if(!p.dpFreshPet&&!(precomputed&&!stored&&selectedImageUrl)){generateExpression(resultScore,true);}
+
    }
   }
   raf=requestAnimationFrame(animate);
@@ -9227,7 +9130,7 @@ const dpReviewKorean=Object.freeze({
  '以上仅描述模拟趋势，不构成医疗判断。':'이 추세만으로 질병을 판단할 수 없습니다.',
  '暂无有效评分。':'아직 유효한 점수가 없습니다.',
  '保存回顾图片':'돌아보기 이미지 저장',
- '生理状态评分':'생리 상태 점수','身体节奏分数':'몸의 리듬 점수',
+ '身体状态评分':'몸 상태 점수','身体节奏分数':'몸의 리듬 점수',
  '两条健康评分趋势':'건강 점수 두 항목의 추세','日期':'날짜',
  '数据来自已验证的项圈记录。':'확인된 목줄 측정 기록입니다.',
  '这些是模拟数据，不是项圈实测。':'목줄 측정 기록이 아닙니다.',
@@ -9307,7 +9210,7 @@ function reviewV974(n){
  panel.classList.remove('dp-heart-full','dp54-full');stop();++renderToken;
  const T=dpReviewText;
  const d=readData(n),rows=d.rows,prev=readData(n*2).rows.slice(0,n);
- const status=T('生理状态评分','生理狀態評分','Physiological status score','生理状態スコア','생리 상태 점수');
+ const status=T('身体状态评分','身體狀態評分','Body condition score','身体状態スコア','몸 상태 점수');
  const rhythm=T('身体节奏分数','身體節奏分數','Body rhythm score','身体リズムスコア');
  const entries=[{key:'score',label:status,color:'#dc618c'},{key:'rhythm',label:rhythm,color:'#5085ce'}];
  const value=(row,key)=>validScore(row?.[key])?Number(row[key]):null;
@@ -11036,6 +10939,7 @@ window.dp911EventFor=function(date,kind){
 // feature with its own limitations (not ECG beat-to-beat rhythm diagnosis).
 const quietCache=new Map();
 function quietVariation(date){
+ if(state.emptyPreview===true)return null;
  if(state.dog===0&&window.DeepPetMiloAdaptiveScores){const model=window.DeepPetMiloAdaptiveScores.dayScores(date).unified;const extra=window.DeepPetMiloAdaptiveScores?.viewFor(model,date)??window.DeepPetLafaPrecomputed?.extraFor(model,date);if(extra)return extra.quiet;}
  const key=state.dog+':'+date+':'+eventRevision(state.dog);if(quietCache.has(key))return quietCache.get(key);
  const values=dpSignals(date,['heart','activity']),h=values?.heart||[],a=values?.activity||[];
@@ -12679,6 +12583,7 @@ function measuredBundle(index){
  return result;
 }
 function bundle(petIndex=state.dog){
+ if(state.emptyPreview===true)return {days:[],scores:[],wearValid:[],source:"no-pet"};
  if(dpFrameBundles?.has(petIndex))return dpFrameBundles.get(petIndex);
  const result=computeBundle(petIndex);if(dpFrameBundles)dpFrameBundles.set(petIndex,result);return result;
 }
@@ -12864,7 +12769,7 @@ function ingestVerifiedDay(index,day,deviceId){
  }
  return {accepted:true,validDays:[...map.keys()].filter(d=>d===day.date||!disputed.has(d)).length};
 }
-window.DeepPetSignalScoring={version:'10.199-unified-20hz',getDaily:(petIndex=state.dog)=>{if(petIndex===0&&dpFrameBundles&&dpFrameLafaDaily)return dpFrameLafaDaily;const result=petIndex===0&&window.DeepPetMiloAdaptiveScores?window.DeepPetMiloAdaptiveScores.dates.map(date=>{const x=window.DeepPetMiloAdaptiveScores.dayScores(date);return {date,petId:'0',source:window.DeepPetMiloAdaptiveScores.usesFixture(date)?'sdk-demo-fixture':'owner-A2-B0-SDK',scores:x.unified.scores,unified:x.unified,dataProvenance:window.DeepPetMiloAdaptiveScores.usesFixture(date)?'synthetic-demo-fixture':x.dataProvenance};}):bundle(petIndex).scores;if(petIndex===0&&dpFrameBundles)dpFrameLafaDaily=result;return result;},getFeatures:(petIndex=state.dog)=>bundle(petIndex).days,isVerifiedWear:trueWear,incrementalStats:(index)=>{const c=verifiedCache.get(index);return c?{computed:c.computed,reused:c.reused,days:c.result.days.length}:null;},ingestVerifiedDay,scoreFromRaw:A.fromRaw,engine:A,invalidate:(petIndex=null)=>{if(petIndex===null){dpFrameBundles?.clear();dpFrameLafaDaily=null;}else{dpFrameBundles?.delete(petIndex);if(petIndex===0)dpFrameLafaDaily=null;}for(const k of perPet.keys())if(petIndex===null||k.startsWith(String(petIndex)+'|'))perPet.delete(k);if(petIndex===null)verifiedCache.clear();else verifiedCache.delete(petIndex);unifiedGalleryCache.clear();window.DeepPetDemoHrv921?.invalidate?.(petIndex);window.DeepPet24hRestAudit?.invalidate?.(petIndex);window.dp911ClearEventCache?.(petIndex);}};
+window.DeepPetSignalScoring={version:'10.199-unified-20hz',getDaily:(petIndex=state.dog)=>{if(state.emptyPreview===true)return [];if(petIndex===0&&dpFrameBundles&&dpFrameLafaDaily)return dpFrameLafaDaily;const result=petIndex===0&&window.DeepPetMiloAdaptiveScores?window.DeepPetMiloAdaptiveScores.dates.map(date=>{const x=window.DeepPetMiloAdaptiveScores.dayScores(date);return {date,petId:'0',source:window.DeepPetMiloAdaptiveScores.usesFixture(date)?'sdk-demo-fixture':'owner-A2-B0-SDK',scores:x.unified.scores,unified:x.unified,dataProvenance:window.DeepPetMiloAdaptiveScores.usesFixture(date)?'synthetic-demo-fixture':x.dataProvenance};}):bundle(petIndex).scores;if(petIndex===0&&dpFrameBundles)dpFrameLafaDaily=result;return result;},getFeatures:(petIndex=state.dog)=>bundle(petIndex).days,isVerifiedWear:trueWear,incrementalStats:(index)=>{const c=verifiedCache.get(index);return c?{computed:c.computed,reused:c.reused,days:c.result.days.length}:null;},ingestVerifiedDay,scoreFromRaw:A.fromRaw,engine:A,invalidate:(petIndex=null)=>{if(petIndex===null){dpFrameBundles?.clear();dpFrameLafaDaily=null;}else{dpFrameBundles?.delete(petIndex);if(petIndex===0)dpFrameLafaDaily=null;}for(const k of perPet.keys())if(petIndex===null||k.startsWith(String(petIndex)+'|'))perPet.delete(k);if(petIndex===null)verifiedCache.clear();else verifiedCache.delete(petIndex);unifiedGalleryCache.clear();window.DeepPetDemoHrv921?.invalidate?.(petIndex);window.DeepPet24hRestAudit?.invalidate?.(petIndex);window.dp911ClearEventCache?.(petIndex);}};
 const originalDay=dpOwnerDayScores;
 dpOwnerDayScores=function(row,withRecovery=false){
  const record=forRow(row),v=record?.scores,read=k=>Number.isFinite(v?.[k])?v[k]:null;
@@ -13250,7 +13155,7 @@ window.DeepPetHealthInsights={analyze,care,report,grade,family,resetWizard:()=>{
 (function(){'use strict';
 const api=()=>window.DeepPetSignalScoring;
 const valid=x=>typeof x==='number'&&Number.isFinite(x);
-const text=(zh,en,ko,ja)=>state.lang==='en'?en:state.lang==='ko'?ko:state.lang==='ja'?ja:zh;
+const text=(zh,en,ko,ja)=>state.lang==='en'?en:state.lang==='ko'?ko:state.lang==='ja'?ja:state.lang==='zh'?toSimplified(zh):zh;
 const format=x=>valid(x)?String(Math.round(x)):'—';
 const percent=x=>valid(x)?Math.round(x*100)+'%':'—';
 const grade=x=>valid(x)?scoreLabel(x):text('資料不足','Insufficient Data','데이터 부족','データ不足');
@@ -13992,14 +13897,14 @@ const oldModalUI=modalUI;
 // single current, four-language score equation and acute/daily distinction.
 modalUI=function(){return oldModalUI();};
 const oldUrgent=dp66UrgentHome;
-dp66UrgentHome=function(){const html=oldUrgent();const today=iso(localDate()),events=(root.DeepPetSignalScoring?.getDaily(state.dog)?.find(x=>x?.date===today)?.integrity?.alerts||[]).filter(x=>x?.date===today);
+dp66UrgentHome=function(){const html=oldUrgent();if(state.emptyPreview===true)return html;const today=iso(localDate()),events=(root.DeepPetSignalScoring?.getDaily(state.dog)?.find(x=>x?.date===today)?.integrity?.alerts||[]).filter(x=>x?.date===today);
  if(!events.length||events.length<=3)return html;
  const at=html.lastIndexOf('</section>');return at<0?html:html.slice(0,at)+`<button class="dp921-urgent-more" data-dp921="all-alerts">More · 查看全部 ${events.length} 項提醒</button>`+html.slice(at);
 };
 // Demonstrate more than three alerts if generated, without inventing extra signal events.
 const oldRender=render;
-render=function(reset){oldRender(reset);if(state.tab==='home'){
- const lane=document.querySelector('#app .dp-health-lane .dp-lane-description'),d=root.DeepPetSignalScoring?.getDaily(state.dog)?.find(x=>x?.date===iso(localDate()));if(lane&&d?.scoreLineage&&finite(d.scoreLineage.final))lane.title=`今日身體狀態 ${d.scoreLineage.final} 分；點擊查看今日摘要`;
+render=function(reset){oldRender(reset);if(state.tab==='home'&&!state.emptyPreview){
+ const lane=document.querySelector('#app .dp-health-lane .dp-lane-description');if(!lane)return;const d=root.DeepPetSignalScoring?.getDaily(state.dog)?.find(x=>x?.date===iso(localDate()));if(d?.scoreLineage&&finite(d.scoreLineage.final))lane.title=`今日身體狀態 ${d.scoreLineage.final} 分；點擊查看今日摘要`;
  }};
 document.addEventListener('click',e=>{const el=e.target?.closest?.('[data-dp921="open-attachment"]');if(!el)return;
  e.preventDefault();e.stopImmediatePropagation();const g=getGroups().find(x=>x.key===el.dataset.id),id=g?.rows.find(x=>x.attachmentId)?.attachmentId;if(id&&typeof dpOpenReportFile==='function')dpOpenReportFile(id);},true);
@@ -14060,7 +13965,7 @@ modalUI=function(){
  // Urgent event timing and the day-long average answer different questions.
  // Explain this directly so a user never mistakes a 7-minute warning for
  // a 49-point overnight deterioration or dismisses a real brief episode.
- parts+=`<p>${txt('「應急提醒」指出特定時間的心跳或呼吸異常，可能需要立即留意；「每日評分」反映整天有效量測的整體表現。短暫異常不會單憑一次尖峰，就把生理狀態與身體節奏兩個總分一起扣低。即使分數正常，也請查看實際提醒。','Emergency alerts flag specific heart-rate or breathing episodes that may need prompt attention. Daily scores summarize quality-checked readings across the whole day. One brief peak cannot automatically lower both daily scores; review any alerts even when the daily score is good.','「응급 알림」은 특정 시각의 심박수·호흡 변화를 알려주며 즉시 확인이 필요할 수 있습니다. 일일 점수는 하루 전체의 유효 측정 결과를 반영합니다. 짧은 이상 한 번으로 두 점수가 함께 급락하지 않지만, 점수가 좋아도 알림을 확인하세요.','緊急通知は特定の時刻の心拍・呼吸の変化、日別スコアは一日全体の有効な測定傾向を示します。短い変化だけで両方のスコアを一度に大幅に下げることはありません。点数が良くても通知を確認してください。')}</p>`;
+ parts+=`<p>${txt('「應急提醒」指出特定時間的心跳或呼吸異常，可能需要立即留意；「每日評分」反映整天有效量測的整體表現。短暫異常不會單憑一次尖峰，就把身體狀態與身體節奏兩個總分一起扣低。即使分數正常，也請查看實際提醒。','Emergency alerts flag specific heart-rate or breathing episodes that may need prompt attention. Daily scores summarize quality-checked readings across the whole day. One brief peak cannot automatically lower both daily scores; review any alerts even when the daily score is good.','「응급 알림」은 특정 시각의 심박수·호흡 변화를 알려주며 즉시 확인이 필요할 수 있습니다. 일일 점수는 하루 전체의 유효 측정 결과를 반영합니다. 짧은 이상 한 번으로 두 점수가 함께 급락하지 않지만, 점수가 좋아도 알림을 확인하세요.','緊急通知は特定の時刻の心拍・呼吸の変化、日別スコアは一日全体の有効な測定傾向を示します。短い変化だけで両方のスコアを一度に大幅に下げることはありません。点数が良くても通知を確認してください。')}</p>`;
  parts+=`<p>${txt('體檢報告不參與今日身體狀態或今日身體節奏。長期趨勢及體檢結果會在「我的 → Pet Wellness Model」合併分析。','Examinations never change daily scores. Long-term findings belong to Me → Pet Wellness Model.','검진은 당일 점수에 반영되지 않으며 장기 모델에서 확인합니다.')}</p>`;
  parts+=`<p class="dp924-equation-final">${txt('今日身體狀態','Today’s body score','오늘 신체 점수')}：${s.final} / 100</p>`;
  if(mismatch)parts+=`<p class="dp924-equation-warning">${txt('分數正在重新核對，請重新開啟頁面。','Rechecking score; please reopen.','점수를 재확인해 주세요.')}</p>`;
@@ -14255,7 +14160,7 @@ return {version:'10.226',evaluate,labCalibration,ageFromScore,triage};
  const n=x=>finite(x)?String(Math.round(x)):'—';
  const pct=x=>`${(x*100).toFixed(1)}%`;
  const petData=(pet,index)=>({petId:String(index),age:pet.age,birthDate:pet.birthDate,weight:pet.weight,species:pet.species,breed:pet.breed,adultWeightKg:pet.adultWeightKg});
- const dp267LafaDemoRows=days=>{const owners=root.DeepPetUnifiedDeep.periodOwner,kind=root.DeepPetUnifiedDeep.sourceKind;const observed=new Set(days.filter(x=>kind(x)!=='synthetic').map(x=>x.date));return days.filter(x=>owners(x)==='0'&&kind(x)==='synthetic'&&!observed.has(x.date)&&x.source==='sdk-demo-fixture'&&x.dataProvenance==='synthetic-demo-fixture');};
+ const dp267LafaDemoRows=days=>{const owners=root.DeepPetUnifiedDeep.periodOwner,kind=root.DeepPetUnifiedDeep.sourceKind;const valid=Array.isArray(days)?days.filter(x=>x&&typeof x.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)):[];const observed=new Set(valid.filter(x=>kind(x)!=='synthetic').map(x=>x.date));return valid.filter(x=>owners(x)==='0'&&kind(x)==='synthetic'&&!observed.has(x.date)&&x.source==='sdk-demo-fixture'&&x.dataProvenance==='synthetic-demo-fixture');};
  const model=(index=state.dog)=>{
   const asOf=typeof iso==='function'?iso(localDate()):new Date().toISOString().slice(0,10);
   // Never silently use Milo when a stale/invalid pet ID is requested.
@@ -14636,7 +14541,7 @@ const tx=(z,e,k,j)=>state.lang==='en'?e:state.lang==='ko'?k:state.lang==='ja'?j:
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const phases=[
  {key:'general',n:'01',title:['BCG 連續感測 · 每秒了解身體變化','Continuous BCG sensing · Every second matters','BCG 연속 측정','BCG連続センシング'],desc:['DeepPet 的常規功能涵蓋心跳波形、心率、呼吸、睡眠休息和活動變化，4G 版本另有定位及電子圍欄。核心使用 BCG（Ballistocardiography，心衝擊圖）技術：偵測心臟射血帶來的身體微小機械振動，不是以心電訊號或只有零星活動紀錄去猜測心跳。正確佩戴且訊號有效時，項圈可持續取樣、每秒追蹤心搏與呼吸變化；實際準確度仍取決於貼合、動作干擾與後續驗證。','DeepPet covers continuous heartbeat waveforms, heart rate, breathing, rest/sleep and activity; 4G adds location and geofencing. BCG (ballistocardiography) senses tiny mechanical body movements caused by each heartbeat, not ECG electricity or activity-only guesses. When correctly worn, the collar can sample every second; accuracy depends on contact, movement and validation.','BCG로 심장 박동의 미세 기계적 움직임을 연속 측정하여 심박·호흡·휴식·활동을 관찰합니다. 위치/안전구역은 4G 전용입니다.','BCG心弾動図は心拍に伴う微小な機械振動を連続検出し、心拍・呼吸・睡眠・活動を記録します。位置情報は4G版のみ。'],tags:[['連續心搏波形','Continuous beat waveform','연속 박동 파형','連続心拍波形'],['呼吸與睡眠','Breathing & sleep','호흡·수면','呼吸と睡眠'],['活動與休息','Activity & rest','活動・休息','活動と休息'],['4G 電子圍欄','4G geofence','4G 안전구역','4Gジオフェンス']],pic:'event',scene:'scene_01.webp',go:'home',goLabel:['查看首頁','Open Home','홈 보기','ホームを見る']},
- {key:'deep',n:'02',title:['心肺 HRV 與深度週期分析','Cardio HRV and longitudinal insights','심폐 HRV 심층 분석','心肺HRVと周期解析'],desc:['透過項圈的持續訊號，觀察當天、7 天及 30 天的心肺、睡眠休息、精力與恢復變化。心肺狀態不只看心率，也分析 HRV（心率變異度），包括 RMSSD（休息與恢復參考）和 SDNN（自然心跳變化參考）；再整合成「生理狀態評分」與「身體節奏分數」，幫你更深入理解寵物的日常生理節律、負荷與恢復趨勢。','Follow daily, 7-day and 30-day cardio, sleep, energy and recovery changes. HRV includes RMSSD (rest and recovery) and SDNN (usual heartbeat variation). Body-status and body rhythm scores help reveal longer-term patterns beyond a single reading.','심폐 HRV(RMSSD·SDNN), 수면과 회복의 1·7·30일 추세를 통합 점수로 살펴봅니다.','HRV（RMSSD・SDNN）と心肺・休息・回復の1/7/30日推移から身体の状態・身体リズムを理解できます。'],tags:[['心肺 HRV · RMSSD','Cardio HRV · RMSSD','심폐 HRV','心肺HRV'],['生理狀態評分','Body status score','상태 점수','身体の状態'],['身體節奏分數','Body rhythm score','리듬 점수','身体リズム'],['當天／7／30 天趨勢','1/7/30-day trends','1/7/30일 추세','1/7/30日推移']],pic:'trend',scene:'scene_02.webp',go:'deep',goLabel:['看看 Deep','Explore Deep','Deep 보기','Deep を見る']},
+ {key:'deep',n:'02',title:['心肺 HRV 與深度週期分析','Cardio HRV and longitudinal insights','심폐 HRV 심층 분석','心肺HRVと周期解析'],desc:['透過項圈的持續訊號，觀察當天、7 天及 30 天的心肺、睡眠休息、精力與恢復變化。心肺狀態不只看心率，也分析 HRV（心率變異度），包括 RMSSD（休息與恢復參考）和 SDNN（自然心跳變化參考）；再整合成「身體狀態評分」與「身體節奏分數」，幫你更深入理解寵物的日常生理節律、負荷與恢復趨勢。','Follow daily, 7-day and 30-day cardio, sleep, energy and recovery changes. HRV includes RMSSD (rest and recovery) and SDNN (usual heartbeat variation). Body-status and body rhythm scores help reveal longer-term patterns beyond a single reading.','심폐 HRV(RMSSD·SDNN), 수면과 회복의 1·7·30일 추세를 통합 점수로 살펴봅니다.','HRV（RMSSD・SDNN）と心肺・休息・回復の1/7/30日推移から身体の状態・身体リズムを理解できます。'],tags:[['心肺 HRV · RMSSD','Cardio HRV · RMSSD','심폐 HRV','心肺HRV'],['身體狀態評分','Body condition score','상태 점수','身体の状態'],['身體節奏分數','Body rhythm score','리듬 점수','身体リズム'],['當天／7／30 天趨勢','1/7/30-day trends','1/7/30일 추세','1/7/30日推移']],pic:'trend',scene:'scene_02.webp',go:'deep',goLabel:['看看 Deep','Explore Deep','Deep 보기','Deep を見る']},
  {key:'health',n:'03',title:['健康記錄與體檢指標趨勢追蹤','Health records and lab trends','건강 기록·검진 추세','健康記録と検査推移'],desc:['把不同日期的體檢報告與檢驗項目連成持續追蹤的趨勢，顯示哪些指標改善、哪些偏離同年齡與體型適用的參考範圍。並整合用藥、疫苗、驅蟲與飲食記錄，讓主人看見日常照顧和體檢變化之間的脈絡，長期追蹤每隻寵物的健康。','Compare individual laboratory measurements across exam dates, including improvement and out-of-range changes against applicable references. Keep medication, vaccines, deworming and dietary records together for a continuous health history.','검진 수치의 날짜별 변화와 투약·백신·구충·식단 기록을 함께 추적합니다.','検査値の経時変化、投薬・ワクチン・駆虫・食事を一つの記録に。'],tags:[['體檢報告趨勢','Examination trends','검진 추세','検査推移'],['用藥管理','Medication records','복약','投薬管理'],['疫苗與驅蟲','Vaccines & deworming','예방·구충','ワクチン・駆虫'],['飲食追蹤','Diet records','식단','食事管理']],pic:'report',scene:'scene_03.webp',go:'health',goLabel:['開始健康管理','Open Health','건강 관리','Health を開く']},
  {key:'model',n:'04',title:['個體 AI 健康模型 · 推算健康年齡','AI wellness model for this pet and age','AI 개별 건강 모델','個体AI健康モデル'],desc:['DeepPet 將寵物的物種、品種、實際年齡、肩高與體重作為個體背景，整合每天的心肺節律、睡眠休息、活動與恢復、最近 30 天有效健康趨勢，以及適用的體檢報告，逐步建立專屬健康模型。模型先形成可追溯的整體健康分數，再推算 AI 健康年齡；分數越高，推算年齡越年輕。這是健康趨勢參考，而非醫學診斷或已驗證的真實生物年齡。','Use the pet’s species, breed, actual age, height and weight as context, combining daily cardio rhythms, rest, activity, recovery, 30-day trends and applicable exam reports. A traceable wellness score informs the AI-estimated health age: better scores mean younger estimates. This is a wellness reference, not a validated biological-age diagnosis.','품종·나이·체격과 생체 리듬·30일 추세·검진 기록을 종합해 AI 건강 모델과 추정 나이를 만듭니다.','種類・品種・年齢・体格・日々の変化・30日推移・検査結果を統合し、個体AI健康モデルと推定健康年齢を示します。'],tags:[['專屬健康模型','Pet-specific wellness model','개별 모델','個体健康モデル'],['整體健康分數','Wellness score','건강 점수','総合スコア'],['AI 推算健康年齡','AI wellness age','AI 추정 나이','AI推定健康年齢'],['持續趨勢判讀','Long-term trends','장기 추세','長期推移']],pic:'age',scene:'scene_04.webp',go:'me',goLabel:['前往我的','Open Me','마이페이지','Me を開く']}
 ];
@@ -14716,7 +14621,7 @@ function tourPhoneChart(key){
 }
 function tourPhoneArt(key){
  if(key==='general')return `<figure class="dp990-four-dogs"><img src="assets/tour/intro_four_dogs.png" width="940" height="988" alt="Four dogs wearing DeepPet collars in a mountain landscape"/></figure>${tourPhoneChart('general')}`;
- const metrics=key==='deep'?[[tx('生理狀態評分','PHYSIOLOGICAL STATUS','생리 상태 점수','生理状態スコア'),'84 /100'],[tx('身體節奏分數','BODY RHYTHM','몸의 리듬 점수','身体リズムスコア'),'79 /100']]:
+ const metrics=key==='deep'?[[tx('身體狀態評分','BODY CONDITION','몸 상태 점수','身体状態スコア'),'84 /100'],[tx('身體節奏分數','BODY RHYTHM','몸의 리듬 점수','身体リズムスコア'),'79 /100']]:
   key==='health'?[[tx('體檢指標','TEST ITEMS','검진 지표','検査項目'),'12'],[tx('日常健康紀錄','HEALTH RECORDS','건강 기록','健康記録'),tx('用藥 · 疫苗 · 飲食','MED · VAX · FOOD','투약 · 백신 · 식단','投薬 · ワクチン · 食事')]]:
   [[tx('健康模型評分','WELLNESS SCORE','건강 모델 점수','健康モデルスコア'),'86 /100'],[tx('推估年齡','ESTIMATED AGE','추정 연령','推定年齢'),tx('4.8 歲','4.8 YEARS','4.8세','4.8歳')]];
  return `${tourPhoneChart(key)}<div class="dp990-metrics">${metrics.map(([t,v])=>`<div><small>${t}</small><strong>${v}</strong></div>`).join('')}</div>`;
@@ -14728,7 +14633,7 @@ phases[0].title=['一條項圈，同時看心跳與呼吸','One collar, heartbea
 phases[0].desc=['項圈利用 BCG 感測心跳帶來的細微振動，同時觀察呼吸變化。紅線代表心跳，綠線代表呼吸；下方波形只是原理示意，不是當前真實量測。訊號中斷或歸零時，請先檢查佩戴與接觸。','BCG senses tiny movements from heartbeats alongside breathing. Red is heartbeat and green is breathing. These waveforms illustrate the idea, not live readings. A signal dropout means check collar fit.','BCG로 심박과 호흡을 관찰합니다. 파형은 실측값이 아닙니다.','BCGで心拍と呼吸を同時に観察します。図は実測ではなく模式図です。'];
 phases[0].tags=[['紅線 · 心跳','Red · Heartbeat','빨강 · 심박','赤 · 心拍'],['綠線 · 呼吸','Green · Breathing','초록 · 호흡','緑 · 呼吸'],['訊號歸零先檢查佩戴','Zero signal → Check fit','신호 0 → 착용 확인','信号ゼロ→装着確認']];
 phases[1].title=['看懂每天的身體狀態與節奏','Understand daily status and rhythm','하루의 몸 상태와 리듬','毎日の身体の状態とリズム'];
-phases[1].desc=['RMSSD 幫助觀察牠安靜休息時，放鬆與恢復是否如常；SDNN 幫助觀察心跳是否保有平常的自然變化。兩者接近平常通常較安穩，連續明顯偏低就要留意休息、活動及當時的情況，並非越高越好，也不能用來判斷開不開心。生理狀態評分看心肺、睡眠、精力與恢復；身體節奏分數看放鬆與平穩度、心搏節奏穩定度。','RMSSD helps show whether rest and recovery look usual; SDNN shows whether natural heartbeat variation is usual. Being near the pet’s own usual readings is generally reassuring; repeated lows call for checking rest, activity and context. Higher is not always better, and neither tells you whether a pet is happy. Physiological status covers cardio, sleep, energy and recovery; body rhythm covers rest & steadiness and heartbeat rhythm stability.','RMSSD는 휴식과 회복이 평소 같은지, SDNN은 심박의 자연스러운 변화가 평소 같은지 살핍니다. 평소에 가까우면 대체로 안정적이며 계속 크게 낮다면 휴식·활동·측정 상황을 확인하세요. 높다고 무조건 좋은 것도, 행복 여부를 알려 주는 것도 아닙니다. 생리 상태 점수와 몸의 리듬 점수를 구분합니다.','RMSSDは休息と回復、SDNNは心拍の自然な変化が普段に近いかを見る指標です。普段に近ければおおむね安定しており、低い値が続く場合は休息・運動・測定状況を確認します。高いほど良いわけではなく、喜びの判定もできません。生理状態と身体リズムは別のスコアです。'];
+phases[1].desc=['RMSSD 幫助觀察牠安靜休息時，放鬆與恢復是否如常；SDNN 幫助觀察心跳是否保有平常的自然變化。兩者接近平常通常較安穩，連續明顯偏低就要留意休息、活動及當時的情況，並非越高越好，也不能用來判斷開不開心。身體狀態評分看心肺、睡眠、精力與恢復；身體節奏分數看放鬆與平穩度、心搏節奏穩定度。','RMSSD helps show whether rest and recovery look usual; SDNN shows whether natural heartbeat variation is usual. Being near the pet’s own usual readings is generally reassuring; repeated lows call for checking rest, activity and context. Higher is not always better, and neither tells you whether a pet is happy. Body condition covers cardio, sleep, energy and recovery; body rhythm covers rest & steadiness and heartbeat rhythm stability.','RMSSD는 휴식과 회복이 평소 같은지, SDNN은 심박의 자연스러운 변화가 평소 같은지 살핍니다. 평소에 가까우면 대체로 안정적이며 계속 크게 낮다면 휴식·활동·측정 상황을 확인하세요. 높다고 무조건 좋은 것도, 행복 여부를 알려 주는 것도 아닙니다. 몸 상태 점수와 몸의 리듬 점수를 구분합니다.','RMSSDは休息と回復、SDNNは心拍の自然な変化が普段に近いかを見る指標です。普段に近ければおおむね安定しており、低い値が続く場合は休息・運動・測定状況を確認します。高いほど良いわけではなく、喜びの判定もできません。身体状態と身体リズムは別のスコアです。'];
 phases[1].tags=[['RMSSD · 休息與恢復','RMSSD · Rest & recovery','RMSSD · 휴식과 회복','RMSSD · 休息と回復'],['SDNN · 平常的心跳變化','SDNN · Usual heartbeat pattern','SDNN · 평소 심박 변화','SDNN · 普段の心拍変化'],['與牠自己的平常值比','Compare to own usual levels','개별 평소 수치와 비교','この子の普段と比較']];
 phases[2].title=['健康管理，一眼看懂重要紀錄','Care history at a glance','건강 기록 한눈에','健康記録を一目で'];
 phases[2].desc=['集中管理用藥、疫苗、體檢、飲食與活動。','Medication, vaccines, exams, meals and activity stay together. Exam items mean measurements recorded in a checkup, such as kidney or liver markers—not tasks left to do. This illustration does not assume a pet has any particular tests.','투약·접종·검진·식사·활동을 정리합니다. 검진 항목은 검사 결과이며 남은 할 일이 아닙니다.','投薬・予防接種・検診・食事・活動を整理します。検査項目は実施済みの測定内容を指します。'];
@@ -14743,7 +14648,7 @@ const tourIllustration=(key)=>{
   const green=Array.from({length:241},(_,i)=>`${i?'L':'M'} ${(24+i*1.31).toFixed(1)} ${(87-12*Math.sin(i*.065)).toFixed(1)}`).join(' ');
   return `<figure class="dp990-four-dogs dp1011-tour-dogs"><img src="assets/tour/intro_four_dogs.png" alt="Four pets wearing DeepPet collars"/></figure><div class="dp1011-wave-art"><div class="dp1011-wave-legend"><span class="heart">♥ ${tx('心跳','Heartbeat','심박','心拍')}</span><span class="breath">〰 ${tx('呼吸','Breathing','호흡','呼吸')}</span><small>${tx('感測原理示意','Not Measured','추정 파형','模式図')}</small></div><svg viewBox="0 0 360 137" role="img" aria-label="${tx('心跳與呼吸疊加波形（非實測）','Heartbeat and breathing waveform (not measured)','심박·호흡 파형 (실측 아님)','心拍・呼吸の模式図')}"><line x1="24" y1="19" x2="24" y2="110" stroke="#7d95a5"/><line x1="24" y1="110" x2="343" y2="110" stroke="#7d95a5"/><text x="10" y="25" fill="#697c90" font-size="9">${tx('變化','Level','변화','変化')}</text><text x="330" y="128" fill="#697c90" font-size="9">${tx('時間','Time','시간','時間')} →</text><path d="${green}" fill="none" stroke="#1eaa83" stroke-width="2.5"/><path d="${red}" fill="none" stroke="#e9505b" stroke-width="1.9"/></svg></div>`;
  }
- if(key==='deep')return `<div class="dp1011-tour-schematic">${card('♥',tx('生理狀態評分','Physiological status score','생리 상태 점수','生理状態スコア'),tx('心肺 · 睡眠 · 精力與恢復','Cardio · Sleep · Energy & recovery','심폐 · 수면 · 회복','心肺・睡眠・活力と回復'),'primary')}${card('◎',tx('身體節奏分數','Body rhythm score','몸의 리듬 점수','身体リズムスコア'),tx('放鬆與平穩度 · 心搏節奏穩定度','Rest & steadiness · Heartbeat rhythm stability','휴식과 안정도 · 심박 리듬 안정도','リラックスと安定度・心拍リズムの安定度'),'secondary')}${card('✧','RMSSD',tx('休息與恢復是否如常','Rest & recovery as usual','평소 같은 휴식·회복','普段どおりの休息と回復'))}${card('≈','SDNN',tx('心跳的自然變化是否如常','Usual heartbeat variation','평소 심박의 자연스러운 변화','普段どおりの心拍変化'))}</div>`;
+ if(key==='deep')return `<div class="dp1011-tour-schematic">${card('♥',tx('身體狀態評分','Body condition score','몸 상태 점수','身体状態スコア'),tx('心肺 · 睡眠 · 精力與恢復','Cardio · Sleep · Energy & recovery','심폐 · 수면 · 회복','心肺・睡眠・活力と回復'),'primary')}${card('◎',tx('身體節奏分數','Body rhythm score','몸의 리듬 점수','身体リズムスコア'),tx('放鬆與平穩度 · 心搏節奏穩定度','Rest & steadiness · Heartbeat rhythm stability','휴식과 안정도 · 심박 리듬 안정도','リラックスと安定度・心拍リズムの安定度'),'secondary')}${card('✧','RMSSD',tx('休息與恢復是否如常','Rest & recovery as usual','평소 같은 휴식·회복','普段どおりの休息と回復'))}${card('≈','SDNN',tx('心跳的自然變化是否如常','Usual heartbeat variation','평소 심박의 자연스러운 변화','普段どおりの心拍変化'))}</div>`;
  if(key==='health')return `<div class="dp1011-tour-schematic">${card('▤',tx('體檢報告','Examination reports','검진 보고서','検診記録'),tx('每份有日期、檢測結果與項目','Date · Measurements · Results','날짜 · 검사 값','日付・検査結果'),'primary')}${card('✚',tx('用藥紀錄','Medication records','투약 기록','投薬記録'),tx('藥品 · 日期 · 是否完成','Medication · Date · Completion','약품 · 날짜 · 완료','薬・日付・記録'))}${card('◈',tx('疫苗紀錄','Vaccination records','백신 기록','予防接種'),tx('接種時間與下次提醒','Dates and reminders','접종·알림','接種日と予定'))}${card('◉',tx('飲食與活動','Food & activity','식사와 활동','食事と活動'),tx('日常照顧統一整理','Daily care together','일상 관리','日常ケア'))}</div>`;
  return `<div class="dp1011-tour-schematic dp1011-tour-model">${card('🐾',tx('個體背景','Pet profile','반려동물 정보','個体情報'),tx('品種 · 年齡 · 體重','Breed · Age · Weight','품종 · 나이 · 체중','品種・年齢・体重'))}${card('▤',tx('有效健康資料','Valid health records','유효 건강 기록','有効な健康記録'),tx('心肺 · 睡眠 · 恢復 · 體檢','Cardio · Sleep · Recovery · Exams','심폐 · 수면 · 검사','心肺・休息・検診'))}<div class="dp1011-inverse"><div><b>↑ ${tx('健康分數較高','Higher score','높은 점수','高いスコア')}</b><span>↓ ${tx('推算年齡較低','Younger estimate','낮은 나이','若い推定年齢')}</span></div><div><b>↓ ${tx('健康分數較低','Lower score','낮은 점수','低いスコア')}</b><span>↑ ${tx('推算年齡較高','Older estimate','높은 나이','高い推定年齢')}</span></div></div></div>`;
 };
@@ -14818,7 +14723,7 @@ function tourContentV939(){
   try {
    if(typeof state!=='undefined'){
     state.tab='home';state.detail=null;state.modal='';
-    if(typeof render==='function')render(true);
+    if(typeof render==='function'&&!app?.querySelector('.app-main'))render(true);
    }
   } catch(err){console.error('DeepPet gallery initialization failed',err);}
   // Never dismiss the introduction into a silent blank screen.
@@ -14878,7 +14783,7 @@ const profileReady=()=>{const d=info();return !!(d&&d.age!==null&&d.age!==undefi
 const noData='—';
 const blankMeter=()=>{const dots=Array.from({length:54},(_,i)=>{const a=i*2*Math.PI/54-Math.PI/2;return `<circle cx="${(57+48*Math.cos(a)).toFixed(2)}" cy="${(57+48*Math.sin(a)).toFixed(2)}" r="2.25" fill="#adb6c7" opacity=".25"/>`;}).join('');return `<span class="dp931-dotted-meter" aria-label="No score yet"><svg viewBox="0 0 114 114" aria-hidden="true">${dots}</svg><span class="dp931-dotted-center"><strong>—</strong><small>/100</small></span></span>`;};
 
-const rings=()=>`<section class="card summary-card dp-combined-summary dp-aurora-summary dp931-empty-summary"><div class="summary-top"><div class="summary-day"><strong>${l('今日總結','Today','오늘 요약','今日のまとめ')}</strong></div></div><div class="dp-summary-lanes"><div class="dp-summary-lane dp931-health-lane" style="--score-color:#9ca7b8"><span class="dp-lane-meter">${blankMeter()}</span><span class="dp-lane-copy"><strong>${l('生理狀態評分','Physiological status score','생리 상태 점수','生理状態スコア')}</strong><span class="dp-lane-description">${l('等待當日有效監測','Waiting for daily readings','오늘 측정 대기','測定待ち')}</span><small>${l('心肺 · 睡眠 · 精力與恢復','Cardio · Sleep · Energy & recovery','심폐 · 수면 · 활력·회복','心肺 · 睡眠 · 活力と回復')}</small></span></div><div class="dp-summary-lane dp931-rhythm-lane" style="--score-color:#9ca7b8"><span class="dp-lane-meter">${blankMeter()}</span><span class="dp-lane-copy"><strong>${l('身體節奏分數','Body rhythm score','몸의 리듬 점수','身体リズムスコア')}</strong><span class="dp-lane-description">${l('等待當日有效監測','Waiting for daily readings','오늘 측정 대기','測定待ち')}</span><small>${l('放鬆與平穩度 · 心搏節奏穩定度','Rest & steadiness · Heartbeat rhythm stability','휴식과 안정도 · 심박 리듬 안정도','リラックスと安定度 · 心拍リズムの安定度')}</small></span></div></div></section>`;
+const rings=()=>`<section class="card summary-card dp-combined-summary dp-aurora-summary dp931-empty-summary"><div class="summary-top"><div class="summary-day"><strong>${l('今日總結','Today','오늘 요약','今日のまとめ')}</strong></div></div><div class="dp-summary-lanes"><div class="dp-summary-lane dp931-health-lane" style="--score-color:#9ca7b8"><span class="dp-lane-meter">${blankMeter()}</span><span class="dp-lane-copy"><strong>${l('身體狀態評分','Body condition score','몸 상태 점수','身体状態スコア')}</strong><span class="dp-lane-description">${l('等待當日有效監測','Waiting for daily readings','오늘 측정 대기','測定待ち')}</span><small>${l('心肺 · 睡眠 · 精力與恢復','Cardio · Sleep · Energy & recovery','심폐 · 수면 · 활력·회복','心肺 · 睡眠 · 活力と回復')}</small></span></div><div class="dp-summary-lane dp931-rhythm-lane" style="--score-color:#9ca7b8"><span class="dp-lane-meter">${blankMeter()}</span><span class="dp-lane-copy"><strong>${l('身體節奏分數','Body rhythm score','몸의 리듬 점수','身体リズムスコア')}</strong><span class="dp-lane-description">${l('等待當日有效監測','Waiting for daily readings','오늘 측정 대기','測定待ち')}</span><small>${l('放鬆與平穩度 · 心搏節奏穩定度','Rest & steadiness · Heartbeat rhythm stability','휴식과 안정도 · 심박 리듬 안정도','リラックスと安定度 · 心拍リズムの安定度')}</small></span></div></div></section>`;
 const dotRingEmpty=()=>`<div class="dp931-empty-ring" aria-label="No valid score"><span>—</span><small>/100</small></div>`;
 const modelEmpty=()=>`<button type="button" class="card dp931-model-empty" data-dp931="model-empty"><div class="dp931-model-title">✧ <b>${l('寵物健康模型','Pet Wellness Model','반려동물 건강 모델','ペット健康モデル')}</b><small>${l('近30天','Last 30 days','최근 30일','直近30日')}</small></div><div class="dp931-model-pair"><div><small>${l('整體健康評分','Overall wellness','전체 건강 점수','総合スコア')}</small>${dotRingEmpty()}</div><div><small>${l('AI 推算健康年齡','AI estimated age','AI 추정 나이','AI 推定年齢')}</small><strong>—<em>${l('歲','yr','세','歳')}</em></strong><span>± —</span></div></div><footer>${l('累積監測後會顯示結果','Results appear after monitoring','측정 후 결과 표시','測定後に表示')} <span>›</span></footer></button>`;
 const photoHero=(d)=>{
@@ -15335,7 +15240,7 @@ root.DeepPetUX934={version:'9.34',stage:()=>level(),active:wizardActive,model:()
   const wh=lang('等待有效量測','Waiting for valid readings','유효 측정 대기','測定待ち');
   const status=lang('目前沒有監測資料','No sensor readings yet','측정된 데이터 없음','記録なし');
   const hero=`<section role="button" tabindex="0" class="home-hero-poster dp58-centered-hero dp935-empty-hero" data-action="${d?'edit-pet':'pet-add'}" style="background-image:${photo}"><div class="hero-overlay"><div class="hero-name">${name}</div><div class="hero-meta">${meta}</div><div class="hero-tag">${status} · N/A</div></div></section>`;
-  const summary=`<section class="card summary-card dp-combined-summary dp-aurora-summary dp68-summary dp935-empty-summary"><div class="summary-top"><div class="summary-day"><strong>${lang('今日總結','Daily summary','오늘의 요약','今日のまとめ')}</strong><span> · ${fmtDate(localDate(),true)}</span></div></div><div class="dp-summary-lanes"><button class="dp-summary-lane dp-health-lane" data-action="show-summary" style="--score-color:#aab0bc"><span class="dp-lane-meter">${noRing()}</span><span class="dp-lane-copy"><strong>${lang('生理狀態評分','Physiological status score','생리 상태 점수','生理状態スコア')}</strong><span class="dp-lane-description">${wh}</span><small>${lang('心肺 · 睡眠 · 精力與恢復','Cardio · Sleep · Energy & recovery','심폐 · 수면 · 활력·회복','心肺 · 睡眠 · 活力と回復')}</small></span></button><button class="dp-summary-lane dp-rhythm-lane" data-action="rhythm-detail" style="--score-color:#aab0bc"><span class="dp-lane-meter">${noRing2()}</span><span class="dp-lane-copy"><strong>${lang('身體節奏分數','Body rhythm score','몸의 리듬 점수','身体リズムスコア')}</strong><span class="dp-lane-description">${wh}</span><small>${lang('放鬆與平穩度 · 心搏節奏穩定度','Rest & steadiness · Heartbeat rhythm stability','휴식과 안정도 · 심박 리듬 안정도','リラックスと安定度 · 心拍リズムの安定度')}</small></span></button></div></section>`;
+  const summary=`<section class="card summary-card dp-combined-summary dp-aurora-summary dp68-summary dp935-empty-summary"><div class="summary-top"><div class="summary-day"><strong>${lang('今日總結','Daily summary','오늘의 요약','今日のまとめ')}</strong><span> · ${fmtDate(localDate(),true)}</span></div></div><div class="dp-summary-lanes"><button class="dp-summary-lane dp-health-lane" data-action="show-summary" style="--score-color:#aab0bc"><span class="dp-lane-meter">${noRing()}</span><span class="dp-lane-copy"><strong>${lang('身體狀態評分','Body condition score','몸 상태 점수','身体状態スコア')}</strong><span class="dp-lane-description">${wh}</span><small>${lang('心肺 · 睡眠 · 精力與恢復','Cardio · Sleep · Energy & recovery','심폐 · 수면 · 활력·회복','心肺 · 睡眠 · 活力と回復')}</small></span></button><button class="dp-summary-lane dp-rhythm-lane" data-action="rhythm-detail" style="--score-color:#aab0bc"><span class="dp-lane-meter">${noRing2()}</span><span class="dp-lane-copy"><strong>${lang('身體節奏分數','Body rhythm score','몸의 리듬 점수','身体リズムスコア')}</strong><span class="dp-lane-description">${wh}</span><small>${lang('放鬆與平穩度 · 心搏節奏穩定度','Rest & steadiness · Heartbeat rhythm stability','휴식과 안정도 · 심박 리듬 안정도','リラックスと安定度 · 心拍リズムの安定度')}</small></span></button></div></section>`;
   const focus=`<section class="card dp-today-focus dp935-empty-focus"><div class="row spread"><b>${lang('今日最值得知道','Today’s focus','오늘의 핵심','今日の注目')}</b><small>N/A</small></div><p>${lang('尚無當日待辦與監測提醒','No daily observations or reminders yet','오늘의 알림 없음','今日の記録なし')}</p></section>`;
   const model=`<button type="button" class="card dp928-model-card dp934-model-card dp935-model-empty" data-dp931="model-empty"><div class="dp928-model-head"><span><b>${lang('寵物健康模型','Pet Wellness Model','반려동물 건강 모델','ペット健康モデル')}</b><small>${lang('近30天','Last 30 days','최근 30일','直近30日')}</small></span><span>›</span></div><div class="dp928-metric-grid"><div class="dp928-wellness-metric"><small>${lang('整體健康評分','Overall wellness score','전체 건강 점수','健康スコア')}</small>${noRing()}</div><div class="dp928-age-metric"><small>${lang('AI 推算健康年齡','AI-estimated wellness age','AI 나이','AI推定年齢')}</small><div class="dp928-age-shimmer"><div><strong>N/A</strong><em>${lang('歲','yr','세','歳')}</em></div><span class="dp928-age-comparison">± N/A</span></div></div></div><div class="dp928-model-foot"><span>${wh}</span><strong>${lang('查看分析','View analysis','분석 보기','詳細')} ›</strong></div></button>`;
   const gps=`<section class="card dp-owner-gps-card dp-home-map-card dp935-empty-gps"><div class="dp-owner-gps-head"><span class="dp-owner-gps-icon">📍</span><div><strong>${lang('GPS 定位','GPS Location','GPS 위치','GPS位置')}</strong><small>${lang('4G 項圈支援定位及電子圍欄','4G collar required for location and geofencing','4G 전용','4G版のみ')}</small></div><span class="dp-owner-gps-status">N/A</span></div><div class="dp-home-gps-map is-unlocated"><div class="dp-home-map-notice"><b>${lang('目前沒有位置資料','No location data','위치 기록 없음','位置情報なし')}</b></div></div><button class="dp-owner-gps-button dp-home-gps-action" data-action="device-find">${lang('連接 4G 項圈','Pair 4G collar','4G 목걸이 연결','4G首輪を接続')} ›</button></section>`;
@@ -15786,7 +15691,7 @@ render=function(reset=false){if(inRenderer)return priorRender(reset);inRenderer=
   const card=app.querySelector('.summary-card');
   if(card){
    const item=(k,label)=>{const n=values?.[k];return `<div class="dp945-measured-item"><small>${label}</small><strong style="color:${Number.isFinite(n)?scoreScheme(n).color:'#94a3b8'}">${Number.isFinite(n)?Math.round(n):'N/A'}</strong><small>${Number.isFinite(n)?'/100':''}</small></div>`;};
-   card.innerHTML=`<h2>${tr('今日總結','Today’s summary','오늘 요약','今日のまとめ')}</h2><div class="dp945-measured-summary">${item('physiol',tr('生理狀態評分','Physiological status score','생리 상태 점수','生理状態スコア'))}${item('rhythm',tr('身體節奏分數','Body rhythm score','몸의 리듬 점수','身体リズムスコア'))}</div><p>${tr('僅顯示已驗證的本日項圈資料','Only today’s verified collar data is shown','오늘 검증된 데이터만 표시','本日の検証済みデータのみ表示')}</p>`;
+   card.innerHTML=`<h2>${tr('今日總結','Today’s summary','오늘 요약','今日のまとめ')}</h2><div class="dp945-measured-summary">${item('physiol',tr('身體狀態評分','Body condition score','몸 상태 점수','身体状態スコア'))}${item('rhythm',tr('身體節奏分數','Body rhythm score','몸의 리듬 점수','身体リズムスコア'))}</div><p>${tr('僅顯示已驗證的本日項圈資料','Only today’s verified collar data is shown','오늘 검증된 데이터만 표시','本日の検証済みデータのみ表示')}</p>`;
   }
  }
  tabLabelFix(app);alertPanel(app);setupCharts(app);
@@ -18087,7 +17992,7 @@ return {version:'9.95',strictDate,ownerValid,realQuality,kindOf,admitted,scoreCh
   const labels={med:L('用藥','用药','Medication','投薬','복약'),vaccine:L('疫苗','疫苗','Vaccine','予防接種','접종'),exam:L('體檢','体检','Exam','健診','검진'),food:L('飲食','饮食','Food','食事','식사'),activity:L('活動','活动','Activity','活動','활동'),recovery:L('恢復','恢复','Recovery','回復','회복'),note:L('記錄','记录','Notes','記録','메모')};
   const items=events.map(x=>{
    const day=scores.get(x.date),has=day?.valid&&finite(day.physiol)&&finite(day.rhythm);
-   const status=has?`${L('生理狀態評分','生理状态评分','Physiological status score','生理状態スコア','생리 상태 점수')} ${Math.round(day.physiol)} · ${L('身體節奏分數','身体节奏分数','Body rhythm score','身体リズムスコア','몸의 리듬 점수')} ${Math.round(day.rhythm)}`:
+   const status=has?`${L('身體狀態評分','身体状态评分','Body condition score','身体状態スコア','몸 상태 점수')} ${Math.round(day.physiol)} · ${L('身體節奏分數','身体节奏分数','Body rhythm score','身体リズムスコア','몸의 리듬 점수')} ${Math.round(day.rhythm)}`:
     L('當日無可用生理評分','当日无可用生理评分','No valid physiological scores that day','当日の有効スコアなし','해당일 유효 점수 없음');
    return `<li><time datetime="${esc(x.date)}">${esc(x.date)}${x.time?' '+esc(x.time):''}</time><span class="dp1013-kind">${esc(labels[x.type])}</span><strong>${esc(x.title)}</strong><small>${esc(status)}</small></li>`;
   }).join('');
@@ -19533,9 +19438,9 @@ return {version:'9.95',strictDate,ownerValid,realQuality,kindOf,admitted,scoreCh
   {key:'bcg',image:'assets/tour/intro_four_dogs.png',title:say('BCG：每秒守護牠的心跳與呼吸','BCG: continuous heart & breathing insights','BCG：心拍と呼吸を連続モニタリング','BCG: 심박과 호흡 연속 모니터링'),
    desc:say('BCG（Ballistocardiography，心搏震動圖）透過心臟搏動產生的微小身體振動，持續捕捉心跳與呼吸節奏。DeepPet 設計為全天 24 小時、每週 7 天、每秒連續監測，讓細微變化也能被記錄；相較於每數分鐘才取樣一次的間歇式方案，能保留更完整的趨勢細節。核心訊號辨識準確度目標達 90% 以上。','BCG (ballistocardiography) detects tiny body movements caused by heartbeats to track heart and breathing rhythms. DeepPet is designed for continuous, second-by-second, 24/7 monitoring, capturing subtleties missed between intermittent measurements taken minutes apart. Core signal recognition targets over 90% accuracy.','BCG（心弾動図）は心拍による微小な体の振動を捉えます。DeepPetは24時間365日、秒単位の連続監視を目指し、数分おきの間欠測定では見えにくい細かな変化まで追います。主要信号の認識精度目標は90%以上です。','BCG(탄도심장도)는 심장박동으로 생기는 미세한 신체 진동을 감지합니다. DeepPet은 주 7일 하루 24시간 초 단위 연속 모니터링을 목표로 하며 수분 간격 측정보다 세밀한 추세를 포착합니다. 핵심 신호 인식 정확도 목표는 90% 이상입니다.'),
    note:say('4G 項圈支援遠端定位與電子圍欄及健康監測。','The 4G collar supports remote location viewing, geofencing and health monitoring.','4G版は遠隔位置確認、ジオフェンス、健康管理に対応します。','4G 모델은 원격 위치 확인, 지오펜스 및 건강 모니터링을 지원합니다.'),tiles:[]},
-  {key:'scores',image:'assets/onboarding/scenes/scene_02.webp',title:say('看懂生理狀態與身體節奏','Understand physiological status and body rhythm','生理状態と身体リズムを知る','생리 상태와 몸의 리듬 이해'),
-   desc:say('生理狀態評分看今天的心肺、睡眠、精力與恢復；身體節奏分數看放鬆與平穩度、心搏節奏穩定度是否接近平常。可查看單日、7 天及 30 天的變化。','The physiological status score covers today’s heart, breathing, sleep, energy and recovery. The body rhythm score compares rest & steadiness and heartbeat rhythm stability with this pet’s usual pattern. View 1, 7 and 30 days.','生理状態スコアは今日の心肺・睡眠・活力と回復を、身体リズムスコアはリラックスと安定度・心拍リズムの安定度を普段と比較します。1日・7日・30日の変化を確認できます。','생리 상태 점수는 오늘의 심폐·수면·활력·회복을, 몸의 리듬 점수는 휴식과 안정도·심박 리듬 안정도가 평소와 얼마나 비슷한지 보여 줍니다. 1·7·30일 변화를 확인하세요.'),
-   tiles:[['phys',say('生理狀態評分','Physiological status score','生理状態スコア','생리 상태 점수')],['rhythm',say('身體節奏分數','Body rhythm score','身体リズムスコア','몸의 리듬 점수')],['cardio',say('心肺與睡眠','Cardio & sleep','心肺と睡眠','심폐와 수면')],['sleep',say('精力與恢復','Energy & recovery','活力と回復','활력과 회복')]]},
+  {key:'scores',image:'assets/onboarding/scenes/scene_02.webp',title:say('看懂身體狀態與身體節奏','Understand body condition and body rhythm','身体状態と身体リズムを知る','몸 상태와 몸의 리듬 이해'),
+   desc:say('身體狀態評分看今天的心肺、睡眠、精力與恢復；身體節奏分數看放鬆與平穩度、心搏節奏穩定度是否接近平常。可查看單日、7 天及 30 天的變化。','The body condition score covers today’s heart, breathing, sleep, energy and recovery. The body rhythm score compares rest & steadiness and heartbeat rhythm stability with this pet’s usual pattern. View 1, 7 and 30 days.','身体状態スコアは今日の心肺・睡眠・活力と回復を、身体リズムスコアはリラックスと安定度・心拍リズムの安定度を普段と比較します。1日・7日・30日の変化を確認できます。','몸 상태 점수는 오늘의 심폐·수면·활력·회복을, 몸의 리듬 점수는 휴식과 안정도·심박 리듬 안정도가 평소와 얼마나 비슷한지 보여 줍니다. 1·7·30일 변화를 확인하세요.'),
+   tiles:[['phys',say('身體狀態評分','Body condition score','身体状態スコア','몸 상태 점수')],['rhythm',say('身體節奏分數','Body rhythm score','身体リズムスコア','몸의 리듬 점수')],['cardio',say('心肺與睡眠','Cardio & sleep','心肺と睡眠','심폐와 수면')],['sleep',say('精力與恢復','Energy & recovery','活力と回復','활력과 회복')]]},
   {key:'care',image:'assets/onboarding/scenes/scene_03.webp',title:say('完整健康追蹤，讓日常管理更有方向','Full health tracking in one place','健康記録をまとめて管理','건강 기록과 관리를 한곳에서'),
    desc:say('體檢報告、用藥、疫苗，以及飲食與活動紀錄，都能在同一處管理。已儲存且完成核對的體檢報告會自動納入 AI 寵物健康模型校正，使後續分析更貼近寵物本身。','Manage examinations, medication, vaccines, food and activity together. Saved and reviewed examination results automatically inform personalization of the pet AI wellness model.','検診・投薬・予防接種・食事・活動をまとめて管理。保存・確認した検診結果はAIペット健康モデルの個別調整に自動反映します。','검진·투약·예방접종·식사·활동을 관리합니다. 저장하고 확인한 검진 결과를 AI 반려동물 건강 모델 보정에 자동 반영합니다.'),
    tiles:[['exam',say('體檢報告','Exam reports','健康診断','건강 검진')],['med',say('用藥紀錄','Medication','投薬記録','투약 기록')],['vax',say('疫苗紀錄','Vaccinations','予防接種','예방접종')],['food',say('飲食與活動','Food & activity','食事と活動','식사와 활동')]]},
@@ -21969,7 +21874,7 @@ return Object.freeze({version:'10.44',create,waveformPresent});
   energy:['精力','Energy','活力','활력'],recovery:['恢復','Recovery','回復','회복'],
   calm:['放鬆與平穩度','Rest & steadiness','リラックスと安定度','휴식과 안정도'],
   activityRecovery:['精力與恢復','Energy and recovery','活力と回復','활력·회복'],
-  physiol:['生理狀態評分','Physiological status score','生理状態スコア','생리 상태 점수'],rhythm:['身體節奏分數','Body rhythm score','身体リズムスコア','몸의 리듬 점수']};
+  physiol:['身體狀態評分','Body condition score','身体状態スコア','몸 상태 점수'],rhythm:['身體節奏分數','Body rhythm score','身体リズムスコア','몸의 리듬 점수']};
  const label=key=>labels[key]?L(...labels[key]):key;
  const compositions={cardio:['heart','breath','hrv','stable'],activityRecovery:['energy','recovery','calm'],
   physiol:['cardio','sleep','activityRecovery'],rhythm:['calm','stable']};
@@ -22751,10 +22656,12 @@ return Object.freeze({version:'10.44',create,waveformPresent});
   const seconds=typeof button.dataset.second==='string'&&/^\d{1,2}$/.test(button.dataset.second)?Number(button.dataset.second):null;
   // The alert is often opened from Home; its wave back action must return
   // to the actual origin instead of a Deep tab the user never visited.
-  state.dp919AlertReturnTab=state.tab;
+  const inWave=state.tab==='deep'&&state.detail==='dp90-waveform';
+  const priorOrigin=inWave?state.dp1059AlertFocus?.origin:null;
+  state.dp919AlertReturnTab=priorOrigin?.tab||state.tab;
   // V10.99: the destination is the abnormal interval, not the top of the page.
   state.dp1099AlertNeedsScroll=true;
-  state.dp1059AlertFocus={pet:state.dog,date,minute,second:Number.isInteger(seconds)&&seconds>=0&&seconds<60?seconds:null,kind,peer,values,type:button.dataset.eventType,origin:{tab:state.tab,range:state.range,date:state.deepSelectedDate,deepType:state.deepType,manual:state.dp1007DayManuallyChosen}};
+  state.dp1059AlertFocus={pet:state.dog,date,minute,second:Number.isInteger(seconds)&&seconds>=0&&seconds<60?seconds:null,kind,peer,values,type:button.dataset.eventType,origin:priorOrigin||{tab:state.tab,range:state.range,date:state.deepSelectedDate,deepType:state.deepType,manual:state.dp1007DayManuallyChosen}};
   state.modal='';state.tab='deep';state.deepType=0;state.range=1;state.deepSelectedDate=date;
   state.detail='dp90-waveform';state.dp90WaveKind=kind;state.dp90WaveDate=date;
   state.dp932WaveMinute=minute;state.dp932WaveDays=1;state.dp904WaveSelected=0;
@@ -23055,7 +22962,7 @@ return Object.freeze({version:'10.44',create,waveformPresent});
  }
  const ownerAlertCache=new WeakMap();
  function forCurrentPet(date,scored){
-  if(!scored||scored.date!==date)return [];
+  if(state.emptyPreview===true||!scored||scored.date!==date)return [];
   if(state.dog===0&&root.DeepPetMiloAdaptiveScores){
    const c=root.DeepPetMiloAdaptiveScores,U=root.DeepPetUnifiedDeep,synthetic=c.usesFixture(date),model=scored.unified;
    const view=c.viewFor?.(model,date);if(view)return root.DeepPetUX1059?.combineCoincident?.(view.alerts)||view.alerts;
@@ -24860,7 +24767,7 @@ return Object.freeze({version:'10.44',create,waveformPresent});
  freeCareHomeView=homeFromShared;
 
  const palette=[
-  {key:'heart',accent:'#cf6684',bg:'#fff7f9',border:'#f2dce4',contrast:'#af5874',icon:'heart'},
+  {key:'heart',accent:'#cf6684',bg:'#fff7f9',border:'#f2dce4',contrast:'#9f4866',icon:'heart'},
   {key:'sleep',accent:'#52a97d',bg:'#f7fdf9',border:'#e6f3ea',contrast:'#347e60',icon:'moon'},
   {key:'activity',accent:'#4387dc',bg:'#f2f7ff',border:'#d8e7ff',contrast:'#306da8',icon:'activity'}
  ];

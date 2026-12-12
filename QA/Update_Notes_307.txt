@@ -1,0 +1,1 @@
+V10.307 cumulative overlay. Preserve assets/data and installed dependencies. Targeted browser re-test: QA/Run_DeepPet_307_Visual_QA.cmd. Full test: QA/Run_DeepPet_Release_QA.cmd. No physiological or completion formula change. Actual browser integration not confirmed.

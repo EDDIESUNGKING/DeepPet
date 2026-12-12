@@ -1,0 +1,118 @@
+{
+  "version": "10.304",
+  "scope": "isolated DOM and existing UI modules",
+  "rows": [
+    {
+      "name": "zht 1 overview no alerts/coverage/duration",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zht 7 overview no alerts/coverage/duration",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zht 30 overview no alerts/coverage/duration",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zht heart alert section between waveforms",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zht breath alert section between waveforms",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zh 1 overview no alerts/coverage/duration",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zh 7 overview no alerts/coverage/duration",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zh 30 overview no alerts/coverage/duration",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zh heart alert section between waveforms",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zh breath alert section between waveforms",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "en 1 overview no alerts/coverage/duration",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "en 7 overview no alerts/coverage/duration",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "en 30 overview no alerts/coverage/duration",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "en heart alert section between waveforms",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "en breath alert section between waveforms",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "ko 1 overview no alerts/coverage/duration",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "ko 7 overview no alerts/coverage/duration",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "ko 30 overview no alerts/coverage/duration",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "ko heart alert section between waveforms",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "ko breath alert section between waveforms",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "two localized Home labels",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "page errors",
+      "status": "PASS",
+      "actual": []
+    }
+  ],
+  "passed": 22,
+  "failed": 0
+}

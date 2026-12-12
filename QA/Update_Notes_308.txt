@@ -1,0 +1,1 @@
+10.308 cumulative overlay on 10.307 complete installation. New User blank read guards; 15-second actual click gate unchanged; early switch checks. Run QA/Run_DeepPet_308_Visual_QA.cmd. Full app regression not yet confirmed. Preserve original assets/data.

@@ -1,0 +1,176 @@
+{
+  "scope": "isolated fixture",
+  "rows": [
+    {
+      "name": "zht exact five rows",
+      "status": "PASS",
+      "actual": [
+        {
+          "key": "food",
+          "val": "0"
+        },
+        {
+          "key": "med",
+          "val": "0"
+        },
+        {
+          "key": "vaccines",
+          "val": "0"
+        },
+        {
+          "key": "deworming",
+          "val": "0"
+        },
+        {
+          "key": "recovery-care",
+          "val": "0"
+        }
+      ]
+    },
+    {
+      "name": "zht individualized note",
+      "status": "PASS",
+      "actual": "DeepPet AI 依品種、年齡、體重及有效健康紀錄提供個人化建議；身高供體型參考（如已填寫）。 已記錄身高：65 cm"
+    },
+    {
+      "name": "zht direct return clears stale list origin",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zh exact five rows",
+      "status": "PASS",
+      "actual": [
+        {
+          "key": "food",
+          "val": "0"
+        },
+        {
+          "key": "med",
+          "val": "0"
+        },
+        {
+          "key": "vaccines",
+          "val": "0"
+        },
+        {
+          "key": "deworming",
+          "val": "0"
+        },
+        {
+          "key": "recovery-care",
+          "val": "0"
+        }
+      ]
+    },
+    {
+      "name": "zh individualized note",
+      "status": "PASS",
+      "actual": "DeepPet AI 根据品种、年龄、体重及有效健康记录提供个性化建议；身高供体型参考（如已填写）。 已记录身高：65 cm"
+    },
+    {
+      "name": "zh direct return clears stale list origin",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "en exact five rows",
+      "status": "PASS",
+      "actual": [
+        {
+          "key": "food",
+          "val": "0"
+        },
+        {
+          "key": "med",
+          "val": "0"
+        },
+        {
+          "key": "vaccines",
+          "val": "0"
+        },
+        {
+          "key": "deworming",
+          "val": "0"
+        },
+        {
+          "key": "recovery-care",
+          "val": "0"
+        }
+      ]
+    },
+    {
+      "name": "en individualized note",
+      "status": "PASS",
+      "actual": "DeepPet AI personalizes guidance using breed, age, weight and valid health records. Recorded height provides body-size context. Recorded height: 65 cm"
+    },
+    {
+      "name": "en direct return clears stale list origin",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "ko exact five rows",
+      "status": "PASS",
+      "actual": [
+        {
+          "key": "food",
+          "val": "0"
+        },
+        {
+          "key": "med",
+          "val": "0"
+        },
+        {
+          "key": "vaccines",
+          "val": "0"
+        },
+        {
+          "key": "deworming",
+          "val": "0"
+        },
+        {
+          "key": "recovery-care",
+          "val": "0"
+        }
+      ]
+    },
+    {
+      "name": "ko individualized note",
+      "status": "PASS",
+      "actual": "DeepPet AI는 품종, 나이, 체중 및 유효한 건강 기록에 맞춰 안내합니다. 입력된 키는 체형 참고 정보입니다. 기록된 키: 65 cm"
+    },
+    {
+      "name": "ko direct return clears stale list origin",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "five complete saved record fixtures",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "deletion and incomplete recovery reflected",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "blank isolated from preceding pet",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "explicit list origin preserved",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "page errors",
+      "status": "PASS",
+      "actual": []
+    }
+  ],
+  "passed": 17,
+  "failed": 0
+}

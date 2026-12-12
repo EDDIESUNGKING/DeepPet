@@ -17,7 +17,7 @@ const timeSpan=(a,b)=>{if(!a||!b)return '—';
  if(ad===bd)return shortTime(a)+(at===bt?'':'–'+bt);
  return shortTime(a)+'–'+(ad.slice(0,4)===bd.slice(0,4)?date(bd.slice(5))+' '+bt:shortTime(b));
 };
-const selected=()=>deepChosenDate();
+const selected=()=>/^\d{4}-\d{2}-\d{2}$/.test(state.deepSelectedDate||'')?state.deepSelectedDate:calc.dates.at(-1);
 function coverageText(v,compact=false){
  const c=v?.coverage;
  if(!c?.start||!c?.end)return L('尚未取得可核實的量測起迄','No verified measurement window','確認できる測定時間がありません','확인된 측정 시간이 없습니다');
@@ -48,6 +48,7 @@ function qualityText(v){
 function note(node,v,opts={}){
  if(!node)return;
  const before=node.querySelector(':scope > .dp-observation-note');if(before)before.remove();
+ if(opts.main&&typeof state!=='undefined'&&state.tab==='deep'&&!state.detail&&Number(state.deepType)===2)return;
  const p=document.createElement('p');p.className='dp-observation-note'+(opts.main?' dp-observation-main':'');
  const title=opts.periodLocked?L(`本期間尚無分數（${opts.periodLocked.qualifiedDays}/${opts.periodLocked.requiredDays} 日）`,`No scores: ${opts.periodLocked.qualifiedDays}/${opts.periodLocked.requiredDays} days`,`ロック中：${opts.periodLocked.qualifiedDays}/${opts.periodLocked.requiredDays}日`,`잠금: ${opts.periodLocked.qualifiedDays}/${opts.periodLocked.requiredDays}일`):
   L('量測依據：','Measured: ','測定期間：','측정 시각: ')+coverageText(v,!opts.main);

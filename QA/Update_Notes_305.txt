@@ -1,0 +1,3 @@
+V10.305 cumulative update. Overlay on full V10.304 installation. Preserve existing assets and data.
+Sleep and Energy main header alignment; Energy overview caption only; 7/30 distinct trend glyphs and actual trend series retained; all five record progress scopes updated; detail explanations; remove duplicate daily model scores; LAFA static sitting image for Heart Moment only.
+144 checks passed in isolated and formula suites (46+62+17+9+10); actual app not yet verified. Run QA/Run_DeepPet_Release_QA.cmd once. See QA_305_Report.json.

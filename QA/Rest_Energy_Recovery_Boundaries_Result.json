@@ -1,0 +1,215 @@
+{
+  "scope": "synthetic boundary regression of actual scoring engine; not clinical validation",
+  "results": [
+    {
+      "name": "empty inputs no scores",
+      "status": "PASS",
+      "evidence": {
+        "scores": {
+          "heart": null,
+          "breath": null,
+          "hrv": null,
+          "stable": null,
+          "cardio": null,
+          "sleep": null,
+          "energy": null,
+          "recovery": null,
+          "calm": null,
+          "activityRecovery": null,
+          "physiol": null,
+          "rhythm": null
+        },
+        "restHours": 0,
+        "partial": true,
+        "sleepStagesVerified": false,
+        "recoveryEvents": 0
+      }
+    },
+    {
+      "name": "missing motion no rest energy or recovery score",
+      "status": "PASS",
+      "evidence": {
+        "scores": {
+          "heart": null,
+          "breath": null,
+          "hrv": null,
+          "stable": null,
+          "cardio": null,
+          "sleep": null,
+          "energy": null,
+          "recovery": null,
+          "calm": null,
+          "activityRecovery": null,
+          "physiol": null,
+          "rhythm": null
+        },
+        "restHours": 0,
+        "partial": true,
+        "sleepStagesVerified": false,
+        "recoveryEvents": 0
+      }
+    },
+    {
+      "name": "constant quiet does not imply post-activity recovery or confirmed sleep stage",
+      "status": "PASS",
+      "evidence": {
+        "scores": {
+          "heart": 96,
+          "breath": 90,
+          "hrv": null,
+          "stable": null,
+          "cardio": null,
+          "sleep": 24,
+          "energy": null,
+          "recovery": null,
+          "calm": null,
+          "activityRecovery": null,
+          "physiol": null,
+          "rhythm": null
+        },
+        "restHours": 24,
+        "partial": false,
+        "sleepStagesVerified": false,
+        "recoveryEvents": 0
+      }
+    },
+    {
+      "name": "continuous activity no fabricated rest or recovery",
+      "status": "PASS",
+      "evidence": {
+        "scores": {
+          "heart": null,
+          "breath": null,
+          "hrv": null,
+          "stable": null,
+          "cardio": null,
+          "sleep": 0,
+          "energy": null,
+          "recovery": null,
+          "calm": null,
+          "activityRecovery": null,
+          "physiol": null,
+          "rhythm": null
+        },
+        "restHours": 0,
+        "partial": false,
+        "sleepStagesVerified": false,
+        "recoveryEvents": 0
+      }
+    },
+    {
+      "name": "2h partial coverage does not extrapolate full-day rest",
+      "status": "PASS",
+      "evidence": {
+        "scores": {
+          "heart": 96,
+          "breath": 90,
+          "hrv": null,
+          "stable": null,
+          "cardio": null,
+          "sleep": null,
+          "energy": null,
+          "recovery": null,
+          "calm": null,
+          "activityRecovery": null,
+          "physiol": null,
+          "rhythm": null
+        },
+        "restHours": 2,
+        "partial": true,
+        "sleepStagesVerified": false,
+        "recoveryEvents": 0
+      }
+    },
+    {
+      "name": "minute-aligned activity and recovery endpoints are flagged estimated",
+      "status": "PASS",
+      "evidence": {
+        "minute": 600,
+        "start": "2026-12-11T10:00:00",
+        "end": "2026-12-11T10:02:00",
+        "from": 120,
+        "to": 76,
+        "peak": 120,
+        "at2": 76,
+        "drop": 44,
+        "rrDrop": 0,
+        "fromRR": 22,
+        "toRR": 22,
+        "baseH": 76,
+        "baseR": 22,
+        "baseHeartSource": "preceding-normal-rest-or-profile-reference",
+        "baseBreathSource": "preceding-normal-rest-or-profile-reference",
+        "hrLow": 45,
+        "hrHigh": 120,
+        "rrLow": 12,
+        "rrHigh": 30,
+        "heartScore": 91,
+        "breathScore": 100,
+        "intensity": 60,
+        "score": 92,
+        "evidence": "minute-waveform-endpoints",
+        "estimated": true,
+        "midpoint": 95,
+        "points": [
+          {
+            "second": 0,
+            "hr": 120,
+            "rr": 22
+          },
+          {
+            "second": 60,
+            "hr": 95,
+            "rr": 22
+          },
+          {
+            "second": 120,
+            "hr": 76,
+            "rr": 22
+          }
+        ],
+        "mode": "post-activity"
+      }
+    },
+    {
+      "name": "missing post-activity endpoint no recovery score",
+      "status": "PASS",
+      "evidence": {
+        "score": null,
+        "events": 0
+      }
+    },
+    {
+      "name": "insufficient 7/30 day coverage no period score",
+      "status": "PASS",
+      "evidence": {
+        "week": null,
+        "month": null,
+        "weekMin": 4,
+        "monthMin": 15
+      }
+    },
+    {
+      "name": "mixed pet data not aggregated",
+      "status": "PASS",
+      "evidence": {
+        "score": null,
+        "ownerConflict": true
+      }
+    },
+    {
+      "name": "quiet elevation retained only as separate evidence, not exercise recovery",
+      "status": "PASS",
+      "evidence": {
+        "exerciseRecovery": null,
+        "quietElevationEvents": 1
+      }
+    }
+  ],
+  "finding": {
+    "scenario": "quiet-only elevation without activity",
+    "primaryMode": null,
+    "score": null,
+    "notes": "Any quiet-elevation event is not exercise recovery. Existing UI/cached model consumers require a separate end-to-end audit."
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "version": "10.308",
+  "input_report": "DeepPet_QA_RESULT(8).zip (10.307)",
+  "actual_previous_report": {
+    "LAFA": {
+      "PASS": 155,
+      "FAIL": 1,
+      "BLOCKED": 1
+    },
+    "New User": {
+      "PASS": 2,
+      "BLOCKED": 1
+    },
+    "switch_elapsed_ms": 82508,
+    "visual_review": 0
+  },
+  "new_tests": {
+    "exact_UI_readers_with_instrumented_stubs": {
+      "pass": 39,
+      "fail": 0
+    },
+    "isolated_click_and_contrast": {
+      "pass": 11,
+      "fail": 0
+    },
+    "synthetic_core": {
+      "pass": 9,
+      "fail": 0
+    },
+    "rest_energy_recovery_boundary": {
+      "pass": 10,
+      "fail": 0
+    }
+  },
+  "core_hashes": {
+    "assets/js/unified-deep.js": {
+      "sha256": "eb5987e4e0bf691766f4a91408354afd91514df4fc601c4d84e591501de6bcb7",
+      "unchanged": true
+    },
+    "assets/js/milo-adaptive-scores.js": {
+      "sha256": "5ad0661f86141ff83e04d60751d74046f2445c78741abecc3b5fc75c94f9f23b",
+      "unchanged": true
+    },
+    "assets/js/gallery-worker-source.js": {
+      "sha256": "3ac2f4f663ce4cd09895527219656c8346d6dcffdec6a867ac664b3a80586cee",
+      "unchanged": true
+    },
+    "assets/js/lafa-model-worker-258.js": {
+      "sha256": "5ac0699723f2f4310ffb4ab36b8f2cc7ecbb74452e1f045dc2725fe05567eae7",
+      "unchanged": true
+    },
+    "assets/js/lafa-wave-23.js": {
+      "sha256": "11fc55a86b98e5b367a234dde411dc12a45f0cce1ffcb36d645f88e2eab695f1",
+      "unchanged": true
+    }
+  },
+  "missing_original_refs_in_recovered_archives": [
+    "assets/js/walkthrough-274.js",
+    "assets/js/walkthrough-owner-data-274.js"
+  ],
+  "full_browser_integration": "not run; original dependencies missing; actual installed app must verify switch timing and complete blocked visual regression",
+  "changes": [
+    "Blank view returns empty physiological results before any previous pet computation; no change to numeric scoring engine.",
+    "Corrects selected date after activation.",
+    "Preflight actual selector and blank data isolation before visual matrix.",
+    "Korean body rhythm label cleanup."
+  ]
+}

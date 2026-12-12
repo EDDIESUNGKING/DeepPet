@@ -1,0 +1,410 @@
+{
+  "version": "10.306",
+  "scope": "actual installed app",
+  "rows": [
+    {
+      "name": "app boot",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "LAFA thirty days, twelve scores per day",
+      "status": "PASS",
+      "actual": [
+        {
+          "date": "2026-10-30",
+          "missing": [],
+          "source": "sdk-demo-fixture"
+        },
+        {
+          "date": "2026-10-31",
+          "missing": [],
+          "source": "sdk-demo-fixture"
+        },
+        {
+          "date": "2026-11-01",
+          "missing": [],
+          "source": "sdk-demo-fixture"
+        },
+        {
+          "date": "2026-11-02",
+          "missing": [],
+          "source": "sdk-demo-fixture"
+        },
+        {
+          "date": "2026-11-03",
+          "missing": [],
+          "source": "sdk-demo-fixture"
+        },
+        {
+          "date": "2026-11-04",
+          "missing": [],
+          "source": "sdk-demo-fixture"
+        },
+        {
+          "date": "2026-11-05",
+          "missing": [],
+          "source": "sdk-demo-fixture"
+        },
+        {
+          "date": "2026-11-06",
+          "missing": [],
+          "source": "sdk-demo-fixture"
+        },
+        {
+          "date": "2026-11-07",
+          "missing": [],
+          "source": "sdk-demo-fixture"
+        },
+        {
+          "date": "2026-11-08",
+          "missing": [],
+          "source": "sdk-demo-fixture"
+        },
+        {
+          "date": "2026-11-09",
+          "missing": [],
+          "source": "sdk-demo-fixture"
+        },
+        {
+          "date": "2026-11-10",
+          "missing": [],
+          "source": "sdk-demo-fixture"
+        },
+        {
+          "date": "2026-11-11",
+          "missing": [],
+          "source": "sdk-demo-fixture"
+        },
+        {
+          "date": "2026-11-12",
+          "missing": [],
+          "source": "sdk-demo-fixture"
+        },
+        {
+          "date": "2026-11-13",
+          "missing": [],
+          "source": "sdk-demo-fixture"
+        },
+        {
+          "date": "2026-11-14",
+          "missing": [],
+          "source": "sdk-demo-fixture"
+        },
+        {
+          "date": "2026-11-15",
+          "missing": [],
+          "source": "sdk-demo-fixture"
+        },
+        {
+          "date": "2026-11-16",
+          "missing": [],
+          "source": "sdk-demo-fixture"
+        },
+        {
+          "date": "2026-11-17",
+          "missing": [],
+          "source": "sdk-demo-fixture"
+        },
+        {
+          "date": "2026-11-18",
+          "missing": [],
+          "source": "sdk-demo-fixture"
+        },
+        {
+          "date": "2026-11-19",
+          "missing": [],
+          "source": "sdk-demo-fixture"
+        },
+        {
+          "date": "2026-11-20",
+          "missing": [],
+          "source": "sdk-demo-fixture"
+        },
+        {
+          "date": "2026-11-21",
+          "missing": [],
+          "source": "sdk-demo-fixture"
+        },
+        {
+          "date": "2026-11-22",
+          "missing": [],
+          "source": "sdk-demo-fixture"
+        },
+        {
+          "date": "2026-11-23",
+          "missing": [],
+          "source": "sdk-demo-fixture"
+        },
+        {
+          "date": "2026-11-24",
+          "missing": [],
+          "source": "sdk-demo-fixture"
+        },
+        {
+          "date": "2026-11-25",
+          "missing": [],
+          "source": "sdk-demo-fixture"
+        },
+        {
+          "date": "2026-11-26",
+          "missing": [],
+          "source": "sdk-demo-fixture"
+        },
+        {
+          "date": "2026-11-27",
+          "missing": [],
+          "source": "sdk-demo-fixture"
+        },
+        {
+          "date": "2026-11-28",
+          "missing": [],
+          "source": "sdk-demo-fixture"
+        }
+      ]
+    },
+    {
+      "name": "Health five visible meters",
+      "status": "PASS",
+      "actual": [
+        {
+          "key": "food",
+          "visible": true,
+          "value": "100"
+        },
+        {
+          "key": "med",
+          "visible": true,
+          "value": "100"
+        },
+        {
+          "key": "vaccines",
+          "visible": true,
+          "value": "100"
+        },
+        {
+          "key": "deworming",
+          "visible": true,
+          "value": "100"
+        },
+        {
+          "key": "recovery-care",
+          "visible": true,
+          "value": "100"
+        }
+      ]
+    },
+    {
+      "name": "zht deep 0/1 clean",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zht deep 0/7 clean",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zht deep 0/30 clean",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zht deep 1/1 clean",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zht deep 1/7 clean",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zht deep 1/30 clean",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zht deep 2/1 clean",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zht deep 2/7 clean",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zht deep 2/30 clean",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zh deep 0/1 clean",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zh deep 0/7 clean",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zh deep 0/30 clean",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zh deep 1/1 clean",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zh deep 1/7 clean",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zh deep 1/30 clean",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zh deep 2/1 clean",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zh deep 2/7 clean",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zh deep 2/30 clean",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "en deep 0/1 clean",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "en deep 0/7 clean",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "en deep 0/30 clean",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "en deep 1/1 clean",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "en deep 1/7 clean",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "en deep 1/30 clean",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "en deep 2/1 clean",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "en deep 2/7 clean",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "en deep 2/30 clean",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "ko deep 0/1 clean",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "ko deep 0/7 clean",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "ko deep 0/30 clean",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "ko deep 1/1 clean",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "ko deep 1/7 clean",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "ko deep 1/30 clean",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "ko deep 2/1 clean",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "ko deep 2/7 clean",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "ko deep 2/30 clean",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "Home steps exists",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "LAFA Home alert exists",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "actual event detail placement",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "event detail has matching item",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "LAFA wellness visible without duplicate daily scores",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "page errors",
+      "status": "PASS",
+      "actual": []
+    }
+  ],
+  "passed": 45,
+  "failed": 0
+}

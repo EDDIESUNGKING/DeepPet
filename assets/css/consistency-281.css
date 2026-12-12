@@ -1,5 +1,5 @@
 /* V10.281: scoped readability fixes, no score thresholds or app routing changes. */
-#app .dp274-data-footer {font-size:11px!important;line-height:1.4!important;margin:12px 16px 4px!important;color:#64748b!important;}
+#app .dp274-data-footer {font-size:11px!important;line-height:1.4!important;margin:12px 16px 4px!important;color:#526176!important;}
 #dp-story-panel.dp54-full #dp54-stage.dp273-white-moment .dp54-scorecircle{border-color:var(--mood)!important;}
 #dp-story-panel.dp54-full #dp54-stage.dp273-white-moment #dp-health-score{color:var(--mood)!important;}
 #dp-story-panel.dp54-full #dp54-stage.dp273-white-moment .dp54-hrvcircle small{white-space:normal!important;overflow-wrap:anywhere!important;text-align:center!important;font-size:9px!important;line-height:1.12!important;}

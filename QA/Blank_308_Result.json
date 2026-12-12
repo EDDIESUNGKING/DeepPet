@@ -1,0 +1,164 @@
+{
+  "version": "10.308",
+  "scope": "actual extracted UI functions with instrumented dependency stubs; not full app",
+  "rows": [
+    {
+      "name": "blank retained pet 0 daily",
+      "status": "PASS"
+    },
+    {
+      "name": "blank retained pet 0 bundle",
+      "status": "PASS"
+    },
+    {
+      "name": "blank retained pet 0 quality",
+      "status": "PASS"
+    },
+    {
+      "name": "blank retained pet 0 capture",
+      "status": "PASS"
+    },
+    {
+      "name": "blank retained pet 0 hrv",
+      "status": "PASS"
+    },
+    {
+      "name": "blank retained pet 0 rest",
+      "status": "PASS"
+    },
+    {
+      "name": "blank retained pet 0 calendar",
+      "status": "PASS"
+    },
+    {
+      "name": "blank retained pet 0 wave inputs",
+      "status": "PASS"
+    },
+    {
+      "name": "blank retained pet 0 alerts",
+      "status": "PASS"
+    },
+    {
+      "name": "blank retained pet 0 recovery",
+      "status": "PASS"
+    },
+    {
+      "name": "blank retained pet 0 quiet",
+      "status": "PASS"
+    },
+    {
+      "name": "blank 0 no score or fixture calls",
+      "status": "PASS"
+    },
+    {
+      "name": "blank retained pet 1 daily",
+      "status": "PASS"
+    },
+    {
+      "name": "blank retained pet 1 bundle",
+      "status": "PASS"
+    },
+    {
+      "name": "blank retained pet 1 quality",
+      "status": "PASS"
+    },
+    {
+      "name": "blank retained pet 1 capture",
+      "status": "PASS"
+    },
+    {
+      "name": "blank retained pet 1 hrv",
+      "status": "PASS"
+    },
+    {
+      "name": "blank retained pet 1 rest",
+      "status": "PASS"
+    },
+    {
+      "name": "blank retained pet 1 calendar",
+      "status": "PASS"
+    },
+    {
+      "name": "blank retained pet 1 wave inputs",
+      "status": "PASS"
+    },
+    {
+      "name": "blank retained pet 1 alerts",
+      "status": "PASS"
+    },
+    {
+      "name": "blank retained pet 1 recovery",
+      "status": "PASS"
+    },
+    {
+      "name": "blank retained pet 1 quiet",
+      "status": "PASS"
+    },
+    {
+      "name": "blank 1 no score or fixture calls",
+      "status": "PASS"
+    },
+    {
+      "name": "blank retained pet 30 daily",
+      "status": "PASS"
+    },
+    {
+      "name": "blank retained pet 30 bundle",
+      "status": "PASS"
+    },
+    {
+      "name": "blank retained pet 30 quality",
+      "status": "PASS"
+    },
+    {
+      "name": "blank retained pet 30 capture",
+      "status": "PASS"
+    },
+    {
+      "name": "blank retained pet 30 hrv",
+      "status": "PASS"
+    },
+    {
+      "name": "blank retained pet 30 rest",
+      "status": "PASS"
+    },
+    {
+      "name": "blank retained pet 30 calendar",
+      "status": "PASS"
+    },
+    {
+      "name": "blank retained pet 30 wave inputs",
+      "status": "PASS"
+    },
+    {
+      "name": "blank retained pet 30 alerts",
+      "status": "PASS"
+    },
+    {
+      "name": "blank retained pet 30 recovery",
+      "status": "PASS"
+    },
+    {
+      "name": "blank retained pet 30 quiet",
+      "status": "PASS"
+    },
+    {
+      "name": "blank 30 no score or fixture calls",
+      "status": "PASS"
+    },
+    {
+      "name": "LAFA daily data available again",
+      "status": "PASS"
+    },
+    {
+      "name": "LAFA raw and resting data available",
+      "status": "PASS"
+    },
+    {
+      "name": "other pet bundle stays separated",
+      "status": "PASS"
+    }
+  ],
+  "passed": 39,
+  "failed": 0
+}

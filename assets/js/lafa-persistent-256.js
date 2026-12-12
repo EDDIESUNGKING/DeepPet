@@ -1,13 +1,13 @@
 /* V10.256: persistent, bounded cache of deterministic LAFA demonstration models only.
    No measured records are persisted here. All cache misses still use the unchanged engine. */
 (function(root){'use strict';
-const schema='256-1932197a15947eec9b63cc26', dbName='deeppet-synthetic-model-'+schema, store='daily', maxDays=50;
+const schema='301-showroom-dated-fixture-v1', dbName='deeppet-synthetic-model-'+schema, store='daily', maxDays=50;
 const memory=new Map(), pending=new Set(), queued=new Map(), metric={hits:0,misses:0,writes:0,writeFailures:0,loaded:0,storage:'pending',beforeReady:0,openMs:null,reason:{}};
 let db=null, loading=null;
 const fp=p=>JSON.stringify(Object.entries(p||{}).filter(([k])=>!['name','nameEn','photo','dpPhotoConfirmed','chestCm','neckCm','agePrecision'].includes(k)).sort(([a],[b])=>a.localeCompare(b)));
 const validDate=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d+'T12:00:00Z'))&&new Date(Date.parse(d+'T12:00:00Z')).toISOString().slice(0,10)===d;
 function today(){return typeof iso==='function'&&typeof localDate==='function'?iso(localDate()):new Date(Date.now()+8*3600000).toISOString().slice(0,10);}
-function key(d,p,prior){try{const U=root.DeepPetUnifiedDeep,C=root.DeepPetMiloAdaptiveScores;if(!validDate(d)||d>today()||!Array.isArray(prior)||!prior.every(x=>validDate(x)&&x<d&&C?.usesFixture(x))||!C?.usesFixture(d)||!root.DeepPetLafaPrecomputed?.matchesSource?.()||root.DeepPetLafaWave23?.source!=='synthetic-waveform-lafa'||U?.version!=='10.232-audit')return null;
+function key(d,p,prior){try{const U=root.DeepPetUnifiedDeep,C=root.DeepPetMiloAdaptiveScores;if(!validDate(d)||d>today()||!Array.isArray(prior)||!prior.every(x=>validDate(x)&&x<d&&C?.usesFixture(x))||!C?.usesFixture(d)||!(root.DeepPetShowroomMode===true&&root.DeepPetPresentationMode299?.eligible?.(0)===true||root.DeepPetLafaPrecomputed?.matchesSource?.()===true)||root.DeepPetLafaWave23?.source!=='synthetic-waveform-lafa'||U?.version!=='10.232-audit')return null;
  let anchor=root.localStorage.getItem('dp-initial-anchor-v1:synthetic:0');const a=U.storedAnchor('synthetic:0');
  // An anchor established on/after a historical day cannot affect that day;
  // The engine ignores any stored anchor dated on or after the requested day.

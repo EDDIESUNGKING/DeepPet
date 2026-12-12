@@ -1,0 +1,262 @@
+{
+  "version": "10.308",
+  "scope": "isolated actual click handler with stubbed app state and actual CSS; not full app",
+  "rows": [
+    {
+      "name": "actual handler click 0: None",
+      "status": "PASS",
+      "actual": {
+        "empty": true,
+        "dog": 0,
+        "connected": false,
+        "gps": false,
+        "home": true,
+        "count": 2,
+        "trace": {
+          "serial": 1,
+          "blank": true,
+          "requested": null,
+          "start": 395.10000000009313,
+          "phase": "rendered",
+          "activationMs": 1,
+          "renderMs": 0,
+          "elapsed": 2,
+          "state": {
+            "empty": true,
+            "dog": 0,
+            "tab": "home",
+            "detail": null,
+            "connected": false,
+            "gps": false
+          }
+        }
+      }
+    },
+    {
+      "name": "actual handler click 1: 0",
+      "status": "PASS",
+      "actual": {
+        "empty": false,
+        "dog": 0,
+        "connected": true,
+        "gps": true,
+        "home": true,
+        "count": 3,
+        "trace": {
+          "serial": 2,
+          "blank": false,
+          "requested": 0,
+          "start": 455.30000000004657,
+          "phase": "rendered",
+          "activationMs": 0,
+          "renderMs": 1,
+          "elapsed": 1,
+          "state": {
+            "empty": false,
+            "dog": 0,
+            "tab": "home",
+            "detail": null,
+            "connected": true,
+            "gps": true
+          }
+        }
+      }
+    },
+    {
+      "name": "actual handler click 2: None",
+      "status": "PASS",
+      "actual": {
+        "empty": true,
+        "dog": 0,
+        "connected": false,
+        "gps": false,
+        "home": true,
+        "count": 4,
+        "trace": {
+          "serial": 3,
+          "blank": true,
+          "requested": null,
+          "start": 535.2000000000698,
+          "phase": "rendered",
+          "activationMs": 1,
+          "renderMs": 1,
+          "elapsed": 1,
+          "state": {
+            "empty": true,
+            "dog": 0,
+            "tab": "home",
+            "detail": null,
+            "connected": false,
+            "gps": false
+          }
+        }
+      }
+    },
+    {
+      "name": "actual handler click 3: 1",
+      "status": "PASS",
+      "actual": {
+        "empty": false,
+        "dog": 1,
+        "connected": true,
+        "gps": true,
+        "home": true,
+        "count": 5,
+        "trace": {
+          "serial": 4,
+          "blank": false,
+          "requested": 1,
+          "start": 730.5,
+          "phase": "rendered",
+          "activationMs": 0,
+          "renderMs": 0,
+          "elapsed": 0,
+          "state": {
+            "empty": false,
+            "dog": 1,
+            "tab": "home",
+            "detail": null,
+            "connected": true,
+            "gps": true
+          }
+        }
+      }
+    },
+    {
+      "name": "actual handler click 4: 0",
+      "status": "PASS",
+      "actual": {
+        "empty": false,
+        "dog": 0,
+        "connected": true,
+        "gps": true,
+        "home": true,
+        "count": 6,
+        "trace": {
+          "serial": 5,
+          "blank": false,
+          "requested": 0,
+          "start": 781.7000000000698,
+          "phase": "rendered",
+          "activationMs": 0,
+          "renderMs": 0,
+          "elapsed": 0,
+          "state": {
+            "empty": false,
+            "dog": 0,
+            "tab": "home",
+            "detail": null,
+            "connected": true,
+            "gps": true
+          }
+        }
+      }
+    },
+    {
+      "name": "actual handler click 5: None",
+      "status": "PASS",
+      "actual": {
+        "empty": true,
+        "dog": 0,
+        "connected": false,
+        "gps": false,
+        "home": true,
+        "count": 7,
+        "trace": {
+          "serial": 6,
+          "blank": true,
+          "requested": null,
+          "start": 833.8000000000466,
+          "phase": "rendered",
+          "activationMs": 0,
+          "renderMs": 0,
+          "elapsed": 0,
+          "state": {
+            "empty": true,
+            "dog": 0,
+            "tab": "home",
+            "detail": null,
+            "connected": false,
+            "gps": false
+          }
+        }
+      }
+    },
+    {
+      "name": "actual handler click 6: 0",
+      "status": "PASS",
+      "actual": {
+        "empty": false,
+        "dog": 0,
+        "connected": true,
+        "gps": true,
+        "home": true,
+        "count": 8,
+        "trace": {
+          "serial": 7,
+          "blank": false,
+          "requested": 0,
+          "start": 880.4000000000233,
+          "phase": "rendered",
+          "activationMs": 0,
+          "renderMs": 0,
+          "elapsed": 0,
+          "state": {
+            "empty": false,
+            "dog": 0,
+            "tab": "home",
+            "detail": null,
+            "connected": true,
+            "gps": true
+          }
+        }
+      }
+    },
+    {
+      "name": "reported contrast a",
+      "status": "PASS",
+      "actual": {
+        "fg": "rgb(102, 99, 107)",
+        "bg": [
+          255,
+          250,
+          240
+        ],
+        "ratio": 5.67
+      }
+    },
+    {
+      "name": "reported contrast b",
+      "status": "PASS",
+      "actual": {
+        "fg": "rgb(153, 85, 13)",
+        "bg": [
+          255,
+          255,
+          255
+        ],
+        "ratio": 5.74
+      }
+    },
+    {
+      "name": "reported contrast c",
+      "status": "PASS",
+      "actual": {
+        "fg": "rgb(23, 109, 69)",
+        "bg": [
+          247,
+          245,
+          255
+        ],
+        "ratio": 5.88
+      }
+    },
+    {
+      "name": "page errors",
+      "status": "PASS",
+      "actual": []
+    }
+  ],
+  "passed": 11,
+  "failed": 0
+}

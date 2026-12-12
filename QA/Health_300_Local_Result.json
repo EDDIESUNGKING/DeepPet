@@ -1,0 +1,156 @@
+{
+  "scope": "actual local app",
+  "rows": [
+    {
+      "name": "zht exact five rows",
+      "status": "PASS",
+      "actual": [
+        {
+          "key": "food",
+          "val": "100"
+        },
+        {
+          "key": "med",
+          "val": "100"
+        },
+        {
+          "key": "vaccines",
+          "val": "100"
+        },
+        {
+          "key": "deworming",
+          "val": "100"
+        },
+        {
+          "key": "recovery-care",
+          "val": "100"
+        }
+      ]
+    },
+    {
+      "name": "zht individualized note",
+      "status": "PASS",
+      "actual": "DeepPet AI 依品種、年齡、體重及有效健康紀錄提供個人化建議；身高供體型參考（如已填寫）。"
+    },
+    {
+      "name": "zht direct return",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zh exact five rows",
+      "status": "PASS",
+      "actual": [
+        {
+          "key": "food",
+          "val": "100"
+        },
+        {
+          "key": "med",
+          "val": "100"
+        },
+        {
+          "key": "vaccines",
+          "val": "100"
+        },
+        {
+          "key": "deworming",
+          "val": "100"
+        },
+        {
+          "key": "recovery-care",
+          "val": "100"
+        }
+      ]
+    },
+    {
+      "name": "zh individualized note",
+      "status": "PASS",
+      "actual": "DeepPet AI 根据品种、年龄、体重及有效健康记录提供个性化建议；身高供体型参考（如已填写）。"
+    },
+    {
+      "name": "zh direct return",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "en exact five rows",
+      "status": "PASS",
+      "actual": [
+        {
+          "key": "food",
+          "val": "100"
+        },
+        {
+          "key": "med",
+          "val": "100"
+        },
+        {
+          "key": "vaccines",
+          "val": "100"
+        },
+        {
+          "key": "deworming",
+          "val": "100"
+        },
+        {
+          "key": "recovery-care",
+          "val": "100"
+        }
+      ]
+    },
+    {
+      "name": "en individualized note",
+      "status": "PASS",
+      "actual": "DeepPet AI personalizes guidance using breed, age, weight and valid health records. Recorded height provides body-size context."
+    },
+    {
+      "name": "en direct return",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "ko exact five rows",
+      "status": "PASS",
+      "actual": [
+        {
+          "key": "food",
+          "val": "100"
+        },
+        {
+          "key": "med",
+          "val": "100"
+        },
+        {
+          "key": "vaccines",
+          "val": "100"
+        },
+        {
+          "key": "deworming",
+          "val": "100"
+        },
+        {
+          "key": "recovery-care",
+          "val": "100"
+        }
+      ]
+    },
+    {
+      "name": "ko individualized note",
+      "status": "PASS",
+      "actual": "DeepPet AI는 품종, 나이, 체중 및 유효한 건강 기록에 맞춰 안내합니다. 입력된 키는 체형 참고 정보입니다."
+    },
+    {
+      "name": "ko direct return",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "page errors",
+      "status": "PASS",
+      "actual": []
+    }
+  ],
+  "passed": 13,
+  "failed": 0
+}

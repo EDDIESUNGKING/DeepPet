@@ -1,0 +1,49 @@
+/* V10.301 — compact cardio panels, exact placement, no new top banners. */
+#app .dp301-care-row .grow,#app .dp301-care-row .dp1072-food-copy{flex:1 1 0!important;min-width:0!important;height:auto!important;max-height:none!important;overflow:visible!important;align-self:center!important}
+#app .dp301-care-row .dp294-meter{display:block!important;flex:none!important;min-height:0!important;height:auto!important;max-height:none!important;visibility:visible!important;opacity:1!important;width:100%!important;overflow:visible!important;margin-top:5px!important}
+#app .dp301-care-row{height:auto!important;max-height:none!important;overflow:visible!important}
+#app .dp301-care-row .dp294-meter-title b{white-space:nowrap!important;flex-shrink:0!important;color:#294f84!important}
+#app .dp941-prevention .dp1041-prevention-intro{display:block!important;visibility:visible!important;color:#526176!important}
+#app .app-main .dp-owner-deep.dp222-layout .dp222-child .dp222-child-head{align-items:start!important;min-height:0!important;height:auto!important;padding:0!important;margin:0!important;gap:8px!important}
+#app .app-main .dp-owner-deep.dp222-layout .dp222-child .dp222-copy,#app .app-main .dp-owner-deep.dp222-layout .dp222-child .dp222-copy.dp223-copy{align-self:start!important;min-height:76px!important;align-content:center!important;justify-content:center!important;row-gap:4px!important}
+#app .app-main .dp-owner-deep.dp222-layout .dp222-child .dp222-rail{align-self:start!important;justify-content:flex-start!important;gap:3px!important}
+#app .app-main .dp-owner-deep.dp222-layout .dp222-child{gap:5px!important;padding:12px!important;min-height:0!important;height:auto!important}
+#app .app-main .dp-owner-deep .dp222-child .dp215-guidance{margin-top:3px!important;padding-top:4px!important;gap:5px!important}
+#app .dp129-hrv-details,#app .dp140-hrv-glossary{margin:6px 0 0!important;text-align:left!important;align-self:flex-start!important;max-width:100%!important}
+#app .dp-owner-deep .dp-range-quality,#app .dp-owner-deep .dp1054-period-kicker,#app .dp932-wave-subtitle,#app .dp1068-detail-score>.dp1068-detail-risk,#app [data-dp-hrv-duration]{display:none!important}
+#app .app-main .dp-owner-sleep,#app .app-main .dp-owner-sleep .dp-owner-status-inner,#app .app-main .dp905-sleep-summary{background:transparent!important;box-shadow:none!important;border:0!important;border-radius:0!important;padding:0!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;margin-inline:0!important}
+#app .app-main .dp235-sleep-head{background:#e8f5ef!important;border-radius:16px!important;padding:14px 12px!important}
+#app .app-main .dp-owner-sleep .dp905-calendar-panel,#app .app-main .dp-owner-sleep .dp235-sleep-card{width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+#app .dp301-wave-urgent{margin:8px 0!important;display:block!important;width:100%!important;box-sizing:border-box!important}
+#app .dp301-wave-urgent h4{margin:0 0 6px!important}#app .dp301-wave-urgent>small{display:block;font-size:11px;color:#526176;margin-bottom:5px}
+#app .dp301-wave-urgent .dp301-event-selected{outline:2px solid #b24a43;outline-offset:-2px}
+#app .dp301-me-daily{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:8px 0;color:#536176;font-size:12px;text-align:center}#app .dp301-me-daily b{font-size:16px;color:#344c70}
+
+#app .dp301-preset-note{display:block;color:#536176;font-size:11px;margin:3px 0}
+#app .app-main .dp-owner-deep.deep-theme-sleep :is(.dp-owner-status-card,.dp-owner-period-card,.dp68-period-sleep,.dp901-health-score):has(.dp235-sleep-head){background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;}
+
+/* V10.302 — accessibility and compact, consistent layout. */
+#app .app-main .dp301-care-row .dp294-meter-title{flex-wrap:wrap;gap:3px 6px;line-height:1.4!important}
+#app .app-main .dp301-care-row .dp294-meter-title>span{flex:1 1 105px;min-width:0;overflow-wrap:anywhere}
+#app .app-main .dp301-care-row .dp294-meter-title>b{flex:0 0 auto;white-space:nowrap}
+#app .app-main .dp301-care-row :is(.grow,.dp1072-food-copy){min-width:0!important;overflow:visible!important}
+#app .app-main .dp-owner-deep.dp222-layout .dp222-child.dp222-child{gap:5px!important;padding:12px!important;margin:0 0 10px!important;min-height:0!important}
+#app .app-main .dp-owner-deep.dp222-layout .dp222-child .dp222-copy.dp223-copy{align-self:start!important;min-height:76px!important;align-content:center!important}
+#app .app-main .dp-owner-deep.dp222-layout .dp222-child .dp222-rail{align-self:start!important}
+#app .app-main .dp-owner-deep.dp222-layout .dp222-child .dp215-guidance>section{padding:6px 3px!important;gap:8px!important}
+#app .app-main .dp-owner-deep.dp222-layout .dp222-child .dp215-guidance>section :is(p,li){margin-bottom:3px!important}
+#app .app-main .dp-owner-deep.dp222-layout .dp222-child .dp215-guidance>.dp215-risk-label{margin:0 0 4px!important}
+#app .app-main .dp905-calendar-grid .dp908-solid-day.none{background:#e2e8f0!important;color:#374151!important;text-shadow:none!important}
+#app .app-main .dp905-calendar-grid .dp908-solid-day.none :is(small,strong,span){color:#374151!important;opacity:1!important}
+#app .app-main .dp905-calendar-grid .dp908-solid-day.normal{background:#177846!important}
+#app .app-main .dp905-calendar-grid .dp908-solid-day.light{background:#255ebd!important}
+#app .app-main .dp905-calendar-grid .dp908-solid-day.medium{background:#99550d!important}
+#app .app-main .dp905-calendar-grid .dp908-solid-day.high{background:#af3532!important}
+#app .app-main .dp905-calendar-grid .dp908-solid-day:not(.none) :is(small,strong,span){color:#fff!important;opacity:1!important}
+#app .app-main :is(.dp905-calendar-legend,.dp908-four-legend) i.normal{background:#177846!important}
+#app .app-main :is(.dp905-calendar-legend,.dp908-four-legend) i.light{background:#255ebd!important}
+#app .app-main :is(.dp905-calendar-legend,.dp908-four-legend) i.medium{background:#99550d!important}
+#app .app-main :is(.dp905-calendar-legend,.dp908-four-legend) i.high{background:#af3532!important}
+#app .app-main .dp294-meter-title,#app .app-main .dp301-preset-note{color:#526176!important}
+#app .app-main .dp301-wave-urgent :is(button, time){overflow-wrap:anywhere}
+#app .app-main .dp301-wave-urgent button:focus-visible,#app .app-main .dp301-care-row:focus-visible{outline:2px solid #315f9e;outline-offset:2px}

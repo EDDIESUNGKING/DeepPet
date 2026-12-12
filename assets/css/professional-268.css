@@ -13,7 +13,6 @@
 #app .app-main :is(.dp903-grade,.dp901-score-tag,.dp1040-status,.dp1071-exam-status,.dp1068-exam-risk){line-height:1.3!important;font-weight:680!important;overflow-wrap:normal!important;white-space:normal!important}
 #app .dp267-hero .hero-name{letter-spacing:-.7px!important;font-weight:770!important}
 #app .dp267-hero .hero-meta{color:#526174!important;font-weight:600!important;line-height:1.5!important}
-#app .dp267-hero .dp267-motion-note{color:#64748b!important;font-size:11px!important;line-height:1.4!important}
 #app .pet-top-strip .pet-pill[data-dp267-health-ring].active img{box-shadow:0 0 0 3px var(--dp267-health-ring),0 0 0 6px #e5ddff!important}
 #app .app-main :is(.dp-chart-inspector,.dp1046-trend,.dp850-curve,.dp932-wave-section,.dp-owner-chart-box,.dp-trend-wrap,.dp-vital-trend){min-width:0;max-width:100%}
 :is(#app,#overlay-root) :is(.dp-chart-inspector,.dp1046-trend,.dp850-curve,.dp932-wave-section,.dp-owner-chart-box,.dp-trend-wrap,.dp-vital-trend) svg text:not([fill="#fff"]):not([fill="white"]):not([fill="#ffffff"]){font-variant-numeric:tabular-nums;font-weight:500;letter-spacing:0}
@@ -22,7 +21,7 @@
 :is(#app,#overlay-root) :is(.dp-chart-inspector,.dp1046-trend,.dp850-curve,.dp932-wave-section) svg line[stroke="#dfe6f1"],
 :is(#app,#overlay-root) :is(.dp-chart-inspector,.dp1046-trend,.dp850-curve,.dp932-wave-section) svg line[stroke="#e3eaf5"]{stroke:#dce3ed;stroke-dasharray:3 4;stroke-width:.8}
 :is(#app,#overlay-root) .dp-chart-inspector .dp-chart-readout{background:#f5f7fa!important;border:1px solid #e3e8ef!important;border-radius:10px!important;color:#526174!important;gap:6px!important;padding:8px 10px!important;min-width:0;line-height:1.4}
-:is(#app,#overlay-root) .dp-chart-inspector .dp-chart-tip{font-size:11px!important;line-height:1.4!important;color:#64748b!important}
+:is(#app,#overlay-root) .dp-chart-inspector .dp-chart-tip{font-size:11px!important;line-height:1.4!important;color:#526176!important}
 :is(#app,#overlay-root) .dp-chart-inspector .dp-chart-current{font-size:12px!important;font-weight:720!important;font-variant-numeric:tabular-nums;overflow-wrap:break-word!important}
 :is(#app,#overlay-root) .dp-chart-inspector .dp-cursor-line{stroke-width:1.1!important;stroke-dasharray:3 4!important}
 #app .dp-owner-deep :is(.tab,.seg-btn,.deep-date-link){font-weight:650!important;line-height:1.35!important}

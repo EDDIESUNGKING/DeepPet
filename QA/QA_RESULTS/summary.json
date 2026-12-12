@@ -1,0 +1,31 @@
+{
+  "version": "10.309",
+  "started": "2026-12-12T02:49:39.109161+00:00",
+  "scope": "V10.309 targeted actual browser regression",
+  "smoke": false,
+  "missing_originals": [],
+  "clinical_or_hardware_not_verified": [
+    "DA215S protocol, rollover and true step accuracy",
+    "sleep and recovery physiological validity",
+    "production purchase URL and server sync"
+  ],
+  "runs": [
+    {
+      "name": "Browser_new",
+      "status": "PASS",
+      "returncode": 0,
+      "seconds": 225.8
+    },
+    {
+      "name": "Browser_lafa",
+      "status": "PASS",
+      "returncode": 0,
+      "seconds": 290.9
+    }
+  ],
+  "source_sha256": "0aab7231c211d3ef79714e33212225bac231e0fac3de32ade9c17bcb104215c7",
+  "completed": "2026-12-12T02:58:17.829279+00:00",
+  "release_ready": false,
+  "visual_checks_all_pass": true,
+  "software_checks_all_pass": false
+}

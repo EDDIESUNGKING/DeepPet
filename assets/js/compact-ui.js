@@ -245,8 +245,8 @@
   digest.forEach((el,i)=>{const m=el.textContent.match(/(\d+)/);if(m&&bases[i])el.textContent=`${lang(...bases[i])}：${m[1]}`;});
   document.querySelectorAll('#app .dp-lane-copy').forEach((lane,i)=>{
    const main=lane.querySelector('strong'),sub=lane.querySelector('small');
-   if(main&&i===0)main.textContent=lang('身體狀態評分','Body status score','신체 상태 점수','身体の状態スコア');
-   if(main&&i===1)main.textContent=lang('身體節奏評分','Body rhythm score','신체 리듬 점수','身体リズムスコア');
+   if(main&&i===0)main.textContent=lang('身體狀態評分','Body condition score','몸 상태 점수','身体の状態スコア');
+   if(main&&i===1)main.textContent=lang('身體節奏評分','Body rhythm score','몸의 리듬 점수','身体リズムスコア');
    if(sub)sub.textContent=i===0?lang('心肺 · 睡眠 · 精力','Cardio · Sleep · Energy','심폐 · 수면 · 활력','心肺 · 睡眠 · 活力'):
      lang('放鬆平穩 · 心搏節奏穩定','Calmness · Heartbeat stability','편안함 · 박동 안정','落ち着き · 拍動の安定');
   });

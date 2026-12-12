@@ -1,0 +1,39 @@
+{
+  "version": "10.305",
+  "scope": "isolated browser and formula regression, not full APP",
+  "passed": 144,
+  "failed": 0,
+  "results": [
+    "Interface_305_Isolated_Result.json",
+    "Interface_303_Isolated_Result.json",
+    "Health_300_Isolated_Result.json",
+    "Core_Formula_288_Result.json",
+    "Rest_Energy_Recovery_Boundaries_Result.json"
+  ],
+  "core": {
+    "unified-deep.js": {
+      "sha256": "eb5987e4e0bf691766f4a91408354afd91514df4fc601c4d84e591501de6bcb7",
+      "unchanged": true
+    },
+    "lafa-model-worker-258.js": {
+      "sha256": "5ac0699723f2f4310ffb4ab36b8f2cc7ecbb74452e1f045dc2725fe05567eae7",
+      "unchanged": true
+    },
+    "lafa-wave-23.js": {
+      "sha256": "11fc55a86b98e5b367a234dde411dc12a45f0cce1ffcb36d645f88e2eab695f1",
+      "unchanged": true
+    },
+    "milo-adaptive-scores.js": {
+      "sha256": "5ad0661f86141ff83e04d60751d74046f2445c78741abecc3b5fc75c94f9f23b",
+      "unchanged": true
+    }
+  },
+  "prior_304_actual": "LAFA 30 days x12 scores present; five run groups pass; full visual QA failed/review, LAFA new user switch timeout",
+  "remaining": [
+    "two historical JS dependencies unavailable in reconstructed cloud base; user QA missing_originals empty",
+    "full integrated visual test and pet switch",
+    "actual Heart Moment image",
+    "all remaining contrast findings",
+    "hardware and clinical verification"
+  ]
+}

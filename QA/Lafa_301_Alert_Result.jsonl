@@ -1,0 +1,2 @@
+{"date":"2026-11-28","scores":{"heart":93,"breath":71,"hrv":79,"stable":90,"cardio":78,"sleep":90,"energy":87,"recovery":18,"calm":80,"activityRecovery":46,"physiol":63,"rhythm":83},"alerts":[{"kind":"heart","minute":315,"type":"high"},{"kind":"breath","minute":315,"type":"high"},{"kind":"heart","minute":317,"type":"high"},{"kind":"breath","minute":317,"type":"high"},{"kind":"breath","minute":973,"type":"high"},{"kind":"heart","minute":973,"type":"high"},{"kind":"heart","minute":976,"type":"high"},{"kind":"breath","minute":976,"type":"high"}],"hrv":true}
+{"type":"done"}

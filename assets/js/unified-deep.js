@@ -326,7 +326,7 @@ function rest(date,cur,prev,ref){
  const score=all.qualified&&night.qualified&&day.qualified&&F(weighted)?round(weighted*excessive/100):null;
  for(const x of timeline){delete x.pieces;delete x.jointRuns;}
  return {date,slots,bins,night,day,all,nightHours:night.hours,dayHours:day.hours,restHours:all.hours,score,timeline,weight:{night:nightWeight,day:dayWeight,allDay:.60,dayNight:.40},observedWeights,partial:!all.qualified||!night.qualified||!day.qualified,source:'unified-calendar-day-polyphasic-rest-estimate',probableRestSeconds,sleepStagesVerified:false};}
-function recovery(a,ref){
+function recovery(a,ref,legacyPresentation=false){
  a=jointSeries(a);const candidates=[],support=x=>Math.min(x.seconds,x.motionSeconds??x.seconds),day=a.find(x=>x?.ts)?.ts.slice(0,10);
  const time=(k)=>day+'T'+String(Math.floor(k/3600)).padStart(2,'0')+':'+String(Math.floor(k/60)%60).padStart(2,'0')+':'+String(k%60).padStart(2,'0');
  function add(points,kind,start,baseH,baseR,load,mode,trace=null){
@@ -369,8 +369,11 @@ function recovery(a,ref){
  }
  // No top-five peak bias: retain all non-overlapping events, exact evidence first.
  const events=[];for(const x of candidates.sort((x,y)=>Number(x.estimated)-Number(y.estimated)||x.start.localeCompare(y.start))){if(events.some(y=>x.start<=y.end&&y.start<=x.end))continue;events.push(x);}
+ if(legacyPresentation){
  const exact=events.filter(x=>!x.estimated),eligible=exact.length?exact:events,postActivity=eligible.filter(x=>x.mode==='post-activity'),pool=postActivity.length?postActivity:eligible,ranked=pool.slice().sort((x,y)=>x.score-y.score||x.start.localeCompare(y.start)),primary=ranked[Math.floor((ranked.length-1)/2)]??null;
  return {events,primary,candidateCount:candidates.length,score:primary?.score??null,drop:primary?.drop??null,estimated:primary?.estimated??false,selection:'lower-median-of-nonoverlapping-comparable-events-prefer-aligned-seconds-and-post-activity',summaryEndpointCount:events.filter(x=>x.estimated).length};}
+ const postActivity=events.filter(x=>x.mode==='post-activity'),quietElevationEvents=events.filter(x=>x.mode==='quiet-elevation'),exact=postActivity.filter(x=>!x.estimated),pool=exact.length?exact:postActivity,ranked=pool.slice().sort((x,y)=>x.score-y.score||x.start.localeCompare(y.start)),primary=ranked[Math.floor((ranked.length-1)/2)]??null;
+ return {events:postActivity,quietElevationEvents,primary,candidateCount:candidates.length,score:primary?.score??null,drop:primary?.drop??null,estimated:primary?.estimated??false,selection:'post-activity-only-lower-median-prefer-aligned-seconds',summaryEndpointCount:postActivity.filter(x=>x.estimated).length};}
 function hrvEvidence(hrv,date){const bpm=hrv?.bpm??hrv?.nvgr,rm=hrv?.rmssd,sdn=hrv?.sdnn,n=hrv?.minutes;
  const stampTime=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d{1,3})?$/.test(v)&&v.slice(0,10)===date?Date.parse(v+'+08:00'):NaN;
  const begin=stampTime(hrv?.start),end=stampTime(hrv?.end),span=(end-begin)/60000,coverage=hrv?.validMinutes??(hrv?.source==='verified-sdk-aggregate'?n:null);
@@ -473,7 +476,7 @@ function scoreDay({date,profile,get,priorDates,hrv,getHrv,anchorKey=null}){if(va
  if(fullDay)for(let k=2;k<=3;k++){const prior=get(dateAdd(date,-k));if(!Array.isArray(prior)||!prior.some(motionGood))continue;const r=rest(dateAdd(date,-k),prior,[],ref);if(!r.partial&&F(r.score))priorSleepValues.push(r.score);}
  const fatigueRest=priorSleepValues.length>=2?mean(priorSleepValues):priorSleep;
  const sleepForEnergy=F(sleep.score)&&F(fatigueRest)?round(.80*sleep.score+.20*Math.min(sleep.score,fatigueRest)):sleep.score;
- const e=weight({motion:fullDay?distributedMotion:null,cardio:c.score,sleep:sleepForEnergy},W.energy,['motion','cardio','sleep'],true);const rec=recovery(a,ref);const recPersonal=rec.primary?.mode==='post-activity'&&ref.ready?recoveryReference(ref,get):{};ref.recoveryPersonal=recPersonal;
+ const e=weight({motion:fullDay?distributedMotion:null,cardio:c.score,sleep:sleepForEnergy},W.energy,['motion','cardio','sleep'],true);const rec=recovery(a,ref,typeof anchorKey==='string'&&anchorKey.startsWith('synthetic:')&&root.DeepPetPresentationMode299?.eligible?.(Number(anchorKey.slice(10)))===true);const recPersonal=rec.primary?.mode==='post-activity'&&ref.ready?recoveryReference(ref,get):{};ref.recoveryPersonal=recPersonal;
  if(rec.primary){const key=(rec.primary.estimated?'estimated':'exact')+'|'+(rec.primary.intensity>=70?'high':'moderate'),b=recPersonal[key];if(b?.weight&&F(rec.score)){rec.groupScore=rec.score;rec.score=round(rec.score-b.weight*Math.max(0,b.center-rec.score-5));rec.primary={...rec.primary,groupScore:rec.primary.score,score:rec.score};}}
  const calm=weight({hrv:accepted?hrvScore:null,heart,breath,rest:fullDay?restFraction:null},W.calm,['heart','breath'],true);calm.observedScore=calm.score;if(!calm.complete||!fullDay)calm.score=null;const ar=weight({energy:e.score,recovery:round(rec.score),calm:calm.score},W.activityRecovery,['energy','calm'],true);ar.observedScore=ar.score;if(!ar.complete)ar.score=null;
  const s={heart,breath,hrv:accepted?hrvScore:null,stable,cardio:c.score,sleep:sleep.score,energy:e.score,recovery:round(rec.score),calm:calm.score,activityRecovery:ar.score};const pureMotion=weight({activity,rest:F(quietFraction)?round(100*Math.min(1,quietFraction/ref.quietTarget)*Math.exp(-4*Math.max(0,quietFraction-ref.quietTarget-.30)**2)):null},{activity:.7,rest:.3},['activity','rest']).score;
@@ -520,5 +523,5 @@ function period(days,n,key,asOf=null){
  const sourceDays={real:0,synthetic:0};for(const k of ['real','synthetic'])sourceDays[k]=new Set(clean.filter(x=>!ownerConflict&&source(x)===k).map(x=>x.date)).size;
  result.sourceDays=sourceDays;return result;
 }
-root.DeepPetUnifiedDeep=Object.freeze({version:'10.232-audit',ageOnDate,profileAtDate,anniversary,validBirthDate,refreshHome,enforceLinked,storedAnchor,restoreAnchor,sourceKind,periodOwner,breedProfile,hrvEvidence,personalHrv,recoveryReference,weights:W,scoreDay,waveformAlerts,hrvBoundToObservation,group,lifeStage,reference,baselineEligible:(a,p)=>Array.isArray(a)&&!!baselineDay(a,group(p)),bandScore,vitalFit,vitalScore,contextVitals,fromSeries,fromRows,rest,recovery,period,dateAdd});
+root.DeepPetUnifiedDeep=Object.freeze({get version(){return root.DeepPetPresentationMode299?.eligible?.()===true?'10.232-audit':'10.232-audit-recovery-gate';},ageOnDate,profileAtDate,anniversary,validBirthDate,refreshHome,enforceLinked,storedAnchor,restoreAnchor,sourceKind,periodOwner,breedProfile,hrvEvidence,personalHrv,recoveryReference,weights:W,scoreDay,waveformAlerts,hrvBoundToObservation,group,lifeStage,reference,baselineEligible:(a,p)=>Array.isArray(a)&&!!baselineDay(a,group(p)),bandScore,vitalFit,vitalScore,contextVitals,fromSeries,fromRows,rest,recovery,period,dateAdd});
 })(typeof window==='undefined'?globalThis:window);

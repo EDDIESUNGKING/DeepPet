@@ -1,0 +1,56 @@
+{
+  "version": "10.302",
+  "scope": "actual CSS and isolated date function; not full app",
+  "results": [
+    {
+      "name": "calendar foreground contrast dp905-cal-day dp908-solid-day none",
+      "status": "PASS",
+      "actual": 8.361056917373743
+    },
+    {
+      "name": "calendar foreground contrast dp905-cal-day dp908-solid-day normal",
+      "status": "PASS",
+      "actual": 5.5097007078509135
+    },
+    {
+      "name": "calendar foreground contrast dp905-cal-day dp908-solid-day light",
+      "status": "PASS",
+      "actual": 6.15011731549716
+    },
+    {
+      "name": "calendar foreground contrast dp905-cal-day dp908-solid-day medium",
+      "status": "PASS",
+      "actual": 5.738218490578726
+    },
+    {
+      "name": "calendar foreground contrast dp905-cal-day dp908-solid-day high",
+      "status": "PASS",
+      "actual": 6.216528671537346
+    },
+    {
+      "name": "preset date only in explicit showroom",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "new user uses actual local date",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "external profile uses actual local date",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "real device uses actual local date",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "normal mode uses actual local date",
+      "status": "PASS",
+      "actual": null
+    }
+  ]
+}

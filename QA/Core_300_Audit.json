@@ -1,0 +1,19 @@
+{
+  "base": "10.299",
+  "unchanged": {
+    "assets/js/unified-deep.js": "eb5987e4e0bf691766f4a91408354afd91514df4fc601c4d84e591501de6bcb7",
+    "assets/js/verified.js": "b11b4159177ea92bb9ff781d4c28194ea07e28ddc95ed87b1085748acfade3d3"
+  },
+  "missing_recovered_references": [
+    "assets/css/final-268.css",
+    "assets/css/final-simple-277.css",
+    "assets/css/heart-immersive-267.css",
+    "assets/css/refine-275.css",
+    "assets/css/simple-276.css",
+    "assets/css/walkthrough-274.css",
+    "assets/js/release-final-268.js",
+    "assets/js/walkthrough-274.js",
+    "assets/js/walkthrough-owner-data-274.js"
+  ],
+  "scope": "source comparison; not full app verification"
+}

@@ -1,0 +1,44 @@
+{
+  "version": "10.306",
+  "input": "DeepPet_QA_RESULT(6).zip",
+  "actual_previous_version": "10.305",
+  "previous_full_release_ready": false,
+  "actual_current_scope": "isolated fixtures and syntax checks; installed-app integration not run",
+  "passed_isolated": 144,
+  "failed_isolated": 0,
+  "full_app_retested": false,
+  "changes": [
+    "35 CSS text color declarations; 31 distinct colors; targeted date/button/no-data styles",
+    "visible Heart Moment back control tested in next actual run instead of hidden legacy control",
+    "guard gallery render during pet selection; explicit SPA destination and 15-second gate in next actual run"
+  ],
+  "remaining": [
+    "Actual Heart Moment return to Me",
+    "Actual LAFA to New User and back, latency <=15s",
+    "Full contrast re-audit and visual review",
+    "Production hardware and clinical validity; server sync"
+  ],
+  "core_hashes": {
+    "assets/js/unified-deep.js": {
+      "before": "eb5987e4e0bf691766f4a91408354afd91514df4fc601c4d84e591501de6bcb7",
+      "after": "eb5987e4e0bf691766f4a91408354afd91514df4fc601c4d84e591501de6bcb7"
+    },
+    "assets/js/milo-adaptive-scores.js": {
+      "before": "5ad0661f86141ff83e04d60751d74046f2445c78741abecc3b5fc75c94f9f23b",
+      "after": "5ad0661f86141ff83e04d60751d74046f2445c78741abecc3b5fc75c94f9f23b"
+    },
+    "assets/js/lafa-model-worker-258.js": {
+      "before": "5ac0699723f2f4310ffb4ab36b8f2cc7ecbb74452e1f045dc2725fe05567eae7",
+      "after": "5ac0699723f2f4310ffb4ab36b8f2cc7ecbb74452e1f045dc2725fe05567eae7"
+    },
+    "assets/js/gallery-worker-source.js": {
+      "before": "3ac2f4f663ce4cd09895527219656c8346d6dcffdec6a867ac664b3a80586cee",
+      "after": "3ac2f4f663ce4cd09895527219656c8346d6dcffdec6a867ac664b3a80586cee"
+    }
+  },
+  "fixture_dependencies_used_only_for_tests": [
+    "assets/css/consumer-223.css",
+    "assets/js/raw-wave-engine.js",
+    "assets/js/hrv-window-policy.js"
+  ]
+}

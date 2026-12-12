@@ -28,7 +28,9 @@ function titleCopy(s){const n=norm(s).replace(/\s*[›→]$/,'');
  return s;
 }
 function provenance(app,main){
- if(root.DeepPetWalkthrough274?.isBuiltIn?.()){for(const el of a(main,'.dp269-data-status,.dp270-data-status,.dp223-provenance:not(.dp235-missing-recovery),[data-lafa-source],[data-dp-investor-disclosure],.dp236-source'))el.remove();return;}
+ // The presentation layer already discloses preset data at the device and event context.
+ // Do not repeatedly recreate the top-left label that the newer layer removes.
+ if(root.DeepPetPresentationMode299?.eligible?.()===true){a(main,'.dp269-data-status').forEach(e=>e.remove());return;}
  const notes=a(main,'.dp223-provenance:not(.dp235-missing-recovery),[data-lafa-source],[data-dp-investor-disclosure],.dp236-source');
  let needs=notes.length>0||!!q(main,'.dp269-data-status');
  // Dated fixture provenance can be removed by an earlier render hook; retain it even for mixed periods.
@@ -51,7 +53,7 @@ function copy(app){
  for(const el of a(app,'h1,h2,h3,.dp-independent-head b,.dp-independent-head strong,.dp932-wave-title,.dp932-wave-head b,.dp932-wave-head strong')){if(el.closest(excluded)||el.childElementCount)continue;let v=titleCopy(el.textContent);if(v!==el.textContent)set(el,v);}
  if(state.tab==='deep'&&state.detail==='dp90-waveform'){
   const kind=state.dp90WaveKind;const title=kind==='breath'?L('呼吸詳情','呼吸详情','Breathing Details','호흡 상세'):L('心率詳情','心率详情','Heart Rate Details','심박수 상세');
-  for(const el of a(app,'.dp-independent-head b,.dp-independent-head strong,.dp932-wave-head h1,.dp932-wave-head h2'))if(!el.childElementCount&&/heart|breath|心跳|心率|呼吸|심박|호흡/i.test(el.textContent)){const suffix=norm(el.textContent).match(/\s*·\s*.+$/)?.[0]||'';set(el,title+suffix);}
+  for(const el of a(app,'.dp-independent-head b,.dp-independent-head strong,.dp932-wave-head h1,.dp932-wave-head h2'))if(!el.childElementCount&&/heart|breath|心跳|心率|呼吸|심박|호흡/i.test(el.textContent)){set(el,title);}
  }
  if(state.tab==='deep'&&[7,30].includes(Number(state.range))&&!state.detail){for(const el of a(app,'.dp-range-quality,.dp905-sleep-head p,.dp105-score-stamp,.dp1013-deep-evidence,.dp1013-score-evidence,.dp1013-score-evidence span,.dp903-overview-copy p,.dp901-overall-copy p')){if(el.childElementCount||el.closest(excluded))continue;const old=el.textContent,next=countCopy(old);if(next!==norm(old)){set(el,next);if(!next)el.hidden=true;}}
  for(const el of a(app,'small,span,p')){if(el.childElementCount||el.closest(excluded))continue;const t=norm(el.textContent);if(/^(?:Score[d]?|Scores|有分數|有分数|評分|评分|점수)\s*\d+\s*[-–/／]\s*(?:7|30)(?:\s*(?:days?|日|天|일))?$/i.test(t)){const v=countCopy(t);set(el,v);if(!v)el.hidden=true;}}}

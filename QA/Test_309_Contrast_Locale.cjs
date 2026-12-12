@@ -1,0 +1,10 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert/strict'),path=require('path');
+const root=path.join(__dirname,'..'),src=fs.readFileSync(path.join(root,'assets/js/verified.js'),'utf8'),css=fs.readFileSync(path.join(root,'assets/css/base.css'),'utf8');
+const dict=src.slice(src.indexOf('const TR_MAP={'),src.indexOf('\nfunction petAvatar('));
+const helper=src.match(/const text=\(zh,en,ko,ja\)=>state\.lang==='en'\?en:state\.lang==='ko'\?ko:state\.lang==='ja'\?ja:state\.lang==='zh'\?toSimplified\(zh\):zh;/)[0];
+const env={state:{lang:'zh'}};vm.createContext(env);vm.runInContext(dict+'\n'+helper+'\nthis.translate=text;',env);
+const rows=[];function check(name,fn){try{const actual=fn();rows.push({name,status:'PASS',actual})}catch(e){rows.push({name,status:'FAIL',error:String(e)})}}
+const cases=[['這段期間還沒有可靠的測量資料，暫時無法評分。','这段期间还没有可靠的测量资料，暂时无法评分。'],['整體分數參考下方有資料的項目；你可以逐項查看原因。','整体分数参考下方有资料的项目；你可以逐项查看原因。']];
+for(const [i,[trad,simp]] of cases.entries()){for(const lang of ['zh','zht','en','ko'])check('locale '+i+' '+lang,()=>{env.state.lang=lang;const actual=env.translate(trad,'English','한국어','日本語');assert.equal(actual,{zh:simp,zht:trad,en:'English',ko:'한국어'}[lang]);return actual})}
+const rule=css.match(/\.dp913-provenance-note\{([^}]+)\}/)[1];const bg=rule.match(/background:(#[a-f0-9]{6})/i)[1],fg=rule.match(/(?:^|;)color:(#[a-f0-9]{6})/i)[1];const l=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);check('actual CSS HRV contrast',()=>{let a=l(bg),b=l(fg),ratio=(Math.max(a,b)+.05)/(Math.min(a,b)+.05);assert(ratio>=4.5);return {bg,fg,ratio}});
+const result={version:'10.309',scope:'actual source locale helper and CSS contrast calculation; not full browser regression',rows,passed:rows.filter(r=>r.status==='PASS').length,failed:rows.filter(r=>r.status==='FAIL').length};fs.writeFileSync(path.join(__dirname,'QA_309_Result.json'),JSON.stringify(result,null,2));console.log(JSON.stringify(result,null,2));process.exitCode=result.failed?1:0;

@@ -1,0 +1,5 @@
+DeepPet V10.299 overlay
+Apply to original V10.277_Complete with cumulative updates; replace same-name files. Open root index.html (Ctrl+F5). Do not replace the entire directory. Keep data and original walkthrough-274 files.
+Restores original V10.292 style order, except removed animation-specific CSS. New stylesheet only for requested local fixes and retained added features. Previous premium-298 and experience-295 CSS are no longer loaded.
+Uses original built-in LAFA display data and prior archive compatibility only in the showroom; genuine measurement and recovery safeguards remain. The presentation context is separated from actual collar telemetry.
+QA/Run_DeepPet_Release_QA.cmd exercises full local pages, new-user switch, and 9 LAFA Deep period combinations. Isolated tests and 19 health formula checks ran here; full original local tree was not available, so all rendered demo records and freeze elimination require local integration verification.

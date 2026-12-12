@@ -1,0 +1,105 @@
+{
+  "scope": "isolated browser with actual CSS and extracted switch handler; original local owner module absent, not full app",
+  "results": [
+    {
+      "name": "Original CSS order and paths restored except removed animation",
+      "pass": true
+    },
+    {
+      "name": "No new global theme",
+      "pass": true
+    },
+    {
+      "name": "Original archive exists",
+      "pass": true
+    },
+    {
+      "name": "LAFA orange ring from actual 68 score",
+      "pass": true
+    },
+    {
+      "name": "All known pet rings resolved",
+      "pass": true
+    },
+    {
+      "name": "LAFA uses exact requested picture",
+      "pass": true
+    },
+    {
+      "name": "Image fills hero",
+      "pass": true
+    },
+    {
+      "name": "Daily summary shell transparent",
+      "pass": true
+    },
+    {
+      "name": "HRV explanatory note hidden",
+      "pass": true
+    },
+    {
+      "name": "Quality warning preserved",
+      "pass": true
+    },
+    {
+      "name": "Original nav color preserved",
+      "pass": true
+    },
+    {
+      "name": "Original 7D selection background preserved",
+      "pass": true
+    },
+    {
+      "name": "Outer cardio shell transparent",
+      "pass": true
+    },
+    {
+      "name": "Single inner cardio pink",
+      "pass": true
+    },
+    {
+      "name": "Demo virtual pair",
+      "pass": true
+    },
+    {
+      "name": "Legacy snapshot version only in gallery",
+      "pass": true
+    },
+    {
+      "name": "Selector None",
+      "pass": true
+    },
+    {
+      "name": "Selector 0",
+      "pass": true
+    },
+    {
+      "name": "Selector None",
+      "pass": true
+    },
+    {
+      "name": "Selector 1",
+      "pass": true
+    },
+    {
+      "name": "Selector 0",
+      "pass": true
+    },
+    {
+      "name": "One cancellation per actual selection",
+      "pass": true
+    },
+    {
+      "name": "Real device not switched to demo",
+      "pass": true
+    },
+    {
+      "name": "No JS exceptions in isolated test",
+      "pass": true
+    },
+    {
+      "name": "Original uploaded image byte match",
+      "pass": true
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+"""Isolated source-level click and contrast checks; not an installed-app regression."""
+from pathlib import Path
+import json, re, sys
+from playwright.sync_api import sync_playwright
+R=Path(__file__).resolve().parents[1]; rows=[]
+def check(name,ok,actual):
+ rows.append({'name':name,'status':'PASS' if ok else 'FAIL','actual':actual});print(name,rows[-1]['status'],flush=True)
+src=(R/'assets/js/gallery-async.js').read_text(); start=src.index(' let switchSerial=0;const switchTrace=[];'); end=src.index('\n document.addEventListener',start); snippet=src[start:end]
+with sync_playwright() as p:
+ b=p.chromium.launch(headless=True,args=['--no-sandbox'],**({'executable_path':'/usr/bin/chromium'} if sys.platform!='win32' and Path('/usr/bin/chromium').exists() else {})); page=b.new_page(); errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+ page.set_content('<div id="app"><main id="main-scroll"></main></div>')
+ page.evaluate('''()=>{window.state={dog:0,emptyPreview:false,connected:true,gpsEnabled:true,tab:'home',detail:null,modal:''};window.iso=d=>d.toISOString().slice(0,10);window.localDate=()=>new Date(2026,10,28,12);window.dp273BrowsePet=null;window.dp273OwnerIndex=0;window.allPets=()=>[{},{}];window.dp273IsOwner=p=>p===0;window.cancel=()=>{};window.closeModal=()=>{state.modal=''};window.dpActivateBlank=()=>{state.emptyPreview=true;state.connected=false;state.gpsEnabled=false;state.detail=null;state.modal=''};window.dpActivatePet=p=>{state.dog=p;state.emptyPreview=false;state.connected=true;state.gpsEnabled=true;state.detail=null;state.modal='';return true};window.renderCount=0;window.render=()=>{renderCount++;document.querySelector('#main-scroll').innerHTML=`<div class="pet-top-strip"><button data-action="select-pet" data-index="0">LAFA</button><button data-action="select-blank">New User</button><button data-action="select-pet" data-index="1">Pet 1</button></div><div class="${state.emptyPreview?'blank-home-hero':'home-hero-poster'}"></div>`};render();}''')
+ page.add_script_tag(content=snippet)
+ for i,pet in enumerate([None,0,None,1,0,None,0]):
+  sel='[data-action="select-blank"]' if pet is None else f'[data-action="select-pet"][data-index="{pet}"]';before=page.evaluate('renderCount');page.locator(sel).click();v=page.evaluate('()=>({empty:state.emptyPreview,dog:state.dog,connected:state.connected,gps:state.gpsEnabled,home:!!document.querySelector(state.emptyPreview?".blank-home-hero":".home-hero-poster"),count:renderCount,trace:DeepPetPetSwitch307.trace().at(-1)})');check(f'actual handler click {i}: {pet}',v['home'] and v['count']==before+1 and v['trace']['phase']=='rendered' and (v['empty'] and not v['connected'] and not v['gps'] if pet is None else not v['empty'] and v['dog']==pet),v)
+ # Use the actual changed CSS, on the exact three reported foreground/background pairs.
+ page.set_content('''<div id="app"><section class="dp-upcoming-care" style="background:#fffaf0"><button class="dp-upcoming-action" style="background:#fffaf0"><span class="grow"><small id="a" style="color:#777">Tomorrow · 07:20</small></span></button></section><section class="dp850-score-panel" style="background:white"><div class="dp850-mean"><span class="dp-dotted-meter" style="--score-color:#d58b2d"><span class="dp-dot-meter-center"><strong id="b" style="color:#d58b2d">67</strong></span></span></div></section><div style="background:#f7f5ff"><span class="dp283-free-shipping" id="c" style="color:#198251">Free worldwide shipping</span></div></div>''')
+ page.add_style_tag(path=str(R/'assets/css/interface-303.css'))
+ for id,bg in [('a',[255,250,240]),('b',[255,255,255]),('c',[247,245,255])]:
+  fg=page.locator('#'+id).evaluate('e=>getComputedStyle(e).color'); vals=list(map(int,re.findall(r'\d+',fg)[:3])); lum=lambda rgb:sum((v/255/12.92 if v/255<=.04045 else ((v/255+.055)/1.055)**2.4)*w for v,w in zip(rgb,[.2126,.7152,.0722])); a,bb=lum(vals),lum(bg); ratio=(max(a,bb)+.05)/(min(a,bb)+.05);check('reported contrast '+id,ratio>=4.5,{'fg':fg,'bg':bg,'ratio':round(ratio,2)})
+ check('page errors',not errors,errors);b.close()
+result={'version':'10.307','scope':'isolated actual click handler with stubbed app state and actual CSS; not full app','rows':rows,'passed':sum(r['status']=='PASS' for r in rows),'failed':sum(r['status']=='FAIL' for r in rows)};(R/'QA'/'Switch_307_Isolated_Result.json').write_text(json.dumps(result,indent=2),encoding='utf-8');sys.exit(bool(result['failed']))

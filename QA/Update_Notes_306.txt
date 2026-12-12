@@ -1,0 +1,5 @@
+V10.306 cumulative overlay over installed V10.305.
+Keep all existing assets/data.
+Run QA/Run_DeepPet_Release_QA.cmd.
+Actual full app validation pending. Do not infer release readiness from fixture tests.
+Physiological formulas and V10.305 completion algorithm unchanged.

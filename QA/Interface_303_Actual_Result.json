@@ -1,0 +1,822 @@
+{
+  "version": "10.306",
+  "scope": "installed full app",
+  "rows": [
+    {
+      "name": "actual first detailed Home, no old loading panel",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zht actual health completion mapping",
+      "status": "PASS",
+      "actual": {
+        "keys": [
+          "food",
+          "med",
+          "vaccines",
+          "deworming",
+          "recovery-care"
+        ],
+        "widths": [
+          96,
+          96,
+          96,
+          96,
+          96
+        ],
+        "wrong": 0,
+        "arrow": true
+      }
+    },
+    {
+      "name": "zht actual calorie and arrow alignment",
+      "status": "PASS",
+      "actual": {
+        "delta": 0.0078125,
+        "percentBefore": true,
+        "barWidth": 96
+      }
+    },
+    {
+      "name": "zht actual deep 0/1",
+      "status": "PASS",
+      "actual": {
+        "cross": 2,
+        "styled": 2,
+        "pending": false,
+        "gap": [
+          4,
+          4,
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "name": "zht actual deep 0/7",
+      "status": "PASS",
+      "actual": {
+        "cross": 0,
+        "styled": 0,
+        "pending": false,
+        "gap": [
+          4,
+          4,
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "name": "zht actual deep 0/30",
+      "status": "PASS",
+      "actual": {
+        "cross": 0,
+        "styled": 0,
+        "pending": false,
+        "gap": [
+          4,
+          4,
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "name": "zht actual deep 1/1",
+      "status": "PASS",
+      "actual": {
+        "cross": 2,
+        "styled": 2,
+        "pending": false,
+        "gap": []
+      }
+    },
+    {
+      "name": "zht actual deep 1/7",
+      "status": "PASS",
+      "actual": {
+        "cross": 0,
+        "styled": 0,
+        "pending": false,
+        "gap": []
+      }
+    },
+    {
+      "name": "zht actual deep 1/30",
+      "status": "PASS",
+      "actual": {
+        "cross": 0,
+        "styled": 0,
+        "pending": false,
+        "gap": []
+      }
+    },
+    {
+      "name": "zht actual deep 2/1",
+      "status": "PASS",
+      "actual": {
+        "cross": 2,
+        "styled": 2,
+        "pending": false,
+        "gap": [
+          4,
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "name": "zht actual deep 2/7",
+      "status": "PASS",
+      "actual": {
+        "cross": 0,
+        "styled": 0,
+        "pending": false,
+        "gap": [
+          4,
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "name": "zht actual deep 2/30",
+      "status": "PASS",
+      "actual": {
+        "cross": 0,
+        "styled": 0,
+        "pending": false,
+        "gap": [
+          4,
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "name": "zh actual health completion mapping",
+      "status": "PASS",
+      "actual": {
+        "keys": [
+          "food",
+          "med",
+          "vaccines",
+          "deworming",
+          "recovery-care"
+        ],
+        "widths": [
+          96,
+          96,
+          96,
+          96,
+          96
+        ],
+        "wrong": 0,
+        "arrow": true
+      }
+    },
+    {
+      "name": "zh actual calorie and arrow alignment",
+      "status": "PASS",
+      "actual": {
+        "delta": 0.0078125,
+        "percentBefore": true,
+        "barWidth": 96
+      }
+    },
+    {
+      "name": "zh actual deep 0/1",
+      "status": "PASS",
+      "actual": {
+        "cross": 2,
+        "styled": 2,
+        "pending": false,
+        "gap": [
+          4,
+          4,
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "name": "zh actual deep 0/7",
+      "status": "PASS",
+      "actual": {
+        "cross": 0,
+        "styled": 0,
+        "pending": false,
+        "gap": [
+          4,
+          4,
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "name": "zh actual deep 0/30",
+      "status": "PASS",
+      "actual": {
+        "cross": 0,
+        "styled": 0,
+        "pending": false,
+        "gap": [
+          4,
+          4,
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "name": "zh actual deep 1/1",
+      "status": "PASS",
+      "actual": {
+        "cross": 2,
+        "styled": 2,
+        "pending": false,
+        "gap": []
+      }
+    },
+    {
+      "name": "zh actual deep 1/7",
+      "status": "PASS",
+      "actual": {
+        "cross": 0,
+        "styled": 0,
+        "pending": false,
+        "gap": []
+      }
+    },
+    {
+      "name": "zh actual deep 1/30",
+      "status": "PASS",
+      "actual": {
+        "cross": 0,
+        "styled": 0,
+        "pending": false,
+        "gap": []
+      }
+    },
+    {
+      "name": "zh actual deep 2/1",
+      "status": "PASS",
+      "actual": {
+        "cross": 2,
+        "styled": 2,
+        "pending": false,
+        "gap": [
+          4,
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "name": "zh actual deep 2/7",
+      "status": "PASS",
+      "actual": {
+        "cross": 0,
+        "styled": 0,
+        "pending": false,
+        "gap": [
+          4,
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "name": "zh actual deep 2/30",
+      "status": "PASS",
+      "actual": {
+        "cross": 0,
+        "styled": 0,
+        "pending": false,
+        "gap": [
+          4,
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "name": "en actual health completion mapping",
+      "status": "PASS",
+      "actual": {
+        "keys": [
+          "food",
+          "med",
+          "vaccines",
+          "deworming",
+          "recovery-care"
+        ],
+        "widths": [
+          96,
+          96,
+          96,
+          96,
+          96
+        ],
+        "wrong": 0,
+        "arrow": true
+      }
+    },
+    {
+      "name": "en actual calorie and arrow alignment",
+      "status": "PASS",
+      "actual": {
+        "delta": 0.0078125,
+        "percentBefore": true,
+        "barWidth": 96
+      }
+    },
+    {
+      "name": "en actual deep 0/1",
+      "status": "PASS",
+      "actual": {
+        "cross": 2,
+        "styled": 2,
+        "pending": false,
+        "gap": [
+          4,
+          4,
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "name": "en actual deep 0/7",
+      "status": "PASS",
+      "actual": {
+        "cross": 0,
+        "styled": 0,
+        "pending": false,
+        "gap": [
+          4,
+          4,
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "name": "en actual deep 0/30",
+      "status": "PASS",
+      "actual": {
+        "cross": 0,
+        "styled": 0,
+        "pending": false,
+        "gap": [
+          4,
+          4,
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "name": "en actual deep 1/1",
+      "status": "PASS",
+      "actual": {
+        "cross": 2,
+        "styled": 2,
+        "pending": false,
+        "gap": []
+      }
+    },
+    {
+      "name": "en actual deep 1/7",
+      "status": "PASS",
+      "actual": {
+        "cross": 0,
+        "styled": 0,
+        "pending": false,
+        "gap": []
+      }
+    },
+    {
+      "name": "en actual deep 1/30",
+      "status": "PASS",
+      "actual": {
+        "cross": 0,
+        "styled": 0,
+        "pending": false,
+        "gap": []
+      }
+    },
+    {
+      "name": "en actual deep 2/1",
+      "status": "PASS",
+      "actual": {
+        "cross": 2,
+        "styled": 2,
+        "pending": false,
+        "gap": [
+          4,
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "name": "en actual deep 2/7",
+      "status": "PASS",
+      "actual": {
+        "cross": 0,
+        "styled": 0,
+        "pending": false,
+        "gap": [
+          4,
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "name": "en actual deep 2/30",
+      "status": "PASS",
+      "actual": {
+        "cross": 0,
+        "styled": 0,
+        "pending": false,
+        "gap": [
+          4,
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "name": "ko actual health completion mapping",
+      "status": "PASS",
+      "actual": {
+        "keys": [
+          "food",
+          "med",
+          "vaccines",
+          "deworming",
+          "recovery-care"
+        ],
+        "widths": [
+          96,
+          96,
+          96,
+          96,
+          96
+        ],
+        "wrong": 0,
+        "arrow": true
+      }
+    },
+    {
+      "name": "ko actual calorie and arrow alignment",
+      "status": "PASS",
+      "actual": {
+        "delta": 0.0078125,
+        "percentBefore": true,
+        "barWidth": 96
+      }
+    },
+    {
+      "name": "ko actual deep 0/1",
+      "status": "PASS",
+      "actual": {
+        "cross": 2,
+        "styled": 2,
+        "pending": false,
+        "gap": [
+          4,
+          4,
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "name": "ko actual deep 0/7",
+      "status": "PASS",
+      "actual": {
+        "cross": 0,
+        "styled": 0,
+        "pending": false,
+        "gap": [
+          4,
+          4,
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "name": "ko actual deep 0/30",
+      "status": "PASS",
+      "actual": {
+        "cross": 0,
+        "styled": 0,
+        "pending": false,
+        "gap": [
+          4,
+          4,
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "name": "ko actual deep 1/1",
+      "status": "PASS",
+      "actual": {
+        "cross": 2,
+        "styled": 2,
+        "pending": false,
+        "gap": []
+      }
+    },
+    {
+      "name": "ko actual deep 1/7",
+      "status": "PASS",
+      "actual": {
+        "cross": 0,
+        "styled": 0,
+        "pending": false,
+        "gap": []
+      }
+    },
+    {
+      "name": "ko actual deep 1/30",
+      "status": "PASS",
+      "actual": {
+        "cross": 0,
+        "styled": 0,
+        "pending": false,
+        "gap": []
+      }
+    },
+    {
+      "name": "ko actual deep 2/1",
+      "status": "PASS",
+      "actual": {
+        "cross": 2,
+        "styled": 2,
+        "pending": false,
+        "gap": [
+          4,
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "name": "ko actual deep 2/7",
+      "status": "PASS",
+      "actual": {
+        "cross": 0,
+        "styled": 0,
+        "pending": false,
+        "gap": [
+          4,
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "name": "ko actual deep 2/30",
+      "status": "PASS",
+      "actual": {
+        "cross": 0,
+        "styled": 0,
+        "pending": false,
+        "gap": [
+          4,
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "name": "zht actual 305 header 1/1",
+      "status": "PASS",
+      "actual": {
+        "delta": 0.0078125,
+        "notes": 0
+      }
+    },
+    {
+      "name": "zht actual 305 header 1/7",
+      "status": "PASS",
+      "actual": {
+        "delta": 0.0078125,
+        "notes": 0
+      }
+    },
+    {
+      "name": "zht actual 305 header 1/30",
+      "status": "PASS",
+      "actual": {
+        "delta": 0.0078125,
+        "notes": 0
+      }
+    },
+    {
+      "name": "zht actual 305 header 2/1",
+      "status": "PASS",
+      "actual": {
+        "delta": 0.0078125,
+        "notes": 0
+      }
+    },
+    {
+      "name": "zht actual 305 header 2/7",
+      "status": "PASS",
+      "actual": {
+        "delta": 0.0078125,
+        "notes": 0
+      }
+    },
+    {
+      "name": "zht actual 305 header 2/30",
+      "status": "PASS",
+      "actual": {
+        "delta": 0.0078125,
+        "notes": 0
+      }
+    },
+    {
+      "name": "zh actual 305 header 1/1",
+      "status": "PASS",
+      "actual": {
+        "delta": 0.0078125,
+        "notes": 0
+      }
+    },
+    {
+      "name": "zh actual 305 header 1/7",
+      "status": "PASS",
+      "actual": {
+        "delta": 0.0078125,
+        "notes": 0
+      }
+    },
+    {
+      "name": "zh actual 305 header 1/30",
+      "status": "PASS",
+      "actual": {
+        "delta": 0.0078125,
+        "notes": 0
+      }
+    },
+    {
+      "name": "zh actual 305 header 2/1",
+      "status": "PASS",
+      "actual": {
+        "delta": 0.0078125,
+        "notes": 0
+      }
+    },
+    {
+      "name": "zh actual 305 header 2/7",
+      "status": "PASS",
+      "actual": {
+        "delta": 0.0078125,
+        "notes": 0
+      }
+    },
+    {
+      "name": "zh actual 305 header 2/30",
+      "status": "PASS",
+      "actual": {
+        "delta": 0.0078125,
+        "notes": 0
+      }
+    },
+    {
+      "name": "en actual 305 header 1/1",
+      "status": "PASS",
+      "actual": {
+        "delta": 0.0078125,
+        "notes": 0
+      }
+    },
+    {
+      "name": "en actual 305 header 1/7",
+      "status": "PASS",
+      "actual": {
+        "delta": 0.0078125,
+        "notes": 0
+      }
+    },
+    {
+      "name": "en actual 305 header 1/30",
+      "status": "PASS",
+      "actual": {
+        "delta": 0.0078125,
+        "notes": 0
+      }
+    },
+    {
+      "name": "en actual 305 header 2/1",
+      "status": "PASS",
+      "actual": {
+        "delta": 0.0078125,
+        "notes": 0
+      }
+    },
+    {
+      "name": "en actual 305 header 2/7",
+      "status": "PASS",
+      "actual": {
+        "delta": 0.0078125,
+        "notes": 0
+      }
+    },
+    {
+      "name": "en actual 305 header 2/30",
+      "status": "PASS",
+      "actual": {
+        "delta": 0.0078125,
+        "notes": 0
+      }
+    },
+    {
+      "name": "ko actual 305 header 1/1",
+      "status": "PASS",
+      "actual": {
+        "delta": 0.0078125,
+        "notes": 0
+      }
+    },
+    {
+      "name": "ko actual 305 header 1/7",
+      "status": "PASS",
+      "actual": {
+        "delta": 0.0078125,
+        "notes": 0
+      }
+    },
+    {
+      "name": "ko actual 305 header 1/30",
+      "status": "PASS",
+      "actual": {
+        "delta": 0.0078125,
+        "notes": 0
+      }
+    },
+    {
+      "name": "ko actual 305 header 2/1",
+      "status": "PASS",
+      "actual": {
+        "delta": 0.0078125,
+        "notes": 0
+      }
+    },
+    {
+      "name": "ko actual 305 header 2/7",
+      "status": "PASS",
+      "actual": {
+        "delta": 0.0078125,
+        "notes": 0
+      }
+    },
+    {
+      "name": "ko actual 305 header 2/30",
+      "status": "PASS",
+      "actual": {
+        "delta": 0.0078125,
+        "notes": 0
+      }
+    },
+    {
+      "name": "actual no duplicate daily scores in wellness model",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "actual LAFA Heart Moment sitting portrait",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "actual Heart Moment visible return to Me",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "actual Home colorful steps SVG",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "page errors",
+      "status": "PASS",
+      "actual": []
+    }
+  ],
+  "passed": 74,
+  "failed": 0
+}
