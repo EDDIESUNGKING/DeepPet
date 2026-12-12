@@ -1,0 +1,6 @@
+DeepPet V10.312 — INTERNAL CANDIDATE / NOT RELEASE-READY
+Cumulative overlay includes V10.310 startup fixes, V10.311 background scheduling/frame cache, V10.312 concise copy and scoped presentation refinement.
+Only 72 isolated UI checks (4 locales x 3 widths x 6) plus 85 previous isolated startup/cache/data/algorithm checks are verified, not all application paths or 1-second navigation.
+Missing originals: assets/js/walkthrough-274.js and assets/js/walkthrough-owner-data-274.js. Restore genuine files from the deployed full project; do not replace them with stubs.
+Synthetic profile retains one offline/non-measured source indicator and necessary safety/clinical provenance. Real profiles must never inherit generated records.
+Five core algorithm files unchanged from 311. Do not deploy before actual full-project QA and live hosted normal click test.

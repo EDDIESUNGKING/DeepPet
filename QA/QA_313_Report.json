@@ -1,0 +1,26 @@
+{
+  "version": "10.313",
+  "scope": "actual isolated tests only; complete app and hosted startup not verified",
+  "core_same_as_312": true,
+  "assets_changed": [
+    "assets/css/finish-312.css",
+    "assets/js/finish-312.js",
+    "assets/js/owner-safety-288.js",
+    "assets/js/presentation-299.js"
+  ],
+  "missing_original_references": [
+    "assets/js/walkthrough-274.js",
+    "assets/js/walkthrough-owner-data-274.js"
+  ],
+  "tests": {
+    "internal_ui": 120,
+    "startup": 17,
+    "background_cache": 10,
+    "blank_isolation": 39,
+    "core_formula": 9,
+    "rest_energy_recovery": 10
+  },
+  "full_application_verified": false,
+  "all_routes_under_1s_verified": false,
+  "release_ready": false
+}

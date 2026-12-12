@@ -1,0 +1,16 @@
+/* Calm premium visual hierarchy, scoped to Deep. Keep existing risk hues and score values. */
+#app .dp236-today-summary{border-radius:16px!important;padding:12px 14px!important;box-shadow:0 2px 9px rgba(24,32,48,.04)!important}
+#app .dp236-today-summary .dp-deep-alert-lines p{font-size:13px!important;line-height:1.5!important;color:#344155!important;margin:5px 0!important}
+#app .dp236-today-summary .dp-deep-alert-heading>b{font-size:14px!important;font-weight:700!important}
+#app .dp-owner-deep .dp215-guidance :is(.dp215-reason,.dp215-advice){margin-top:6px!important}
+#app .dp-owner-deep .dp215-guidance :is(p,li){line-height:1.5!important;color:#344155!important}
+#app .dp312-method{font-size:12px;color:#46546b;line-height:1.5;padding:3px 0}
+#app .dp312-method>summary{cursor:pointer;font-weight:650;padding:7px 0;color:#46546b}
+#app .dp312-method>p{margin-top:5px!important}
+/* Internal partner-only source labels. No styles applied to actual owner mode. */
+body.dp313-internal :is(#app,#overlay-root,#dp-story-panel) :is(.dp313-source-only,.dp312-source-status,.dp301-preset-note,.dp236-source,.dp215-source-note,[data-dp-investor-disclosure],[data-lafa-source],.dp217-source-chip,.dp223-provenance:not(.dp235-missing-recovery),.dp268-daily-source,.dp269-data-status){display:none!important;}
+#app .dp-owner-deep .dp215-guidance :is(.dp215-reason,.dp215-advice)>p{margin-block:4px!important;}
+#app .dp-owner-deep .dp215-guidance ul{padding-inline-start:17px!important;margin-block:4px!important;}
+#app .dp-owner-deep .dp215-guidance li+li{margin-top:4px!important;}
+#app .dp-owner-deep .dp215-method{margin-top:4px!important;}
+#app .dp-owner-deep .dp312-method>summary{min-height:32px;display:list-item;box-sizing:border-box;}

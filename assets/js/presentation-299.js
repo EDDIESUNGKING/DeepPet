@@ -25,7 +25,7 @@ function hero(app){if(state.tab!=='home'||state.detail)return;const card=q('.hom
 }
 function locationCard(app){if(!presentation()||state.detail)return;const card=q('#dp-owner-gps-card',app);if(!card)return;const status=q('.dp-owner-gps-status',card),sub=q('.dp-owner-gps-head small',card),fence=q('.dp-home-map-fence-caption',card);set(status,L('GPS 已開啟','GPS 已开启','GPS on','GPS 켜짐'));status?.classList.add('active');set(sub,L('位置與電子圍欄','位置与电子围栏','Location & safe area','위치 및 안전 구역'));set(fence,L('預設位置','预设位置','Preset location','기본 위치'));card.title=L('產品導覽地圖，非實際 GPS 座標','产品导览地图，非实际 GPS 坐标','Product walkthrough map, not actual GPS coordinates','제품 안내용 지도, 실제 GPS 좌표 아님');}
 function modeContext(app){const base=q('.device-center .dp-device-identity',app);base?.querySelector('.dp298-context')?.remove(); // One concise context at the actual device settings; not repeated on each health page.
- if(root.DeepPetShowroomMode===true)document.title=presentation()||gallery()?'DeepPet · '+L('產品導覽（預載資料）','产品导览（预载资料）','Product walkthrough (preset data)','제품 안내 (기본 데이터)'):'DeepPet';
+ if(root.DeepPetInternalPartner313===true&&gallery())document.title='DeepPet';else if(root.DeepPetShowroomMode===true)document.title=presentation()||gallery()?'DeepPet · '+L('產品導覽（預載資料）','产品导览（预载资料）','Product walkthrough (preset data)','제품 안내 (기본 데이터)'):'DeepPet';
 }
 // Presentation-only repeated metadata is suppressed; actual data quality,
 // coverage, historical dates, no-data warnings and clinical cautions remain.

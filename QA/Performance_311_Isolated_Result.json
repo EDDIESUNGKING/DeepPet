@@ -1,0 +1,47 @@
+{
+  "version": "10.311",
+  "scope": "isolated actual background controller and render-frame cache; not full app timing",
+  "rows": [
+    {
+      "name": "empty plan warm is no-op",
+      "status": "PASS"
+    },
+    {
+      "name": "prewarm starts real worker without replacing onboarding DOM",
+      "status": "PASS"
+    },
+    {
+      "name": "duplicate warm does not start second worker",
+      "status": "PASS"
+    },
+    {
+      "name": "worker completion before Start does not render app",
+      "status": "PASS"
+    },
+    {
+      "name": "warm LAFA render reuses existing frame cache",
+      "status": "PASS"
+    },
+    {
+      "name": "cache is new per render, not persistent UI snapshots",
+      "status": "PASS"
+    },
+    {
+      "name": "cache cleanup after exception",
+      "status": "PASS"
+    },
+    {
+      "name": "blank pet cannot borrow LAFA frame",
+      "status": "PASS"
+    },
+    {
+      "name": "other pet cannot borrow LAFA frame",
+      "status": "PASS"
+    },
+    {
+      "name": "owner data excluded from widened frame cache",
+      "status": "PASS"
+    }
+  ],
+  "pass": 10
+}

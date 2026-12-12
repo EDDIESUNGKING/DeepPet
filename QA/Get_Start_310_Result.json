@@ -1,0 +1,90 @@
+{
+  "scope": "isolated actual startup code and CSS",
+  "rows": [
+    {
+      "name": "320: real target visible",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "320: real pointer hits Start",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "320: immediate feedback",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "320: home entered without archive preparation",
+      "status": "PASS",
+      "actual": 0.146
+    },
+    {
+      "name": "390: real target visible",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "390: real pointer hits Start",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "390: immediate feedback",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "390: home entered without archive preparation",
+      "status": "PASS",
+      "actual": 0.152
+    },
+    {
+      "name": "430: real target visible",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "430: real pointer hits Start",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "430: immediate feedback",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "430: home entered without archive preparation",
+      "status": "PASS",
+      "actual": 0.149
+    },
+    {
+      "name": "768: real target visible",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "768: real pointer hits Start",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "768: immediate feedback",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "768: home entered without archive preparation",
+      "status": "PASS",
+      "actual": 0.133
+    },
+    {
+      "name": "startup failure shows visible reload",
+      "status": "PASS",
+      "actual": null
+    }
+  ]
+}

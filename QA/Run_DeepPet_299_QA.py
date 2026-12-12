@@ -31,10 +31,10 @@ def worker(mode):
    page.goto(f'http://127.0.0.1:{server.server_port}/index.html',wait_until='domcontentloaded',timeout=60000)
    if page.locator('#dp-intro-root').count():
     for idx in range(1,5):
-     page.locator(f'[data-intro-dot="{idx}"]').click(force=True)
+     page.locator(f'[data-intro-dot="{idx}"]').click()
      page.wait_for_function('(i)=>window.__DeepPetOnboarding?.index===i',arg=idx,timeout=12000)
     row('original 5 slides responsive','PASS')
-    page.locator('.dp-intro-start-zone').click(force=True)
+    page.locator('.dp-intro-start-zone').click()
    page.wait_for_function('window.DeepPetBootStage257?.completeAt || window.__dpBootFailed',timeout=600000)
    if page.evaluate('!!window.__dpBootFailed'):raise RuntimeError(str(page.evaluate('window.DeepPetBootStage257?.error')))
    if page.locator('#dp-intro-root').count():page.wait_for_function('!document.querySelector("#dp-intro-root")',timeout=30000)
@@ -115,7 +115,7 @@ def master():
  for p in OUT.iterdir():
   if p.is_file():p.unlink()
   elif p.is_dir():shutil.rmtree(p)
- manifest={'version':VERSION,'started':datetime.datetime.now(datetime.timezone.utc).isoformat(),'scope':'V10.309 targeted actual browser regression' if A.visual_only else 'V10.309 full visual, flow and LAFA data regression','smoke':A.smoke,'missing_originals':[x for x in ['assets/js/walkthrough-274.js','assets/js/walkthrough-owner-data-274.js','assets/css/final-simple-277.css','assets/css/refine-275.css','assets/css/simple-276.css','assets/css/walkthrough-274.css'] if not (APP/x).is_file()],'clinical_or_hardware_not_verified':['DA215S protocol, rollover and true step accuracy','sleep and recovery physiological validity','production purchase URL and server sync'],'runs':[]}
+ manifest={'version':VERSION,'started':datetime.datetime.now(datetime.timezone.utc).isoformat(),'scope':'V10.311 targeted actual browser regression' if A.visual_only else 'V10.309 full visual, flow and LAFA data regression','smoke':A.smoke,'missing_originals':[x for x in ['assets/js/walkthrough-274.js','assets/js/walkthrough-owner-data-274.js','assets/css/final-simple-277.css','assets/css/refine-275.css','assets/css/simple-276.css','assets/css/walkthrough-274.css'] if not (APP/x).is_file()],'clinical_or_hardware_not_verified':['DA215S protocol, rollover and true step accuracy','sleep and recovery physiological validity','production purchase URL and server sync'],'runs':[]}
  h=hashlib.sha256()
  for f in sorted(APP.rglob('*')):
   if f.is_file() and f.relative_to(APP).parts[0] in ('assets','data') or f.is_file() and f.name in ('index.html','VERSION.txt'):

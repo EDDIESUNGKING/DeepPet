@@ -1,0 +1,17 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const src=fs.readFileSync('assets/js/lafa-background-258.js','utf8');
+const rows=[];function check(name,fn){try{fn();rows.push({name,status:'PASS'});}catch(e){rows.push({name,status:'FAIL',error:String(e)});}}
+const ctx=vm.createContext({console,performance,setTimeout,clearTimeout,Map,document:{addEventListener(){},getElementById(){throw Error('Warm worker must not replace intro DOM');}},location:{protocol:'https:'}});
+vm.runInContext(`window=globalThis;state={dog:0,emptyPreview:false,dpExternalPublic:false,lang:'en'};DeepPetShowroomMode=true;__dpBooting=true;DeepPetPresentationMode299={eligible:()=>true};let dpFrameBundles=null,dpFrameLafaDaily=null;let calls=0,throwRender=false,seen=[];let jobs=[];let revision='r1';let workers=[];class Worker{constructor(){workers.push(this)}postMessage(x){this.plan=x}terminate(){this.stopped=true}};DeepPetMiloAdaptiveScores={backgroundRevision:()=>revision,backgroundPlan:()=>({revision,jobs,canUseWorker:true}),acceptBackground:()=>true};function render(){calls++;seen.push({frame:!!dpFrameBundles,daily:dpFrameLafaDaily});if(throwRender)throw Error('test');if(dpFrameBundles)dpFrameLafaDaily=['day'];return calls;}`,ctx);
+vm.runInContext(src,ctx);const e=s=>vm.runInContext(s,ctx);e('DeepPetLafaBackground258.install()');
+check('empty plan warm is no-op',()=>assert.equal(e('DeepPetLafaBackground258.warm()'),false));
+check('prewarm starts real worker without replacing onboarding DOM',()=>{e("jobs=[{date:'2026-11-28'}]");assert.equal(e('DeepPetLafaBackground258.warm()'),true);assert.equal(e('workers.length'),1);assert.equal(e('calls'),0);});
+check('duplicate warm does not start second worker',()=>assert.equal(e('DeepPetLafaBackground258.warm()'),false));
+check('worker completion before Start does not render app',()=>{e("workers[0].onmessage({data:{type:'day',date:'2026-11-28'}});jobs=[];workers[0].onmessage({data:{type:'done'}})");assert.equal(e('calls'),0);assert.equal(e('DeepPetLafaBackground258.status().pending'),false);});
+check('warm LAFA render reuses existing frame cache',()=>{e('__dpBooting=false;render()');assert.equal(e('seen.at(-1).frame'),true);assert.equal(e('dpFrameBundles'),null);assert.equal(e('dpFrameLafaDaily'),null);});
+check('cache is new per render, not persistent UI snapshots',()=>{e('render()');assert.equal(e('seen.at(-1).daily'),null);});
+check('cache cleanup after exception',()=>{e('throwRender=true');assert.throws(()=>e('render()'));assert.equal(e('dpFrameBundles'),null);assert.equal(e('dpFrameLafaDaily'),null);e('throwRender=false');});
+check('blank pet cannot borrow LAFA frame',()=>{e('state.emptyPreview=true;render()');assert.equal(e('seen.at(-1).frame'),false);});
+check('other pet cannot borrow LAFA frame',()=>{e('state.emptyPreview=false;state.dog=1;render()');assert.equal(e('seen.at(-1).frame'),false);});
+check('owner data excluded from widened frame cache',()=>{e('state.dog=0;DeepPetPresentationMode299.eligible=()=>false;render()');assert.equal(e('seen.at(-1).frame'),false);});
+const report={version:'10.311',scope:'isolated actual background controller and render-frame cache; not full app timing',rows,pass:rows.filter(x=>x.status==='PASS').length};fs.writeFileSync('QA/Performance_311_Isolated_Result.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));process.exitCode=rows.some(x=>x.status!=='PASS')?1:0;

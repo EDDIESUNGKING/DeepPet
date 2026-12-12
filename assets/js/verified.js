@@ -14705,6 +14705,7 @@ function tourContentV939(){
   if(img){img.src=img.dataset.src;img.removeAttribute('data-src');img.decoding='async';}
  }
  function go(num){
+  if(window.__dpPendingIntroStart&&current===4)return;
   current=Math.min(4,Math.max(0,Number(num)||0));
   loadSlide(current);loadSlide(Math.min(4,current+1));
   rail.style.transform=`translate3d(-${current*100}%,0,0)`;
@@ -14717,7 +14718,9 @@ function tourContentV939(){
   dots.forEach((dot,i)=>dot.setAttribute('aria-current',i===current?'step':'false'));
  }
  function finish(){
-  if(current!==4||lock)return;lock=true;
+  if(current!==4||lock)return;
+  if(window.__dpIntroPreparing){if(window.__dpRequestStart314)window.__dpRequestStart314();else{window.__dpPendingIntroStart=true;document.dispatchEvent(new Event("dp-intro-start-request"));}return;}
+  lock=true;
   // Investor gallery: first run starts with Milo; revisits keep their last
   // selected pet, whether monitored, Blank, or New Pet.
   try {

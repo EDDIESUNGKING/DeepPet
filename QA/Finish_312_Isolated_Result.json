@@ -1,0 +1,365 @@
+{
+  "scope": "isolated DOM, not full application",
+  "rows": [
+    {
+      "name": "zht-320 one visible offline context",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zht-320 original owner text and urgent safety preserved",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zht-320 technical explanation opens",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zht-320 method readable",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zht-320 no main/nav overlap",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zht-320 actual/blank profile no offline context",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zht-390 one visible offline context",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zht-390 original owner text and urgent safety preserved",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zht-390 technical explanation opens",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zht-390 method readable",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zht-390 no main/nav overlap",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zht-390 actual/blank profile no offline context",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zht-430 one visible offline context",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zht-430 original owner text and urgent safety preserved",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zht-430 technical explanation opens",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zht-430 method readable",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zht-430 no main/nav overlap",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zht-430 actual/blank profile no offline context",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zh-320 one visible offline context",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zh-320 original owner text and urgent safety preserved",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zh-320 technical explanation opens",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zh-320 method readable",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zh-320 no main/nav overlap",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zh-320 actual/blank profile no offline context",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zh-390 one visible offline context",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zh-390 original owner text and urgent safety preserved",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zh-390 technical explanation opens",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zh-390 method readable",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zh-390 no main/nav overlap",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zh-390 actual/blank profile no offline context",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zh-430 one visible offline context",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zh-430 original owner text and urgent safety preserved",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zh-430 technical explanation opens",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zh-430 method readable",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zh-430 no main/nav overlap",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zh-430 actual/blank profile no offline context",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "en-320 one visible offline context",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "en-320 original owner text and urgent safety preserved",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "en-320 technical explanation opens",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "en-320 method readable",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "en-320 no main/nav overlap",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "en-320 actual/blank profile no offline context",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "en-390 one visible offline context",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "en-390 original owner text and urgent safety preserved",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "en-390 technical explanation opens",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "en-390 method readable",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "en-390 no main/nav overlap",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "en-390 actual/blank profile no offline context",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "en-430 one visible offline context",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "en-430 original owner text and urgent safety preserved",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "en-430 technical explanation opens",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "en-430 method readable",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "en-430 no main/nav overlap",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "en-430 actual/blank profile no offline context",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "ko-320 one visible offline context",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "ko-320 original owner text and urgent safety preserved",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "ko-320 technical explanation opens",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "ko-320 method readable",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "ko-320 no main/nav overlap",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "ko-320 actual/blank profile no offline context",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "ko-390 one visible offline context",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "ko-390 original owner text and urgent safety preserved",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "ko-390 technical explanation opens",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "ko-390 method readable",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "ko-390 no main/nav overlap",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "ko-390 actual/blank profile no offline context",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "ko-430 one visible offline context",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "ko-430 original owner text and urgent safety preserved",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "ko-430 technical explanation opens",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "ko-430 method readable",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "ko-430 no main/nav overlap",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "ko-430 actual/blank profile no offline context",
+      "status": "PASS",
+      "actual": null
+    }
+  ]
+}

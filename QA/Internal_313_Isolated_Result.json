@@ -1,0 +1,606 @@
+{
+  "version": "10.313",
+  "scope": "isolated browser DOM, not full app",
+  "rows": [
+    {
+      "name": "zht-320 internal source-only labels hidden",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zht-320 activity copy clean and visible",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zht-320 owner text and warnings unchanged",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zht-320 score color and value unchanged",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zht-320 reason retains numeric content",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zht-320 original navigation and button visible",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zht-320 technical details remain readable",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zht-320 blank profile no internal styling",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zht-320 external mode source remains visible",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zht-320 real owner source remains visible",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zht-390 internal source-only labels hidden",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zht-390 activity copy clean and visible",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zht-390 owner text and warnings unchanged",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zht-390 score color and value unchanged",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zht-390 reason retains numeric content",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zht-390 original navigation and button visible",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zht-390 technical details remain readable",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zht-390 blank profile no internal styling",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zht-390 external mode source remains visible",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zht-390 real owner source remains visible",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zht-430 internal source-only labels hidden",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zht-430 activity copy clean and visible",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zht-430 owner text and warnings unchanged",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zht-430 score color and value unchanged",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zht-430 reason retains numeric content",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zht-430 original navigation and button visible",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zht-430 technical details remain readable",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zht-430 blank profile no internal styling",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zht-430 external mode source remains visible",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zht-430 real owner source remains visible",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zh-320 internal source-only labels hidden",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zh-320 activity copy clean and visible",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zh-320 owner text and warnings unchanged",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zh-320 score color and value unchanged",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zh-320 reason retains numeric content",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zh-320 original navigation and button visible",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zh-320 technical details remain readable",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zh-320 blank profile no internal styling",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zh-320 external mode source remains visible",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zh-320 real owner source remains visible",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zh-390 internal source-only labels hidden",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zh-390 activity copy clean and visible",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zh-390 owner text and warnings unchanged",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zh-390 score color and value unchanged",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zh-390 reason retains numeric content",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zh-390 original navigation and button visible",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zh-390 technical details remain readable",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zh-390 blank profile no internal styling",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zh-390 external mode source remains visible",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zh-390 real owner source remains visible",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zh-430 internal source-only labels hidden",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zh-430 activity copy clean and visible",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zh-430 owner text and warnings unchanged",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zh-430 score color and value unchanged",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zh-430 reason retains numeric content",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zh-430 original navigation and button visible",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zh-430 technical details remain readable",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zh-430 blank profile no internal styling",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zh-430 external mode source remains visible",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "zh-430 real owner source remains visible",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "en-320 internal source-only labels hidden",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "en-320 activity copy clean and visible",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "en-320 owner text and warnings unchanged",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "en-320 score color and value unchanged",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "en-320 reason retains numeric content",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "en-320 original navigation and button visible",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "en-320 technical details remain readable",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "en-320 blank profile no internal styling",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "en-320 external mode source remains visible",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "en-320 real owner source remains visible",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "en-390 internal source-only labels hidden",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "en-390 activity copy clean and visible",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "en-390 owner text and warnings unchanged",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "en-390 score color and value unchanged",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "en-390 reason retains numeric content",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "en-390 original navigation and button visible",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "en-390 technical details remain readable",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "en-390 blank profile no internal styling",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "en-390 external mode source remains visible",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "en-390 real owner source remains visible",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "en-430 internal source-only labels hidden",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "en-430 activity copy clean and visible",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "en-430 owner text and warnings unchanged",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "en-430 score color and value unchanged",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "en-430 reason retains numeric content",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "en-430 original navigation and button visible",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "en-430 technical details remain readable",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "en-430 blank profile no internal styling",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "en-430 external mode source remains visible",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "en-430 real owner source remains visible",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "ko-320 internal source-only labels hidden",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "ko-320 activity copy clean and visible",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "ko-320 owner text and warnings unchanged",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "ko-320 score color and value unchanged",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "ko-320 reason retains numeric content",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "ko-320 original navigation and button visible",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "ko-320 technical details remain readable",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "ko-320 blank profile no internal styling",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "ko-320 external mode source remains visible",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "ko-320 real owner source remains visible",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "ko-390 internal source-only labels hidden",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "ko-390 activity copy clean and visible",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "ko-390 owner text and warnings unchanged",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "ko-390 score color and value unchanged",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "ko-390 reason retains numeric content",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "ko-390 original navigation and button visible",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "ko-390 technical details remain readable",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "ko-390 blank profile no internal styling",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "ko-390 external mode source remains visible",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "ko-390 real owner source remains visible",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "ko-430 internal source-only labels hidden",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "ko-430 activity copy clean and visible",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "ko-430 owner text and warnings unchanged",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "ko-430 score color and value unchanged",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "ko-430 reason retains numeric content",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "ko-430 original navigation and button visible",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "ko-430 technical details remain readable",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "ko-430 blank profile no internal styling",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "ko-430 external mode source remains visible",
+      "status": "PASS",
+      "actual": null
+    },
+    {
+      "name": "ko-430 real owner source remains visible",
+      "status": "PASS",
+      "actual": null
+    }
+  ]
+}
