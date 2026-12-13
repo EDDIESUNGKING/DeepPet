@@ -1,0 +1,142 @@
+{
+  "scope": "isolated production functions; not full app or hardware",
+  "rows": [
+    {
+      "name": "zht 320px actual step entry / date / gaps / return",
+      "status": "PASS"
+    },
+    {
+      "name": "zht 390px actual step entry / date / gaps / return",
+      "status": "PASS"
+    },
+    {
+      "name": "zht 430px actual step entry / date / gaps / return",
+      "status": "PASS"
+    },
+    {
+      "name": "zh 320px actual step entry / date / gaps / return",
+      "status": "PASS"
+    },
+    {
+      "name": "zh 390px actual step entry / date / gaps / return",
+      "status": "PASS"
+    },
+    {
+      "name": "zh 430px actual step entry / date / gaps / return",
+      "status": "PASS"
+    },
+    {
+      "name": "en 320px actual step entry / date / gaps / return",
+      "status": "PASS"
+    },
+    {
+      "name": "en 390px actual step entry / date / gaps / return",
+      "status": "PASS"
+    },
+    {
+      "name": "en 430px actual step entry / date / gaps / return",
+      "status": "PASS"
+    },
+    {
+      "name": "ko 320px actual step entry / date / gaps / return",
+      "status": "PASS"
+    },
+    {
+      "name": "ko 390px actual step entry / date / gaps / return",
+      "status": "PASS"
+    },
+    {
+      "name": "ko 430px actual step entry / date / gaps / return",
+      "status": "PASS"
+    },
+    {
+      "name": "New User empty timeline and Escape return",
+      "status": "PASS"
+    },
+    {
+      "name": "wrong device rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "optional medication note uses journal and linked confirmed dose",
+      "status": "PASS"
+    },
+    {
+      "name": "blank medication user cannot write observation",
+      "status": "PASS"
+    },
+    {
+      "name": "preloaded LAFA zht 320px chart sum/date/label",
+      "status": "PASS"
+    },
+    {
+      "name": "preloaded LAFA zht 390px chart sum/date/label",
+      "status": "PASS"
+    },
+    {
+      "name": "preloaded LAFA zht 430px chart sum/date/label",
+      "status": "PASS"
+    },
+    {
+      "name": "preloaded LAFA zh 320px chart sum/date/label",
+      "status": "PASS"
+    },
+    {
+      "name": "preloaded LAFA zh 390px chart sum/date/label",
+      "status": "PASS"
+    },
+    {
+      "name": "preloaded LAFA zh 430px chart sum/date/label",
+      "status": "PASS"
+    },
+    {
+      "name": "preloaded LAFA en 320px chart sum/date/label",
+      "status": "PASS"
+    },
+    {
+      "name": "preloaded LAFA en 390px chart sum/date/label",
+      "status": "PASS"
+    },
+    {
+      "name": "preloaded LAFA en 430px chart sum/date/label",
+      "status": "PASS"
+    },
+    {
+      "name": "preloaded LAFA ko 320px chart sum/date/label",
+      "status": "PASS"
+    },
+    {
+      "name": "preloaded LAFA ko 390px chart sum/date/label",
+      "status": "PASS"
+    },
+    {
+      "name": "preloaded LAFA ko 430px chart sum/date/label",
+      "status": "PASS"
+    },
+    {
+      "name": "preview prohibited: blank",
+      "status": "PASS"
+    },
+    {
+      "name": "preview prohibited: other pet",
+      "status": "PASS"
+    },
+    {
+      "name": "preview prohibited: external",
+      "status": "PASS"
+    },
+    {
+      "name": "preview prohibited: non-internal",
+      "status": "PASS"
+    },
+    {
+      "name": "preview prohibited: real device",
+      "status": "PASS"
+    },
+    {
+      "name": "no browser errors",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

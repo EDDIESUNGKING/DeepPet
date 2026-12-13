@@ -1,0 +1,76 @@
+{
+  "results": [
+    {
+      "name": "empty no data",
+      "status": "PASS"
+    },
+    {
+      "name": "hourly exact counts",
+      "status": "PASS"
+    },
+    {
+      "name": "gaps not guessed",
+      "status": "PASS"
+    },
+    {
+      "name": "zero valid hour",
+      "status": "PASS"
+    },
+    {
+      "name": "only total with unknown mapping",
+      "status": "PASS"
+    },
+    {
+      "name": "invalid quality no chart",
+      "status": "PASS"
+    },
+    {
+      "name": "counter reset invalidates timeline",
+      "status": "PASS"
+    },
+    {
+      "name": "duplicate and out of order not counted twice",
+      "status": "PASS"
+    },
+    {
+      "name": "reject negative/fractional and wrong date",
+      "status": "PASS"
+    },
+    {
+      "name": "different animals/devices isolated",
+      "status": "PASS"
+    },
+    {
+      "name": "same elapsed time comparison",
+      "status": "PASS"
+    },
+    {
+      "name": "no yesterday coverage no comparison",
+      "status": "PASS"
+    },
+    {
+      "name": "zero reference no divide by zero",
+      "status": "PASS"
+    },
+    {
+      "name": "day end requires explicit flag and full wear coverage for baseline",
+      "status": "PASS"
+    },
+    {
+      "name": "3 days lower vs 14 separate valid days",
+      "status": "PASS"
+    },
+    {
+      "name": "low trend not triggered with incomplete days",
+      "status": "PASS"
+    },
+    {
+      "name": "high-frequency sample count exact and bounded aggregation",
+      "status": "PASS"
+    },
+    {
+      "name": "valid steps veto quiet state",
+      "status": "PASS"
+    }
+  ]
+}
