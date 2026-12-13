@@ -19,12 +19,27 @@
  function failure(e){if(diag.completeAt!==null||root.__dpBootFailed)return;root.__dpBootFailed=true;root.__dpBooting=false;diag.error=String(e);clearTimeout(timeout);observer?.disconnect();console.error('DeepPet startup',e);intro()?.querySelector('.dp310-starting')?.remove();showStatus(true);}
  function check(){if(root.__dpBootFailed||diag.completeAt!==null)return;const err=root.DeepPetLafaBackground258?.status?.()?.error||root.DeepPetGalleryPreparation?.status?.()?.error;if(err){failure(err);return;}if(!fullHome()){ready=false;return;}if(ready){release();return;}if(checking)return;checking=true;requestAnimationFrame(()=>{requestAnimationFrame(()=>{checking=false;if(!fullHome()||root.__dpBootFailed)return;ready=true;intro()?.querySelector('.dp329-status')?.remove();diag.homeReadyAt=performance.now();if(intro())intro().dataset.dp314Ready='1';release();});});}
  function load(node,attempt=0){return new Promise((resolve,reject)=>{const started=performance.now(),s=document.createElement('script');let settled=false;const original=node.dataset.src;const done=(kind)=>{if(settled)return;settled=true;clearTimeout(timer);s.onload=null;s.onerror=null;if(kind){s.remove();diag.stageTimings.push({src:original,attempt,elapsed:performance.now()-started,error:kind});if(kind==='network'&&online&&attempt<2){setTimeout(()=>load(node,attempt+1).then(resolve,reject),500*(attempt+1));return;}reject(Error((kind==='timeout'?'Resource timeout: ':'Cannot load: ')+original));return;}diag.executed.push(original);diag.stageTimings.push({src:original,attempt,elapsed:performance.now()-started});resolve();};const timer=setTimeout(()=>done('timeout'),online?90000:20000);s.async=false;s.dataset.dp329Stage='1';s.src=attempt?original+(original.includes('?')?'&':'?')+'dp_retry='+attempt+'_'+Date.now():original;s.onload=()=>done();s.onerror=()=>done('network');document.head.appendChild(s);});}
- function primeStages(nodes){if(!online)return;const known=new Set([...document.querySelectorAll('link[rel=preload][as=script]')].map(n=>n.href));for(const node of nodes){if(!node.dataset.src)continue;const url=new URL(node.dataset.src,document.baseURI).href;if(known.has(url))continue;const link=document.createElement('link');link.rel='preload';link.as='script';link.href=url;link.fetchPriority='low';document.head.append(link);known.add(url);}}
- async function group(nodes){if(!online){await Promise.all(nodes.map(n=>load(n)));return;}/* Preloaded in parallel; execute one by one to retain failure isolation and dependency order. */for(const n of nodes)await load(n);}
+ function primeStages(nodes){if(!online)return;const known=new Set([...document.querySelectorAll('link[rel=preload][as=script]')].map(n=>n.href));for(const node of nodes){if(!node.dataset.src||(packedSources&&Object.hasOwn(packedSources,node.dataset.src)))continue;const url=new URL(node.dataset.src,document.baseURI).href;if(known.has(url))continue;const link=document.createElement('link');link.rel='preload';link.as='script';link.href=url;link.fetchPriority='low';document.head.append(link);known.add(url);}}
+ let packedSources=null;
+ async function runPacked(node){
+  const original=node.dataset.src, started=performance.now(), script=document.createElement('script');
+  let problem=null; const capture=e=>{if(e instanceof ErrorEvent)problem=e.error||Error(e.message||original);};
+  script.dataset.dp329Stage='1'; script.dataset.dp333Source=original;
+  script.textContent=packedSources[original]+'\n//# sourceURL='+new URL(original,document.baseURI).href;
+  root.addEventListener('error',capture,true);
+  try{document.head.appendChild(script);}finally{root.removeEventListener('error',capture,true);}
+  if(problem)throw problem; // Never execute a stage twice after a script error.
+  diag.executed.push(original);diag.stageTimings.push({src:original,attempt:0,elapsed:performance.now()-started,packed:true});
+  await pause();
+ }
+ async function group(nodes){if(!online){await Promise.all(nodes.map(n=>load(n)));return;}
+  for(const n of nodes){if(packedSources&&Object.hasOwn(packedSources,n.dataset.src))await runPacked(n);else await load(n);}}
+
  async function start(){
   if(document.readyState==='loading')await new Promise(r=>document.addEventListener('DOMContentLoaded',r,{once:true}));
   if(requiredErrors().length)throw Error('Required resources: '+requiredErrors().join(', '));
   const cache=Promise.resolve().then(()=>root.DeepPetLafaPersistent256.open()).then(()=>{diag.cacheReadyAt=performance.now();});cache.catch(()=>{});
+  if(online&&root.__dp333Pack){const packed=await root.__dp333Pack;if(packed?.format==='dp-stage-333'&&packed.sources&&typeof packed.sources==='object'&&Object.values(packed.sources).every(v=>typeof v==='string')){packedSources=packed.sources;}diag.pack=packedSources?{mode:'packed',count:Object.keys(packedSources).length}:{mode:'original-fallback'};}
   const nodes=[...document.querySelectorAll('script[type="application/x-deeppet-stage"]')];let batch=[];
   for(let i=0;i<nodes.length;i++){const node=nodes[i];if(node.dataset.src){batch.push(node);if(batch.length===5){primeStages(nodes.slice(i-4,i+6));await group(batch);batch=[];await pause();}continue;}if(batch.length){primeStages([...batch,...nodes.slice(i+1,i+6)]);await group(batch);batch=[];}const s=document.createElement('script');s.textContent=node.textContent;document.head.appendChild(s);diag.executed.push('inline');await pause();}
   if(batch.length){primeStages(batch);await group(batch);}diag.modulesReadyAt=performance.now();await cache;
