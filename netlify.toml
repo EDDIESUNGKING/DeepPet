@@ -2,16 +2,26 @@
   publish = "."
 
 [[headers]]
-  for = "/index.html"
+  for = "/"
   [headers.values]
-    Cache-Control = "no-cache"
+    Cache-Control = "no-cache, must-revalidate"
 
 [[headers]]
-  for = "/assets/js/*"
+  for = "/index.html"
   [headers.values]
-    Cache-Control = "no-cache"
+    Cache-Control = "no-cache, must-revalidate"
+
+[[headers]]
+  for = "/VERSION.txt"
+  [headers.values]
+    Cache-Control = "no-cache, must-revalidate"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=600, must-revalidate"
 
 [[headers]]
   for = "/data/*"
   [headers.values]
-    Cache-Control = "no-cache"
+    Cache-Control = "public, max-age=600, must-revalidate"
