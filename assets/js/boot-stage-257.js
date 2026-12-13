@@ -25,14 +25,14 @@
   if(document.readyState==='loading')await new Promise(r=>document.addEventListener('DOMContentLoaded',r,{once:true}));
   if(requiredErrors().length)throw Error('Required resources: '+requiredErrors().join(', '));
   const cache=Promise.resolve().then(()=>root.DeepPetLafaPersistent256.open()).then(()=>{diag.cacheReadyAt=performance.now();});cache.catch(()=>{});
-  const nodes=[...document.querySelectorAll('script[type="application/x-deeppet-stage"]')];primeStages(nodes);let batch=[];
-  for(const node of nodes){if(node.dataset.src){batch.push(node);if(batch.length===5){await group(batch);batch=[];await pause();}continue;}if(batch.length){await group(batch);batch=[];}const s=document.createElement('script');s.textContent=node.textContent;document.head.appendChild(s);diag.executed.push('inline');await pause();}
-  if(batch.length)await group(batch);diag.modulesReadyAt=performance.now();await cache;
+  const nodes=[...document.querySelectorAll('script[type="application/x-deeppet-stage"]')];let batch=[];
+  for(let i=0;i<nodes.length;i++){const node=nodes[i];if(node.dataset.src){batch.push(node);if(batch.length===5){primeStages(nodes.slice(i-4,i+6));await group(batch);batch=[];await pause();}continue;}if(batch.length){primeStages([...batch,...nodes.slice(i+1,i+6)]);await group(batch);batch=[];}const s=document.createElement('script');s.textContent=node.textContent;document.head.appendChild(s);diag.executed.push('inline');await pause();}
+  if(batch.length){primeStages(batch);await group(batch);}diag.modulesReadyAt=performance.now();await cache;
   if(requiredErrors().length)throw Error('Required resources: '+requiredErrors().join(', '));
-  diag.seedStartedAt=performance.now();if(root.DeepPetStartupCache314?.prepare){try{diag.seed=await root.DeepPetStartupCache314.prepare();}catch(e){diag.seed={error:String(e)};}}diag.seedReadyAt=performance.now();
+  diag.seedStartedAt=performance.now();if(root.DeepPetStartupCache314?.prepare){try{diag.seed=await root.DeepPetStartupCache314.prepare();}catch(e){diag.seed={error:String(e)};}}diag.seedReadyAt=performance.now();diag.seedFallback=!!(diag.seed?.error||diag.seed?.remaining>0);
   root.DeepPetLafaBackground258.install();state.tab='home';state.detail=null;state.modal='';root.__dpBooting=false;
   const a=app();if(!a)throw Error('Home container missing');if(intro())a.setAttribute('inert','');
-  observer=new MutationObserver(check);observer.observe(a,{childList:true,subtree:true,characterData:true});
+  observer=new MutationObserver(check);observer.observe(a,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class','hidden']});
   // Actual rendering, including all existing post-render adapters, happens before Start.
   timeout=setTimeout(()=>{if(!ready){const err=root.DeepPetLafaBackground258?.status()?.error||root.DeepPetGalleryPreparation?.status()?.error;failure(err||'Home preparation timed out');}},250000);diag.renderStartedAt=performance.now();render(true);diag.renderReturnedAt=performance.now();diag.renderMs=diag.renderReturnedAt-diag.renderStartedAt;check();
  }
