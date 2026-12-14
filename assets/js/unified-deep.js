@@ -3,10 +3,10 @@
 (function(root){'use strict';
 const F=Number.isFinite,clamp=(v,a=0,b=100)=>Math.max(a,Math.min(b,v)),round=v=>F(v)?Math.round(clamp(v)):null;
 const mean=a=>{a=a.filter(F);return a.length?a.reduce((s,x)=>s+x,0)/a.length:null};
-const median=a=>{a=a.filter(F).sort((a,b)=>a-b);return a.length?(a[(a.length-1)>>1]+a[a.length>>1])/2:null};
+const median=a=>{a=a.filter(F);const n=a.length;if(!n)return null;if(n<128||a.some(x=>Object.is(x,-0))){a.sort((x,y)=>x-y);return (a[(n-1)>>1]+a[n>>1])/2;}const select=k=>{let lo=0,hi=n-1;while(lo<hi){const mid=lo+((hi-lo)>>1),pivot=a[mid];let i=lo,j=hi;while(i<=j){while(a[i]<pivot)i++;while(a[j]>pivot)j--;if(i<=j){const t=a[i];a[i++]=a[j];a[j--]=t;}}if(k<=j)hi=j;else if(k>=i)lo=i;else return a[k];}return a[k];};const lower=select((n-1)>>1),upper=n%2?lower:select(n>>1);return (lower+upper)/2;};
 // Preserve stable value ordering and the exact original sorted-weight summation.
 // Each accessor is pure; materialize just its numeric value and weight once.
-const weightedMedian=(rows,key,w)=>{const a=[];const value=typeof key==='function'?key:x=>x[key];for(const x of rows){const v=value(x);if(!F(v))continue;const weight=w(x);if(F(weight)&&weight>0)a.push({v,w:weight});}a.sort((x,y)=>x.v-y.v);let total=0;for(const x of a)total+=x.w;let cum=0;for(let i=0;i<a.length;i++){cum+=a[i].w;if(cum>total/2)return a[i].v;if(Math.abs(cum-total/2)<1e-8)return (a[i].v+(a[i+1]?.v??a[i].v))/2;}return null;};
+const weightedMedian=(rows,key,w)=>{const value=typeof key==='function'?key:x=>x[key];const counts=new Map();let total=0;for(const x of rows){const v=value(x);if(!F(v))continue;const weight=w(x);if(!F(weight)||weight<=0)continue;if(!Number.isSafeInteger(weight)||!Number.isSafeInteger(total+weight)||Object.is(v,-0)||Math.abs(v)>1e100){const a=[];for(const y of rows){const v=value(y);if(!F(v))continue;const weight=w(y);if(F(weight)&&weight>0)a.push({v,w:weight});}a.sort((x,y)=>x.v-y.v);let t=0;for(const y of a)t+=y.w;let cum=0;for(let i=0;i<a.length;i++){cum+=a[i].w;if(cum>t/2)return a[i].v;if(Math.abs(cum-t/2)<1e-8)return (a[i].v+(a[i+1]?.v??a[i].v))/2;}return null;}total+=weight;counts.set(v,(counts.get(v)||0)+weight);}const keys=[...counts.keys()].sort((x,y)=>x-y);let cum=0;for(let i=0;i<keys.length;i++){const v=keys[i];cum+=counts.get(v);if(cum>total/2)return v;if(cum===total/2)return (v+(keys[i+1]??v))/2;}return null;};
 const sd=a=>{a=a.filter(F);const m=mean(a);return a.length>1?Math.sqrt(mean(a.map(x=>(x-m)**2))):null};
 const W=Object.freeze({cardio:{heart:.32,breath:.32,hrv:.20,stable:.16},energy:{motion:.45,cardio:.25,sleep:.30},calm:{hrv:.35,heart:.30,breath:.20,rest:.15},activityRecovery:{energy:.40,recovery:.35,calm:.25},physiol:{cardio:.40,sleep:.30,activityRecovery:.30},rhythm:{calm:.35,stable:.40,loadFit:.25}});
 function weight(parts,weights,required=[],guard=false){const used=Object.keys(weights).filter(k=>F(parts[k])&&parts[k]>=0&&parts[k]<=100);
@@ -170,7 +170,7 @@ function calibrationEvidence(a,ref){a=jointSeries(a);
 // Each day contributes one robust statistic, not a vote per sample. This prevents wear duration bias.
 const baselineDayCache=new WeakMap();
 function baselineDay(a,g){
- const key=[g.species,g.hr,g.rr,g.hrLow,g.hrHigh,g.rrLow,g.rrHigh].join('|'),old=baselineDayCache.get(a);if(old?.key===key)return old.result;
+ const key=[g.species,g.hrLow,g.hrHigh,g.rrLow,g.rrHigh].join('|'),old=baselineDayCache.get(a);if(old?.key===key)return old.result;
  const supported=preciseRuns(a),blocks=Array(6).fill(0),quietBlocks=Array(6).fill(0),dayParts={night:{seconds:0,rest:0},day:{seconds:0,rest:0}};let seconds=0,activity=0;
  const quiet=[];
  for(const z of supported){const hour=Number(z.ts.slice(11,13)),b=Math.floor(hour/4),n=Math.min(z.seconds,z.motionSeconds??z.seconds);if(b<0||b>=6||!F(n)||n<=0)continue;seconds+=n;blocks[b]+=n;const part=dayParts[hour<8||hour>=20?'night':'day'];part.seconds+=n;activity+=n*smooth01((z.motion-25)/20);if(z.motion<=25){quietBlocks[b]+=n;part.rest+=n;quiet.push({...z,n,period:hour<8||hour>=20?'night':'day'});}}
@@ -179,7 +179,7 @@ function baselineDay(a,g){
  const robust=(rows,k)=>{const center=weightedMedian(rows,k,z=>z.n);return {center,mad:F(center)?weightedMedian(rows,z=>Math.abs(z[k]-center),z=>z.n):null};};
  const h=robust(quiet,'hr'),r=robust(quiet,'rr');
  const parts=Object.fromEntries(Object.entries(dayParts).map(([k,v])=>[k,{...v,hours:v.seconds>=32400?12*v.rest/v.seconds:null}]));
- const contextCenters=Object.fromEntries(['night','day'].map(period=>{const z=quiet.filter(x=>x.period===period);return [period,z.reduce((n,x)=>n+x.n,0)>=1800?{hr:robust(z,'hr').center,rr:robust(z,'rr').center}:null];}));
+ const contextCenters=Object.fromEntries(['night','day'].map(period=>{const z=quiet.filter(x=>x.period===period);return [period,z.reduce((n,x)=>n+x.n,0)>=1800?{hr:weightedMedian(z,'hr',x=>x.n),rr:weightedMedian(z,'rr',x=>x.n)}:null];}));
  result={hr:h.center,rr:r.center,hrMad:h.mad,rrMad:r.mad,contextCenters,calibration:calibrationEvidence(a,g),seconds,parts,activity:seconds>=64800&&Object.values(parts).every(x=>x.seconds>=32400)?activity/seconds:null,quiet:seconds>=64800&&Object.values(parts).every(x=>x.seconds>=32400)?quiet.reduce((n,z)=>n+z.n,0)/seconds:null};}
  baselineDayCache.set(a,{key,result});return result;
 }

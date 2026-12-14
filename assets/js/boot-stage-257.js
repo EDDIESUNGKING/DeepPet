@@ -13,7 +13,18 @@
  function fullHome(){const a=app();return !!(a?.querySelector('.app-main')&&!a.querySelector(pendingSelector)&&typeof state!=='undefined'&&state.tab==='home'&&(state.dpExternalPublic||a.querySelector('.bottom-nav,nav')));}
  function editedPendingHome(){const a=app();return !!(typeof state!=='undefined'&&state.dog===0&&!state.emptyPreview&&!state.dpExternalPublic&&state.petOverrides?.[0]?.dpUserProfileSaved===true&&a?.querySelector('.dp258-pending')&&a.querySelector('.bottom-nav,nav'));}
  function release(){const deferred=editedPendingHome();if((!deferred&&(!ready||!fullHome()))||!root.__dpPendingIntroStart||diag.completeAt!==null||root.__dpBootFailed)return false;diag.deferredHealthAnalysis=deferred;const a=app();intro()?.remove();document.body.classList.remove('dp-intro-active');a.removeAttribute('inert');root.__dpPendingIntroStart=false;root.__dpIntroPreparing=false;root.__dpBooting=false;diag.completeAt=performance.now();diag.clickToReadyMs=diag.completeAt-diag.requestedAt;diag.firstContentPending=deferred;clearTimeout(timeout);observer?.disconnect();root.DeepPetLafaPersistent256?.schedulePacked?.();
-  if(root.DeepPetShowroomMode===true&&!state.dpExternalPublic)setTimeout(()=>{Promise.resolve(root.DeepPetGalleryPreparation?.prepareReady303?.()).catch(e=>{diag.prefetchError=String(e);});},8000);return true;}
+  if(root.DeepPetShowroomMode===true&&!state.dpExternalPublic)dp355ScheduleGallery();return true;}
+ function dp355ScheduleGallery(){
+  let last=performance.now(),started=false;
+  const busy=()=>{const active=document.activeElement;return document.visibilityState==='hidden'||!!state.modal||!!active?.matches?.('input,textarea,select,[contenteditable=true]')||!!root.DeepPetLafaBackground258?.status?.()?.pending||performance.now()-last<2000;};
+  const touch=()=>{last=performance.now();};
+  const events=['pointerdown','keydown','input','touchstart'];
+  for(const e of events)document.addEventListener(e,touch,true);
+  const attempt=()=>{if(started)return;if(busy()){diag.galleryDeferred=(diag.galleryDeferred||0)+1;setTimeout(attempt,1000);return;}
+   const run=()=>{if(started)return;if(busy()){setTimeout(attempt,1000);return;}started=true;for(const e of events)document.removeEventListener(e,touch,true);diag.galleryIdleStartedAt=performance.now();Promise.resolve().then(()=>root.DeepPetGalleryPreparation?.prepareReady303?.()).catch(e=>{diag.prefetchError=String(e);});};
+   if(typeof requestIdleCallback==='function')requestIdleCallback(run);else setTimeout(run,0);
+  };setTimeout(attempt,8000);
+ }
  function request(){if(diag.completeAt!==null)return;if(root.__dpBootFailed){location.reload();return;}root.__dpPendingIntroStart=true;if(diag.requestedAt===null)diag.requestedAt=performance.now();if(!release())showStatus(false);}
  root.__dpRequestStart314=request;document.addEventListener('dp-intro-start-request',request);if(root.__dpPendingIntroStart)request();
  function showStatus(failed){const i=intro();if(!i)return;let box=i.querySelector('.dp329-status');if(!box){box=document.createElement('div');box.className='dp329-status';(i.querySelector('.dp-intro-stage')||i).append(box);}box.replaceChildren();box.setAttribute('role',failed?'alert':'status');box.textContent=failed?L(['啟動尚未完成，請重試。','启动尚未完成，请重试。','Startup incomplete. Please retry.','시작하지 못했습니다. 다시 시도하세요.']):L(['正在準備首頁…','正在准备首页…','Preparing Home…','홈 화면 준비 중…']);if(failed){const b=document.createElement('button');b.type='button';b.textContent=L(['重試','重试','Retry','다시 시도']);b.addEventListener('click',()=>location.reload());box.append(b);const d=document.createElement('details'),summary=document.createElement('summary');summary.textContent=L(['錯誤資訊','错误信息','Error details','오류 정보']);d.append(summary);const e=document.createElement('span');e.textContent=diag.error;d.append(e);box.append(d);}}

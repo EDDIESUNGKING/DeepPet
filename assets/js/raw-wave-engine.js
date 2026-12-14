@@ -6,10 +6,10 @@ const FS=20, DT=50, DAY=86400000, clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),mean=
 function random(seed){let x=seed|0||1;return()=>{x^=x<<13;x^=x>>>17;x^=x<<5;return (x>>>0)/4294967296;};}
 function pulse(samples,t,amp){const k=Math.round(t/DT);if(k<1||k>=DAY/DT-1)return;for(let j=-1;j<=1;j++){const x=k+j,delta=(x*DT-t)/100;samples.push(x,amp*(1-delta*delta));}}
 // The only information passed to the decoder is sampled amplitude and sample index.
-function peaks(samples,quality=null){const out=[];for(let i=0;i+5<samples.length;i+=2){const k=samples[i+2],l=samples[i+1],m=samples[i+3],r=samples[i+5];if(!Number.isInteger(k)||k<1||k>=DAY/DT-1||![l,m,r].every(Number.isFinite)||samples[i]!==k-1||samples[i+4]!==k+1||m<.4||m<l||m<r)continue;const den=l-2*m+r;if(den>=-1e-8)continue;const offset=clamp(.5*(l-r)/den,-.5,.5);const t=(k+offset)*DT;if(out.length&&t<=out.at(-1))continue;out.push(t);if(quality)quality.push(m-.25*(l-r)*offset>=.85);i+=4;}return out;}
+function peaks(samples,quality=null){const out=[];for(let i=0;i+5<samples.length;i+=2){const k=samples[i+2],l=samples[i+1],m=samples[i+3],r=samples[i+5];if(!Number.isInteger(k)||k<1||k>=DAY/DT-1||(!Number.isFinite(l)||!Number.isFinite(m)||!Number.isFinite(r))||samples[i]!==k-1||samples[i+4]!==k+1||m<.4||m<l||m<r)continue;const den=l-2*m+r;if(den>=-1e-8)continue;const offset=clamp(.5*(l-r)/den,-.5,.5);const t=(k+offset)*DT;if(out.length&&t<=out.at(-1))continue;out.push(t);if(quality)quality.push(m-.25*(l-r)*offset>=.85);i+=4;}return out;}
 function measure(raw){if(!raw||raw.fs!==FS||!Array.isArray(raw.heart)||!Array.isArray(raw.breath)||!Array.isArray(raw.motion))return null;const beatQuality=[];const bt=peaks(raw.heart,beatQuality),rt=peaks(raw.breath),n=1440;
  // Accepted adjacent intervals only. A missing span never becomes a slow beat.
- const bins=(times,quality,min,max)=>{const count=new Float64Array(n),duration=new Float64Array(n),segments=[],intervalMask=[];
+ const bins=(times,quality,min,max)=>{const segments=[],intervalMask=[];
  for(let k=1;k<times.length;k++){const dt=times[k]-times[k-1];intervalMask[k-1]=false;if(dt<min||dt>max||quality&&(!quality[k]||!quality[k-1]))continue;
  // A possible isolated missing peak requires a following valid interval.
  // Track that dependency rather than backdating a retrospective confirmation.
@@ -18,8 +18,8 @@ function measure(raw){if(!raw||raw.fs!==FS||!Array.isArray(raw.heart)||!Array.is
  const needsNext=prevGood&&dt>Math.max(prev*1.8,prev+2*DT);
  const nextGood=Number.isFinite(next)&&next>=min&&next<=max&&(!quality||quality[k+1]);
  if(needsNext&&(!nextGood||next<dt*.65))continue;
- intervalMask[k-1]=true;const lo=times[k-1],hi=times[k];const available=(needsNext?times[k+1]:hi)+1.5*DT;segments.push([lo,hi,dt,available]);for(let i=Math.max(0,Math.floor(lo/60000));i<=Math.floor(hi/60000)&&i<n;i++){const overlap=Math.max(0,Math.min(hi,(i+1)*60000)-Math.max(lo,i*60000));duration[i]+=overlap;count[i]+=overlap/dt;}}
- return {rates:Array.from(duration,(s,i)=>s>=30000&&count[i]>0?+(60000*count[i]/s).toFixed(3):null),segments,intervalMask};};
+ intervalMask[k-1]=true;const lo=times[k-1],hi=times[k];const available=(needsNext?times[k+1]:hi)+1.5*DT;segments.push([lo,hi,dt,available]);}
+ return {rates:Array(n),segments,intervalMask};};
  const hb=bins(bt,beatQuality,195,3000),rb=bins(rt,null,495,20000),validSeconds=Array(n).fill(0);
  // 5-second interval-supported rate estimates. Integrate only the true common
  // heart/breath support and valid motion; retain the exact supported seconds.
@@ -28,7 +28,8 @@ function measure(raw){if(!raw||raw.fs!==FS||!Array.isArray(raw.heart)||!Array.is
  // RLE minutes use four repeating samples; dense minutes contain all 1200 samples.
  // Dense motion is decoded in actual one-second blocks, not spread across a minute.
  for(let m=0;m<n;m++){const block=raw.motion[m];if(!block||![4,1200].includes(block.length))continue;
- for(let k=0;k<60;k++){let sum=0,ok=true;for(let j=0;j<20;j++){const v=block.length===4?block[j%4]:block[k*20+j];if(!Number.isFinite(v)){ok=false;break;}sum+=Math.abs(v);}const a=sum/10;if(ok&&a<119)motionSec[m*60+k]=a;}}
+ if(block.length===4){let sum=0,ok=true;for(let j=0;j<20;j++){const v=block[j%4];if(!Number.isFinite(v)){ok=false;break;}sum+=Math.abs(v);}const a=sum/10;if(ok&&a<119)motionSec.fill(a,m*60,(m+1)*60);continue;}
+ for(let k=0;k<60;k++){let sum=0,ok=true;for(let j=0;j<20;j++){const v=block[k*20+j];if(!Number.isFinite(v)){ok=false;break;}sum+=Math.abs(v);}const a=sum/10;if(ok&&a<119)motionSec[m*60+k]=a;}}
  const activity=Array.from({length:n},(_,i)=>{let total=0,count=0;for(let k=i*60;k<(i+1)*60;k++)if(Number.isFinite(motionSec[k])){total+=motionSec[k];count++;}return count?+(total/count).toFixed(3):null;});
  const size=17280,hrSum=new Float64Array(86400),rrSum=new Float64Array(86400),secSupport=new Float64Array(86400),available=new Float32Array(86400);
  let i=0,j=0;while(i<hb.segments.length&&j<rb.segments.length){const h=hb.segments[i],r=rb.segments[j],lo=Math.max(h[0],r[0]),hi=Math.min(h[1],r[1]);

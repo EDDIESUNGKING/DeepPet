@@ -2209,7 +2209,7 @@ for(const [key,record] of Object.entries(state.devicesByPet||{})){
 }
 if(/^DP-VIRTUAL-|^DP-(?:BT|4G)(?:-|$)/i.test(String(state.connectedId||''))){state.connected=false;state.connectedId='';state.gpsEnabled=false;state.geofenceEnabled=false;}
 state.dp1042GallerySeeded=true;state.dp204DeviceMigration=true;
-function dpRememberDevice(){if(!dp335CanWrite())return;state.devicesByPet??={};const key=String(state.dog),id=state.connectedId||'';
+function dpRememberDevice(){if(!dp335CanWrite())return;state.devicesByPet??={};const key=String(state.dog),id=state.connectedId||'';if(/^DP-VIRTUAL-/i.test(id))return;
  if(state.connected===true&&id&&!/^DP-VIRTUAL-/i.test(id))dpLiveConnectedIds.set(key,id);else dpLiveConnectedIds.delete(key);
  state.devicesByPet[key]={connected:!!state.connected,deviceType:state.deviceType||null,connectedName:state.connectedName||'',connectedId:id,gpsEnabled:!!state.gpsEnabled,geofenceEnabled:!!state.geofenceEnabled,
   dpPresentationOnly:/^DP-VIRTUAL-(BT|4G)-\d{3}$/.test(id)};}
@@ -2234,6 +2234,7 @@ if(!state.connected||state.deviceType!=='4g'||!state.gpsEnabled){state.gpsEnable
 function persist(){try{
  if(!state.emptyPreview){dpRememberDevice();dpSavePrivacy();dpSavePetWorkspace();}
  const {modal,tab,detail,chartPoint,tourStep,signalQualityByPet,dpPublicCandidate,dpExternalPublic,dpFoundPet,dpFriendQuery,...s}=state;
+ if(/^DP-VIRTUAL-/i.test(String(s.connectedId||''))){s.connected=false;s.connectedId='';s.gpsEnabled=false;s.geofenceEnabled=false;}
  const next=JSON.stringify(s),latest=localStorage.getItem('deeppet-walkthrough-v274-local');
  // Prevent silent lost updates across two open tabs. A refresh is required
  // before this tab may take ownership of the newer browser-local records.
@@ -3970,7 +3971,7 @@ function qualityAuditCard(){const q=signalQuality(),lim=q.limits,present=v=>v!==
  {key:'intervals',name:label3('有效心搏間期','Clean beat intervals','유효 심박 간격'),now:present(q.nnIntervals)&&present(q.usableFraction)?q.nnIntervals+' · '+Math.round(q.usableFraction*100)+'%':'N/A',need:'≥ '+lim.nnMin+' · ≥ '+Math.round(lim.usableMin*100)+'%',pass:present(q.nnIntervals)&&present(q.usableFraction)?q.nnIntervals>=lim.nnMin&&q.usableFraction>=lim.usableMin:null}
  ];return `<section class="quality-audit"><div class="row spread"><h4>${label3('本次量測品質','Current recording quality','현재 측정 품질')}</h4><span class="quality-spec-pill">${lim.species==='cat'?label3('貓咪模型','Cat profile','고양이 기준'):label3('狗狗模型','Dog profile','강아지 기준')}</span></div><div class="quality-audit-grid">${rows.map(r=>`<div class="quality-audit-item"><div class="quality-audit-label"><span>${r.name}</span><i class="${r.pass===null?'na':r.pass?'pass':'fail'}">${r.pass===null?'—':r.pass?'✓':'!'}</i></div><div class="quality-audit-values"><strong>${r.now}</strong><small>${label3('參考條件','Reference','참고 조건')} ${r.need}</small></div></div>`).join('')}</div><p class="quality-audit-foot">${label3('依每隻寵物的有效佩戴資料建立健康基準；設備未提供的品質欄位顯示 N/A，不代表量測不合格。','The baseline uses valid pet-specific wear data. A missing optional quality field shows N/A, not a failed reading.','기준은 반려동물별 유효 착용 기록으로 생성되며, 미제공 항목은 실패가 아닌 N/A로 표시됩니다.')}</p></section>`;}
 function qualityDayGrid(){
- if(state.dog===0&&window.DeepPetMiloAdaptiveScores){const calc=window.DeepPetMiloAdaptiveScores;const dates=new Set(calc.baselineStage(window.DeepPetUnifiedDeep.dateAdd(iso(localDate()),1)).priorDates);const cells=Array.from({length:14},(_,k)=>{const date=iso(dateAdd(localDate(),k-13)),valid=dates.has(date);return `<span class="${valid?'valid':'invalid'}"><small>${date.slice(5)}</small><strong>${valid?'✓':'×'}</strong></span>`;}).join('');return `<div class="quality-days-grid">${cells}</div>`;}
+ if(state.dog===0&&window.DeepPetMiloAdaptiveScores){const calc=window.DeepPetMiloAdaptiveScores;const next=window.DeepPetUnifiedDeep.dateAdd(iso(localDate()),1);const dates=new Set((calc.baselineProgressForUI359?.(next)??calc.baselineStage(next)).priorDates);const cells=Array.from({length:14},(_,k)=>{const date=iso(dateAdd(localDate(),k-13)),valid=dates.has(date);return `<span class="${valid?'valid':'invalid'}"><small>${date.slice(5)}</small><strong>${valid?'✓':'×'}</strong></span>`;}).join('');return `<div class="quality-days-grid">${cells}</div>`;}
  if(dpUsesRealMeasurements()){
   // The calendar and baseline must use the SAME verified-wear gate as scoring.
   // Nonzero heart/respiratory fields alone are not ownership or contact proof.
@@ -4115,7 +4116,7 @@ function baselineProfile(){
  const U=window.DeepPetUnifiedDeep,pet=state.dog,profile=currentDog(),today=iso(localDate());
  if(!U||typeof U.baselineEligible!=='function')return legacyBaselineProfile();
  if(pet===0&&window.DeepPetMiloAdaptiveScores){
-  const calc=window.DeepPetMiloAdaptiveScores,ref=calc.baselineStage(today),progress=calc.baselineStage(U.dateAdd(today,1));
+  const calc=window.DeepPetMiloAdaptiveScores,ref=calc.baselineStage(today),next=U.dateAdd(today,1),progress=calc.baselineProgressForUI359?.(next)??calc.baselineStage(next);
   return dpCanonicalBaselineView(ref,progress,profile,progress.priorDates.map(date=>({date})));}
  if(!dpUsesRealMeasurements(pet)&&pet<dogs.length&&!profile.dpFixtureInvalidated&&!profile.dpFreshPet&&!profile.freeCare){
   const rows=demoRecords(pet),get=d=>unifiedGalleryInput(pet,d),dates=rows.map(x=>x.date),cached=dpGalleryPreparedBaseline.get(pet+"|"+dpGalleryRevision(pet)),ref=cached?.ref??U.reference(profile,today,get,dates,"synthetic:"+pet),progress=cached?.progress??U.reference(profile,U.dateAdd(today,1),get,dates,"synthetic:"+pet);
@@ -5182,7 +5183,9 @@ function dpOwnerGpsHome(){
  return `<section class="card dp-owner-gps-card dp-home-map-card" id="dp-owner-gps-card"><div class="dp-owner-gps-head"><span class="dp-owner-gps-icon">${vicon('pin',23)}</span><div><strong>${label3('GPS 定位','GPS Location','GPS 위치')}</strong><small>${subtitle}</small></div><span class="dp-owner-gps-status ${located?'active':''}">${status}</span></div><div class="dp-home-gps-map ${located?'is-located':'is-unlocated'}">${map}${!located?`<div class="dp-home-map-notice">${vicon('pin',23)}<b>${label3('目前無法顯示寵物位置','Pet location unavailable','현재 반려동물 위치를 볼 수 없어요')}</b></div>`:''}</div>${located?`<p class="dp-home-map-fence-caption">${label3('尚未取得即時定位','No live location','실시간 위치 없음')}</p>`:''}<button class="dp-owner-gps-button dp-home-gps-action" data-action="${buttonAction}">${buttonText} ${vicon('chev',16)}</button></section>`;
 }
 function dpOwnerBaselineMe(){
- const b=baselineProfile(),ok=b.ready;
+ // The card needs only tomorrow's baseline progress, not today's full score.
+ const progress=state.dog===0?window.DeepPetMiloAdaptiveScores?.baselineProgressForUI359?.(window.DeepPetUnifiedDeep.dateAdd(iso(localDate()),1)):null;
+ const b=progress?{ready:progress.ready,days:progress.validPriorDays}:baselineProfile(),ok=b.ready;
  const summary=ok
   ?label3('根據最近14個有效監測日，建立牠的個體健康基準','Built from the latest 14 valid recording days','최근 14일 유효 기록으로 반려동물 건강 기준 완성')
   :label3(`${b.days}/14 個有效日 · 建立中`,`${b.days}/14 valid days · building`,`유효일 ${b.days}/14 · 구축 중`);
@@ -20695,7 +20698,8 @@ return Object.freeze({version:'10.44',create,waveformPresent});
    });
  }
  function newBaselineSpark() {
-   const baseline=baselineProfile(),daily=root.DeepPetSignalScoring?.getDaily?.(state.dog)||[];
+   const U=root.DeepPetUnifiedDeep,progress=state.dog===0&&U?root.DeepPetMiloAdaptiveScores?.baselineProgressForUI359?.(U.dateAdd(iso(localDate()),1)):null;
+   const baseline=progress?{window:progress.priorDates.map(date=>({date}))}:baselineProfile(),daily=root.DeepPetSignalScoring?.getDaily?.(state.dog)||[];
    const byDate=new Map(daily.filter(x=>x&&typeof x.date==='string').map(x=>[x.date,x.scores]));
    const points=(baseline.window||[]).slice(-14).map(r=>{
      // The baseline report compares a 75/25 health/rhythm composite. Keep

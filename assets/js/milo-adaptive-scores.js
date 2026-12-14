@@ -583,6 +583,23 @@ function acceptBackground(result,revision){backgroundRejectReason259=null;if(rev
  if(!root.DeepPetLafaPersistent256?.accept(result.date,p,result.prior,m,result.anchorBefore,result.anchorAfter,value))return rejectBackground259(root.DeepPetLafaPersistent256?.acceptanceError?.()||'persistent-rejected');
  fixtureViewByModel259.set(m,value.fixtureView);unifiedDayCache.delete(result.date);unifiedDayCache.set(result.date,{key:dayCacheKey(result.date),value});while(unifiedDayCache.size>64)unifiedDayCache.delete(unifiedDayCache.keys().next().value);return true;}
 
+// UI-only reference progress. A Me card or tomorrow's valid-day calendar must
+// not calculate an entire daily model. Keep the same dates, source rules,
+// birth-date admission, canonical reference and anchor policy as scoreDay.
+const uiProgress359=new Map();
+function baselineProgressForUI359(d){
+ if(!showroomLafa()||d!==root.DeepPetUnifiedDeep.dateAdd(today(),1)||usesFixture(d))return null;
+ const U=root.DeepPetUnifiedDeep;refreshDates();const before=dayCacheKey(d),hit=uiProgress359.get(d);
+ if(hit?.key===before)return hit.ref;
+ const profile=profileForLafa(),inputs=new Map();let prior=dates.filter(date=>!usesFixture(date)),anchor='lafa-real';
+ const birth=profile?.birthDate,validBirth=typeof birth==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(birth)&&Number.isFinite(Date.parse(birth+'T12:00:00Z'))&&new Date(Date.parse(birth+'T12:00:00Z')).toISOString().slice(0,10)===birth;
+ if(validBirth){prior=prior.filter(date=>date>=birth);if(d<birth)anchor=null;}
+ const get=date=>{if(validBirth&&date<birth)return [];if(!inputs.has(date))inputs.set(date,U.fromRows(date,usesFixture(date)?[]:inDay(date)));return inputs.get(date);};
+ const ref=U.reference(profile,d,get,prior,anchor);
+ if(!ref||!Array.isArray(ref.priorDates)||!Number.isInteger(ref.validPriorDays))return null;
+ uiProgress359.clear();uiProgress359.set(d,{key:dayCacheKey(d),ref});return ref;
+}
+
 root.DeepPetMiloAdaptiveScores=Object.freeze({version:'10.199-owner-journal',get dates(){return refreshDates().filter(d=>d<=today()&&(!showroomLafa()||usesFixture(d)))},historyRows:h.length,liveMinutes:new Set(live.map(r=>r.ts.slice(0,16))).size,liveRateRows:live.length,
- peekDay:d=>{const frame=fixedReadFrame318();if(frame?.has(d))return frame.get(d);const c=unifiedDayCache.get(d);if(c?.key===dayCacheKey(d)){frame?.set(d,c.value);return c.value;}return null},usesFixture,viewFor,backgroundRevision,backgroundPlan,acceptBackground,backgroundRejectReason:()=>backgroundRejectReason259,storageStatus:()=>storageStatus,exportJournal,importJournal,dayScores,dayRows:(date)=>displayRows(date).map(x=>({...x,...(Array.isArray(x.secondOffsets)?{secondOffsets:x.secondOffsets.slice()}:{})})),recordedDayRows:(date)=>inDay(date).map(x=>({...x,...(Array.isArray(x.secondOffsets)?{secondOffsets:x.secondOffsets.slice()}:{})})),baselineStage:(d)=>dayScores(d).baseline,lastRelevant,validPeriodDay,period,computeHRV,pushQualifiedHRV,qualifiedHRVStatus,latestQualifiedHRV,currentVitalSnapshot,ingestMeasurements,observed,activeTransitions,reconcileLinkedScores,segmentOverlapMinutes});
+ peekDay:d=>{const frame=fixedReadFrame318();if(frame?.has(d))return frame.get(d);const c=unifiedDayCache.get(d);if(c?.key===dayCacheKey(d)){frame?.set(d,c.value);return c.value;}return null},usesFixture,viewFor,backgroundRevision,backgroundPlan,acceptBackground,backgroundRejectReason:()=>backgroundRejectReason259,storageStatus:()=>storageStatus,exportJournal,importJournal,dayScores,dayRows:(date)=>displayRows(date).map(x=>({...x,...(Array.isArray(x.secondOffsets)?{secondOffsets:x.secondOffsets.slice()}:{})})),recordedDayRows:(date)=>inDay(date).map(x=>({...x,...(Array.isArray(x.secondOffsets)?{secondOffsets:x.secondOffsets.slice()}:{})})),baselineStage:(d)=>dayScores(d).baseline,baselineProgressForUI359,lastRelevant,validPeriodDay,period,computeHRV,pushQualifiedHRV,qualifiedHRVStatus,latestQualifiedHRV,currentVitalSnapshot,ingestMeasurements,observed,activeTransitions,reconcileLinkedScores,segmentOverlapMinutes});
 })(window);
