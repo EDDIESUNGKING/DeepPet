@@ -12,3 +12,7 @@
 #dp-intro-root .dp-intro-brand{display:none!important}
 #dp-intro-root .dp-intro-dot-target:not(.dp-intro-fallback-visible)::before{display:none!important}
 #dp-intro-root[data-intro-page="5"] .dp-intro-dot-zones{display:none!important}
+
+/* 10.376: transparent real touch targets, approved images unchanged. */
+#dp-intro-root .dp-intro-dot-zones{pointer-events:auto!important}
+#dp-intro-root .dp-intro-dot-target{touch-action:manipulation!important;pointer-events:auto!important;min-height:24px!important}

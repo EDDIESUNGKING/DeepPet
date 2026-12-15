@@ -222,3 +222,18 @@
 
 #overlay-root .dp374-total{display:block;color:#64746d;font-size:10.5px;margin-top:4px;text-align:right;line-height:1.35;}
 #overlay-root .dp373-next-hint p b{font-weight:650;}
+
+/* V10.375 compact milestone and public profile */
+.dp375-goal{display:block;margin-top:10px;font-size:12px;color:#635384}.dp375-week p{margin:4px 0;color:#66617a;font-size:13px}.dp375-earned-date{font-size:10px!important;color:#777!important}.dp375-celebration button{width:100%;border:0;border-radius:16px;background:#fff9ea;color:#55402a;display:flex;align-items:center;text-align:left;padding:10px;gap:12px}.dp375-celebration img{width:44px;height:44px}.dp375-celebration small,.dp375-celebration b{display:block}.dp375-public h2{font-size:21px;margin:18px 0}.dp375-public-card{display:grid;gap:12px;text-align:center;padding:22px}.dp375-public-symbol{margin:auto;background:#f1eef8;border-radius:50%;display:grid;place-items:center;width:76px;height:76px;color:#7964b3}.dp375-private{display:grid;gap:7px;margin:8px 0;padding:16px;background:#f7f6fa;border-radius:16px;color:#625a73}.dp375-private small{font-size:13px;line-height:1.5}.dp375-public-card h3{overflow-wrap:anywhere}.dp375-public-card .cta{min-height:44px}.dp375-public-card p{margin:0}.dp375-public .pet-pill:not(.active) img{box-shadow:none!important}.dp375-public .pet-pill img{border-color:#d8d3e5!important}
+
+/* 378: ten ranks in two rows; selected requirements always visible. */
+#overlay-root .dp370-ladder{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;}
+#overlay-root .dp370-ladder>button{min-width:0;min-height:82px;}
+#overlay-root .dp370-honor-hero.dp370-tier-8{background:radial-gradient(ellipse at 50% 15%,#7563ac,#302441 80%);}
+#overlay-root .dp370-honor-hero.dp370-tier-9{background:radial-gradient(ellipse at 50% 15%,#527c93,#263a49 80%);}
+#overlay-root .dp370-honor-hero.dp370-tier-10{background:radial-gradient(ellipse at 50% 15%,#916b39,#38283a 80%);}
+#overlay-root .dp370-rules h4{margin:0 0 6px;}
+
+#overlay-root .dp370-honor-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;}
+#overlay-root .dp370-honor-stats>div{min-width:0;}
+#overlay-root .dp370-honor-stats b{font-size:19px;}

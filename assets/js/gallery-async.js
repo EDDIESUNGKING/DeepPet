@@ -19,7 +19,7 @@
  const fixedDate=()=>iso(localDate());
  const revisionAt=(p,date)=>JSON.stringify(['10.233-wave-summary-integrity',date,state.baselineDaysByPet?.[p]??null,dpScoreProfileOverrides(p),Object.entries(state.dpDemoDailySnapshots?.[p]||{}).filter(([d])=>d<=date).sort(([a],[b])=>a.localeCompare(b))]);
  const stableRevision=p=>revisionAt(p,fixedDate());
- const nowKey=p=>p+'|'+dpGalleryRevision(p),gallery=()=>!state.emptyPreview&&state.dog>0&&state.dog<dogs.length&&!dpUsesRealMeasurements(state.dog),lang=(tw,zh,en,ko)=>({zht:tw,zh,en,ko})[state.lang]||en;
+ const nowKey=p=>p+'|'+dpGalleryRevision(p),gallery=()=>!state.emptyPreview&&state.dog>0&&state.dog<dogs.length&&(!window.DeepPetPrivacy375||!window.DeepPetPrivacy375.restricted())&&!dpUsesRealMeasurements(state.dog),lang=(tw,zh,en,ko)=>({zht:tw,zh,en,ko})[state.lang]||en;
  const getAnchor=p=>{try{return localStorage.getItem('dp-initial-anchor-v1:synthetic:'+p);}catch{return null;}};
  const params=p=>dp143WaveParameters(p),signature=p=>JSON.stringify(params(p).map((r,i)=>[r.date,r.heart,r.breath,r.activity,r.recovery,r.sleep,dp143ContactPlan(i,p).valid]));
  const matching=p=>active?.pet===p&&active.key===nowKey(p)&&active.revision===stableRevision(p)&&!state.emptyPreview?active:null;
@@ -124,6 +124,7 @@
  // and an intervening legacy repaint must never retain the previous pet's DOM.
  let switchSerial=0;const switchTrace=[];
  function choosePet(blank,p){
+  if(state.dpExternalPublic)return false;
   if(!blank&&(!Number.isInteger(p)||p<0||p>=allPets().length))return false;
   if(!blank&&!state.emptyPreview&&Number(state.dog)===p){if(state.modal)closeModal();return true;}
   if(blank&&state.emptyPreview&&state.tab==='home'&&!state.detail){if(state.modal)closeModal();return true;}
