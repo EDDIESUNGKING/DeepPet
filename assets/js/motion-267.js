@@ -11,7 +11,7 @@ function pageHeading(){
  const nav=document.querySelector('#app .bottom-nav .nav-button[data-page="'+state.tab+'"] > span:last-child');
  const label=nav?.textContent?.trim()||String(t(state.tab));
  let header=host.querySelector(':scope > .view-header');
- if(!header){header=document.createElement('div');header.className='view-header dp277-page-title';const h=document.createElement('h1');h.className='app-title';header.append(h);host.prepend(header);}
+ if(!header){header=document.createElement('div');header.className='view-header dp277-page-title';const h=document.createElement('h1');h.className='app-title';header.append(h);const strip=host.querySelector(':scope > .pet-top-strip-wrap');if(strip)strip.after(header);else host.prepend(header);}
  header.classList.add('dp277-page-title');
  let h=header.querySelector('.app-title');if(!h){h=document.createElement('h1');h.className='app-title';header.prepend(h);}
  if(h.textContent!==label)h.textContent=label;

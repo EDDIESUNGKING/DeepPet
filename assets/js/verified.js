@@ -7017,7 +7017,24 @@ function bottomNav(){
   return `<button class="nav-button ${state.tab===k?'active':''}" data-action="nav" data-page="${k}" aria-current="${state.tab===k?'page':'false'}" aria-label="${t(k)}${flag?' · '+reason:''}"><span class="nav-glyph dp-nav-glyph">${vicon(ic,21)}${flag?dpFlagDot(reason):''}</span><span>${t(k)}</span></button>`}).join('')}</nav>`;
 }
 let dpPetStripController=null;
+// R12: Home always has the selector; Analysis/Health only when browsing a non-owner pet.
+function dp379r11ShowPetStrip(){
+ if(state.detail||state.dpExternalPublic||!['home','deep','health'].includes(state.tab))return false;
+ return state.tab==='home'||(!state.emptyPreview&&!dp273IsOwner(Number(state.dog)));
+}
+function dp379r11MountPetStrip(){
+ const main=document.querySelector('#app #main-scroll');if(!main)return;
+ const host=main.querySelector('.app-pad')||main;
+ const strips=[...main.querySelectorAll('.pet-top-strip-wrap')];
+ const browse=dp379r11ShowPetStrip();
+ if(!browse){strips.forEach(n=>n.remove());return;}
+ let strip=strips.shift();strips.forEach(n=>n.remove());
+ if(!strip){const t=document.createElement('template'),html=homePetStrip();t.innerHTML=state.lang==='zht'?toTraditional(html):state.lang==='zh'?toSimplified(html):html;strip=t.content.firstElementChild;}
+ if(strip&&host.firstElementChild!==strip)host.prepend(strip);
+ if(strip)strip.querySelectorAll('.pet-pill[data-action="select-pet"]').forEach(b=>b.setAttribute('aria-pressed',String(!state.emptyPreview&&Number(b.dataset.index)===Number(state.dog))));
+}
 function setupPetStrip(){
+ dp379r11MountPetStrip();
  dpPetStripController?.abort();dpPetStripController=null;
  const strip=document.querySelector('.pet-top-strip'),slider=document.querySelector('.pet-strip-range');
  if(!strip||!slider)return;
@@ -7315,7 +7332,6 @@ function dp273Owner(){return dp273IsOwner(dp273OwnerIndex)?dp273OwnerIndex:0;}
 function dp273RouteOwner(tab){
  if(state.dpExternalPublic)return;
  if(tab==='me'){
-  if(state.emptyPreview)return;
   if(dp273IsOwner(state.dog)&&!state.emptyPreview){dp273OwnerIndex=state.dog;return;}
   if(state.tab!=='me')dp273BrowsePet={index:state.dog,blank:!!state.emptyPreview};
   dpActivatePet(dp273Owner());
