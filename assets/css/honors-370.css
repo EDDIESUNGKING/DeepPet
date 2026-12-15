@@ -237,3 +237,10 @@
 #overlay-root .dp370-honor-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;}
 #overlay-root .dp370-honor-stats>div{min-width:0;}
 #overlay-root .dp370-honor-stats b{font-size:19px;}
+
+/* R4: single requirement list and plain daily checklist */
+#overlay-root .dp379r4-cycle-list{margin:8px 0 0;padding-left:19px;display:grid;gap:7px;font-size:12px;line-height:1.55;color:#5b5665;}
+#overlay-root .dp370-daily-inner{display:block;}
+#overlay-root .dp379r4-task-guide{display:block;font-weight:400;font-size:11px;line-height:1.4;color:#666172;margin:3px 0 5px;}
+#overlay-root .dp370-task{align-items:flex-start;}
+#overlay-root .dp370-rules{margin-top:12px;}

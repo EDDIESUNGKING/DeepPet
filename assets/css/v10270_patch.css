@@ -67,3 +67,6 @@
 #dp-story-panel.dp54-full #dp54-stage.hm270 .hm-back .hm-back-glyph{display:block;transform:translateY(-2px);width:25px;height:25px;}
 #dp-story-panel.dp54-full #dp54-stage.hm270 .hm-metric[data-kind] :is(.hm-label,.hm-label span,.hm-label svg,.hm-value strong,.hm-value small){color:#fff!important;}
 #dp-story-panel.dp54-full #dp54-stage.hm270 .hm-status svg{color:#fff!important;stroke:#fff!important;}
+
+/* 10.379 static avatar: same bounds for the visible and exported portrait. */
+#dp-story-panel.dp54-full #dp54-stage.hm270 #dp54-photo[data-dp379-avatar]{object-fit:contain!important;object-position:center center!important;background:#fff!important;animation:none!important;transition:none!important;}
