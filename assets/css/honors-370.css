@@ -244,3 +244,44 @@
 #overlay-root .dp379r4-task-guide{display:block;font-weight:400;font-size:11px;line-height:1.4;color:#666172;margin:3px 0 5px;}
 #overlay-root .dp370-task{align-items:flex-start;}
 #overlay-root .dp370-rules{margin-top:12px;}
+
+/* R6: stable full-page detail, readable text and compact, wrapping rows.
+   Scope limited to milestones and public profile; clinical color classes unchanged. */
+#overlay-root .dp370-overlay{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;}
+#overlay-root .dp370-overlay .dp370-sheet{animation:none!important;transition:none!important;opacity:1!important;transform:none!important;filter:none!important;}
+#overlay-root .dp370-dialog-head{min-height:56px;padding-bottom:8px;}
+#overlay-root .dp370-back{width:44px;height:44px;}
+#overlay-root .dp370-head-space{width:44px;}
+#overlay-root .dp370-sheet-section{padding:12px;margin-top:10px;}
+#overlay-root .dp370-dialog-body{padding-top:10px;}
+#overlay-root .dp370-section-title{margin-bottom:9px;}
+#overlay-root .dp370-section-title h3{font-size:16px!important;}
+#overlay-root .dp370-section-title>small{color:#625a73;font-size:12px;}
+#overlay-root .dp370-ladder>button{min-height:78px;padding:4px 2px;gap:2px;}
+#overlay-root .dp370-ladder>button span,#overlay-root .dp370-ladder>button small{font-size:11px;line-height:1.3;}
+#overlay-root .dp370-req{margin-bottom:13px;}
+#overlay-root .dp370-req>div{flex-wrap:wrap;gap:3px 8px;}
+#overlay-root .dp370-req>div>span{font-size:13px;font-weight:600;flex:1 1 115px;overflow-wrap:anywhere;color:#494155;}
+#overlay-root .dp370-req strong{font-size:12px;flex:0 1 auto;max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:right;margin-left:auto;}
+#overlay-root .dp373-rule-hint{display:block;font-size:12px;line-height:1.45;color:#595366;margin-top:5px;overflow-wrap:anywhere;}
+#overlay-root .dp370-track{height:5px;}
+#overlay-root .dp370-medal{min-height:0;padding:8px 5px;gap:4px;}
+#overlay-root .dp370-medal-art{width:min(100%,74px);}
+#overlay-root .dp370-medal strong{font-size:12px;line-height:1.35;}
+#overlay-root .dp370-medal>small,#overlay-root .dp370-medal .dp371-rarity{font-size:11px;line-height:1.3;}
+#overlay-root .dp373-view{font-size:11px;}
+#overlay-root .dp373-explain,#overlay-root .dp379r4-cycle-list,#overlay-root .dp373-detail-note,#overlay-root .dp370-task,#overlay-root .dp379r4-task-guide{font-size:13px;line-height:1.45;}
+#overlay-root .dp370-disclaimer{font-size:12px;color:#625a73;}
+#overlay-root .dp370-bottom-space{height:calc(10px + env(safe-area-inset-bottom,0px));}
+#app .dp375-public h2{font-size:19px;margin:12px 0;}
+#app .dp375-public-card{gap:9px;padding:14px;min-height:0;}
+#app .dp375-public-card h3{margin:0;font-size:17px;}
+#app .dp375-public-symbol{width:62px;height:62px;}
+#app .dp375-public-symbol img{width:54px;height:54px;}
+#app .dp375-private{padding:10px;margin:3px 0;gap:5px;}
+#app .dp375-public-card .cta{margin:0;min-height:44px;}
+@media(max-width:350px){#overlay-root .dp370-ladder{gap:3px;}#overlay-root .dp370-ladder>button span{font-size:10px;}#overlay-root .dp370-medal strong{font-size:11px;}#overlay-root .dp370-req>div>span{flex-basis:100px;}}
+
+/* R7: compact milestone overview and one localized view-only label. */
+#app .dp379r7-readonly{margin:4px 0 8px;color:#625a73;font-size:12px;font-weight:600;line-height:1.35;}
+#overlay-root .dp370-honor-stats{grid-template-columns:repeat(2,minmax(0,1fr));}
