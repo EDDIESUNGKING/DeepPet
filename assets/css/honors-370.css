@@ -402,3 +402,14 @@
 #app .app-main .dp932-wave-page :is(.dp932-wave-events,.dp932-wave-dates){max-height:none!important;overflow:visible!important;}
 #app .app-main .dp932-wave-page :is(.dp932-wave-section,.dp932-wave-calendar){max-height:none!important;overflow:visible!important;}
 #app .app-main .dp932-wave-page .dp932-chart{max-width:100%;height:auto;}
+
+/* R21: chart inspection and history drill-down. */
+#app .dp932-chart{touch-action:pan-y;cursor:crosshair;user-select:none;-webkit-user-select:none;}
+#app .dp21-vital-readout{font-size:12px;color:#526786;line-height:1.45;min-height:18px;margin:4px 0 8px;font-variant-numeric:tabular-nums;}
+#app .dp21-period-calendar{margin-top:14px;}
+#app .dp21-period-calendar .dp905-calendar-legend{flex-wrap:wrap;}
+#app .dp21-day-back{position:sticky;top:0;z-index:7;background:#fff;}
+#app .dp21-period-calendar .dp905-calendar-legend i.none{background:#c7cbd3;}
+
+#app .dp21-period-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+#app .dp21-energy-tabs{margin:8px 0 12px;}

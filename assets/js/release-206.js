@@ -30,7 +30,7 @@ function calendar(c){
 function selectDate(c,date){if(!dateOK(date)||date>c.anchor||date<root.DeepPetUnifiedDeep.dateAdd(c.anchor,1-c.range))return;
  state.dp204Calendar=c;state.dp90WaveKind=c.kind;state.dp90WaveDate=date;state.dp905ChosenDate=date;state.dp905WaveMode='day';state.dp905WaveRange=c.range;state.dp932WaveDays=1;state.dp905PickedEvent=0;state.dp932WaveMinute=null;state.dp904WaveSelected=0;state.dp1059AlertFocus=null;state.dp919AlertReturnTab=null;state.dp1099AlertNeedsScroll=false;state.detail='dp90-waveform';state.tab='deep';state.deepType=0;state.modal='';render(true);
 }
-function openHistory(kind){const range=Number(state.range),anchor=dateOK(state.deepSelectedDate)?state.deepSelectedDate:today();const c={range,anchor,kind,pet:state.dog,epoch:state.dpPetEpoch};selectDate(c,anchor);}
+function openHistory(kind){const range=Number(state.range),anchor=dateOK(state.deepSelectedDate)?state.deepSelectedDate:today();state.dp204Calendar=null;state.dp90WaveKind=kind;state.dp90WaveDate=anchor;state.dp905ChosenDate=null;state.dp905WaveMode='period';state.dp905WaveRange=range;state.dp932WaveDays=range;state.dp932WaveMinute=null;state.dp1059AlertFocus=null;state.detail='dp90-waveform';render(true);}
 // 4G-only purchase and pairing state. Saved Bluetooth ownership cannot be migrated to real 4G.
 function normalizeStore(){state.shopSelection='4g';if(Array.isArray(state.shopCart))state.shopCart=state.shopCart.filter(x=>(typeof x==='string'?x:x?.kind)==='4g');if(state.modal==='pair-wizard')state.pairType='4g';}
 const oldWizard=wizardView;wizardView=function(){state.pairType='4g';const html=oldWizard.apply(this,arguments);if(state.pairStage===5&&typeof root.DeepPetPairingBridge?.findResults!=='function'){return html.replace(/<h3>[^<]+<\/h3>/,`<h3>${L('4G 配對服務尚未連接','4G pairing service unavailable','4G 연결 서비스 없음')}</h3>`).replace(/<p>[^<]+<\/p>/,`<p>${L('目前尚未接入項圈的 4G 雲端配對服務。服務接通後才可驗證設備身分及開始同步。','The collar cloud pairing service is not connected. Device identity must be verified before syncing.','4G 클라우드 연결 서비스가 아직 연결되지 않았습니다. 기기 인증 후 동기화할 수 있습니다.')}</p>`);}return html;};
@@ -70,7 +70,7 @@ function wellness(app){if(state.tab!=='me')return;
 }
 // Only these two detailed live channels depend on current GPS. Past dates are never changed.
 function liveCard(app){if(state.tab!=='deep'||state.detail!=='dp90-waveform')return;
- const date=state.dp90WaveDate||state.dp905ChosenDate||today(),kind=state.dp90WaveKind==='breath'?'breath':'heart';
+ const date=state.dp90WaveDate||state.dp905ChosenDate||today(),kind=state.dp90WaveKind==='breath'?'breath':'heart';if([7,30].includes(Number(state.range))||state.dp905WaveMode==='day'||date!==today())return;
  const page=$('.app-main>.app-pad',app)||$('.app-main',app);if(!page)return;
  let section=$('.dp932-wave-section',page);const title=L('即時波形','Live waveform','실시간 파형');
  // Some N/A templates omit all three cards; add the live status without touching history.
