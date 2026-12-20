@@ -1471,7 +1471,7 @@ function dp67HomePrevention(){
  const title=priority?priority.kind==='heart'?dp67L('心跳變化值得關注','心跳變化值得關注','Check today’s heart trend','오늘 심박 추세 확인'):dp67L('呼吸變化值得關注','呼吸變化值得關注','Check today’s breathing trend','오늘 호흡 추세 확인'):dp67L('根據品種與年齡，了解預防重點','根據品種與年齡，了解預防重點','Your pet’s pet-specific prevention focus','품종과 나이에 맞춘 예방 포인트');
  return `<button class="card dp67-home-card" data-action="nav" data-page="health"><div class="dp67-home-icon">✦</div><div class="grow"><b>${dp67L('個體化心肺預防','個體化心肺預防','Preventive heart & breathing care','맞춤 심폐 예방 관리')}</b><p>${title}</p><small>${esc(breedText(p))} · ${Number(p.age).toFixed(1)} ${t('years')} · ${Number(p.weight).toFixed(1)}kg</small></div><span class="dp67-home-arrow">›</span></button>`;
 }
-function dp67AgeHealth(){const valid=signalQuality().valid&&Number.isFinite(bioAgeDelta().bio);return `<section class="card dp67-age"><details><summary><span>✦ ${dp67L('AI 推算健康年齡（長期趨勢）','AI 推算健康年齡（長期趨勢）','AI-estimated biological age (long-term)','AI 추정 생체 나이 (장기 추세)')}</span><b>${valid?bioAgeDelta().bio.toFixed(1)+' '+t('years'):'—'}</b></summary><div class="dp67-age-body"><p>${dp67L('這是模型估算的長期參考，不是每天都需要查看的健康警報。','這是模型估算的長期參考，不是每天都需要查看的健康警報。','A long-term model estimate—not a daily health warning.','장기적인 모델 추정치이며 매일 확인해야 하는 건강 경고가 아닙니다.')}</p>${valid?ageTrendCard(true):''}<button data-action="age-detail" class="dp67-age-more">${dp67L('查看詳細解釋','查看詳細解釋','View details','상세 보기')} →</button></div></details></section>`;}
+function dp67AgeHealth(){const valid=signalQuality().valid&&Number.isFinite(bioAgeDelta().bio);return `<section class="card dp67-age"><details><summary><span>✦ ${dp67L('AI 推算健康年齡（長期趨勢）','AI 推算健康年齡（長期趨勢）','AI-estimated health age (long-term)','AI 추정 생체 나이 (장기 추세)')}</span><b>${valid?bioAgeDelta().bio.toFixed(1)+' '+t('years'):'—'}</b></summary><div class="dp67-age-body"><p>${dp67L('這是模型估算的長期參考，不是每天都需要查看的健康警報。','這是模型估算的長期參考，不是每天都需要查看的健康警報。','A long-term model estimate—not a daily health warning.','장기적인 모델 추정치이며 매일 확인해야 하는 건강 경고가 아닙니다.')}</p>${valid?ageTrendCard(true):''}<button data-action="age-detail" class="dp67-age-more">${dp67L('查看詳細解釋','查看詳細解釋','View details','상세 보기')} →</button></div></details></section>`;}
 
 
 ;/* assets/js/app_03.js */
@@ -1924,15 +1924,197 @@ const LANG={
  ko:{home:'오늘 상태',deep:'심층 분석',health:'건강 관리',me:'내 정보',demo:'센서 데이터는 실측값이 아닙니다.',notLive:'실제 기기 데이터가 아닙니다',current:'현재 상태',waiting:'마지막 유효 측정',connected:'기기 미연결',heartRate:'심박수',breath:'호흡',activity:'활동',resting:'휴식 중',active:'활동 중',lastSync:'마지막 동기화',battery:'배터리',today:'오늘의 요약',score:'건강 상태',storyTag:'오늘 제가 하고 싶은 말',viewEvidence:'근거 보기',attention:'주의 필요',attentionAll:'다른 알림',bioAge:'건강 나이',aiAge:'AI 건강 나이',actualAge:'실제 나이',years:'세',vsAge:'실제 나이보다',trend:'최근 14일 추이',ageBasis:'산출 근거',suggestions:'AI 맞춤 조언',suggBasis:'품종·나이·체중 및 유효 데이터 기반',viewAll:'전체 보기',collapse:'접기',overview:'건강 개요',night:'Night Guardian · 야간 모니터링',nightView:'지난밤 보기',moment:'Heart Moments · 심장 박동 순간',momentText:'소중한 심장 박동 순간을 사진으로 남겨요.',createMoment:'하트 카드 만들기',week:'최근 7일',day:'일',days:'일',personal:'14일 건강 기준',heartCategory:'심폐 상태',sleepCategory:'수면',activeCategory:'활력 및 회복',details:'상세 보기',dateRange:'날짜 범위',heartInsight:'오늘 심박과 호흡은 평소와 비슷하며 HRV 상태도 함께 보여줘요.',sleepInsight:'평소와 비슷한 시간 동안 편히 쉬었어요.',activeInsight:'활동 후 회복에 평소보다 시간이 더 걸렸어요.',average:'평균',range:'범위',effective:'데이터 범위',noSensor:'데이터 부족 시 점수 계산 안 함',aiInterpret:'AI 분석',aboutBaseline:'평균값보다 이 반려동물의 최근 14일 기준과 비교해요.',advanced:'상세 통계',min:'최소',max:'최대',dataPoints:'유효 데이터',careToday:'오늘 돌볼 일',food:'영양 관리',med:'투약 기록',reports:'검사 보고서',vaccines:'예방접종',notes:'메모',foodHint:'열량 및 식사량 관리',medHint:'투약 계획과 완료 여부',reportsHint:'정상 및 주의 결과',vaccineHint:'예방접종 예약과 이력',notesHint:'오늘의 변화 간단히 기록',foodDaily:'일일 열량 목표',logged:'기록됨',foodRemaining:'오늘 남은 양',foodGrams:'권장 식사량',foodDensity:'사료 열량 밀도',kcal100:'kcal / 100g',meal:'식사 기록',addMeal:'식사 추가',editTarget:'목표 수정',foodExplain:'양은 열량 목표와 사료 열량으로 환산하며 의료 처방이 아닙니다.',dailyMed:'오늘의 투약',nextDose:'다음 투약',taken:'복용함',pending:'예정',skip:'건너뜀',undo:'취소',addMedicine:'약 추가',medHistory:'투약 이력',medExplain:'알림 확인은 복용의 증거가 아닙니다. 시간적 연관은 인과관계가 아닙니다.',normal:'정상',attentionCount:'주의',review:'주의 필요',reportLatest:'최근 검사 결과',reportSubtitle:'검사 항목 및 검토 결과',openReport:'검사 결과 보기',uploadReport:'보고서 업로드',reportNotice:'7개 항목의 참고범위가 확인되지 않았습니다. 정상 또는 이상으로 자동 판단하지 마세요.',noFiles:'의료 해석이 제공되지 않습니다.',vaxUpcoming:'예정된 접종',daysTo:'예약까지',vaxHistory:'접종 이력',addVax:'접종 추가',vaxExplain:'접종 일정은 수의사에게 확인하세요.',quickNote:'오늘 달라진 점이 있나요?',notePlaceholder:'간단한 설명 (선택)',saveNote:'메모 저장',noteHistory:'최근 메모',noteChips:['식욕 변화','수면 변화','활동 감소','동물병원 방문','소화 상태','기타'],petProfile:'반려동물 프로필',managePets:'반려동물 관리',myDevice:'내 기기',garden:'Pet Garden',gardenHint:'선택형 근처 반려동물 커뮤니티',family:'가족 공유',alerts:'알림',language:'언어',privacy:'정보 보호',setting:'설정',device:'기기',deviceType:'기기 버전',bluetooth:'블루투스 건강 버전',cellular:'4G + GPS',connect:'로컬 연결',disconnect:'연결 해제',gardenOpt:'Pet Garden 참여',gardenOff:'위치 공유는 기본적으로 꺼져 있습니다. 가상 이웃은 표시하지 않습니다.',join:'로컬 참여',leave:'나가기',gardenDemo:'실제 근처 사용자 아님',petSwitch:'반려동물 변경',view:'보기',close:'닫기',save:'저장',cancel:'취소',ok:'확인',done:'완료',share:'이미지 저장',preview:'미리보기',healthCare:'건강 관리',weight:'체중',date:'날짜',foodNow:'오늘 섭취량',petDetails:'프로필 상세',breed:'품종',age:'나이',allGood:'지금은 우선 확인할 사항이 없어요.',reportShare:'수의사용 요약 내보내기',exported:'보고서 생성 완료 · 진료용 아님',disclaimer:'합성 건강 데이터가 포함되며 실측이나 진료용이 아닙니다.',inputError:'올바른 값을 입력하세요',saved:'저장됨',later:'업데이트됨',uploadHint:'파일명만 저장되며 의료 해석은 제공되지 않습니다.'}
 };
 // Japanese interface pass. Untranslated long-form clinical notes temporarily retain their English fallback.
-const JA_UI={home:'ホーム',deep:'詳しい分析',health:'健康管理',me:'マイページ',today:'今日のまとめ',score:'健康状態',current:'現在の状態',waiting:'最新の記録',connected:'接続済み（デモ）',heartRate:'心拍数',breath:'呼吸',activity:'活動',resting:'安静',active:'活動中',lastSync:'最終同期',battery:'バッテリー',aiAge:'AI生理年齢',bioAge:'生理年齢',actualAge:'実年齢',years:'歳',ageBasis:'推定根拠を見る',viewEvidence:'根拠を確認',deep:'詳しい分析',heartCategory:'心肺の状態',sleepCategory:'睡眠の状態',activeCategory:'活力と回復状態',details:'詳しいデータ',dateRange:'期間',day:'日',days:'日',average:'平均',range:'範囲',careToday:'今日の対応事項',food:'食事目標',med:'服薬記録',reports:'健康診断レポート',vaccines:'ワクチン記録',notes:'追加記録',personal:'14日間の基準',healthCare:'健康管理',managePets:'ペットの管理',myDevice:'マイデバイス',language:'言語',device:'デバイス',bluetooth:'Bluetooth健康版',cellular:'4G位置情報版',connect:'接続',disconnect:'切断',view:'表示',close:'閉じる',save:'保存',cancel:'キャンセル',ok:'確認',done:'完了',weight:'体重',age:'年齢',date:'日付',petProfile:'ペット情報',petDetails:'ペット情報',breed:'品種',editTarget:'目標を変更',meal:'食事記録',addMeal:'食事を追加',normal:'健康',review:'要確認',pending:'未確認',taken:'服用済み',skip:'スキップ',undo:'元に戻す',shop:'ストア',foodDaily:'1日のカロリー目標',addMedicine:'薬を追加',addVax:'ワクチンを追加',reportShare:'獣医師向け要約を作成',alert:'通知',score:'健康スコア'};
+const JA_UI={home:'ホーム',deep:'詳しい分析',health:'健康管理',me:'マイページ',today:'今日のまとめ',score:'健康状態',current:'現在の状態',waiting:'最新の記録',connected:'未接続',heartRate:'心拍数',breath:'呼吸',activity:'活動',resting:'安静',active:'活動中',lastSync:'最終同期',battery:'バッテリー',aiAge:'AI推定健康年齢',bioAge:'生理年齢',actualAge:'実年齢',years:'歳',ageBasis:'推定根拠を見る',viewEvidence:'根拠を確認',deep:'詳しい分析',heartCategory:'心肺の状態',sleepCategory:'睡眠の状態',activeCategory:'活力と回復状態',details:'詳しいデータ',dateRange:'期間',day:'日',days:'日',average:'平均',range:'範囲',careToday:'今日の対応事項',food:'食事目標',med:'服薬記録',reports:'健康診断レポート',vaccines:'ワクチン記録',notes:'追加記録',personal:'14日間の基準',healthCare:'健康管理',managePets:'ペットの管理',myDevice:'マイデバイス',language:'言語',device:'デバイス',bluetooth:'Bluetooth健康版',cellular:'4G位置情報版',connect:'接続',disconnect:'切断',view:'表示',close:'閉じる',save:'保存',cancel:'キャンセル',ok:'確認',done:'完了',weight:'体重',age:'年齢',date:'日付',petProfile:'ペット情報',petDetails:'ペット情報',breed:'品種',editTarget:'目標を変更',meal:'食事記録',addMeal:'食事を追加',normal:'健康',review:'要確認',pending:'未確認',taken:'服用済み',skip:'スキップ',undo:'元に戻す',shop:'ストア',foodDaily:'1日のカロリー目標',addMedicine:'薬を追加',addVax:'ワクチンを追加',reportShare:'獣医師向け要約を作成',alert:'通知',score:'健康スコア'};
 const JA_EXTRA={
- demo:'操作デモ・センサーデータはすべてシミュレーションです',notLive:'実際の機器データではありません',storyTag:'今日伝えたいこと',attention:'要確認',attentionAll:'その他の通知',vsAge:'実年齢との差',trend:'過去14日間の傾向',suggestions:'AIからのアドバイス',suggBasis:'品種・年齢・体重・測定傾向から推定',viewAll:'すべて見る',collapse:'閉じる',overview:'健康概要',night:'昨夜の記録',nightView:'昨夜の報告を見る',moment:'心拍の思い出',momentText:'心拍の瞬間を写真に残しましょう',createMoment:'心拍カードを作る',week:'過去7日間',heartInsight:'心拍と呼吸の状態を確認しましょう',sleepInsight:'昨夜の安静時間を確認しましょう',activeInsight:'活動後の回復状態を確認しましょう',effective:'有効測定率',noSensor:'データ不足のためスコアを表示できません',aiInterpret:'AIによる解説',aboutBaseline:'同じペットの過去14日間を基準に比較します',advanced:'詳細な統計',min:'最低',max:'最高',dataPoints:'有効データ数',foodHint:'食事目標と食事記録',medHint:'服薬予定と記録',reportsHint:'検査結果を確認',vaccineHint:'接種予定と履歴',notesHint:'日々の変化を記録',logged:'記録済み',foodRemaining:'今日の残り',foodGrams:'1日の推奨量',foodDensity:'フードのエネルギー密度',editTarget:'食事目標を変更',foodExplain:'食事目標は診断や処方ではありません',dailyMed:'今日の服薬予定',nextDose:'次の服薬',medHistory:'服薬履歴',medExplain:'服薬の確認は実際の服用を証明するものではありません',attentionCount:'要確認',reportLatest:'最新の健康診断',reportSubtitle:'検査項目と確認結果',openReport:'検査項目を見る',uploadReport:'検査結果を追加',reportNotice:'検査値は獣医師と確認してください',noFiles:'デモは医療レポートを自動診断しません',vaxUpcoming:'次のワクチン',daysTo:'予約までの日数',vaxHistory:'予防接種履歴',vaxExplain:'ワクチン計画は獣医師に確認してください',quickNote:'今日いつもと違うことは？',notePlaceholder:'メモを入力（任意）',saveNote:'記録を保存',noteHistory:'過去の記録',noteChips:['食欲の変化','睡眠の変化','活動が少ない','動物病院に行った','消化の状態','その他'],garden:'ペットガーデン',gardenHint:'近くのペットとの交流（任意）',family:'家族と共有',alerts:'通知とリマインダー',privacy:'プライバシーとデータ',setting:'アプリ設定',deviceType:'デバイスの種類',gardenOpt:'ペットガーデンに参加',gardenOff:'位置情報の共有はオフです',join:'参加する',leave:'退出する',gardenDemo:'交流デモ（実際の近隣ユーザーではありません）',petSwitch:'ペットを切り替え',share:'画像を保存',preview:'プレビュー',foodNow:'今日の食事量',allGood:'今のところ優先的な注意事項はありません',exported:'デモレポートを作成しました',disclaimer:'デモ：生理データ・スコア・医療記録はシミュレーションです。診断には使用できません',inputError:'正しい値を入力してください',saved:'保存しました',later:'更新しました',uploadHint:'ファイル名のみ保存しました（診断は行いません）'
+ demo:'センサーの実測データがありません',notLive:'実際の機器データではありません',storyTag:'今日伝えたいこと',attention:'要確認',attentionAll:'その他の通知',vsAge:'実年齢との差',trend:'過去14日間の傾向',suggestions:'AIからのアドバイス',suggBasis:'品種・年齢・体重・測定傾向から推定',viewAll:'すべて見る',collapse:'閉じる',overview:'健康概要',night:'昨夜の記録',nightView:'昨夜の報告を見る',moment:'心拍の思い出',momentText:'心拍の瞬間を写真に残しましょう',createMoment:'心拍カードを作る',week:'過去7日間',heartInsight:'心拍と呼吸の状態を確認しましょう',sleepInsight:'昨夜の安静時間を確認しましょう',activeInsight:'活動後の回復状態を確認しましょう',effective:'有効測定率',noSensor:'データ不足のためスコアを表示できません',aiInterpret:'AIによる解説',aboutBaseline:'同じペットの過去14日間を基準に比較します',advanced:'詳細な統計',min:'最低',max:'最高',dataPoints:'有効データ数',foodHint:'食事目標と食事記録',medHint:'服薬予定と記録',reportsHint:'検査結果を確認',vaccineHint:'接種予定と履歴',notesHint:'日々の変化を記録',logged:'記録済み',foodRemaining:'今日の残り',foodGrams:'1日の推奨量',foodDensity:'フードのエネルギー密度',editTarget:'食事目標を変更',foodExplain:'食事目標は診断や処方ではありません',dailyMed:'今日の服薬予定',nextDose:'次の服薬',medHistory:'服薬履歴',medExplain:'服薬の確認は実際の服用を証明するものではありません',attentionCount:'要確認',reportLatest:'最新の健康診断',reportSubtitle:'検査項目と確認結果',openReport:'検査項目を見る',uploadReport:'検査結果を追加',reportNotice:'検査値は獣医師と確認してください',noFiles:'デモは医療レポートを自動診断しません',vaxUpcoming:'次のワクチン',daysTo:'予約までの日数',vaxHistory:'予防接種履歴',vaxExplain:'ワクチン計画は獣医師に確認してください',quickNote:'今日いつもと違うことは？',notePlaceholder:'メモを入力（任意）',saveNote:'記録を保存',noteHistory:'過去の記録',noteChips:['食欲の変化','睡眠の変化','活動が少ない','動物病院に行った','消化の状態','その他'],garden:'ペットガーデン',gardenHint:'近くのペットとの交流（任意）',family:'家族と共有',alerts:'通知とリマインダー',privacy:'プライバシーとデータ',setting:'アプリ設定',deviceType:'デバイスの種類',gardenOpt:'ペットガーデンに参加',gardenOff:'位置情報の共有はオフです',join:'参加する',leave:'退出する',gardenDemo:'交流デモ（実際の近隣ユーザーではありません）',petSwitch:'ペットを切り替え',share:'画像を保存',preview:'プレビュー',foodNow:'今日の食事量',allGood:'今のところ優先的な注意事項はありません',exported:'デモレポートを作成しました',disclaimer:'デモ：生理データ・スコア・医療記録はシミュレーションです。診断には使用できません',inputError:'正しい値を入力してください',saved:'保存しました',later:'更新しました',uploadHint:'ファイル名のみ保存しました（診断は行いません）'
 };
 Object.assign(LANG,{ja:{...LANG.en,...JA_UI,...JA_EXTRA},zht:{...LANG.zh,home:'今日狀態',deep:'深入分析',health:'健康管理',me:'我的',today:'今日總結',score:'健康狀態',sleepCategory:'睡眠狀態',heartCategory:'心肺狀態',activeCategory:'精力與恢復狀態',careToday:'今日照顧'}});
 /* V10.271 canonical customer-facing terms. */
 for(const [locale,copy] of Object.entries({"zht": {"home": "首頁", "today": "今日總結", "current": "目前狀態", "heartRate": "心率", "lastSync": "最後同步", "score": "健康狀態", "sleepCategory": "睡眠", "activeCategory": "精力與恢復", "details": "查看詳情", "dateRange": "日期範圍", "heartInsight": "心率與呼吸接近平常。", "sleepInsight": "休息時間接近平常。", "activeInsight": "活動後恢復時間較長。", "effective": "資料覆蓋率", "noSensor": "資料不足", "aiInterpret": "AI 分析", "advanced": "詳細統計", "dataPoints": "讀數", "careToday": "今日照顧", "food": "飲食管理", "med": "用藥", "reports": "體檢", "vaccines": "疫苗", "notes": "備註", "bioAge": "健康年齡", "aiAge": "AI 健康年齡", "actualAge": "實際年齡", "ageBasis": "估算依據", "personal": "14天健康基線", "petProfile": "寵物資料", "family": "家庭共享", "myDevice": "我的裝置", "setting": "設定", "viewAll": "查看全部", "aboutBaseline": "與寵物近14天的平常狀態比較。", "moment": "心動時刻", "reportShare": "就醫摘要", "reportNotice": "檔案尚未經醫療解讀。", "uploadHint": "僅儲存檔名，未進行醫療解讀。", "demo": "示意數據", "notLive": "非即時量測", "connected": "尚未實際配對", "gardenDemo": "未取得即時位置", "connect": "連接", "disconnect": "中斷連接", "disclaimer": "示意數據；不作診斷。"}, "zh": {"home": "首页", "today": "今日总结", "current": "当前状态", "heartRate": "心率", "lastSync": "最后同步", "score": "健康状态", "sleepCategory": "睡眠", "activeCategory": "精力与恢复", "details": "查看详情", "dateRange": "日期范围", "heartInsight": "心率与呼吸接近平常。", "sleepInsight": "休息时间接近平常。", "activeInsight": "活动后恢复时间较长。", "effective": "数据覆盖率", "noSensor": "数据不足", "aiInterpret": "AI 分析", "advanced": "详细统计", "dataPoints": "读数", "careToday": "今日照顾", "food": "饮食管理", "med": "用药", "reports": "体检", "vaccines": "疫苗", "notes": "备注", "bioAge": "健康年龄", "aiAge": "AI 健康年龄", "actualAge": "实际年龄", "ageBasis": "估算依据", "personal": "14天健康基线", "petProfile": "宠物资料", "family": "家庭共享", "myDevice": "我的设备", "setting": "设置", "viewAll": "查看全部", "aboutBaseline": "与宠物近14天的平常状态比较。", "moment": "心动时刻", "reportShare": "就医摘要", "reportNotice": "文件尚未经医疗解读。", "uploadHint": "仅保存文件名，未进行医疗解读。", "demo": "示意数据", "notLive": "非实时测量", "connected": "尚未实际配对", "gardenDemo": "未获取实时位置", "connect": "连接", "disconnect": "断开连接", "disclaimer": "示意数据；不作诊断。"}, "en": {"home": "Home", "today": "Daily Summary", "current": "Current Status", "heartRate": "Heart Rate", "lastSync": "Last Synced", "score": "Health Status", "sleepCategory": "Sleep", "activeCategory": "Energy & Recovery", "details": "View Details", "dateRange": "Date Range", "heartInsight": "Heart rate and breathing are close to usual.", "sleepInsight": "Rest duration is close to usual.", "activeInsight": "Recovery took longer than usual.", "effective": "Data Coverage", "noSensor": "Insufficient Data", "aiInterpret": "AI Insights", "advanced": "Statistics", "dataPoints": "Readings", "careToday": "Today's Care", "food": "Nutrition", "med": "Medication", "reports": "Checkups", "vaccines": "Vaccinations", "notes": "Notes", "bioAge": "Health Age", "aiAge": "AI Health Age", "actualAge": "Actual Age", "ageBasis": "Estimation Method", "personal": "14-Day Baseline", "petProfile": "Pet Profile", "family": "Family Sharing", "myDevice": "My Device", "setting": "Settings", "viewAll": "View All", "aboutBaseline": "Compared with the pet’s usual 14-day pattern.", "moment": "Heart Moment", "reportShare": "Vet Visit Summary", "reportNotice": "No clinical interpretation.", "uploadHint": "File name saved; no clinical interpretation.", "demo": "Illustrative data", "notLive": "Not a live measurement", "connected": "Not Paired", "gardenDemo": "No Live Location", "connect": "Connect", "disconnect": "Disconnect", "disclaimer": "Illustrative data. Not a diagnosis."}, "ko": {"home": "홈", "today": "오늘 요약", "current": "현재 상태", "heartRate": "심박수", "lastSync": "최근 동기화", "score": "건강 상태", "sleepCategory": "수면", "activeCategory": "활력 및 회복", "details": "상세 보기", "dateRange": "기간", "heartInsight": "심박수와 호흡이 평소와 비슷합니다.", "sleepInsight": "휴식 시간이 평소와 비슷합니다.", "activeInsight": "활동 후 회복 시간이 평소보다 길었습니다.", "effective": "데이터 범위", "noSensor": "데이터 부족", "aiInterpret": "AI 분석", "advanced": "상세 통계", "dataPoints": "측정값", "careToday": "오늘의 돌봄", "food": "영양 관리", "med": "복약", "reports": "건강검진", "vaccines": "예방접종", "notes": "메모", "bioAge": "건강 나이", "aiAge": "AI 건강 나이", "actualAge": "실제 나이", "ageBasis": "산출 근거", "personal": "14일 건강 기준", "petProfile": "반려동물 정보", "family": "가족 공유", "myDevice": "내 기기", "setting": "설정", "viewAll": "전체 보기", "aboutBaseline": "최근 14일의 평소 상태와 비교합니다.", "moment": "심장 박동 순간", "reportShare": "진료 요약", "reportNotice": "의료 해석이 제공되지 않습니다.", "uploadHint": "파일명만 저장되며 의료 해석은 제공되지 않습니다.", "demo": "예시 데이터", "notLive": "실시간 측정 아님", "connected": "기기 미연결", "gardenDemo": "실시간 위치 없음", "connect": "연결", "disconnect": "연결 해제", "disclaimer": "예시 데이터. 진단용 아님."}})) Object.assign(LANG[locale],copy);
 LANG.zht.careToday='今日照顧';LANG.zh.careToday='今日照顾';
 const JA_PHRASES={
+"這一天的詳細紀錄目前不可用。":"この日の詳細記録は現在利用できません。",
+"選擇介面語言。所有主頁、健康記錄、設備與商城的標籤將切換。":"表示言語を選んでください。",
+"切換後會保留目前寵物與健康資料。":"言語を変更してもペットと健康記録は保持されます。",
+"另一個分頁已有更新。請重新載入再修改，以免覆蓋健康紀錄。":"別のタブで記録が更新されました。上書きを防ぐため再読み込みしてください。",
+"本機儲存失敗，變更可能無法保留。請檢查瀏覽器儲存空間。":"保存できませんでした。端末の空き容量を確認してください。",
+"健康、用藥與接種提醒":"健康・投薬・予防接種の通知",
+"今日觀察與建議":"今日の観察とアドバイス",
+"兩分鐘恢復觀察":"2分間の回復状況",
+"今天這項分數需要留意":"今日のスコアを確認しましょう",
+"有一段變化值得回看":"変化のあった時間帯を確認しましょう",
+"今天需要處理":"今日確認する項目",
+"今日最值得知道":"今日の重要なポイント",
+"今天沒有需要處理的健康事項。":"今日確認する健康管理項目はありません。",
+"今天尚無待辦事項":"今日の予定はありません。",
+"今日未讀留言":"今日の未読メッセージ",
+"用藥待確認":"投薬状況を確認",
+"即將接種疫苗":"予防接種の予定",
+"疫苗接種安排尚未確認":"予防接種の実施状況を確認",
+"今天有疫苗接種安排":"今日は予防接種の予定があります",
+"原定日期已過，請核對是否已接種並更新紀錄":"予定日を過ぎています。接種状況を確認して記録を更新してください。",
+"確認是否完成接種，完成後更新紀錄":"接種後に記録を更新してください。",
+"活動後兩分鐘恢復值得留意":"運動後2分間の回復を確認しましょう",
+"先確認項圈貼合、心率訊號品質與活動強度是否相近；留意精神、食慾與休息。明天在相似活動條件下再比較。":"首輪の装着状態、心拍信号の品質、運動強度を確認しましょう。元気・食欲・休息に注意し、同じ条件で再比較してください。",
+"請填寫日期、標題與內容":"日付、タイトル、内容を入力してください。",
+"目前尚未連線 DeepPet 項圈。":"DeepPet 首輪はまだ接続されていません。",
+"首先建立寵物檔案，再配對 4G + GPS 項圈；累積有效量測後即可查看個體化分析。":"ペットのプロフィールを作成して4G・GPS首輪を接続しましょう。有効な測定が蓄積されると個別分析を確認できます。",
+"目前這隻寵物使用免費健康管理；正式連接功能需與實際項圈 SDK 整合。":"現在は無料の健康管理機能をご利用いただけます。首輪の接続には機器SDKが必要です。",
+"正確佩戴 DeepPet 項圈":"DeepPet 首輪の正しい装着方法",
+"尚未完成實際項圈配對或佩戴驗證。":"首輪の接続と装着状態はまだ確認されていません。",
+"已配對 4G 項圈；可在我的頁面獨立控制 GPS 與電子圍欄。":"4G首輪が接続されています。マイページからGPSと安全エリアを設定できます。",
+"裝置版本只能在完成配對後改變。":"機器の種類は接続完了後に変更できます。",
+"配對項圈":"首輪を接続",
+"新增健康記錄":"健康記録を追加",
+"健康追蹤":"健康フォローアップ",
+"健康管理習慣日誌":"健康管理日誌",
+"每週健康故事":"週間健康記録",
+"就診摘要":"受診用サマリー",
+"選擇新增方式":"追加方法を選択",
+"請選擇新增方式":"追加方法を選んでください。",
+"本地檔案":"ファイル",
+"本地照片":"写真",
+"拍照":"撮影",
+"手動填寫":"手入力",
+"找不到寵物 ID；跨裝置搜尋尚未連線。":"ペットIDが見つかりません。端末間検索は未接続です。",
+"請先新增寵物":"先にペットを追加してください。",
+"請先建立寵物檔案":"先にプロフィールを作成してください。",
+"確定重設 APP？本機資料將被清除。":"アプリをリセットしますか？端末内の記録が削除されます。",
+"清除自己修改的飲食目標，改回自動建議？":"食事目標を自動提案に戻しますか？",
+"確定拒絕這筆好友申請？":"友達申請を拒否しますか？",
+"撤銷這位家庭成員的查看權限？":"この家族メンバーの閲覧権限を取り消しますか？",
+"拒絕這個家庭查看請求？":"家族からの閲覧リクエストを拒否しますか？",
+
+"同日已有相同驅蟲紀錄":"同じ日の駆虫記録がすでにあります。",
+"品種（從清單選擇）":"品種（一覧から選択）",
+"輸入品種關鍵字搜尋…":"品種名で検索…",
+"請從清單選擇品種（可選混種／未知）":"一覧から品種を選択してください（ミックス・不明も選択できます）。",
+"活動中":"活動中",
+"休息中":"休息中",
+"公開 QR 資料":"公開するQR情報",
+"公開":"公開",
+"不公開":"非公開",
+"允許查看":"閲覧を許可",
+"不允許":"許可しない",
+"紀錄已刪除":"記録を削除しました。",
+"復原":"元に戻す",
+"紀錄已復原":"記録を復元しました。",
+"心動時刻":"心ときめく瞬間",
+"查看已保存的有效測量結果":"保存済みの有効な測定結果を見る",
+"查看心動時刻":"心ときめく瞬間を見る",
+"健康狀態":"健康状態",
+"心率":"心拍数",
+"呼吸":"呼吸数",
+"尚未有健康監測資料":"健康測定データがまだありません。",
+"個體健康趨勢尚未建立":"個体の健康傾向はまだ把握できていません。",
+"首次測量分數":"初回測定スコア",
+"更換照片":"写真を変更",
+"未知寵物":"不明なペット",
+"開始觀察":"観察開始",
+"未形成連續趨勢":"継続的な傾向はまだ確認されていません。",
+"與參考差異":"基準との差",
+"接下來怎麼做":"次にできること",
+"何時諮詢獸醫":"獣医師に相談する目安",
+"圖片已加入。正在確認是否可以識別食物種類。":"写真を追加しました。食事の種類を確認中です。",
+"圖片讀取失敗，請重新選擇。":"写真を読み込めませんでした。選び直してください。",
+"請核對包裝並手動輸入產品與熱量。":"包装を確認し、商品名とカロリーを入力してください。",
+"無法讀取標籤，請手動輸入。":"ラベルを読み取れませんでした。手動で入力してください。",
+"包裝熱量":"包装に記載のカロリー",
+"熱量數值":"カロリー",
+"熱量單位":"カロリーの単位",
+"時間未記錄":"時刻未記録",
+"修改這餐":"食事を編集",
+"刪除":"削除",
+"這一天尚未記錄餐食。":"この日の食事記録はまだありません。",
+"找不到餐食紀錄。":"食事記録が見つかりません。",
+"用餐日期":"食事の日付",
+"用餐時間（選填）":"食事の時刻（任意）",
+"食物":"食事",
+"移除":"削除",
+"種類":"種類",
+"重量（克）":"重量（g）",
+"品牌與產品／配方名稱":"ブランド・商品名／レシピ",
+"＋ 新增食物":"＋ 食事を追加",
+"儲存修改":"変更を保存",
+"刪除這筆餐食":"この食事を削除",
+"顆":"錠",
+"包":"包",
+"滴":"滴",
+"附件未找到，請重新上傳":"添付ファイルが見つかりません。再度追加してください。",
+"完整檢驗趨勢及數值座標":"検査値の推移と数値軸",
+"所選日期":"選択した日付",
+"檢驗值":"検査値",
+"需要完整實測時序資料才能產生趨勢。":"推移を表示するには有効な時系列測定データが必要です。",
+"目前沒有足夠資料形成趨勢。":"傾向を把握するためのデータが不足しています。",
+"有效日期與指標數值的趨勢":"有効な測定日と指標値の推移",
+"期間變化趨勢":"期間中の推移",
+"天":"日",
+"每日評分趨勢曲線":"日別スコアの推移",
+"僅原預約日":"元の予約日のみ",
+"睡眠狀態":"睡眠と休息",
+"精力與恢復":"活力と回復",
+"有效評分":"有効なスコア",
+"平均分":"平均スコア",
+"體檢報告":"健康診断結果",
+"此期間沒有紀錄":"この期間の記録はありません。",
+"本週回顧":"今週の振り返り",
+"本月回顧":"今月の振り返り",
+"生理狀態平均分":"身体状態の平均スコア",
+"日常健康紀錄":"日々の健康記録",
+"點擊單筆查看原始紀錄":"記録を選んで詳細を確認",
+"用藥記錄":"投薬記録",
+"疫苗記錄":"予防接種記録",
+"估算年齡較實際年齡小":"推定健康年齢は実年齢より低い",
+"估算年齡較實際年齡大":"推定健康年齢は実年齢より高い",
+"估算年齡與實際年齡接近":"推定健康年齢は実年齢に近い",
+"本日安靜時段":"今日の安静時間帯",
+"逐日靜息呼吸趨勢":"日別の安静時呼吸数",
+"目前缺少足夠的安靜時段，暫不評估。":"有効な安静時間帯が不足しているため、評価できません。",
+"靜息呼吸變化守護":"安静時呼吸数の変化",
+"需留意":"要確認",
+"期間有效安靜呼吸":"期間中の有効な安静時呼吸数",
+"次／分":"回/分",
+"過去14天個體參考":"過去14日間の個体基準",
+"今日安靜呼吸上升值得留意":"今日の安静時呼吸数の上昇を確認",
+"靜息呼吸近期連續偏高":"最近の安静時呼吸数が継続して高めです。",
+"裁切寵物頭像":"プロフィール写真を切り抜く",
+"拖動或縮放照片，將要保留的區域放在正方形框內。":"写真を移動・拡大して、残したい部分を正方形の枠内に合わせてください。",
+"拖動照片以調整裁切範圍":"写真を移動して切り抜く範囲を調整",
+"確定刪除此筆額外紀錄？":"この記録を削除しますか？",
+"真實寵物需要配對 4G 項圈後才能使用定位":"位置情報を使用するには4G首輪を接続してください。",
+"用藥待確認":"投薬の確認",
+"請記錄是否已服用":"投薬の有無を記録してください。",
+"即將接種疫苗":"予防接種の予定",
+"疫苗接種安排尚未確認":"予防接種の予定を確認してください。",
+"今天有疫苗接種安排":"今日は予防接種の予定があります。",
+"報告標記嚴重異常":"検査結果に重大な異常の記載があります。",
+"原報告標註與檢驗數值不一致":"検査結果の数値と判定が一致していません。",
+"今天體檢結果需要查看":"今日の検査結果を確認",
+"請核對報告與獸醫意見":"検査結果を確認し、獣医師に相談してください。",
+"恢復觀察尚未完成":"回復の記録がまだありません。",
+"請記錄精神、食慾與休息情況，方便追蹤恢復":"元気、食欲、休息を記録して回復を見守りましょう。",
+"另一個分頁已有更新。請重新載入再修改，以免覆蓋健康紀錄。":"別のタブで記録が更新されました。再読み込みしてから編集してください。",
+"本機儲存失敗，變更可能無法保留。請檢查瀏覽器儲存空間。":"保存できませんでした。端末の空き容量を確認してください。",
+"找不到此 ID。跨裝置搜尋尚未連接。":"IDが見つかりません。端末間の検索は利用できません。",
+"跨裝置共享尚未連接。其他人不可修改紀錄。":"端末間の共有は未接続です。他の利用者は編集できません。",
+"飼主可管理本機查看權限；跨裝置共享尚未連接。":"端末内の閲覧権限を管理できます。端末間の共有は未接続です。",
+"邀請家人一起照顧":"家族と一緒にお世話",
+"唯讀欄位設定（僅本機）":"閲覧権限（この端末のみ）",
+"正在從什麼情況恢復？":"何から回復していますか？",
+"沒買項圈，也可以開始照顧":"首輪がなくても健康管理を始められます。",
+"名稱":"名前",
+"物種":"動物の種類",
+"品種":"品種",
+"年齡":"年齢",
+"體重":"体重",
+"基本檔案":"基本情報",
+"健康摘要":"健康のまとめ",
+"飲食紀錄":"食事の記録",
+"沒有額外症狀":"その他の症状なし",
+"咳嗽":"咳",
+"呼吸情況改變":"呼吸の変化",
+"免費健康管理":"無料の健康管理",
+"今日照顧":"今日のお世話",
  '心肺綜合狀態':'心肺の総合状態','睡眠情況':'睡眠の状態','精力與恢復狀態':'元気と活動の総合状態','心搏變異觀察指標':'心拍変動指標',
  '全天睡眠與休息總時長':'毎晩の睡眠・休息の合計時間','睡眠與休息／活動時間軸':'睡眠・休息／活動の時間軸','睡眠與休息':'睡眠・休息',
  '精力情況':'元気の状態','活動情況':'活動の状態','兩分鐘心率恢復':'2分間の心拍回復','各項分數測算依據與指標解釋':'各スコアの算出根拠と指標の説明',
@@ -1962,7 +2144,7 @@ Object.assign(JA_PHRASES,{
  '授權已儲存於本機；尚未開放跨裝置共享。':'端末内の承認を保存しました。端末間共有はまだ利用できません。',
  '已拒絕本機請求':'端末内の申請を拒否しました',
  '已撤銷本機授權紀錄':'端末内の承認を取り消しました',
- '正式版連接帳號服務後，才可由飼主授權共享；目前僅供本機體驗。':'アカウント連携後に所有者の承認による共有が可能になります。現在は端末内の体験版です。',
+ '飼主可管理本機查看權限；跨裝置共享尚未連接。':'アカウント連携後に所有者の承認による共有が可能になります。現在は端末内の体験版です。',
  '此邀請碼只供本機流程體驗，不能跨裝置加入。':'この招待コードは端末内の体験版専用です。他の端末では使用できません。',
  '本機授權紀錄':'端末内の承認記録','授權僅儲存於本機，尚未共享資料':'端末内の承認プレビューのみで、記録は共有されていません。',
  '本機家庭授權體驗':'端末内の家族共有プレビュー',
@@ -1989,7 +2171,7 @@ let state={...initial,...stored,tourStep:0,tab:'home',detail:null,modal:'',chart
 if(!state.dpGalleryExpanded132){
  const SHIFT=15,oldBase=15;
  const keys=new Set(['petOverrides','dpVerifiedDaysByPet','dpDemoDailySnapshots','devicesByPet',
-  'reportOverridesByDog','reportHiddenDatesByDog','dp921HiddenReports','dp921ReplacedReports',
+  'reportOverridesByDog','reportHiddenDatesByDog','dp921HiddenReports','dp921ReplacedReports','dpR24ReportTrash',
   'mealItems','carePlans','geoFencesByPet','geoPositionsByPet','geoAlertsByPet',
   'userReportEntries','foodTarget','freeCareRecords','dpHeartAcquired',
   'dpShowcaseMealsV973','dp70FeedbackDates','dp70FeedbackDrafts','dp932Steps',
@@ -2074,11 +2256,11 @@ function dpSystemLanguage(){
  const k=String(raw).replace(/_/g,'-').toLowerCase();
  if(k.startsWith('zh'))return (/hant|^zh-(tw|hk|mo)/.test(k))?'zht':'zh';
  if(k.startsWith('ko'))return 'ko';
- if(k.startsWith('ja'))return 'en';
+ if(k.startsWith('ja'))return 'ja';
  return 'en';
 }
 if(!state.dpLanguageUserOverride)state.lang=dpSystemLanguage();
-if(!['zh','zht','en','ko'].includes(state.lang))state.lang='en';
+if(!['zh','zht','en','ko','ja'].includes(state.lang))state.lang='en';
 document.documentElement.lang=({zht:'zh-Hant',zh:'zh-Hans',en:'en',ko:'ko',ja:'ja'})[state.lang]||'en';
 
 delete state.signalQualityByPet;
@@ -2293,7 +2475,7 @@ function dp335CanWrite(){return !state.emptyPreview&&!state.dpExternalPublic&&st
 function dp335CanWritePath(paths){const k=String(state.dog);return dp335CanWrite()&&paths.every(([b,key])=>String(key)===k||(['mealItems','foodLog'].includes(b)&&String(key).startsWith(k+'-')));}
 const dp335WriteActions=new Set(('report-open-attachment save-heart-image avatar-change avatar-camera avatar-gallery avatar-save dp-event-to-moment dp-moment-save dp-solo-start dp-solo-stop care-plan-start care-plan-restart care-plan-checkin care-plan-edit-checkin care-plan-delete-checkin behavior-log behavior-demo-load behavior-demo-clear free-add-record free-save-record deworm-edit deworm-cancel deworm-delete food-edit meal-edit meal-edit-add-part meal-edit-remove-part meal-edit-save meal-delete food-add-part food-remove-part reset-food-target add-meal med-add vax-toggle vax-complete-save vax-add upload-report toggle-garden-visibility set-garden-mode toggle-rec garden-send garden-perspective family-copy-code family-request family-approve family-deny family-revoke family-permission dp335-public-field dp335-family-field device-find pair-method pair-scan pair-back-types pair-pick-device pair-back-results pair-none-found pair-retry pair-buy-4g pair-commit shop-select-product shop-plan shop-add shop-remove shop-checkout shop-continue-payment shop-pay-method shop-submit-payment shop-finish edit-pet save-food save-meal med-edit med-edit-save med-pause med-pause-save med-delete-ask med-delete-confirm vax-reschedule vax-reschedule-save dose-mark dose-confirm-save med-toggle med-skip save-med save-vax vax-edit vax-edit-save vax-delete vax-delete-confirm report-delete-day report-edit report-edit-save report-delete report-delete-confirm note-edit note-cancel note-delete note-chip note-add choose-import import-next save-import pick-collar gps-quick-demo gps-sim-position gps-clear-alerts gps-upgrade-4g gps-home-enable toggle-gps toggle-fence save-geofence-settings fence-redraw save-fence-shape garden-enable-gps garden-gps-demo save-fence garden-toggle save-pet setting-notify garden-follow garden-wave family-add reset-demo dp70-feedback-save dp926-wear-disable dp926-wear-toggle chat-camera chat-gallery chat-attachments chat-voice food-target dp-friend-accept dp-friend-deny dp-friend-request dp-friend-scan dp-scan-start').split(' '));
 const dp335LegacyExamActions=new Set('wizard pick add-row remove-row save'.split(' '));
-const dp335ExamActions=new Set('choose-source open-wizard edit-report delete-report save add-row remove-row add-test remove-test attach-file source open-attachment add-item remove-item import-add import-remove import-read import-review import-apply import-back import-switch import-stop saved-attachment'.split(' '));
+const dp335ExamActions=new Set('restore-deleted purge-deleted choose-source open-wizard edit-report delete-report save add-row remove-row add-test remove-test attach-file source open-attachment add-item remove-item import-add import-remove import-read import-review import-apply import-special import-back import-switch import-stop saved-attachment'.split(' '));
 function dp335BlockedAction(action){return !dp335CanWrite()&&dp335WriteActions.has(action);}
 function dp335RootAllowed(keys){return !state.dpExternalPublic&&(dp335CanWrite()||keys.every(k=>['lang','dpLanguageUserOverride'].includes(k))||(!state.emptyPreview&&dp273IsOwner(state.dog)&&keys.length===1&&keys[0]==='dpSocial'));}
 const dp335PublicFields=['name','species','breed','age'];
@@ -2307,8 +2489,13 @@ function dp335ProjectPublic(p){const out={version:2,id:p.publicId||dpPetId(p.ind
 function dp335DecodePublic(x){if(!x||![1,2].includes(x.version)||typeof x.id!=='string'||!/^DP-[0-9A-F-]{6,24}$/.test(x.id))return null;const out={version:x.version,id:x.id};for(const k of ['name','breed'])if(typeof x[k]==='string'&&x[k].trim())out[k]=x[k].trim().slice(0,k==='name'?40:70);if(['dog','cat'].includes(x.species))out.species=x.species;for(const k of ['age'])if(typeof x[k]==='number'&&Number.isFinite(x[k])&&x[k]>=(k==='age'?0:0.01)&&x[k]<=(k==='age'?35:200))out[k]=x[k];return out;}
 function dp335FieldLabel(k){const v={name:['名稱','Name','이름'],species:['物種','Species','종'],breed:['品種','Breed','품종'],age:['年齡','Age','나이'],weight:['體重','Weight','체중'],profile:['基本檔案','Profile','기본 정보'],summary:['健康摘要','Health summary','건강 요약'],food:['飲食紀錄','Meals','식사'],med:['用藥紀錄','Medication','약물'],vaccines:['疫苗紀錄','Vaccines','예방접종'],deworming:['驅蟲紀錄','Deworming','구충'],exam:['體檢報告','Examinations','검진'],notes:['照顧筆記','Care notes','돌봄 기록'],recovery:['恢復觀察','Recovery','회복'],location:['位置','Location','위치']}[k];return label3(...v);}
 function dp335PublicControls(){if(!dp335CanWrite())return '';return `<section class="dp335-privacy"><h4>${label3('公開 QR 資料','Public QR fields','공개 QR 정보')}</h4><p class="notices">${label3('預設不公開。僅選中的欄位與寵物 ID 會放進新 QR。已發出的 QR 為靜態資料，無法撤回。','Private by default. New QR links contain only selected fields and pet ID. Previously sent QR links are static and cannot be revoked.','기본 비공개. 선택한 항목과 ID만 새 QR에 포함됩니다. 이전 QR은 회수할 수 없습니다.')}</p>${dp335PublicFields.map(k=>`<div class="privacy-data-row"><b>${dp335FieldLabel(k)}</b><button class="cta secondary" data-action="dp335-public-field" data-key="${k}" aria-pressed="${dp335PublicAllowed(state.dog,k)}">${dp335PublicAllowed(state.dog,k)?label3('公開','Shared','공개'):label3('不公開','Private','비공개')}</button></div>`).join('')}</section>`;}
-function dp335FamilyControls(r){if(!dp335CanWrite())return '';return `<details class="dp335-privacy"><summary>${label3('唯讀欄位設定（僅本機）','Read-only scopes (local only)','읽기 범위 (로컬)')}</summary><p class="notices">${label3('此設定尚未連接跨帳號服務。其他人不得修改資料。','No cross-account service is connected. Other people cannot edit records.','계정 간 공유는 미연결 상태입니다. 다른 사람은 수정할 수 없습니다.')}</p>${dp335FamilyFields.map(k=>`<div class="privacy-data-row"><b>${dp335FieldLabel(k)}</b><button class="cta secondary" data-action="dp335-family-field" data-id="${esc(r.id)}" data-key="${k}" aria-pressed="${dp335FamilyCanView(state.dog,r.id,k)}">${dp335FamilyCanView(state.dog,r.id,k)?label3('允許查看','Allow view','보기 허용'):label3('不允許','Not allowed','허용 안 함')}</button></div>`).join('')}</details>`;}
+function dp335FamilyControls(r){if(!dp335CanWrite())return '';return `<details class="dp335-privacy"><summary>${label3('唯讀欄位設定（僅本機）','Read-only scopes (local only)','읽기 범위 (로컬)')}</summary><p class="notices">${label3('跨裝置共享尚未連接。其他人不可修改紀錄。','Cross-device sharing is not connected. Other people cannot edit records.','계정 간 공유는 미연결 상태입니다. 다른 사람은 수정할 수 없습니다.')}</p>${dp335FamilyFields.map(k=>`<div class="privacy-data-row"><b>${dp335FieldLabel(k)}</b><button class="cta secondary" data-action="dp335-family-field" data-id="${esc(r.id)}" data-key="${k}" aria-pressed="${dp335FamilyCanView(state.dog,r.id,k)}">${dp335FamilyCanView(state.dog,r.id,k)?label3('允許查看','Allow view','보기 허용'):label3('不允許','Not allowed','허용 안 함')}</button></div>`).join('')}</details>`;}
 
+function dpR24UndoAllowed(entry,ctx,now){return !!entry&&!!ctx?.owner&&entry.pet===String(ctx.pet)&&entry.epoch===ctx.epoch&&now<=entry.expires;}
+function dpR24InsertDeleted(list,item,index){if(!Array.isArray(list)||!item||item.id!=null&&list.some(x=>x?.id===item.id))return false;list.splice(Math.max(0,Math.min(index,list.length)),0,item);return true;}
+let dpR24UndoTimer=null,dpR24UndoEntry=null;
+function dpR24ClearUndo(){clearTimeout(dpR24UndoTimer);dpR24UndoTimer=null;dpR24UndoEntry=null;document.getElementById('dp-r24-undo')?.remove();}
+function dpR24ShowUndo(bucket,key,index,item){if(!dp335CanWrite())return;dpR24ClearUndo();const entry={bucket,key,index,item:JSON.parse(JSON.stringify(item)),pet:String(state.dog),epoch:state.dpPetEpoch,expires:Date.now()+10000};dpR24UndoEntry=entry;const host=document.createElement('div');host.id='dp-r24-undo';host.setAttribute('role','status');host.style.cssText='position:fixed;z-index:100000;left:50%;bottom:calc(88px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(90%,420px);background:#302b40;color:#fff;padding:12px;border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 6px 18px #0002';host.append(document.createTextNode(label3('紀錄已刪除','Record deleted','기록이 삭제되었습니다')));const button=document.createElement('button');button.type='button';button.textContent=label3('復原','Undo','실행 취소');button.style.cssText='color:#fff;background:transparent;border:1px solid #fff9;border-radius:8px;padding:10px;font-weight:600';button.onclick=()=>{if(dpR24UndoEntry!==entry||!dpR24UndoAllowed(entry,{owner:dp335CanWrite(),pet:state.dog,epoch:state.dpPetEpoch},Date.now())){dpR24ClearUndo();return;}const list=state[entry.bucket]?.[entry.key];if(!Array.isArray(list)||entry.item.id!=null&&list.some(x=>x?.id===entry.item.id)){dpR24ClearUndo();return;}if(dpCareCommit([[entry.bucket,entry.key]],()=>dpR24InsertDeleted(list,entry.item,entry.index))){dpR24ClearUndo();render();toast(label3('紀錄已復原','Record restored','기록을 복원했습니다'));}};host.append(button);document.body.append(host);dpR24UndoTimer=setTimeout(dpR24ClearUndo,10000);}
 function dpCareCommit(paths,mutate){if(!dp335CanWritePath(paths))return false;const snapshot=dpCareSnapshot(paths);try{mutate();}catch(e){dpCareRestore(snapshot);throw e;}if(persist())return true;dpCareRestore(snapshot);return false;}
 // Permissions and request queues live at the root, not in per-pet dictionaries.
 // Roll them back as a group if the browser rejects the write; otherwise the
@@ -2630,7 +2817,7 @@ function dpFriendLabel(otherId){
 function dpFriendsOfCurrent(){const id=dpCurrentPetId();return (dpSocialState().friendIds[id]||[]).map(dpPetFromPublicId).filter(Boolean);}
 function dpFriendSend(otherId){
  const owner=dpCurrentPetId(),other=dpPetFromPublicId(otherId);
- if(!owner||!other){toast(label3('目前找不到這個 ID。跨裝置搜尋需要正式帳號服務。','ID not found locally; cross-device lookup requires a live account service.','이 기기에 없는 ID입니다. 다른 기기 검색에는 계정 서비스가 필요합니다.'));return false;}
+ if(!owner||!other){toast(label3('找不到此 ID。跨裝置搜尋尚未連接。','ID not found. Cross-device search is not connected.','이 기기에 없는 ID입니다. 다른 기기 검색에는 계정 서비스가 필요합니다.'));return false;}
  if(owner===other.publicId){toast(label3('不能加自己為好友','You cannot add yourself','자기 자신을 친구로 추가할 수 없습니다'));return false;}
  if(dpAreFriends(other.publicId,owner)){toast(label3('已經是好友','Already friends','이미 친구입니다'));return false;}
  if(dpRequestBetween(other.publicId)){toast(label3('已經有一筆等待回應的申請','A request is already pending','이미 대기 중인 요청이 있습니다'));return false;}
@@ -2978,12 +3165,12 @@ function dp280ExamTextRows(text){
  const additions={WBC:['Leukocytes','White blood cells'],RBC:['Erythrocytes','Red blood cells'],HGB:['Haemoglobin','Hemoglobin','Haemoglobin concentration'],HCT:['Haematocrit','Hematocrit'],PLT:['Thrombocytes','Platelets'],ALP:['Alkaline phosphatase'],P:['Phosphate'],TBIL:['Bilirubin (total)'],SDMA:['IDEXX SDMA™ EIA','IDEXX SDMATM EIA','IDEXX SDMA EIA'],AMYL:['a-amylase','alpha-amylase','α-amylase'],NEU:['Neuts','Segmented neutrophils','Segmented neutrophils (absolute)','Neutrophils (absolute)'],LYM:['Lymphs','Lymphocytes (absolute)'],MONO:['Monos','Monocytes (absolute)'],EOS:['Eosinophils (absolute)'],BASO:['Basos','Basophils (absolute)'],RETIC:['Retic','Reticulocytes (absolute)'],GLDH:[],FRUCTOSAMINE:[],RETIC_HGB:['Reticulocyte haemoglobin','Reticulocyte hemoglobin']};
  for(const [k,v] of Object.entries(additions))alias[k]=[...(alias[k]||[]),...v];
  const lookup=new Map(Object.entries(alias).flatMap(([code,items])=>[code,...items].map(x=>[x.normalize('NFKC').toUpperCase(),code]))),esc=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
- const names=[...lookup.keys()].sort((a,b)=>b.length-a.length).map(esc).join('|'),num='(-?(?:\\d+(?:\\.\\d+)?|\\.\\d+))',flag='(?:[HL↑↓*]+\\s*)?',unit='([^\\s]+)',range='(?:[\\[(]\\s*)?'+num+'\\s*[-–—~～]\\s*'+num+'(?:\\s*[\\])])?';
+ const names=[...lookup.keys()].sort((a,b)=>b.length-a.length).map(esc).join('|'),num='(-?(?:\\d+(?:\\.\\d+)?|\\.\\d+)(?:[eE][+-]?\\d+)?)',flag='(?:[HL↑↓*]+\\s*)?',unit='([^\\s]+)',range='(?:[\\[(]\\s*)?'+num+'\\s*[-–—~～]\\s*'+num+'(?:\\s*[\\])])?';
  const prefix='^\\s*('+names+')\\s*(?:[:：]|[（(]\\s*[A-Za-z]+\\s*[）)])?\\s+';
  const patterns=[new RegExp(prefix+num+'\\s+'+flag+unit+'\\s+'+range+'\\s*'+flag+'$','i'),new RegExp(prefix+num+'\\s+'+flag+range+'\\s+'+unit+'\\s*'+flag+'$','i')];
  const seen=new Map(),conflicts=new Set(),unparsed=[],knownLine=new RegExp('^\\s*(?:'+names+')(?:\\s|[:：(%]|$)','i');
  for(let line of String(text||'').split(/\r?\n/)){
-  const original=line.trim();line=line.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g,m=>'^'+[...m].map(x=>'⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(x)).join('')).normalize('NFKC').replace(/[−]/g,'-').replace(/\s*\/\s*/g,'/').replace(/\s*([~–—])\s*/g,'$1').replace(/\b[xX×]\s+(?=10\^?\d)/g,'x').trim();
+  const original=line.trim();line=line.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g,m=>'^'+[...m].map(x=>'⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(x)).join('')).normalize('NFKC').replace(/[−]/g,'-').replace(/(?<![\d.,])(-?\d+),(\d{1,2})(?![\d.,])/g,'$1.$2').replace(/\s*\/\s*/g,'/').replace(/\s*([~–—])\s*/g,'$1').replace(/\b[xX×]\s+(?=10\^?\d)/g,'x').replace(/[\t \u00a0]+/g,' ').trim();
   // Absolute cell counts and percentages are distinct measurements. Never merge them.
   const percentPrefix=/^%\s*/.test(line)||/^(?:NEU|NEUT|LYM|LYMPH|MONO|EOS|BASO|RETIC)\s*%\s/i.test(line);if(percentPrefix)line=line.replace(/^%\s*/,'').replace(/^(NEU|NEUT|LYM|LYMPH|MONO|EOS|BASO|RETIC)\s*%\s/i,'$1 ');
   let m=patterns[0].exec(line),v,u,lo,hi;if(m){[, ,v,u,lo,hi]=m;}else if((m=patterns[1].exec(line))){[, ,v,lo,hi,u]=m;}
@@ -3000,27 +3187,101 @@ function dp280ExamTextRows(text){
 }
 // R22: identify actual examination/collection dates independently from lab receipt and issue dates.
 // Ambiguous numeric day/month order, impossible dates, and conflicting sampling dates are never guessed.
+function dpExamResultType(value){const v=String(value??'').trim();if(/^[<>≤≥]\s*-?(?:\d+(?:\.\d+)?|\.\d+)$/.test(v))return 'comparison';if(/^(?:negative|positive|trace|阴性|阳性|陰性|陽性|微量|음성|양성|미량)$/i.test(v))return 'qualitative';return /^-?(?:\d+(?:\.\d+)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(v)&&Number.isFinite(Number(v))?'numeric':'invalid';}
+function dpExamSupplementRows(text){
+ const rows=[],seen=new Map(),conflicts=new Set();for(const line of String(text||'').normalize('NFKC').split(/\r?\n/)){
+ const m=/^\s*([A-Za-z][A-Za-z0-9 _%()/-]{0,34}?)\s+([<>≤≥]\s*-?(?:\d+(?:[.,]\d+)?|\.\d+)|(?:negative|positive|trace)|-?\d+(?:[.,]\d+)?)\s*([^\s]*)\s*(.*?)\s*$/i.exec(line);if(!m)continue;
+ const name=m[1].trim().toUpperCase(),value=m[2].replace(/,([0-9]{1,2})$/g,'.$1').replace(/\s+/g,''),unit=m[3],tail=m[4],kind=dpExamResultType(value);if(!/^(?:ALT|AST|ALP|GGT|SDMA|CREA|GLU|BUN|WBC|RBC|PLT|HGB|HCT|T4|FT4|TSH|KETONES?|PROTEIN|BLOOD|BILIRUBIN|NITRITE|LEUKOCYTES|GLUCOSE|URINE PROTEIN)$/.test(name)||kind==='invalid')continue;
+ let lo='',hi='',cmp='';const range=/^(-?\d+(?:\.\d+)?)\s*[-–—~]\s*(-?\d+(?:\.\d+)?)$/.exec(tail),single=/^([<>≤≥])\s*(-?\d+(?:\.\d+)?)$/.exec(tail);
+ if(range){lo=range[1];hi=range[2];}else if(single){cmp=single[1];if(/[<≤]/.test(cmp))hi=single[2];else lo=single[2];}else if(tail)continue;
+ if(kind==='numeric'&&!single)continue;if(kind!=='qualitative'&&!unit)continue;
+ if(kind==='qualitative'&&unit)continue;
+ const row={name,value,unit,referenceUnit:unit,referenceLow:lo,referenceHigh:hi,reportedReferenceComparator:cmp,status:'unknown',reportedOnly:true};if(seen.has(name)){if(JSON.stringify(seen.get(name))!==JSON.stringify(row))conflicts.add(name);continue;}seen.set(name,row);rows.push(row);
+ }return rows.filter(x=>!conflicts.has(x.name));
+}
+// R26: OCR caret ambiguity is a proposal, not a measurement or a confirmed unit.
+function dpR26UnitProposal(name,unit){
+ const k=String(name||'').trim().toUpperCase(),raw=String(unit||'').trim();
+ if(/^(?:CREA|TBIL|DBIL)$/.test(k)&&/^[uµμ]mol[lL]\s*\/\s*L$/i.test(raw))return dpExamKnownUnitValid(k,'umol/L')?'umol/L':'';
+ if(!/^(?:WBC|RBC|PLT|NEU|LYM|MONO|EOS|BASO)$/.test(k))return '';
+ const m=/^([xX×]?10)\s*(?:[*%°º]|\*%)\s*(3|6|9|12)\s*\/\s*([uµμ]L|L)$/i.exec(raw);if(!m)return '';
+ const proposal=m[1]+'^'+m[2]+'/'+m[3];return dpExamKnownUnitValid(k,proposal)?proposal:'';
+}
+// Only use a unique, exact parsed source line. Duplicate rows or absent geometry are not guessed.
+function dpR26FindSourceLine(files,row){
+ const found=[];for(const file of files||[]){if(!file?.preview||!file.sourceGeometry)continue;const {width,height,lines}=file.sourceGeometry;if(!Number.isFinite(width)||!Number.isFinite(height)||width<=0||height<=0||!Array.isArray(lines))continue;
+ for(const line of lines){const b=line?.bbox;if(!b||![b.x0,b.y0,b.x1,b.y1].every(Number.isFinite)||b.x0<0||b.y0<0||b.x1>width||b.y1>height||b.x1<=b.x0||b.y1<=b.y0)continue;const matches=dp280ExamTextRows(line.text);if(matches.length!==1)continue;const x=matches[0];if(String(x.name)===String(row.name)&&String(x.value)===String(row.value)&&(String(x.unit)===String(row.unit)||!!row.unit&&dpR26UnitProposal(x.name,x.unit)===row.unit)&&String(x.referenceLow)===String(row.referenceLow)&&String(x.referenceHigh)===String(row.referenceHigh))found.push({preview:file.preview,width,height,bbox:b});}}
+ return found.length===1?found[0]:null;
+}
+function dpExamKnownUnitValid(name,unit){
+ const key=String(name||'').trim().toUpperCase(),u=String(unit||'').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g,m=>'^'+[...m].map(x=>'⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(x)).join('')).normalize('NFKC').toLowerCase().replace(/[µμ]/g,'u').replace(/\s/g,'').replace(/^[x×](?=10)/,'');
+ const units={ALT:'u/l|iu/l|ukat/l',AST:'u/l|iu/l|ukat/l',ALP:'u/l|iu/l|ukat/l',GGT:'u/l|iu/l|ukat/l',GLDH:'u/l|iu/l|ukat/l',CK:'u/l|iu/l|ukat/l',AMYL:'u/l|iu/l|ukat/l',LIPA:'u/l|iu/l|ukat/l',GLU:'mg/dl|mmol/l',CREA:'mg/dl|umol/l',BUN:'mg/dl|mmol/l',SDMA:'ug/dl|umol/l',HCT:'%|l/l',HGB:'g/dl|g/l|mmol/l',ALB:'g/dl|g/l',TP:'g/dl|g/l',GLOB:'g/dl|g/l',WBC:'10^9/l|10^3/ul|k/ul|cells/ul|/ul',PLT:'10^9/l|10^3/ul|k/ul|cells/ul|/ul',RBC:'10^12/l|10^6/ul|m/ul|cells/ul|/ul',NEU:'10^9/l|10^3/ul|k/ul|cells/ul|/ul',LYM:'10^9/l|10^3/ul|k/ul|cells/ul|/ul',MONO:'10^9/l|10^3/ul|k/ul|cells/ul|/ul',EOS:'10^9/l|10^3/ul|k/ul|cells/ul|/ul',BASO:'10^9/l|10^3/ul|k/ul|cells/ul|/ul',MCV:'fl',MCH:'pg',MCHC:'g/dl|g/l|mmol/l',MPV:'fl',RDW:'%|fl',TBIL:'mg/dl|umol/l',DBIL:'mg/dl|umol/l',NA:'mmol/l|meq/l',K:'mmol/l|meq/l',CL:'mmol/l|meq/l',CA:'mmol/l|mg/dl',P:'mmol/l|mg/dl',CHOL:'mmol/l|mg/dl',TRIG:'mmol/l|mg/dl'};
+ if(/^(?:NEU|LYM|MONO|EOS|BASO|RETIC)%$/.test(key))return u==='%';
+ return !units[key]||units[key].split('|').includes(u);
+}
 function dpExamImportDates(text,maxDate='9999-12-31'){
- const months='january february march april may june july august september october november december'.split(' '),results=[];
- const labels=[['exam',/^(?:sample collection date|date of collection|collection date(?:\/time)?|sample collected|collected(?: on| at)?|sampled|test date(?:\/time)?|exam(?:ination)? date(?:\/time)?|檢測日期|检测日期|檢驗日期|检验日期|採樣日期|采样日期|採血日期|采血日期|검사일|채혈일)\s*[:：]?\s*/i],['receipt',/^(?:date of receipt|received(?: date| on| at)?|receipt date|收件日期|接收日期|접수일)\s*[:：]?\s*/i],['report',/^(?:report created on|report date(?:\/time)?|date of report|date of result|reported(?: on)?|報告日期|报告日期|보고서 날짜)\s*[:：]?\s*/i]];
+ const months='january february march april may june july august september october november december'.split(' '),results=[],pendingTimes=[];
+ const labels=[['exam',/^(?:sample collection date|sampling date(?:\/time)?|sample date(?:\/time)?|date of collection|collection date(?:\/time)?|sample collected|collected(?: on| at)?|sampled|test date(?:\/time)?|exam(?:ination)? date(?:\/time)?|檢測日期|检测日期|檢驗日期|检验日期|採樣日期|采样日期|採血日期|采血日期|검사일|채혈일)\s*[:：]?\s*/i],['receipt',/^(?:date of receipt|received(?: date| on| at)?|receipt date|收件日期|接收日期|접수일)\s*[:：]?\s*/i],['report',/^(?:report created on|report date(?:\/time)?|date of report|date of result|reported(?: on)?|報告日期|报告日期|보고서 날짜)\s*[:：]?\s*/i]];
  const iso=(y,m,d)=>{const k=String(y).padStart(4,'0')+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0');const t=new Date(k+'T12:00:00Z');return Number(y)>=1900&&Number.isFinite(+t)&&t.toISOString().slice(0,10)===k?k:'';};
  for(const line of String(text||'').normalize('NFKC').split(/\r?\n/)){
-  const raw=line.trim();const standalone=/^(?:collection time|sample collection time|sampling time|test time|exam(?:ination)? time|採樣時間|采样时间|採血時間|采血时间|檢測時間|检测时间|검사 시간|채혈 시간)\s*[:：]\s*(\d{1,2}):([0-5]\d)(?::([0-5]\d))?\s*(AM|PM)?$/i.exec(raw);if(standalone){const prev=results[results.length-1];let h=+standalone[1];if(standalone[4])h=h>=1&&h<=12?h%12+(standalone[4].toUpperCase()==='PM'?12:0):99;if(prev?.kind==='exam'&&h<24){const time=String(h).padStart(2,'0')+':'+standalone[2]+(standalone[3]===undefined?'':':'+standalone[3]);if(!prev.time){prev.time=time;prev.raw+='\n'+raw;}else results.push({kind:'exam',raw,dates:[...prev.dates],time});}continue;}const label=labels.find(([,r])=>r.test(raw));if(!label)continue;
+  const raw=line.replace(/[\t \u00a0]+/g,' ').trim();const standalone=/^(?:collection time|sample collection time|sampling time|sample time|test time|exam(?:ination)? time|採樣時間|采样时间|採血時間|采血时间|檢測時間|检测时间|검사 시간|채혈 시간)\s*[:：]\s*(\d{1,2}):([0-5]\d)(?::([0-5]\d))?\s*(AM|PM)?\s*(Z|[+-](?:0\d|1[0-4]):?[0-5]\d)?$/i.exec(raw);if(standalone){const role=/^(?:test|exam|檢測|检测|검사)/i.test(raw)?'exam':'collection';let h=+standalone[1];if(standalone[4])h=h>=1&&h<=12?h%12+(standalone[4].toUpperCase()==='PM'?12:0):99;if(h<24){const time=String(h).padStart(2,'0')+':'+standalone[2]+(standalone[3]===undefined?'':':'+standalone[3]);pendingTimes.push({kind:role,raw,time,timezone:(standalone[5]||'').toUpperCase()});}continue;}const label=labels.find(([,r])=>r.test(raw));if(!label)continue;
   const val=raw.replace(label[1],'');let m,dates=[],tail='';
   if((m=/^(\d{4})\s*[-/.年]\s*(\d{1,2})\s*[-/.月]\s*(\d{1,2})(?:日)?(?=$|[^0-9])/.exec(val))){dates=[iso(m[1],m[2],m[3])];tail=val.slice(m[0].length);}
   else if((m=/^(\d{1,2})([./-])(\d{1,2})\2(\d{4})\b/.exec(val))){dates=[iso(m[4],m[3],m[1]),iso(m[4],m[1],m[3])];tail=val.slice(m[0].length);}
   else if((m=/^(\d{1,2})[-\s]+([A-Za-z]{3,9})[-\s]+(\d{4})\b/.exec(val))){const mo=months.findIndex(x=>x===m[2].toLowerCase()||x.slice(0,3)===m[2].toLowerCase())+1;dates=[iso(m[3],mo,m[1])];tail=val.slice(m[0].length);}
   else if((m=/^([A-Za-z]{3,9})\s+(\d{1,2}),?\s+(\d{4})\b/.exec(val))){const mo=months.findIndex(x=>x===m[1].toLowerCase()||x.slice(0,3)===m[1].toLowerCase())+1;dates=[iso(m[3],mo,m[2])];tail=val.slice(m[0].length);}
-  dates=[...new Set(dates.filter(Boolean))];let time='';const tm=/^\s*(?:T|at\s+)?(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(AM|PM)?\b/i.exec(tail);
+  dates=[...new Set(dates.filter(Boolean))];let time='';const tm=/^\s*(?:T|at\s+)?(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(AM|PM)?(?=\s|Z|[+-]|$)/i.exec(tail);
   if(tm){let h=+tm[1],mi=+tm[2],sec=tm[3]===undefined?null:+tm[3];if(tm[4]&&h>=1&&h<=12)h=h%12+(tm[4].toUpperCase()==='PM'?12:0);else if(tm[4])h=99;if(h<24&&mi<60&&(sec===null||sec<60))time=String(h).padStart(2,'0')+':'+tm[2]+(sec===null?'':':'+tm[3]);}
-  results.push({kind:label[0],raw,dates,time});
+  const kind=label[0]==='exam'&&/^(?:sampl|date of collection|collection|collected|採樣|采样|採血|采血|채혈)/i.test(raw)?'collection':label[0];const zone=tm&&/^\s*(Z|[+-](?:0\d|1[0-4]):?[0-5]\d)(?:\s|$)/i.exec(tail.slice(tm[0].length));results.push({kind,raw,dates,time,timezone:zone?zone[1].toUpperCase():''});
  }
- const exam=results.filter(x=>x.kind==='exam'),unique=[...new Set(exam.flatMap(x=>x.dates))],times=[...new Set(exam.map(x=>x.time).filter(Boolean))];
- const timeKeys=[...new Set(times.map(t=>t.length===5?t+':00':t))],validDates=exam.filter(x=>x.dates.length),intersection=validDates.length?validDates.slice(1).reduce((a,x)=>a.filter(d=>x.dates.includes(d)),validDates[0].dates):[];
- const exact=exam.length>0&&exam.every(x=>x.dates.length===1)&&unique.length===1&&unique[0]<=maxDate;
- return {date:exact?unique[0]:'',time:exact&&timeKeys.length===1?(times.find(t=>t.length===8)||times[0]):'',conflict:(validDates.length>1&&!intersection.length)||timeKeys.length>1,results};
+ // Associate standalone times by explicit role, regardless of line order. If multiple dates are present, retain the conflict and do not guess a time/date pairing.
+ for(const t of pendingTimes){const rows=results.filter(x=>x.kind===t.kind),unique=[...new Set(rows.flatMap(x=>x.dates))];if(rows.length&&unique.length===1&&rows.every(x=>x.dates.length===1))results.push({...t,dates:[unique[0]]});}
+ const resolve=kind=>{const rows=results.filter(x=>x.kind===kind),unique=[...new Set(rows.flatMap(x=>x.dates))],times=[...new Set(rows.map(x=>x.time).filter(Boolean))],zones=[...new Set(rows.map(x=>x.timezone).filter(Boolean))];const timeKeys=[...new Set(times.map(t=>t.length===5?t+':00':t))],valid=rows.filter(x=>x.dates.length),intersection=valid.length?valid.slice(1).reduce((a,x)=>a.filter(d=>x.dates.includes(d)),valid[0].dates):[];const exact=rows.length>0&&rows.every(x=>x.dates.length===1)&&unique.length===1&&unique[0]<=maxDate;return {date:exact?unique[0]:'',time:exact&&timeKeys.length===1?(times.find(t=>t.length===8)||times[0]):'',timezone:zones.length===1?zones[0]:'',conflict:(valid.length>1&&!intersection.length)||timeKeys.length>1||zones.length>1,exists:rows.length>0};};
+ const collection=resolve('collection'),exam=resolve('exam'),receipt=resolve('receipt'),report=resolve('report'),primary=collection.exists?collection:exam;
+ return {date:primary.date,time:primary.time,timezone:primary.timezone,conflict:collection.conflict||exam.conflict||(!!collection.date&&!!exam.date&&exam.date<collection.date),collection,exam,receipt,report,results};
 }
-function dpExamImportIdentity(text){const species=new Set(),names=new Set(),lines=[];for(const line of String(text||'').normalize('NFKC').split(/\r?\n/)){const m=/^\s*(?:Species|物種|物种|종)\s*[:：]\s*(canine|dog|feline|cat|犬|狗|貓|猫|개|고양이)(?:\s|$)/i.exec(line);if(m){species.add(/^(?:canine|dog|犬|狗|개)$/i.test(m[1])?'dog':'cat');lines.push(line.trim());}const n=/^\s*(?:Animal name|Patient name|Pet name|寵物名稱|宠物名称|반려동물 이름)\s*[:：]\s*(.+)$/i.exec(line);if(n){names.add(n[1].trim().toLowerCase());lines.push(line.trim());}}return {species:[...species],names:[...names],lines};}
+// R24: distinguish reviewed date metadata from the immutable OCR source.
+const DP_EXAM_ROLES=['collection','exam','receipt','report'];
+function dpExamRoleDraft(meta){const out={};for(const k of DP_EXAM_ROLES){const r=meta?.[k]||{};out[k]={date:String(r.date||''),time:String(r.time||''),timezone:String(r.timezone||'')};}return out;}
+function dpExamRoleErrors(meta,maxDate){const errors=[];const validDate=d=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||d<'1900-01-01'||d>maxDate)return false;const t=new Date(d+'T12:00:00Z');return Number.isFinite(+t)&&t.toISOString().slice(0,10)===d;};for(const k of DP_EXAM_ROLES){const r=meta?.[k]||{};if(r.date&&!validDate(r.date)||r.time&&!/^([01]\d|2[0-3]):[0-5]\d(?::[0-5]\d)?$/.test(r.time)||r.timezone&&!/^(?:Z|[+-](?:0\d|1[0-3]):?[0-5]\d|[+-]14:?00)$/.test(r.timezone)||(r.time||r.timezone)&&!r.date||r.timezone&&!r.time)errors.push(k);}const precedes=(a,b)=>{if(!a?.date||!b?.date)return false;const za=a.timezone||'',zb=b.timezone||'';if(a.time&&b.time&&za&&zb){const t=r=>Date.parse(r.date+'T'+r.time+(r.timezone==='Z'?'Z':r.timezone.replace(/^([+-]\d{2})(\d{2})$/,'$1:$2')));return Number.isFinite(t(a))&&Number.isFinite(t(b))&&t(a)>t(b);}if(!za&&!zb)return a.date>b.date||a.date===b.date&&!!a.time&&!!b.time&&(a.time.length===5?a.time+':00':a.time)>(b.time.length===5?b.time+':00':b.time);if(za===zb)return a.date>b.date;return false;};for(const [a,b] of [['collection','exam'],['collection','report'],['exam','report']])if(precedes(meta?.[a],meta?.[b]))errors.push(b);return [...new Set(errors)];}
+function dpExamRolePrimary(meta){return meta?.collection?.date?'collection':meta?.exam?.date?'exam':'';}
+function dpExamRoleSync(draft,oldDate,oldTime,changedRole=false){const k=dpExamRolePrimary(draft.reportedDates);if(!k)return;const r=draft.reportedDates[k];if(changedRole){draft.date=r.date;draft.examTime=r.time||'';}else if(draft.date!==oldDate||String(draft.examTime||'')!==String(oldTime||'')){r.date=draft.date;r.time=draft.examTime||'';if(!r.time)r.timezone='';}else{draft.date=r.date;draft.examTime=r.time||'';}}
+// R38: remove only a detached final delimiter on a name value. Keep the original OCR lines for review.
+function dpExamImportIdentity(text){const species=new Set(),names=new Set(),lines=[];for(const sourceLine of String(text||'').normalize('NFKC').split(/\r?\n/)){const line=sourceLine.replace(/[\t \u00a0]+/g,' ');const m=/^\s*(?:Species|物種|物种|종)\s*[:：]\s*(canine|dog|feline|cat|犬|狗|貓|猫|개|고양이)(?:\s|$)/i.exec(line);if(m){species.add(/^(?:canine|dog|犬|狗|개)$/i.test(m[1])?'dog':'cat');lines.push(line.trim());}const n=/^\s*(?:Animal name|Patient name|Pet name|Patient|Animal|Pet|寵物名稱|宠物名称|寵物姓名|宠物姓名|반려동물 이름)\s*[:：]\s*(.+)$/i.exec(line);if(n){const original=n[1].trim().replace(/\s+/g,' ').toLowerCase();const value=original.replace(/\s+[:.。]$/u,'').trim();names.add(value||original);lines.push(line.trim());}}return {species:[...species],names:[...names],lines};}
+// R30: use PDF text geometry and explicit EOL boundaries; never infer rows from flattened words.
+function dpR30PdfLines(content){
+ const items=Array.isArray(content?.items)?content.items:[],rows=[];let row=null;
+ for(const item of items){const raw=typeof item?.str==='string'?item.str:'';const t=item?.transform,valid=Array.isArray(t)&&Number.isFinite(t[4])&&Number.isFinite(t[5]);
+  if(!raw.trim()){if(item?.hasEOL)row=null;continue;}
+  const parts=raw.split(/\r?\n/);for(let i=0;i<parts.length;i++){const text=parts[i];if(text.trim()){
+   const x=valid?t[4]:null,y=valid?t[5]:null,h=valid?Math.max(1,Math.abs(t[3])||Math.abs(t[0])||1):1;
+   if(!row||row.y!==null&&y!==null&&Math.abs(row.y-y)>Math.max(1,Math.min(row.h,h)*.28)||(row.y===null)!==(y===null)){row={y,h,parts:[]};rows.push(row);}
+   row.parts.push({x,text});}
+   if(i<parts.length-1)row=null;
+  }if(item?.hasEOL)row=null;
+ }
+ return rows.map(r=>r.parts.map(p=>p.text).join(' ').replace(/[\t \u00a0]+/g,' ').trim()).filter(Boolean).join('\n');
+}
+function dpR30PdfNeedsScan(text){const d={},rows=dp280ExamTextRows(text,d),meta=dpExamImportDates(text),who=dpExamImportIdentity(text);return !String(text||'').trim()||!rows.length||!!d.unparsed.length||!meta.date||who.species.length!==1;}
+// Keep text-layer evidence when OCR is weaker; reject disagreements rather than silently replacing a value.
+function dpR30ChoosePdfText(text,scan){const a=String(text||''),b=String(scan||'');if(!b.trim())return a;if(!a.trim())return b;
+ const da={},db={},ar=dp280ExamTextRows(a,da),br=dp280ExamTextRows(b,db),am=dpExamImportDates(a),bm=dpExamImportDates(b),ai=dpExamImportIdentity(a),bi=dpExamImportIdentity(b);
+ const norm=(v)=>String(v||'').normalize('NFKC').toLowerCase().replace(/[µμ]/g,'u').replace(/\s+/g,'');
+ const unit=(r)=>norm(dpR26UnitProposal(r.name,r.unit)||r.unit);
+ const common=(x,y)=>x&&y&&x!==y;
+ if(da.conflicts.length||db.conflicts.length||am.conflict||bm.conflict||['collection','exam','receipt','report'].some(k=>['date','time','timezone'].some(f=>common(am[k][f],bm[k][f])))||ai.species.length&&bi.species.length&&ai.species.some(x=>!bi.species.includes(x))||ai.names.length&&bi.names.length&&ai.names.some(x=>!bi.names.includes(x)))throw Error('PDF text and OCR contain conflicting report data; check the original.');
+ for(const x of ar){const y=br.find(r=>r.name===x.name);if(!y)continue;if(+x.value!==+y.value||+x.referenceLow!==+y.referenceLow||+x.referenceHigh!==+y.referenceHigh||unit(x)!==unit(y))throw Error('PDF text and OCR contain conflicting measurements; check the original.');}
+ // Special comparison/qualitative rows must not disappear or change during a scan fallback.
+ const as=dpExamSupplementRows(a),bs=dpExamSupplementRows(b),specialKey=r=>JSON.stringify([r.name,String(r.value).trim().toLowerCase(),unit(r),String(r.referenceLow??''),String(r.referenceHigh??''),String(r.reportedReferenceComparator??'')]);
+ for(const x of as){const y=bs.find(r=>r.name===x.name);if(y&&specialKey(x)!==specialKey(y))throw Error('PDF text and OCR contain conflicting special results; check the original.');}
+ // Never discard unparsed source lines, including unfamiliar tests. Keep the text layer for explicit review.
+ const unparsedPreserved=da.unparsed.every(line=>db.unparsed.some(other=>norm(other)===norm(line))||as.some(x=>norm(line).startsWith(norm(x.name))&&bs.some(y=>specialKey(x)===specialKey(y))));
+ const preserves=ar.every(x=>br.some(y=>y.name===x.name))&&as.every(x=>bs.some(y=>specialKey(x)===specialKey(y)))&&unparsedPreserved&&['collection','exam','receipt','report'].every(k=>['date','time','timezone'].every(f=>!am[k][f]||am[k][f]===bm[k][f]))&&ai.species.every(x=>bi.species.includes(x))&&ai.names.every(x=>bi.names.includes(x));
+ const improves=br.length>ar.length||(!am.date&&!!bm.date)||(!am.time&&!!bm.time)||(ai.species.length===0&&bi.species.length===1)||db.unparsed.length<da.unparsed.length;
+ return preserves&&improves?b:a;
+}
+async function dpExamAttachmentHashes(files){if(typeof crypto==='undefined'||!crypto.subtle)return [];const hashes=[];for(const f of files){if(typeof f?.arrayBuffer!=='function')return [];try{const data=await f.arrayBuffer(),digest=await crypto.subtle.digest('SHA-256',data);hashes.push([...new Uint8Array(digest)].map(v=>v.toString(16).padStart(2,'0')).join(''));}catch{return [];}}return [...new Set(hashes)].sort();}
+function dpExamDuplicateGroup(groups,e,items){const norm=x=>String(x??'').trim().toLowerCase();const key=rows=>JSON.stringify(rows.map(x=>[norm(x.name),norm(x.value),norm(x.unit),norm(x.referenceUnit),norm(x.referenceLow),norm(x.referenceHigh)]).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b))));const wanted=key(items);return (groups||[]).some(g=>g.id!==e.id&&g.date===e.date&&key(g.rows||[])===wanted&&(!g.rows?.[0]?.examTime||!e.examTime||(g.rows[0].examTime.length===5?g.rows[0].examTime+':00':g.rows[0].examTime)===(e.examTime.length===5?e.examTime+':00':e.examTime)));}
 function dpExamNameMismatch(identity,pet){const normalize=x=>String(x||'').normalize('NFKC').trim().replace(/\s+/g,' ').toLowerCase();const name=normalize(pet?.name);return !!name&&identity.names.length===1&&normalize(identity.names[0])!==name;}
 function dpExamNameWarning(lang){return ({zht:'報告姓名與目前寵物名稱不同。請核對原件及寵物身份。',zh:'报告姓名与当前宠物名称不同。请核对原件及宠物身份。',en:'The report name differs from the selected pet. Check the original and confirm the pet identity.',ko:'보고서의 이름이 선택한 반려동물과 다릅니다. 원본과 반려동물 정보를 확인하세요.'})[lang]||'Check the report and pet identity.';}
 function dpFoodEnergyFields(value='',unit='kg',edit=false){return `<label class="form-label">${label3('包裝熱量','Label energy','포장 열량')}</label><div class="form-grid dp-food-energy-fields"><input class="form-control ${edit?'dp-meal-energy':''}" ${edit?'':'id="importFoodEnergy"'} aria-label="${label3('熱量數值','Energy value','열량 값')}" type="number" min="0.01" step="any" inputmode="decimal" value="${esc(value)}" placeholder="${unit==='kg'?'kcal/kg':'kcal/100 g'}"/><select class="form-control ${edit?'dp-meal-energy-unit':''}" ${edit?'':'id="importFoodEnergyUnit"'} aria-label="${label3('熱量單位','Energy unit','열량 단위')}"><option value="kg" ${unit==='kg'?'selected':''}>kcal/kg</option><option value="100g" ${unit==='100g'?'selected':''}>kcal/100 g</option><option value="kjkg" ${unit==='kjkg'?'selected':''}>kJ/kg</option><option value="kj100g" ${unit==='kj100g'?'selected':''}>kJ/100 g</option></select></div>`;}
@@ -3115,7 +3376,7 @@ async function dpOpenReportFile(id){
  }finally{db?.close();}
 }
 
-function dpLabTrendRows(){const dates=reportAvailableDates(),byCode=new Map();dates.forEach((day,idx)=>{reportEntriesForDate(idx).forEach(e=>{const raw=String(e.name||'').trim(),unit=String(e.unit||'').trim(),missing=e.value===null||e.value===undefined||String(e.value).trim()==='',num=missing?NaN:Number(e.value);if(!raw||!Number.isFinite(num))return;const key=raw.toUpperCase()+'|'+unit;if(!byCode.has(key))byCode.set(key,{name:raw,unit,rows:[]});byCode.get(key).rows.push({date:day,value:num,sample:e.source==='sample'||!e.date});});});return [...byCode.values()].map(v=>{const petRows=v.rows.filter(row=>!row.sample),use=petRows.length?petRows:v.rows,byDate=new Map();for(const row of use){if(!byDate.has(row.date))byDate.set(row.date,[]);byDate.get(row.date).push(row);}const conflicts=[],clean=[];for(const [date,list] of byDate){if(new Set(list.map(row=>row.value)).size>1){conflicts.push(date);continue;}clean.push(list[0]);}return {...v,rows:clean.sort((a,b)=>a.date.localeCompare(b.date)),excludedDates:conflicts.sort(),demo:!petRows.length};}).filter(v=>v.rows.length>=2);}
+function dpLabTrendRows(){const dates=reportAvailableDates(),byCode=new Map();dates.forEach((day,idx)=>{reportEntriesForDate(idx).forEach(e=>{const raw=String(e.name||'').trim(),unit=String(e.unit||'').trim(),missing=e.value===null||e.value===undefined||String(e.value).trim()==='',num=missing?NaN:Number(e.value);if(!raw||!Number.isFinite(num)||e.reportedOnly===true||!dpExamKnownUnitValid(raw,unit))return;const key=raw.toUpperCase()+'|'+unit+'|'+String(e.referenceSpecies||'')+'|'+String(e.methodId||'');if(!byCode.has(key))byCode.set(key,{name:raw,unit,rows:[]});byCode.get(key).rows.push({date:day,value:num,sample:e.source==='sample'||!e.date});});});return [...byCode.values()].map(v=>{const petRows=v.rows.filter(row=>!row.sample),use=petRows.length?petRows:v.rows,byDate=new Map();for(const row of use){if(!byDate.has(row.date))byDate.set(row.date,[]);byDate.get(row.date).push(row);}const conflicts=[],clean=[];for(const [date,list] of byDate){if(new Set(list.map(row=>row.value)).size>1){conflicts.push(date);continue;}clean.push(list[0]);}return {...v,rows:clean.sort((a,b)=>a.date.localeCompare(b.date)),excludedDates:conflicts.sort(),demo:!petRows.length};}).filter(v=>v.rows.length>=2);}
 function dpLabTrendSvg(rows,unit,excludedDates=[]){
  if(!Array.isArray(rows)||rows.length<2)return '';
  const values=rows.map(x=>Number(x.value));if(values.some(x=>!Number.isFinite(x)))return '';
@@ -4769,15 +5030,15 @@ function dpTodayDeepItems(){
   const score=scores[i];if(!Number.isFinite(score)||score>=90)continue;
   let lines=[];
   if(i===0){
-   lines=[say(`今天心肺狀態只有 ${score} 分，先看看是心跳、呼吸還是節奏和平常不同。`,`Heart and breathing scored ${score} today; check which reading changed.`,`本日の心肺は${score}点。普段と違う項目を確認しましょう。`,`오늘 심폐 점수는 ${score}점입니다. 무엇이 달라졌는지 확인하세요.`),
+   lines=[say(`今日心肺為 ${score} 分，建議查看心率、呼吸與心搏節奏的變化。`,`Heart and breathing scored ${score} today; check which reading changed.`,`本日の心肺は${score}点。普段と違う項目を確認しましょう。`,`오늘 심폐 점수는 ${score}점입니다. 무엇이 달라졌는지 확인하세요.`),
     vitalDetail,
     say('建議查看心率、呼吸與心搏節奏變化，並留意今天的精神、食慾和活動。','Review heart, breathing and rhythm trends, and watch energy, appetite and activity.','心拍数・呼吸数・心拍リズムの変化を確認し、元気・食欲・活動にも注意してください。','심박·호흡·리듬을 확인하고 활력·식욕·활동을 살펴보세요.')];
   }else if(i===1){
-   lines=[say(`今天睡眠狀態只有 ${score} 分，睡得久不代表休息得好，請看昨晚哪些時段沒睡安穩。`,`Sleep scored ${score} today; longer rest does not always mean good rest.`,`今日の睡眠は${score}点。休息の途切れを確認してください。`,`오늘 수면 점수는 ${score}점입니다. 잠이 끊긴 시간을 확인하세요.`),
+   lines=[say(`今日睡眠為 ${score} 分，建議查看休息時間及中斷情況。`,`Sleep scored ${score} today; longer rest does not always mean good rest.`,`今日の睡眠は${score}点。休息の途切れを確認してください。`,`오늘 수면 점수는 ${score}점입니다. 잠이 끊긴 시간을 확인하세요.`),
     restDetail,
     say('建議保持睡眠環境與作息規律，查看今天對應的睡眠時間軸。','Keep a consistent rest environment and review the sleep timeline.','休息環境と生活リズムを整え、当日の休息時間帯を確認してください。','수면 환경과 생활 리듬을 일정하게 유지하고 수면 시간대를 확인하세요.')];
   }else{
-   lines=[say(`今天精力與恢復只有 ${score} 分，看看是活動變少、恢復變慢，還是休息不夠平穩。`,`Energy and recovery scored ${score} today; check activity, recovery and quiet rest.`,`今日の活力・回復は${score}点。活動・回復・休息を確認。`,`오늘 활력·회복은 ${score}점입니다. 활동·회복·휴식을 확인하세요.`),
+   lines=[say(`今日精力與恢復為 ${score} 分，建議查看活動、恢復及休息紀錄。`,`Energy and recovery scored ${score} today; check activity, recovery and quiet rest.`,`今日の活力・回復は${score}点。活動・回復・休息を確認。`,`오늘 활력·회복은 ${score}점입니다. 활동·회복·휴식을 확인하세요.`),
     recoveryDetail,
     ev?.sustained?say('近期有持續恢復較慢的趨勢，建議調整活動強度並記錄精神與食慾。','Sustained slower recovery is observed; ease exertion and log energy/appetite.','最近、回復の遅さが続いています。運動強度を調整し、元気と食欲を記録してください。','회복이 지속적으로 느려져 운동 강도를 조절하고 상태를 기록하세요.'):say('先比較近期活動與休息，視實際表現調整運動量。','Compare activity and rest and adjust exercise to how your pet feels.','最近の活動と休息を比較し、ペットの状態に合わせて運動量を調整してください。','활동과 휴식을 비교해 운동량을 조절하세요.')];
   }
@@ -4805,7 +5066,8 @@ function dpDeepIssueHeader(index){
   return items.map(item=>`<section class="dp-deep-alert-reasons" aria-label="${esc(label3('今日觀察與建議','Today’s observations and advice','오늘 관찰 및 권장 사항'))}"><div class="dp-deep-alert-heading">${dpFlagDot(item.title)}<b>${item.id==='deep-recovery-2m'?label3('兩分鐘恢復觀察','Two-minute recovery observation','2분 회복 관찰'):label3('今日觀察與建議','Today’s observations and advice','오늘 관찰 및 권장 사항')}</b><span>${/^deep-[012]$/.test(String(item.id))?item.score+'/100':item.id==='deep-recovery-2m'?'2 min':label3('回看','Review','확인')}</span></div><div class="dp-deep-alert-lines">${item.lines.map(x=>`<p>${vicon('check',15)}<span>${esc(x)}</span></p>`).join('')}</div></section>`).join('');
 }
 function dpTodayActionClickAttrs(item){
- return item.type==='deep'?`data-action="today-open" data-page="deep" data-index="${item.index}"`:item.type==='chat'?`data-action="today-open" data-page="chat" data-chat="${esc(item.chatId)}"`:`data-action="today-open" data-page="${esc(item.page)}"${item.type==='report'&&item.reportKey?` data-report-key="${esc(item.reportKey)}"`:''}`;
+ const common=` data-pet="${esc(String(state.dog))}"${typeof item.date==='string'?` data-event-date="${esc(item.date)}"`:''}`;
+ return (item.type==='deep'?`data-action="today-open" data-page="deep" data-index="${item.index}"`:item.type==='chat'?`data-action="today-open" data-page="chat" data-chat="${esc(item.chatId)}"`:`data-action="today-open" data-page="${esc(item.page)}"${item.type==='report'&&item.reportKey?` data-report-key="${esc(item.reportKey)}"`:''}`)+common;
 }
 function dpTodayActionCard(item){
  const maxReasons=state.tab==='home'&&state.detail==='today-all'?Infinity:Number.isFinite(item.score)?item.score<20?6:item.score<60?5:item.score<80?3:2:3;
@@ -4992,12 +5254,20 @@ function exportVet(){
  popup.document.open();popup.document.write(html);popup.document.close();popup.focus();try{popup.scrollTo(0,0);}catch(e){}
 }
 
-function showcasePetOrder(){const n=allPets().findIndex(p=>p?.dpFreshDemo);return [0,'blank',...(n>=0?[n]:[]),...allPets().map((p,i)=>i).filter(i=>i!==0&&i!==n)];} // Milo, blank, fourteen other showcase pets; Add is appended by the strip.
+// R34: canonical featured roster (10 dogs, 5 cats). Stable existing indexes;
+// no profile, history, privacy or attachment keys are removed or renumbered.
+const DP_R34_CORE_PETS=Object.freeze([0,1,2,3,4,5,6,7,8,9,10,11,12,13,15]);
+function showcasePetCore(){return DP_R34_CORE_PETS.filter(i=>i<dogs.length);}
+function showcasePetOrder(){const all=allPets(),n=all.findIndex(p=>p?.dpFreshDemo),core=showcasePetCore(),primary=[0,'blank',...(n>=0?[n]:[]),...core.filter(i=>i!==0&&i!==n)];const seen=new Set(primary);return [...primary,...all.map((p,i)=>i).filter(i=>!seen.has(i))];}
+function dpR34AllPetsLabel(){return ({zht:'全部寵物',zh:'全部宠物',en:'All pets',ko:'모든 반려동물',ja:'すべてのペット'})[state.lang]||'All pets';}
+function dpR34RosterLabel(){return ({zht:'10 隻狗狗 · 5 隻貓貓',zh:'10 只狗狗 · 5 只猫猫',en:'10 dogs · 5 cats',ko:'강아지 10마리 · 고양이 5마리',ja:'犬10匹・猫5匹'})[state.lang]||'10 dogs · 5 cats';}
+function dpR34OtherPetsLabel(){return ({zht:'其他寵物',zh:'其他宠物',en:'Other pets',ko:'다른 반려동물',ja:'その他のペット'})[state.lang]||'Other pets';}
+
 function isFreePet(){return !state.emptyPreview&&!!currentDog().freeCare;}
 function selectedBlank(){return state.emptyPreview===true;}
 function blankPetPill(){return `<button type="button" class="pet-pill pet-blank-pill ${selectedBlank()?'active':''}" data-action="select-blank" aria-label="${label3('尚未新增寵物：首次使用畫面','No pet yet: first-time experience','반려동물 미등록: 첫 사용 화면')}"><span class="pet-blank-avatar">${vicon('plus',27)}</span><span>${label3('空白檔案','No pet yet','새 사용자')}</span></button>`;}
 function showcasePetPill(i){if(i==='blank')return blankPetPill();const base=allPets()[i],pet={...base,...(state.petOverrides?.[i]||{})};const photo=dp58FaceAsset(i,pet);return `<button class="pet-pill ${!selectedBlank()&&state.dog===i?'active':''}" data-action="select-pet" data-index="${i}"><img ${(!selectedBlank()&&state.dog===i)?'fetchpriority="high"':'loading="lazy"'} decoding="async" src="${esc(photo)}" alt="${esc(dp58FreshDisplayName(pet))}"/><span>${esc(dp58FreshDisplayName(pet))}</span></button>`;}
-function homePetStrip(){return `<div class="pet-top-strip-wrap"><div class="pet-top-strip"><div class="pet-strip-scroll">${showcasePetOrder().map(showcasePetPill).join('')}<button type="button" class="pet-pill pet-add-pill" data-action="pet-add"><span class="pet-add-circle">＋</span><span>${label3('新增','Add pet','추가')}</span></button></div></div><div class="pet-strip-scrollbar"><input class="pet-strip-range" type="range" min="0" max="100" value="0" step="1" aria-label="${label3('左右滑動切換寵物','Scroll through pets','반려동물 목록 좌우 이동')}"/></div></div>`;}
+function homePetStrip(){return `<div class="pet-top-strip-wrap"><div class="pet-top-strip"><div class="pet-strip-scroll">${showcasePetOrder().map(showcasePetPill).join('')}<button type="button" class="pet-pill pet-add-pill" data-action="pet-add"><span class="pet-add-circle">＋</span><span>${label3('新增','Add pet','추가')}</span></button></div></div><div class="pet-strip-scrollbar"><input class="pet-strip-range" type="range" min="0" max="100" value="0" step="1" aria-label="${label3('左右滑動切換寵物','Scroll through pets','반려동물 목록 좌우 이동')}"/>${window.DeepPetPrivacy375?.restricted?.()?'':'<button type="button" class="dp-r34-all-pets" data-action="pet-switch">'+esc(dpR34AllPetsLabel())+'</button>'}</div></div>`;}
 
 function dp58FaceAsset(index,d){
  if(index>=0&&index<15&&!state.petOverrides?.[index]?.photo){return 'assets/home_faces/'+String(index).padStart(2,'0')+'.jpg'}
@@ -5226,7 +5496,7 @@ function dpOwnerBaselineMe(){
  const summary=ok
   ?label3('根據最近14個有效監測日，建立牠的個體健康基準','Built from the latest 14 valid recording days','최근 14일 유효 기록으로 반려동물 건강 기준 완성')
   :label3(`${b.days}/14 個有效日 · 建立中`,`${b.days}/14 valid days · building`,`유효일 ${b.days}/14 · 구축 중`);
- return `<button class="card dp-owner-baseline-me" data-action="baseline-detail"><span class="dp-owner-baseline-icon">${vicon('heart',20)}</span><span class="grow"><b>${label3('14天個體健康基準','14-day personal baseline','14일 개체 건강 기준')}</b><small>${summary}</small></span>${vicon('chev',17)}</button>`;
+ return `<button class="card dp-owner-baseline-me" data-action="baseline-detail" data-dp40-baseline-ready="${b.ready===true&&b.days>=14}"><span class="dp-owner-baseline-icon">${vicon('heart',20)}</span><span class="grow"><b>${label3('14天個體健康基準','14-day personal baseline','14일 개체 건강 기준')}</b><small>${summary}</small></span>${vicon('chev',17)}</button>`;
 }
 function homeView(){
  const d=currentDog(),scoreVal=score(d),now=localDate(),scheme=signalQuality().valid?scoreScheme(scoreVal):{color:'#9a9fae'},show=!!state.liveExpanded;
@@ -6840,7 +7110,7 @@ function wizardView(){let stage=state.pairStage||0,t=state.pairType;
 
  if(stage===0)return `<div class="wizard-head"><img class="dp204-pair-photo" src="${COLLARS.g4}" alt="DeepPet 4G + GPS"/><h3>DeepPet 4G + GPS</h3><p>${tr('請確認項圈已開機、eSIM 已啟用。使用設備 ID 及雲端驗證完成配對。','Power on the collar and activate eSIM. Pair through device ID and cloud verification.','목걸이 전원과 eSIM을 확인하고 기기 ID 및 클라우드 인증으로 연결하세요.')}</p></div><button class="cta full pair-start-search" data-action="pair-scan">${tr('開始配對','Start pairing','연결 시작')}</button>`;
  if(stage===1){const results=dpPairSearchResults(),missing=results.length===0;
- return `<div class="wizard-head"><div class="pair-type-label">${wizardTitle()}</div><div class="radar-circle ${window.__dpPairScanVisualBusy?'radar-moving':''}">${vicon('device',32)}</div><h3>${window.__dpPairScanVisualBusy?(t==='bt'?tr('正在搜尋附近藍牙項圈','Searching nearby Bluetooth collars…','주변 블루투스 검색 중'):tr('正在查詢 4G 設備身分','Checking 4G device identity…','4G 기기 ID 확인 중')):missing?tr('尚未找到可配對項圈','No eligible collar found','연결 가능한 목걸이 없음'):tr('已找到可配對項圈','Available collars found','연결 가능한 목걸이 발견')}</h3><p>${t==='bt'?tr('請開啟手機藍牙、打開項圈電源並靠近裝置。','Turn on Bluetooth and power on your nearby collar.','블루투스와 목걸이 전원을 켜 주세요.'):tr('4G 項圈以 eSIM／設備 ID 和雲端身份驗證查詢；不是只靠附近 4G 訊號掃描。','4G enrollment uses device ID/eSIM and cloud verification, not proximity scanning over cellular.','4G는 기기 ID/eSIM과 클라우드 인증을 사용합니다.')}</p></div><div class="scan-result-title">${tr('搜尋結果','Devices found','검색 결과')} <span>${results.length}</span></div><div class="found-devices">${results.length?results.map((d,i)=>`<button class="found-device" data-action="pair-pick-device" data-id="${esc(d.id)}"><span class="signal-icon">${vicon('device',20)}</span><div class="grow"><b>${esc(d.name)}</b><small>${esc(d.id)} · ${esc(d.signal||'')}</small></div>${vicon('chev',18)}</button>`).join(''):`<div class="dp-pair-zero-results"><p>${tr('目前沒有找到可以綁定的項圈。請確認已購買的項圈已啟動並輸入正確設備資訊。','No eligible collar found. Check that the device is active and linked to your account.','연결 가능한 목걸이가 없습니다. 기기 활성화와 계정을 확인하세요.')}</p>${t==='4g'?button(tr('找不到4G項圈？','No 4G collar found?','4G 목걸이를 찾지 못했나요?'),'pair-none-found','cta secondary full'):''}</div>`}</div>${button(tr('返回配對','Back to pairing','연결 화면으로'),'pair-back-types','cta secondary full')}`;}
+ return `<div class="wizard-head"><div class="pair-type-label">${wizardTitle()}</div><div class="radar-circle ${window.__dpPairScanVisualBusy?'radar-moving':''}">${vicon('device',32)}</div><h3>${window.__dpPairScanVisualBusy?(t==='bt'?tr('正在搜尋附近藍牙項圈','Searching nearby Bluetooth collars…','주변 블루투스 검색 중'):tr('正在查詢 4G 設備身分','Checking 4G device identity…','4G 기기 ID 확인 중')):missing?tr('尚未找到可配對項圈','No eligible collar found','연결 가능한 목걸이 없음'):tr('已找到可配對項圈','Available collars found','연결 가능한 목걸이 발견')}</h3><p>${t==='bt'?tr('請開啟手機藍牙、打開項圈電源並靠近裝置。','Turn on Bluetooth and power on your nearby collar.','블루투스와 목걸이 전원을 켜 주세요.'):tr('4G 項圈以 eSIM／設備 ID 和雲端身份驗證查詢；不是只靠附近 4G 訊號掃描。','4G enrollment uses device ID/eSIM and cloud verification, not proximity scanning over cellular.','4G는 기기 ID/eSIM과 클라우드 인증을 사용합니다.')}</p></div><div class="scan-result-title">${tr('搜尋結果','Devices found','검색 결과')} <span>${results.length}</span></div><div class="found-devices">${results.length?results.map((d,i)=>`<button class="found-device" data-action="pair-pick-device" data-id="${esc(d.id)}"><span class="signal-icon">${vicon('device',20)}</span><div class="grow"><b>${esc(d.name)}</b><small>${esc(d.id)} · ${esc(d.signal||'')}</small></div>${vicon('chev',18)}</button>`).join(''):`<div class="dp-pair-zero-results"><p>${tr('目前沒有找到可以綁定的項圈。請確認已購買的項圈已啟動並輸入正確設備資訊。','No eligible collar found. Check that the device is active and linked to your pet profile.','연결 가능한 목걸이가 없습니다. 기기 활성화와 계정을 확인하세요.')}</p>${t==='4g'?button(tr('找不到4G項圈？','No 4G collar found?','4G 목걸이를 찾지 못했나요?'),'pair-none-found','cta secondary full'):''}</div>`}</div>${button(tr('返回配對','Back to pairing','연결 화면으로'),'pair-back-types','cta secondary full')}`;}
  if(stage===2)return `<div class="wizard-head"><span class="radar-circle">${vicon('shield',32)}</span><h3>${tr('確認要配對的項圈','Confirm the collar','연결할 목걸이 확인')}</h3><p>${t==='bt'?tr('使用藍牙與指定項圈建立連線。','Establish a Bluetooth connection to this collar.','이 목걸이와 블루투스로 연결합니다.'):tr('使用 4G 裝置 ID 與雲端服務完成綁定。','Bind this 4G device ID through cloud authorization.','4G 기기 ID를 클라우드로 인증해 연결합니다.')}</p></div><div class="pair-picked"><img src="${t==='4g'?COLLARS.g4:COLLARS.bt}"/><div><b>${t==='4g'?'DeepPet 4G + GPS':'DeepPet Bluetooth'}</b><small>${state.pairSelected}</small></div></div><div class="row gap8">${button(tr('開始配對','Pair now','연결 시작'),'pair-commit','cta full')}${button(tr('返回','Back','뒤로'),'pair-back-results','cta secondary')}</div>`;
  return `<div class="wizard-head"><div class="radar-circle radar-moving">${vicon('activity',32)}</div><h3>${tr('正在驗證並配對…','Verifying and pairing…','인증 및 연결 중…')}</h3><p>${state.pairSelected}</p><div class="pair-progress"><i></i></div></div>`;
 }
@@ -7148,7 +7418,7 @@ function shareInviteCode(d=currentDog()){
 function familyShareContent(){
  if(typeof selectedBlank==='function'&&selectedBlank())return `<div class="family-sharing-v44"><p class="notices">${label3('空白檔案沒有寵物身分或邀請碼。請先建立寵物檔案。','A blank profile has no pet identity or invitation code. Create a pet profile first.','빈 프로필에는 초대 코드가 없습니다. 먼저 반려동물 프로필을 만드세요.')}</p></div>`;
  const code=shareInviteCode(),requests=(state.familyJoinRequests||[]).filter(r=>(r.petIndex??0)===state.dog),members=(state.familyMembers||[]).filter(r=>(r.petIndex??0)===state.dog);
- return `<div class="family-sharing-v44"><div class="family-hero-v44"><span class="family-hero-icon">${vicon('users',28)}</span><div><h3>${label3('邀請家人一起照顧','Invite family to care together','가족과 함께 돌보기')}</h3><p>${label3('正式版連接帳號服務後，才可由飼主授權共享；目前僅供本機體驗。','Cross-device sharing is unavailable.','실제 공유는 계정 서비스 연결 후 가능합니다. 현재는 로컬 체험입니다.')}</p></div></div><div class="family-code-card"><span>${label3('這隻寵物的邀請 ID','Pet invitation ID','반려동물 초대 ID')}</span><div class="family-code-line"><strong>${code}</strong><button data-action="family-copy-code">${vicon('copy',16)} ${label3('複製','Copy','복사')}</button></div><small>${label3('此邀請碼只供本機流程體驗，不能跨裝置加入。','This code works locally only; it cannot invite another device.','이 초대 코드는 현재 기기에서만 사용할 수 있으며 다른 기기를 초대할 수 없습니다.')}</small></div><div class="family-request-box"><h4>${label3('送出家人加入申請','Submit a family join request','가족 가입 요청 체험')}</h4><label class="form-label">${label3('邀請 ID','Invitation ID','초대 ID')}</label><input class="form-control" id="familyRequestCode" placeholder="DP-01-MILO" value="${code}"/><label class="form-label">${label3('家人名稱','Family member name','가족 이름')}</label><input class="form-control" id="familyRequestName" placeholder="${label3('例如：媽媽','e.g. Mom','예: 엄마')}" maxlength="28"/><button class="cta full" data-action="family-request">${label3('發送加入請求','Request access','접근 요청')}</button></div><h4 class="family-section-title">${label3('待你同意的請求','Requests awaiting approval','승인 대기 요청')} <span>${requests.length}</span></h4>${requests.length?requests.map(r=>`<div class="family-request-item"><div><b>${esc(r.name)}</b><p>${label3('希望查看','Wants access to','접근 요청')}: ${esc(currentDog().name)} · ${esc(code)}</p></div><div class="family-actions"><button class="family-approve" data-action="family-approve" data-id="${r.id}">${label3('同意授權','Approve','승인')}</button><button class="family-deny" data-action="family-deny" data-id="${r.id}">${label3('拒絕','Deny','거절')}</button></div></div>`).join(''):`<p class="family-empty">${label3('目前沒有待審核請求','No pending requests','대기 중인 요청이 없습니다.')}</p>`}<h4 class="family-section-title">${label3('本機授權紀錄','Local authorizations','승인된 가족')} <span>${members.length}</span></h4>${members.length?members.map(r=>`<div class="family-member-item"><div><b>${esc(r.name)}</b><p>${label3('授權僅儲存於本機，尚未共享資料','Local authorization only; no health records shared','현재 기기에서만 승인됨 · 건강 기록은 공유되지 않음')}</p></div><button data-action="family-revoke" data-id="${r.id}">${label3('撤銷','Revoke','철회')}</button></div>${dp335FamilyControls(r)}`).join(''):`<p class="family-empty">${label3('尚未授權任何家人','No authorized family yet','승인된 가족이 없습니다.')}</p>`}<p class="notices">${label3('家人申請與授權目前只保存在這台裝置。','Family requests currently remain on this device.','가족 요청과 승인 기록은 현재 기기에만 저장되며 다른 휴대폰으로 전송되지 않습니다.')}</p></div>`;
+ return `<div class="family-sharing-v44"><div class="family-hero-v44"><span class="family-hero-icon">${vicon('users',28)}</span><div><h3>${label3('邀請家人一起照顧','Invite family to care together','가족과 함께 돌보기')}</h3><p>${label3('飼主可管理本機查看權限；跨裝置共享尚未連接。','Cross-device sharing is unavailable.','실제 공유는 계정 서비스 연결 후 가능합니다. 현재는 로컬 체험입니다.')}</p></div></div><div class="family-code-card"><span>${label3('這隻寵物的邀請 ID','Pet invitation ID','반려동물 초대 ID')}</span><div class="family-code-line"><strong>${code}</strong><button data-action="family-copy-code">${vicon('copy',16)} ${label3('複製','Copy','복사')}</button></div><small>${label3('此邀請碼只供本機流程體驗，不能跨裝置加入。','This code works locally only; it cannot invite another device.','이 초대 코드는 현재 기기에서만 사용할 수 있으며 다른 기기를 초대할 수 없습니다.')}</small></div><div class="family-request-box"><h4>${label3('送出家人加入申請','Submit a family join request','가족 가입 요청 체험')}</h4><label class="form-label">${label3('邀請 ID','Invitation ID','초대 ID')}</label><input class="form-control" id="familyRequestCode" placeholder="DP-01-MILO" value="${code}"/><label class="form-label">${label3('家人名稱','Family member name','가족 이름')}</label><input class="form-control" id="familyRequestName" placeholder="${label3('例如：媽媽','e.g. Mom','예: 엄마')}" maxlength="28"/><button class="cta full" data-action="family-request">${label3('發送加入請求','Request access','접근 요청')}</button></div><h4 class="family-section-title">${label3('待你同意的請求','Requests awaiting approval','승인 대기 요청')} <span>${requests.length}</span></h4>${requests.length?requests.map(r=>`<div class="family-request-item"><div><b>${esc(r.name)}</b><p>${label3('希望查看','Wants access to','접근 요청')}: ${esc(currentDog().name)} · ${esc(code)}</p></div><div class="family-actions"><button class="family-approve" data-action="family-approve" data-id="${r.id}">${label3('同意授權','Approve','승인')}</button><button class="family-deny" data-action="family-deny" data-id="${r.id}">${label3('拒絕','Deny','거절')}</button></div></div>`).join(''):`<p class="family-empty">${label3('目前沒有待審核請求','No pending requests','대기 중인 요청이 없습니다.')}</p>`}<h4 class="family-section-title">${label3('本機授權紀錄','Local authorizations','승인된 가족')} <span>${members.length}</span></h4>${members.length?members.map(r=>`<div class="family-member-item"><div><b>${esc(r.name)}</b><p>${label3('授權僅儲存於本機，尚未共享資料','Local authorization only; no health records shared','현재 기기에서만 승인됨 · 건강 기록은 공유되지 않음')}</p></div><button data-action="family-revoke" data-id="${r.id}">${label3('撤銷','Revoke','철회')}</button></div>${dp335FamilyControls(r)}`).join(''):`<p class="family-empty">${label3('尚未授權任何家人','No authorized family yet','승인된 가족이 없습니다.')}</p>`}<p class="notices">${label3('家人申請與授權目前只保存在這台裝置。','Family requests currently remain on this device.','가족 요청과 승인 기록은 현재 기기에만 저장되며 다른 휴대폰으로 전송되지 않습니다.')}</p></div>`;
 }
 function alertsContent(){
  const geoHistory=geoAlertRows(),d=currentDog(),issues=attentionItems(d),pending=dpMedDue().filter(x=>x.status==='pending'),vx=allVaxForDog().filter(x=>x.status==='upcoming'&&x.date<=iso(localDate())),flags=dpNormalizeNotificationSettings(state.settings),
@@ -7157,7 +7427,7 @@ function alertsContent(){
  alerts=[...dpPendingToMe().map(r=>({id:r.id,title:label3('新的好友申請','New friend request','새 친구 요청'),desc:dpPetDisplayName(dpPetFromPublicId(r.fromId)),page:'friend'})),...chatAlerts,...visibleHealthIssues.map((i,j)=>({id:'health'+j,title:i.title,desc:i.why,page:'deep',index:i.index})),...visibleMeds.map((m,j)=>({id:'med'+j,title:label3('下一次用藥','Next dose','다음 복약')+' · '+dpL10nSample(m.name),desc:m.time+' · '+label3('待服用','Due','예정'),page:'med'})),...visibleVaccines.map((v,j)=>({id:'vx'+j,title:label3('疫苗接種提醒','Vaccination reminder','예방접종 알림'),desc:dpL10nSample(v.name)+' · '+v.date,page:'vaccines'}))];
  return `<div class="alerts-v44"><div class="alerts-hero"><span>${vicon('bell',24)}</span><div><h3>${label3('健康管理提醒','Health & care reminders','건강 및 돌봄 알림')}</h3><p>${label3('將重要變化、下次用藥和疫苗安排集中在此。','Important changes, medication and vaccines appear here.','중요 변화와 복약, 예방접종 알림을 이곳에서 확인하세요.')}</p></div></div>${geoHistory.length?`<h4>${geoLocale('電子圍欄事件紀錄','Geofence event history','전자 울타리 이벤트')}</h4>${geoHistory.map(e=>`<div class="alert-item-v44"><span class="alert-item-icon">${vicon('bell',17)}</span><span><strong>${geoLocale('越界測試','Safe-zone Exit Test','안전 구역 이탈 테스트')}</strong><small>${esc(e.pet)} · ${new Date(e.time).toLocaleString(state.lang==='en'?'en-US':state.lang==='ko'?'ko-KR':'zh-TW')} · ${geoLocale('本機保存，非推播','Saved locally, not push','로컬 저장, 푸시 아님')}</small></span></div>`).join('')}<button type="button" class="geo-clear-history" data-action="gps-clear-alerts">${geoLocale('清除本機越界紀錄','Clear local alert history','기기 내 알림 기록 삭제')}</button>`:''}<h4>${label3('目前提醒','Current reminders','현재 알림')} · ${alerts.length}</h4>${alerts.length?alerts.map(a=>`<button class="alert-item-v44" data-action="alert-open" data-page="${a.page}" data-index="${a.index??0}" data-chat="${esc(a.chatId||'')}"><span class="alert-item-icon">${vicon(a.page==='chat'?'message':a.page==='deep'?'activity':a.page==='med'?'med':'vaccine',18)}</span><span><strong>${esc(a.title)}</strong><small>${esc(a.desc)}</small></span>${vicon('chev',16)}</button>`).join(''):`<div class="family-empty">${label3('目前沒有需要處理的提醒。','No action needed right now.','현재 처리할 알림이 없습니다.')}</div>`}<h4>${label3('提醒設定','Reminder settings','알림 설정')}</h4>${[['health',label3('健康變化','Health changes','건강 변화')],['med',label3('用藥時間','Medication schedule','복약 일정')],['vaccine',label3('疫苗與體檢','Vaccines & exams','예방접종 및 검진')],['fence',label3('電子圍欄','Geofence','전자 울타리')]].map(([id,title])=>`<div class="permission-line"><div><b>${title}</b><small>${label3('本機提醒清單偏好','In-app reminder list','앱 내부 알림 목록 설정')}</small></div><button class="toggle-track ${flags[DP_NOTIFICATION_KEYS[id]]!==false?'on':''}" data-action="setting-notify" data-which="${id}"><i></i></button></div>`).join('')}<p class="notices">${label3('此設定只控制 APP 內一般提醒；紅色高風險提示與既有事件紀錄仍可查看。手機推播尚未連接。','Settings filter in-app reminders only. High-risk health warnings and event history remain. Push notifications are not connected.','앱 내부 일반 알림만 바뀝니다. 높은 위험 경고와 이벤트 기록은 유지되며 푸시는 연결되지 않았습니다.')}</p></div>`;
 }
-function privacyContent(){const gps=!selectedBlank()&&!isFreePet()&&gpsForCurrentPet()&&state.gpsEnabled;const shared=!selectedBlank()&&!isFreePet()&&!!state.gardenVisible;return `<div class="privacy-v44">${dp335PublicControls()}<div class="privacy-hero"><span>${vicon('shield',26)}</span><div><h3>${label3('你決定哪些資訊可以被看見','You control what gets shared','공유 정보는 직접 결정해요')}</h3><p>${label3('健康資料、定位和家庭授權是不同權限。','Health records, location and family permissions are separate.','건강 정보, 위치, 가족 권한은 별도입니다.')}</p></div></div><div class="privacy-data-row"><b>${label3('日常健康紀錄','Daily health records','일상 건강 기록')}</b><span>${label3('目前儲存在本機瀏覽器','Stored in this browser','현재 브라우저에 저장됨')}</span></div><div class="privacy-data-row"><b>${label3('GPS 位置','GPS location','GPS 위치')}</b><span>${state.deviceType==='4g'?(gps?label3('目前已開啟','Currently on','켜짐'):label3('目前已關閉','Currently off','꺼짐')):label3('尚未取得 GPS 定位','No GPS fix','GPS 위치 없음')}</span></div><div class="privacy-data-row"><b>${label3('附近寵物可見性','Nearby pet visibility','주변 반려동물 공개')}</b><span>${shared?label3('已選擇開啟','Opted in','동의함'):label3('關閉','Off','꺼짐')}</span></div><div class="privacy-data-row"><b>${label3('家庭存取權限','Family access','가족 접근 권한')}</b><span>${(state.familyMembers||[]).filter(r=>(r.petIndex??0)===state.dog).length} ${label3('筆本機授權','local authorizations','건 로컬 승인')}</span></div><div class="privacy-action-row"><button data-action="privacy-to-device">${vicon('device',16)} ${label3('裝置與 GPS 設定','Device & GPS settings','기기 및 GPS 설정')}</button><button data-action="privacy-to-family">${vicon('users',16)} ${label3('本機家庭授權體驗','Local Family Access','가족 권한 관리')}</button></div><h4>${label3('資料處理說明','Data handling','데이터 처리 안내')}</h4><div class="privacy-bullets"><p>${label3('你為寵物編輯的資料儲存在目前瀏覽器。','Your pet record edits are saved in this browser.','반려동물 기록의 수정 내용은 현재 브라우저에 저장됩니다.')}</p><p>${label3('沒有實際連接醫療服務、雲端健康檔案或跨裝置家庭共享。','No clinical services, cloud medical records or real cross-device family sharing are connected.','실제 의료 서비스나 기기 간 가족 공유와 연결되지 않았습니다.')}</p><p>${label3('目前未提供雲端儲存及跨裝置權限管理。','Cloud storage and cross-device permissions are unavailable.','클라우드 저장 및 기기 간 권한 관리는 제공되지 않습니다.')}</p></div></div>`;}
+function privacyContent(){const gps=!selectedBlank()&&!isFreePet()&&gpsForCurrentPet()&&state.gpsEnabled;const shared=!selectedBlank()&&!isFreePet()&&!!state.gardenVisible;return `<div class="privacy-v44">${dp335PublicControls()}<div class="privacy-hero"><span>${vicon('shield',26)}</span><div><h3>${label3('你決定哪些資訊可以被看見','You control what gets shared','공유 정보는 직접 결정해요')}</h3><p>${label3('健康資料、定位和家庭授權是不同權限。','Health records, location and family permissions are separate.','건강 정보, 위치, 가족 권한은 별도입니다.')}</p></div></div><div class="privacy-data-row"><b>${label3('日常健康紀錄','Daily health records','일상 건강 기록')}</b><span>${label3('目前儲存在本機瀏覽器','Stored in this browser','현재 브라우저에 저장됨')}</span></div><div class="privacy-data-row"><b>${label3('GPS 位置','GPS location','GPS 위치')}</b><span>${state.deviceType==='4g'?(gps?label3('目前已開啟','Currently on','켜짐'):label3('目前已關閉','Currently off','꺼짐')):label3('尚未取得 GPS 定位','No GPS fix','GPS 위치 없음')}</span></div><div class="privacy-data-row"><b>${label3('附近寵物可見性','Nearby pet visibility','주변 반려동물 공개')}</b><span>${shared?label3('已選擇開啟','Opted in','동의함'):label3('關閉','Off','꺼짐')}</span></div><div class="privacy-data-row"><b>${label3('家庭存取權限','Family access','가족 접근 권한')}</b><span>${(state.familyMembers||[]).filter(r=>(r.petIndex??0)===state.dog).length} ${label3('筆本機授權','local authorizations','건 로컬 승인')}</span></div><div class="privacy-action-row"><button data-action="privacy-to-device">${vicon('device',16)} ${label3('裝置與 GPS 設定','Device & GPS settings','기기 및 GPS 설정')}</button><button data-action="privacy-to-family">${vicon('users',16)} ${label3('本機家庭授權體驗','Local Family Access','가족 권한 관리')}</button></div><h4>${label3('資料處理說明','Data handling','데이터 처리 안내')}</h4><div class="privacy-bullets"><p>${label3('你為寵物編輯的資料儲存在目前瀏覽器。','Your pet record edits are saved in this browser.','반려동물 기록의 수정 내용은 현재 브라우저에 저장됩니다.')}</p><p>${label3('沒有實際連接醫療服務、雲端健康檔案或跨裝置家庭共享。','No clinical services, cloud medical records or real cross-device family sharing are connected.','실제 의료 서비스나 기기 간 가족 공유와 연결되지 않았습니다.')}</p><p>${label3('目前未提供雲端儲存及跨裝置權限管理。','Cloud storage and cross-device permissions are unavailable.','클라우드 저장 및 기기 간 권한 관리는 제공되지 않습니다.')}</p></div>${window.DeepPetR26ReportBackup?.markup?.()||''}</div>`;}
 
 // Local preview ownership: LAFA (slot 0) and profiles added on this browser.
 // Gallery slots are read-only. This is a UI/local persistence guard, not server authentication.
@@ -7182,8 +7452,8 @@ if(m==='empty-collar-guide')return f(label3('連接 DeepPet 項圈','Pair a Deep
  if(m==='record-editor')return f(label3('核對並儲存資料','Review and save','확인 후 저장'),recordEditor());
  if(m==='pet-add')return f(label3('新增寵物','Add pet','반려동물 추가'),`<p class="notices">${label3('填寫寵物資料並上傳正面照片。','Enter your pet’s details and add a front-facing photo.','반려동물 정보를 입력하고 정면 사진을 추가하세요.')}</p><label class="form-label">${label3('寵物類型','Pet type','반려동물 종류')}</label><select id="addPetSpecies" class="form-control"><option value="dog">${label3('狗','Dog','강아지')}</option><option value="cat">${label3('貓','Cat','고양이')}</option></select><label class="form-label" for="addPetName">${label3('名字','Name','이름')}</label><input id="addPetName" maxlength="24" autocomplete="off" class="form-control" placeholder=""/>${breedSelector('addPet','dog',null)}<div class="form-grid mt12"><div><label class="form-label" for="addPetAge">${t('age')} (${label3('歲','years','세')})</label><input id="addPetAge" class="form-control" type="number" inputmode="decimal" min="0" max="35" step="0.1" placeholder="" value=""/></div><div><label class="form-label" for="addPetWeight">${t('weight')} (kg)</label><input id="addPetWeight" class="form-control" type="number" inputmode="decimal" min="0.1" max="120" step="0.1" placeholder=""/></div></div><div class="mt12"><label class="form-label" for="addPetHeight">${label3('肩高（cm）','Shoulder height (cm)','어깨 높이 (cm)')}</label><input id="addPetHeight" class="form-control" type="number" min="1" max="150" step=".1" placeholder=""/></div>${dp224ProfileFields('addPet')}<div class="sp16"></div><div class="pet-form-actions"><button type="button" class="cta full" data-action="pet-add-save">${label3('確定','Confirm','확인')}</button><button type="button" class="cta secondary full" data-action="modal-close">${t('cancel')}</button></div>`);
  if(m==='edit-pet'){const species=d.species||(/cat|貓|猫/i.test(d.breed?.en||'')?'cat':'dog');return f(label3('編輯寵物檔案','Edit pet profile','반려동물 프로필 편집'),`<div class="edit-avatar"><img src="${esc(dp58FaceAsset(state.dog,d))}" alt="${esc(d.name)}"/></div><div class="pet-type-section"><label class="form-label">${label3('寵物類型','Pet type','동물 유형')}</label><select class="form-control" id="petSpeciesInput"><option value="dog" ${species==='dog'?'selected':''}>${label3('狗','Dog','강아지')}</option><option value="cat" ${species==='cat'?'selected':''}>${label3('貓','Cat','고양이')}</option></select></div>${breedSelector('pet',species,d.breed)}<label class="form-label">${label3('名字','Name','이름')}</label><input class="form-control" id="petNameInput" maxlength="24" value="${esc(d.name)}"/><div class="form-grid mt12"><div><label class="form-label" for="petAgeInput">${t('age')} (${label3('歲','years','세')})</label><input class="form-control" id="petAgeInput" type="number" inputmode="decimal" min="0" max="35" step="0.1" value="${d.age}"/></div><div><label class="form-label" for="petWeightInput">${t('weight')} (kg)</label><input class="form-control" id="petWeightInput" type="number" inputmode="decimal" min="0.1" max="120" step="0.1" value="${d.weight}"/></div></div><div class="form-grid mt12"><div><label class="form-label" for="petHeightInput">${label3('肩高（選填）cm','Shoulder height (optional) cm','어깨 높이 cm')}</label><input class="form-control" id="petHeightInput" type="number" inputmode="decimal" min="1" max="150" step=".1" value="${d.heightCm||''}"/></div><div><label class="form-label" for="petBcsInput">${label3('體況 BCS（選填）1–9','BCS (optional) 1–9','체형 점수 BCS')}</label><input class="form-control" id="petBcsInput" type="number" inputmode="numeric" min="1" max="9" step="1" value="${d.bcs||''}"/></div></div>${dp224ProfileFields('pet',d)}<p class="notices">${label3('更改物種後，不沿用原有生理數據。','Changing species does not carry over physiological data.','종류를 변경하면 기존 생리 데이터는 이어지지 않습니다.')}</p><div class="pet-form-actions"><button type="button" class="cta full" data-action="save-pet">${t('save')}</button><button type="button" class="cta secondary full" data-action="modal-close">${t('cancel')}</button></div>`);}
- if(m==='avatar-choice')return f(label3('更換寵物頭像','Change pet photo','반려동물 사진 변경'),`<div class="avatar-change-panel"><div class="avatar-image-preview"><img id="avatarPreviewImage" src="${esc(avatarDraft?.src||currentDog().photo)}" alt="${esc(currentDog().name)}"/><div class="avatar-preview-name">${esc(currentDog().name)}</div></div><p class="avatar-change-help">${label3('選擇拍照或從相簿／檔案上傳。可先預覽，確認儲存後才取代原本照片。','Take a photo or choose one from your library. Preview it before saving; your current photo stays until you confirm.','사진을 촬영하거나 앨범에서 선택하세요. 미리보기 후 저장하면 기존 사진이 교체됩니다.')}</p><div class="avatar-method-grid"><button type="button" class="avatar-method" data-action="avatar-camera">${vicon('camera',23)}<span>${label3('拍照','Take photo','사진 촬영')}</span></button><button type="button" class="avatar-method" data-action="avatar-gallery">${vicon('image',23)}<span>${label3('從相簿選擇','Choose photo','앨범에서 선택')}</span></button></div><input class="avatar-hidden-file" id="avatarCameraInput" type="file" accept="image/*" capture="environment" aria-label="${label3('拍攝新照片','Take a new photo','새 사진 촬영')}"/><input class="avatar-hidden-file" id="avatarGalleryInput" type="file" accept="image/*" aria-label="${label3('選擇既有照片','Choose an existing photo','기존 사진 선택')}"/><p class="notices">${label3('照片在本機縮放為正方形，並只儲存在目前瀏覽器；不會上傳伺服器，也不會更換其他寵物的照片。','The photo is cropped to a square and stored only in this browser. It is not uploaded or applied to other pets.','사진은 정사각형으로 편집되어 이 브라우저에만 저장되며 서버로 전송되지 않습니다.')}</p>${avatarDraft?.src?`<div class="avatar-ready">${vicon('check',16)} ${label3('照片已選好，尚未儲存','Unsaved','사진 선택 완료 · 저장 전')}</div>`:''}<div class="avatar-save-actions"><button type="button" class="cta full" data-action="avatar-save" ${avatarDraft?.src?'':'disabled'}>${label3('儲存新頭像','Save new photo','새 사진 저장')}</button><button type="button" class="cta secondary full" data-action="avatar-cancel">${t('cancel')}</button></div></div>`);
- if(m==='pet-switch')return f(t('petSwitch'),`<div class="pet-switch-grid">${showcasePetOrder().map(i=>{if(i==='blank')return `<button type="button" class="pet-switch-empty ${selectedBlank()?'active':''}" data-action="select-blank"><span class="pet-blank-avatar">${vicon('plus',23)}</span><span>${label3('空白／首次使用','No pet / First visit','반려동물 없음')}</span><small>${label3('完全沒有寵物或設備資料','No pet or device data','등록된 데이터 없음')}</small></button>`;const base=allPets()[i],pet={...base,...(state.petOverrides?.[i]||{})},face=dp58FaceAsset(i,pet),name=dp58FreshDisplayName(pet);return `<button type="button" class="pet-switch-item ${!selectedBlank()&&state.dog===i?'active':''}" data-action="select-pet" data-index="${i}"><img src="${esc(face)}" alt="${esc(name)}"/><span>${esc(name)}</span></button>`}).join('')}</div>`);
+ if(m==='avatar-choice')return f(label3('更換寵物頭像','Change pet photo','반려동물 사진 변경'),`<div class="avatar-change-panel"><div class="avatar-image-preview"><img id="avatarPreviewImage" src="${esc(avatarDraft?.src||currentDog().photo)}" alt="${esc(currentDog().name)}"/><div class="avatar-preview-name">${esc(currentDog().name)}</div></div><p class="avatar-change-help">${label3('選擇拍照或從相簿／檔案上傳。可先預覽，確認儲存後才取代原本照片。','Take a photo or choose one from your library. Preview it before saving; your current photo stays until you confirm.','사진을 촬영하거나 앨범에서 선택하세요. 미리보기 후 저장하면 기존 사진이 교체됩니다.')}</p><div class="avatar-method-grid"><button type="button" class="avatar-method" data-action="avatar-camera">${vicon('camera',23)}<span>${label3('拍照','Take photo','사진 촬영')}</span></button><button type="button" class="avatar-method" data-action="avatar-gallery">${vicon('image',23)}<span>${label3('從相簿選擇','Choose photo','앨범에서 선택')}</span></button></div><input class="avatar-hidden-file" id="avatarCameraInput" type="file" accept="image/*" capture="environment" aria-label="${label3('拍攝新照片','Take a new photo','새 사진 촬영')}"/><input class="avatar-hidden-file" id="avatarGalleryInput" type="file" accept="image/*" aria-label="${label3('選擇既有照片','Choose an existing photo','기존 사진 선택')}"/><p class="notices">${label3('可拖動及縮放照片，裁切為正方形後再確認保存。照片僅儲存在本機。','Move and zoom to crop a square, then confirm to save. The photo stays on this device.','사진을 이동하고 확대해 정사각형으로 자른 뒤 저장하세요. 사진은 기기에만 저장됩니다.')}</p>${avatarDraft?.src?`<div class="avatar-ready">${vicon('check',16)} ${label3('照片已選好，尚未儲存','Unsaved','사진 선택 완료 · 저장 전')}</div>`:''}<div class="avatar-save-actions"><button type="button" class="cta full" data-action="avatar-save" ${avatarDraft?.src?'':'disabled'}>${label3('儲存新頭像','Save new photo','새 사진 저장')}</button><button type="button" class="cta secondary full" data-action="avatar-cancel">${t('cancel')}</button></div></div>`);
+ if(m==='pet-switch'){const core=showcasePetCore(),item=i=>{if(i==='blank')return `<button type="button" class="pet-switch-empty ${selectedBlank()?'active':''}" data-action="select-blank"><span class="pet-blank-avatar">${vicon('plus',23)}</span><span>${label3('空白／首次使用','No pet / First visit','반려동물 없음')}</span><small>${label3('完全沒有寵物或設備資料','No pet or device data','등록된 데이터 없음')}</small></button>`;const base=allPets()[i],pet={...base,...(state.petOverrides?.[i]||{})},face=dp58FaceAsset(i,pet),name=dp58FreshDisplayName(pet);return `<button type="button" class="pet-switch-item ${!selectedBlank()&&state.dog===i?'active':''}" data-action="select-pet" data-index="${i}"><img src="${esc(face)}" alt="${esc(name)}"/><span>${esc(name)}</span></button>`};return f(dpR34AllPetsLabel(),`<h3 class="dp-r34-roster-heading">${esc(dpR34RosterLabel())}</h3><div class="pet-switch-grid" data-dp34-core>${core.map(item).join('')}</div><h3 class="dp-r34-roster-heading">${esc(dpR34OtherPetsLabel())}</h3><div class="pet-switch-grid" data-dp34-other>${showcasePetOrder().filter(i=>!core.includes(i)).map(item).join('')}</div>`);}
  if(m==='show-summary'){
  if(!signalQuality().valid)return f(t('today'),`<div class="summary-quality-empty">${qualityInline()}<p>${label3('心跳、睡眠與活動分數都暫停顯示，避免將雜訊誤判為健康變化。','Heartbeat, rest and activity scores are paused rather than interpreting noise as health changes.','잡음을 건강 변화로 잘못 해석하지 않도록 점수를 숨깁니다.')}</p></div>`);
  const n=score(d),cats=[t('heartCategory'),t('sleepCategory'),t('activeCategory')],unified=dpTodayUnifiedScores();
@@ -7232,7 +7502,7 @@ if(m==='vax-delete')return f(label3('刪除疫苗紀錄','Delete vaccination','�
  if(m==='pair-wizard')return f(tr('尋找並配對項圈','Find & pair a collar','목걸이 검색 및 연결'),wizardView());
 if(m==='device-detail')return f(t('myDevice'),`<div class="device-modal-summary"><div class="pair-picked">${dpDevicePhoto()}<div><b>${devName()}</b><small>${state.connected?tr('目前已配對','Currently paired','현재 연결됨'):tr('尚未配對','Not paired','연결되지 않음')}</small></div></div><p class="notices">${state.connected&&state.deviceType==='4g'?tr('已配對 4G 項圈；可在我的頁面獨立控制 GPS 與電子圍欄。','4G collar paired; GPS and geofence can be controlled separately from Me.','4G 목걸이가 연결되었으며 GPS와 지오펜스를 별도로 설정할 수 있습니다.'):tr('裝置版本只能在完成配對後改變。','Device type changes only after pairing completes.','연결 완료 후에만 기기 종류가 변경됩니다.')}</p></div>${button(tr('配對項圈','Pair collar','목걸이 연결'),'device-find','cta full')}`);
 if(m==='shop')return f(tr('DeepPet 商城','DeepPet Store','DeepPet 스토어'),shopView());
-if(m==='language-detail')return f(t('language'),`<p class="notices">${tr('選擇介面語言。所有主頁、健康記錄、設備與商城的標籤將切換。','Select a language for the Home, Deep, Health, devices and Store screens.','홈, 심층, 건강, 기기 및 상점의 언어를 변경합니다.')}</p><div class="language-option-list">${[['zht',label3('繁體中文','Traditional Chinese','중국어 번체')],['zh',label3('簡體中文','Simplified Chinese','중국어 간체')],['en',label3('英文','English','영어')],['ko','한국어（Korean）']].map(([id,name])=>`<button class="language-option ${state.lang===id?'active':''}" data-action="pick-language" data-lang="${id}"><span class="language-radio"></span><span>${name}</span>${state.lang===id?'<span class="lang-check">✓</span>':''}</button>`).join('')}</div><p class="notices">${tr('切換後會保留目前寵物與健康資料。','Your current pet and data will be preserved.','선택한 반려동물과 데이터는 유지됩니다.')}</p>`);
+if(m==='language-detail')return f(t('language'),`<p class="notices">${tr('選擇介面語言。所有主頁、健康記錄、設備與商城的標籤將切換。','Select a language for the Home, Deep, Health, devices and Store screens.','홈, 심층, 건강, 기기 및 상점의 언어를 변경합니다.')}</p><div class="language-option-list">${[['zht',label3('繁體中文','Traditional Chinese','중국어 번체')],['zh',label3('簡體中文','Simplified Chinese','중국어 간체')],['en',label3('英文','English','영어')],['ko','한국어（Korean）'],['ja','日本語']].map(([id,name])=>`<button class="language-option ${state.lang===id?'active':''}" data-action="pick-language" data-lang="${id}"><span class="language-radio"></span><span>${name}</span>${state.lang===id?'<span class="lang-check">✓</span>':''}</button>`).join('')}</div><p class="notices">${tr('切換後會保留目前寵物與健康資料。','Your current pet and data will be preserved.','선택한 반려동물과 데이터는 유지됩니다.')}</p>`);
 if(m==='shop-checkout')return f(tr('訂購預覽','Order Summary','주문 미리보기'),shopCheckout());
 if(m==='pet-friend-menu')return f(label3('新增好友','Add friends','친구 추가'),dpFriendMenuContent());
  if(m==='pet-friend-qr')return f(label3('我的寵物 QR Code','My pet QR code','내 반려동물 QR 코드'),dpOwnQrContent());
@@ -7286,10 +7556,10 @@ closeModal();render(true);toast(t('saved'));
 }
 
 const dp280ScriptJobs=new Map();
-function loadScript(url,key){if(window[key])return Promise.resolve();if(dp280ScriptJobs.has(key))return dp280ScriptJobs.get(key);const job=new Promise((resolve,reject)=>{const tag=document.createElement('script');tag.src=url;let done=false;const finish=err=>{if(done)return;done=true;clearTimeout(timer);tag.onload=tag.onerror=null;if(err){tag.remove();reject(err);}else resolve();};const timer=setTimeout(()=>finish(Error('Library load timeout')),12000);tag.onload=()=>finish(window[key]?null:Error('Library unavailable'));tag.onerror=()=>finish(Error('Library unavailable'));document.head.appendChild(tag);});dp280ScriptJobs.set(key,job);job.then(()=>dp280ScriptJobs.delete(key),()=>dp280ScriptJobs.delete(key));return job;}
-async function dp280Recognize(file){let worker=null,expired=false,timer;const task=(async()=>{worker=await Tesseract.createWorker('eng+chi_tra+chi_sim',1);if(expired){await worker.terminate();throw Error('OCR expired');}return await worker.recognize(file);})();try{return await Promise.race([task,new Promise((_,reject)=>{timer=setTimeout(()=>{expired=true;reject(Error('OCR timeout'));},45000);})]);}finally{clearTimeout(timer);if(worker)try{await worker.terminate();}catch{}}}
+async function loadScript(url,key){if(window.DeepPetR27OCR&&['Tesseract','pdfjsLib'].includes(key)){await window.DeepPetR27OCR.ready();url=window.DeepPetR27OCR.script(key,url);}if(window[key])return Promise.resolve();if(dp280ScriptJobs.has(key))return dp280ScriptJobs.get(key);const job=new Promise((resolve,reject)=>{const tag=document.createElement('script');tag.src=url;let done=false;const finish=err=>{if(done)return;done=true;clearTimeout(timer);tag.onload=tag.onerror=null;if(err){tag.remove();reject(err);}else resolve();};const timer=setTimeout(()=>finish(Error('Library load timeout')),12000);tag.onload=()=>finish(window[key]?null:Error('Library unavailable'));tag.onerror=()=>finish(Error('Library unavailable'));document.head.appendChild(tag);});dp280ScriptJobs.set(key,job);job.then(()=>dp280ScriptJobs.delete(key),()=>dp280ScriptJobs.delete(key));return job;}
+async function dp280Recognize(file){let worker=null,expired=false,timer;const task=(async()=>{worker=await Tesseract.createWorker('eng+chi_tra+chi_sim',1,window.DeepPetR27OCR?.workerOptions()||{});if(expired){await worker.terminate();throw Error('OCR expired');}return await worker.recognize(file);})();try{return await Promise.race([task,new Promise((_,reject)=>{timer=setTimeout(()=>{expired=true;reject(Error('OCR timeout'));},45000);})]);}finally{clearTimeout(timer);if(worker)try{await worker.terminate();}catch{}}}
 
-async function dp280ReadLabel(file){if(!file||file.size>20*1024*1024)throw Error('File too large');if(file.type.startsWith('image/')){await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js','Tesseract');return (await dp280Recognize(file))?.data?.text||'';}if(file.type==='application/pdf'||/\.pdf$/i.test(file.name)){await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js','pdfjsLib');pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';const job=pdfjsLib.getDocument({data:new Uint8Array(await file.arrayBuffer())});let timer;try{return await Promise.race([(async()=>{const pdf=await job.promise;let out='';for(let i=1;i<=Math.min(10,pdf.numPages);i++){const page=await pdf.getPage(i),content=await page.getTextContent();out+=content.items.map(x=>x.str+(x.hasEOL?'\n':' ')).join('')+'\n';}return out;})(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('PDF timeout')),30000);})]);}finally{clearTimeout(timer);try{await job.destroy();}catch{}}}throw Error('Unsupported file');}
+async function dp280ReadLabel(file){if(!file||file.size>20*1024*1024)throw Error('File too large');if(file.type.startsWith('image/')){await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js','Tesseract');return (await dp280Recognize(file))?.data?.text||'';}if(file.type==='application/pdf'||/\.pdf$/i.test(file.name)){await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js','pdfjsLib');pdfjsLib.GlobalWorkerOptions.workerSrc=window.DeepPetR27OCR?.pdfWorker('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js')||'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';const job=pdfjsLib.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false,enableScripting:false});let timer;try{return await Promise.race([(async()=>{const pdf=await job.promise;let out='';for(let i=1;i<=Math.min(10,pdf.numPages);i++){const page=await pdf.getPage(i),content=await page.getTextContent();out+=content.items.map(x=>x.str+(x.hasEOL?'\n':' ')).join('')+'\n';}return out;})(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('PDF timeout')),30000);})]);}finally{clearTimeout(timer);try{await job.destroy();}catch{}}}throw Error('Unsupported file');}
 async function processImportFile(file){
  if(!file)return;
  const pet=state.dog,epoch=state.dpPetEpoch,kind=state.importKind,serial=++dpImportSerial;
@@ -7309,7 +7579,7 @@ async function processImportFile(file){
  const box=$('#importPreview');if(box)box.textContent=file.name;
  let text='';try{
  if(file.type.startsWith('image/')){if(box){const img=document.createElement('img');img.style.cssText='max-width:100%;max-height:150px;object-fit:contain;border-radius:10px;display:block;margin:8px auto';img.src=URL.createObjectURL(file);img.onload=()=>URL.revokeObjectURL(img.src);img.onerror=()=>URL.revokeObjectURL(img.src);box.appendChild(img)}await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js','Tesseract');const result=await dp280Recognize(file);text=result.data.text;}
- else if(file.type==='application/pdf'){await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js','pdfjsLib');pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';const pdf=await pdfjsLib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;for(let i=1;i<=Math.min(2,pdf.numPages);i++){const page=await pdf.getPage(i),content=await page.getTextContent();text+=content.items.map(x=>x.str).join(' ')+'\n';}if(!text.trim())throw new Error('Scanned PDF has no extracted text');}
+ else if(file.type==='application/pdf'){await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js','pdfjsLib');pdfjsLib.GlobalWorkerOptions.workerSrc=window.DeepPetR27OCR?.pdfWorker('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js')||'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';const pdf=await pdfjsLib.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false,enableScripting:false}).promise;for(let i=1;i<=Math.min(2,pdf.numPages);i++){const page=await pdf.getPage(i),content=await page.getTextContent();text+=content.items.map(x=>x.str).join(' ')+'\n';}if(!text.trim())throw new Error('Scanned PDF has no extracted text');}
  }catch(e){text='';if(stillSame()&&box)box.insertAdjacentHTML('beforeend',`<p class="notices">${label3('未能自動辨識，請在下方輸入文字，再按下一步。','Automatic recognition unavailable. Enter text below, then continue.','자동 인식 불가. 아래에 직접 입력하세요.')}</p>`);}
  if(!stillSame())return;
  const userEdited=$('#ocrText')?.value||'';
@@ -7333,28 +7603,43 @@ function downloadWeeklyStory(){
 
 let avatarDraft=null,dpAvatarReadSerial=0;
 
+function dpAvatarSquareGeometry(w,h,size,zoom=1,dx=0,dy=0){
+ if(![w,h,size,zoom,dx,dy].every(Number.isFinite)||w<=0||h<=0||size<=0)throw Error('Invalid image geometry');
+ zoom=Math.max(1,Math.min(4,zoom));const scale=Math.max(size/w,size/h)*zoom,W=w*scale,H=h*scale;
+ dx=Math.max((size-W)/2,Math.min((W-size)/2,dx));dy=Math.max((size-H)/2,Math.min((H-size)/2,dy));
+ return {x:(size-W)/2+dx,y:(size-H)/2+dy,w:W,h:H,dx,dy,zoom};
+}
+let dpAvatarCropActive=null;
+function dpAvatarCropClose(){dpAvatarCropActive?.();}
+function dpAvatarSquareEditor(img,valid,accept,cancel=()=>{}){
+ dpAvatarCropClose();if(!valid())return;
+ const l=(z,e,k)=>label3(z,e,k),overlay=document.createElement('div');overlay.id='dp379-square-crop';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-label',l('裁切寵物頭像','Crop pet photo','반려동물 사진 자르기'));
+ overlay.style.cssText='position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:rgba(24,20,33,.66);padding:12px;box-sizing:border-box;overflow:auto';
+ overlay.innerHTML=`<section style="width:min(100%,420px);max-height:calc(100dvh - 24px);overflow:auto;background:#fff;color:#30293c;border-radius:20px;padding:16px;box-sizing:border-box;box-shadow:0 18px 56px #0003"><h2 style="margin:0 0 6px;font-size:20px">${l('裁切寵物頭像','Crop pet photo','반려동물 사진 자르기')}</h2><p style="font-size:13px;line-height:1.5;margin:0 0 12px;color:#625b71">${l('拖動或縮放照片，將要保留的區域放在正方形框內。','Move or zoom the image to fit inside the square.','사진을 이동하거나 확대하여 정사각형 안에 맞추세요.')}</p><div style="position:relative;width:min(100%,calc(100dvh - 245px));min-width:120px;max-width:100%;aspect-ratio:1;margin:auto;outline:2px solid #6850b6;overflow:hidden"><canvas width="768" height="768" tabindex="0" aria-label="${l('拖動照片以調整裁切範圍','Move image to adjust crop','사진을 이동해 영역을 조정하세요')}" style="display:block;width:100%;height:100%;touch-action:none;cursor:grab"></canvas><div aria-hidden="true" style="pointer-events:none;position:absolute;inset:0;background:linear-gradient(90deg,transparent 33%,#ffffff90 33%,#ffffff90 33.6%,transparent 33.6%,transparent 66%,#ffffff90 66%,#ffffff90 66.6%,transparent 66.6%),linear-gradient(transparent 33%,#ffffff90 33%,#ffffff90 33.6%,transparent 33.6%,transparent 66%,#ffffff90 66%,#ffffff90 66.6%,transparent 66.6%)"></div></div><label style="display:block;margin:14px 0;font-size:14px">${l('縮放','Zoom','확대')}<input type="range" min="1" max="4" step=".01" value="1" style="width:100%;accent-color:#6850b6;min-height:32px"/></label><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button type="button" data-crop="cancel" style="min-height:46px;border:1px solid #dcd5ea;border-radius:12px;background:#fff;color:#6850b6;font-weight:600">${l('取消','Cancel','취소')}</button><button type="button" data-crop="apply" style="min-height:46px;border:0;border-radius:12px;background:#6850b6;color:#fff;font-weight:600">${l('使用此照片','Use photo','이 사진 사용')}</button></div></section>`;
+ const prior=document.getElementById('overlay-root'),app=document.getElementById('app'),wasInert=prior?.inert,appInert=app?.inert;if(prior)prior.inert=true;if(app)app.inert=true;document.body.appendChild(overlay);
+ const canvas=overlay.querySelector('canvas'),ctx=canvas.getContext('2d'),slider=overlay.querySelector('input'),size=768;let zoom=1,dx=0,dy=0,drag=null,closed=false;
+ const draw=()=>{const g=dpAvatarSquareGeometry(img.naturalWidth,img.naturalHeight,size,zoom,dx,dy);dx=g.dx;dy=g.dy;ctx.fillStyle='#fff';ctx.fillRect(0,0,size,size);ctx.drawImage(img,g.x,g.y,g.w,g.h);};
+ const cleanup=()=>{if(closed)return;closed=true;overlay.remove();if(prior)prior.inert=wasInert;if(app)app.inert=appInert;document.removeEventListener('keydown',key,true);if(dpAvatarCropActive===cleanup)dpAvatarCropActive=null;};
+ const key=e=>{if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();cleanup();cancel();}};dpAvatarCropActive=cleanup;document.addEventListener('keydown',key,true);
+ slider.addEventListener('input',()=>{zoom=Number(slider.value);draw();});canvas.addEventListener('pointerdown',e=>{if(drag)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,dx,dy};canvas.setPointerCapture(e.pointerId);});canvas.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;const k=size/canvas.getBoundingClientRect().width;dx=drag.dx+(e.clientX-drag.x)*k;dy=drag.dy+(e.clientY-drag.y)*k;draw();});for(const ev of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(ev,e=>{if(drag?.id===e.pointerId)drag=null;});
+ canvas.addEventListener('keydown',e=>{const d={ArrowLeft:[-16,0],ArrowRight:[16,0],ArrowUp:[0,-16],ArrowDown:[0,16]}[e.key];if(d){e.preventDefault();dx+=d[0];dy+=d[1];draw();}});
+ overlay.querySelector('[data-crop=cancel]').onclick=()=>{cleanup();cancel();};overlay.querySelector('[data-crop=apply]').onclick=()=>{if(!valid()){cleanup();return;}draw();const src=canvas.toDataURL('image/jpeg',.88);cleanup();if(valid())accept(src);};draw();canvas.focus({preventScroll:true});
+}
 async function processAvatarPhoto(file){
- if(!file)return;
+ if(!file||!dp227CanEditProfile())return;
  if(!file.type.startsWith('image/')){toast(label3('請選擇圖片檔案','Please choose an image file','이미지 파일을 선택하세요'));return;}
  if(file.size>12*1024*1024){toast(label3('照片檔案不可超過 12 MB','Photo must be under 12 MB','사진은 12MB 이하여야 합니다'));return;}
- const petIndex=state.dog,petEpoch=state.dpPetEpoch,request=++dpAvatarReadSerial;
- const stillCurrent=()=>state.modal==='avatar-choice'&&state.dog===petIndex&&state.dpPetEpoch===petEpoch&&request===dpAvatarReadSerial;
- avatarDraft=null;renderModal(); // A previous preview must not be saved while a newer photo is decoding.
- try{
-  const url=URL.createObjectURL(file),img=new Image();
-  try{await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;img.src=url;});}finally{URL.revokeObjectURL(url);}
-  if(!img.naturalWidth||!img.naturalHeight)throw Error('empty');
-  const size=768,canvas=document.createElement('canvas');canvas.width=size;canvas.height=size;
-  const ctx=canvas.getContext('2d');const side=Math.min(img.naturalWidth,img.naturalHeight);
-  ctx.drawImage(img,(img.naturalWidth-side)/2,(img.naturalHeight-side)/2,side,side,0,0,size,size);
-  const src=canvas.toDataURL('image/jpeg',0.79);
-  if(!stillCurrent())return;
-  avatarDraft={src,petIndex};renderModal();
+ const petIndex=state.dog,petEpoch=state.dpPetEpoch,request=++dpAvatarReadSerial;dpAvatarCropClose();
+ const stillCurrent=()=>state.modal==='avatar-choice'&&state.dog===petIndex&&state.dpPetEpoch===petEpoch&&request===dpAvatarReadSerial&&dp227CanEditProfile();
+ avatarDraft=null;renderModal();
+ try{const url=URL.createObjectURL(file),img=new Image();try{await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;img.src=url;});}finally{URL.revokeObjectURL(url);}
+ if(!img.naturalWidth||!img.naturalHeight)throw Error('empty');if(!stillCurrent())return;
+ dpAvatarSquareEditor(img,stillCurrent,src=>{avatarDraft={src,petIndex,petEpoch};renderModal();});
  }catch(err){if(stillCurrent())toast(label3('無法讀取這張照片，請換一張 JPG、PNG 或手機支援的圖片','Cannot open this photo. Try a JPG, PNG, or a phone-supported format.','이 사진을 열 수 없습니다. JPG나 PNG 파일을 선택해 주세요.'));}
 }
 function commitAvatarPhoto(){
  if(!dp227CanEditProfile()){dp227ProfileReadOnly();return;}
- if(!avatarDraft?.src||avatarDraft.petIndex!==state.dog){toast(label3('請先選取照片','Choose a photo first','먼저 사진을 선택해 주세요'));return;}
+ if(!avatarDraft?.src||avatarDraft.petIndex!==state.dog||avatarDraft.petEpoch!==state.dpPetEpoch){toast(label3('請先選取照片','Choose a photo first','먼저 사진을 선택해 주세요'));return;}
  const key=String(state.dog),before=state.petOverrides?.[key],next={...(before||{}),photo:avatarDraft.src,dpPhotoConfirmed:true,...(state.dog<dogs.length&&state.dog!==0?{dpFixtureInvalidated:false,freeCare:false,dpFreshPet:false}:{})};
  // Keep avatar updates in the same owner-scoped save transaction as health
  // edits. The older shortcut serialized transient and excluded state fields,
@@ -7365,6 +7650,7 @@ function commitAvatarPhoto(){
  avatarDraft=null;window.DeepPetSignalScoring?.invalidate?.(state.dog);closeModal();render();toast(label3('寵物照片已更新並儲存在此瀏覽器','Pet photo saved in this browser','반려동물 사진이 브라우저에 저장되었습니다'));
 }
 function openModal(name){
+ dpAvatarCropClose();
  if(['edit-pet','avatar-choice'].includes(name)&&!dp227CanEditProfile()){dp227ProfileReadOnly();return;}
  if(name==='pet-add'&&(state.dpExternalPublic||state.modal==='pet-public-card'||(state.tab==='me'&&['dp903-profile','dp903-garden','chat'].includes(state.detail))))return;
  if(['record-import','record-editor','record-chooser'].includes(state.modal)&&!['record-import','record-editor','record-chooser'].includes(name))dpAbandonImportWorkflow();
@@ -7373,7 +7659,7 @@ function openModal(name){
  if(name==='pair-wizard'){dpScanRequest++;dpPairCommitRequest++;dpVerifiedScan=[];}
  state.modal=name;renderModal();if(name==='live-heart'||name==='live-breath')mountLiveWaves();
 }
-function closeModal(){dpStopFriendCamera();if(['record-import','record-editor','record-chooser'].includes(state.modal))dpAbandonImportWorkflow();if(state.modal==='garden-chat')dpStopChatVoice();const wasLive=state.modal==='live-heart'||state.modal==='live-breath';if(state.modal==='avatar-choice'){dpAvatarReadSerial++;avatarDraft=null;}if(state.modal==='pair-wizard'){dpScanRequest++;dpPairCommitRequest++;dpVerifiedScan=[];}state.modal='';renderModal();if(wasLive)mountLiveWaves();}
+function closeModal(){dpAvatarCropClose();dpStopFriendCamera();if(['record-import','record-editor','record-chooser'].includes(state.modal))dpAbandonImportWorkflow();if(state.modal==='garden-chat')dpStopChatVoice();const wasLive=state.modal==='live-heart'||state.modal==='live-breath';if(state.modal==='avatar-choice'){dpAvatarReadSerial++;avatarDraft=null;}if(state.modal==='pair-wizard'){dpScanRequest++;dpPairCommitRequest++;dpVerifiedScan=[];}state.modal='';renderModal();if(wasLive)mountLiveWaves();}
 // DP273: Me is always the local owner's profile. Other pets are browse-only in Home/Deep/Health.
 let dp273BrowsePet=null,dp273OwnerIndex=0;
 function dp273IsOwner(i){return Number.isInteger(i)&&(i===0||(i>=dogs.length&&!!state.petExtras?.[i-dogs.length]));}
@@ -7462,17 +7748,19 @@ function onAction(target){const action=target.dataset.action;if(!action)return;i
  case 'fit-guide-done':closeModal();state.firstRunStep='monitor';render(true);break;
  case 'empty-collar-guide':openModal('empty-collar-guide');break;
  case 'free-add-record':state.freeRecordKind=target.dataset.kind||'notes';openModal('free-record');break;
- case 'free-save-record':{if(!isFreePet())break;const kind=state.freeRecordKind||'notes',date=$('#freeRecordDate')?.value,title=($('#freeRecordTitle')?.value||'').trim(),notes=($('#freeRecordNotes')?.value||'').trim();if(!dpCareDate(date)||!title||!notes){toast(label3('請填寫日期、標題與內容','Fill date, title and details','날짜, 제목, 내용을 입력하세요'));break;}const key=String(state.dog);if(!dpCareCommit([['freeCareRecords',key]],()=>{state.freeCareRecords??={};state.freeCareRecords[key]??=[];state.freeCareRecords[key].push({kind,date,title,notes});}))break;closeModal();render();toast(t('saved'));break;}
+ case 'free-save-record':{if(!isFreePet())break;const kind=state.freeRecordKind||'notes',date=$('#freeRecordDate')?.value,title=($('#freeRecordTitle')?.value||'').trim(),notes=($('#freeRecordNotes')?.value||'').trim();if(!dpCareDate(date)||!title||!notes){toast(label3('請填寫日期、標題與內容','Fill date, title and details','날짜, 제목, 내용을 입력하세요'));break;}const key=String(state.dog);if(!dpCareCommit([['freeCareRecords',key]],()=>{state.freeCareRecords??={};state.freeCareRecords[key]??=[];state.freeCareRecords[key].push({id:'care-'+(globalThis.crypto?.randomUUID?.()||dpSecureId()),kind,date,title,notes});}))break;closeModal();render();toast(t('saved'));break;}
   case 'today-more-open':navTo('home','today-all');break;
   case 'today-more-back':navTo('home');break;
   case 'today-open':{
    const page=target.dataset.page;
+   if(target.dataset.pet!==undefined&&target.dataset.pet!==String(state.dog))break;
    if(page==='deep'){
-     state.deepType=Math.max(0,Math.min(2,Number(target.dataset.index)||0));
-     state.range=1;state.deepSelectedDate=iso(localDate());state.dp1007DayManuallyChosen=false;navTo('deep');
+     const domain=Number(target.dataset.index),today=iso(localDate()),date=target.dataset.eventDate||today;
+     if(!Number.isInteger(domain)||domain<0||domain>2||!dpCareDate(date,true)||date>today)break;const bounds=deepDateBounds();if(date<bounds.min||date>bounds.max){toast(label3('這一天的詳細紀錄目前不可用。','Detailed records for this date are unavailable.','해당 날짜의 상세 기록을 사용할 수 없습니다.'));break;}
+     state.deepType=domain;state.range=1;state.deepSelectedDate=date;state.dp1007DayManuallyChosen=date!==today;navTo('deep');
    }else if(page==='chat'){
      dpOpenChat(target.dataset.chat);
-   }else if(['med','vaccines','deworming','reports','notes','recovery-care'].includes(page)){
+   }else if(['food','med','vaccines','deworming','reports','notes','recovery-care'].includes(page)){
      navTo('health',page);
    }
    break;
@@ -7581,8 +7869,8 @@ function onAction(target){const action=target.dataset.action;if(!action)return;i
   const list=state.mealItems?.[dpFoodKey(date)]||[];
   if(!list[index])break;
   if(!confirm(label3('要刪除這筆餐食紀錄嗎？','Delete this meal record?','이 식사 기록을 삭제할까요?')))break;
-  if(!dpCareCommit([['mealItems',dpFoodKey(date)]],()=>list.splice(index,1)))break;
-  state.mealEditDraft=null;closeModal();render();toast(t('saved'));break;
+  const removed=list[index],undoKey=dpFoodKey(date);if(!dpCareCommit([['mealItems',undoKey]],()=>list.splice(index,1)))break;
+  state.mealEditDraft=null;closeModal();render();dpR24ShowUndo('mealItems',undoKey,index,removed);break;
  }
  case 'food-add-part':{state.foodDraftDate=$('#importMealDate')?.value;state.foodDraftTime=$('#importTime')?.value;const grams=Number($('#importFoodGrams')?.value),type=$('#importFoodType')?.value,brand=$('#importFoodBrand')?.value;if(!(grams>0&&grams<=5000)){toast(label3('請填寫食物克數','Enter grams','g을 입력하세요'));break;}state.foodDraftParts??=[];const part=dpMealInputPart();if(!part){toast(label3('請填寫產品名稱與有效熱量','Enter product name and valid label energy','제품명과 열량을 입력하세요'));break;}state.foodDraftParts.push(part);state.foodRecognizedType=null;state.foodRecognizedBrand='';renderModal();break;}
  case 'food-remove-part':state.foodDraftDate=$('#importMealDate')?.value;state.foodDraftTime=$('#importTime')?.value;state.foodDraftParts?.splice(Number(target.dataset.index),1);renderModal();break;
@@ -7724,7 +8012,7 @@ case 'shop-back':navTo('me','store');break;
  case 'shop-pay-method':state.checkoutForm={name:($('#checkoutRecipient')?.value||'').trim(),email:($('#checkoutEmail')?.value||'').trim(),address:($('#checkoutAddress')?.value||'').trim(),phone:($('#checkoutPhone')?.value||'').trim(),country:($('#checkoutCountry')?.value||'').trim(),city:($('#checkoutCity')?.value||'').trim(),postal:($('#checkoutPostal')?.value||'').trim(),region:($('#checkoutRegion')?.value||'').trim(),address2:($('#checkoutAddress2')?.value||'').trim()};state.checkoutMethod=target.dataset.method;render();break;
  case 'shop-submit-payment':dpReleasePurchase();break;
  case 'shop-finish':state.checkoutOrder=null;navTo('me');break;
-case 'pick-language':if(['zh','zht','en','ko'].includes(target.dataset.lang)){const lang=target.dataset.lang;if(!dpRootCommit(['lang','dpLanguageUserOverride'],()=>{state.dpLanguageUserOverride=true;state.lang=lang;}))break;document.documentElement.lang=lang==='zht'?'zh-Hant':lang==='zh'?'zh-Hans':lang;closeModal();render(true);toast(t('saved'));}break;
+case 'pick-language':if(['zh','zht','en','ko','ja'].includes(target.dataset.lang)){const lang=target.dataset.lang;if(!dpRootCommit(['lang','dpLanguageUserOverride'],()=>{state.dpLanguageUserOverride=true;state.lang=lang;}))break;document.documentElement.lang=lang==='zht'?'zh-Hant':lang==='zh'?'zh-Hans':lang;closeModal();render(true);toast(t('saved'));}break;
  case 'garden-open-profile':{state.gardenProfileId=target.dataset.id||state.chatWith;state.gardenProfileOrigin=state.detail==='chat'||state.modal==='garden-chat'?'chat':'garden';openModal('garden-profile');break;}
  case 'garden-profile-back':if(state.gardenProfileOrigin==='chat'){closeModal();state.tab='me';state.detail='chat';render(true);}else openModal('garden-detail');break;
  case 'garden-profile-message':dpOpenChat(target.dataset.id||state.gardenProfileId);render();break;
@@ -7808,7 +8096,7 @@ case 'baseline-detail':state.modal='';state.tab='me';state.detail='baseline-page
 }
  case 'note-edit':{const list=notesForDog(),n=list[Number(target.dataset.index)];if(!n)break;if(!n.id){const newId='n'+Date.now()+'-'+target.dataset.index;if(!dpCareCommit([['notesByDog',String(state.dog)]],()=>{n.id=newId;}))break;}state.noteEditId=n.id;state.noteDraft=n.text;state.selectedNote=dp248NoteCategoryIndex(n);render(true);break;}
  case 'note-cancel':state.noteEditId=null;state.noteDraft='';state.selectedNote=null;render();break;
- case 'note-delete':{const list=notesForDog(),n=list[Number(target.dataset.index)];if(!n)break;const ok=confirm(label3('確定刪除此筆額外紀錄？','Delete this note?','이 기록을 삭제할까요?'));if(!ok||!dpCareCommit([['notesByDog',String(state.dog)]],()=>list.splice(Number(target.dataset.index),1)))break;if(n.id===state.noteEditId)state.noteEditId=null;render();toast(t('saved'));break;}
+ case 'note-delete':{const list=notesForDog(),n=list[Number(target.dataset.index)];if(!n)break;const ok=confirm(label3('確定刪除此筆額外紀錄？','Delete this note?','이 기록을 삭제할까요?'));if(!ok||!dpCareCommit([['notesByDog',String(state.dog)]],()=>list.splice(Number(target.dataset.index),1)))break;if(n.id===state.noteEditId)state.noteEditId=null;render();dpR24ShowUndo('notesByDog',String(state.dog),Number(target.dataset.index),n);break;}
  case 'note-chip':state.noteDraft=$('#noteText')?.value??state.noteDraft??'';state.selectedNote=Number(target.dataset.index);document.querySelectorAll('.note-chip').forEach((el,i)=>el.classList.toggle('active',i===state.selectedNote));break;
  case 'note-add':{const text=($('#noteText')?.value??state.noteDraft??'').trim(),cat=state.selectedNote==null?(notesForDog().find(n=>n.id===state.noteEditId)?.cat||t('noteChips')[5]):t('noteChips')[state.selectedNote],date=$('#noteDate')?.value,time=$('#noteTime')?.value??'';if(!text||!dpCareDate(date)||!dpOptionalAppointmentTime(time)){toast(t('inputError'));break;}const list=notesForDog(),old=list.find(n=>n.id===state.noteEditId);if(!dpCareCommit([['notesByDog',String(state.dog)]],()=>{const catCode=state.selectedNote??(old?dp248NoteCategoryIndex(old):5);if(old)Object.assign(old,{date,time,cat,catCode,text});else list.push({id:'n'+Date.now(),date,time,cat,catCode,text});}))break;state.noteEditId=null;state.noteDraft='';state.selectedNote=null;render();toast(t('saved'));break;}
  case 'choose-import':dpAbandonImportWorkflow();state.importSource=target.dataset.source;if(state.importSource==='manual'){state.importText='';state.importName='';state.importPreview='';openModal('record-editor');}else openModal('record-import');break;
@@ -7861,7 +8149,7 @@ case 'gps-home-enable':{if(!gpsForCurrentPet())break;if(!dpGpsCommit(()=>{state.
  case 'garden-wave':if(!dpRootCommit(['gardenWaves','dpPetWorkspaceByPet'],()=>{state.gardenWaves=(state.gardenWaves||0)+1;}))break;renderModal();toast(label3('问候已保存于本机，未跨设备发送。','Greeting saved locally; not delivered.','인사를 로컬에 저장했습니다.'));break;
  case 'family-add':openModal('family-detail');break;
  case 'reset-demo':localStorage.removeItem('deeppet-walkthrough-v274-local');localStorage.removeItem('deeppet-walkthrough-v274-local');location.reload();break;
- case 'save-language':{const lang=$('#languageInput')?.value||'zht';if(!['zh','zht','en','ko'].includes(lang))break;if(!dpRootCommit(['lang','dpLanguageUserOverride'],()=>{state.lang=lang;state.dpLanguageUserOverride=true;}))break;document.documentElement.lang=lang==='zht'?'zh-Hant':lang==='zh'?'zh-Hans':lang;closeModal();render(true);toast(t('saved'));break;}
+ case 'save-language':{const lang=$('#languageInput')?.value||'zht';if(!['zh','zht','en','ko','ja'].includes(lang))break;if(!dpRootCommit(['lang','dpLanguageUserOverride'],()=>{state.lang=lang;state.dpLanguageUserOverride=true;}))break;document.documentElement.lang=lang==='zht'?'zh-Hant':lang==='zh'?'zh-Hans':lang;closeModal();render(true);toast(t('saved'));break;}
  case 'save-heart-image':downloadHeart();break;
 case 'heart-fullscreen':openModal('heart-preview');break;
 case 'heart-preview-back':openModal('heart-moment');break;
@@ -8640,7 +8928,7 @@ function ageExplanation(){const base=baselineProfile(),last=demoRecords(state.do
 // Me age: one tap -> detailed full page -> Back returns to Me, no intermediary accordions.
 const previousMeView=meView;
 meView=function(){const root=fragment(previousMeView()),age=root.querySelector('.dp68-age-me');if(age){const bio=bioAgeDelta(),valid=signalQuality().valid&&Number.isFinite(bio.bio),diff=bio?.diff??null,sign=diff===null?'':diff<0?'−':diff>0?'+':'±';const el=document.createElement('button');el.type='button';el.className='card dp73-age-hero';el.dataset.action='age-detail';el.setAttribute('aria-label',L('查看 AI 推算年齡的完整說明','查看 AI 推算年龄的完整说明','Open detailed age estimate','AI 나이 추정 상세 보기','AI年齢推定の詳細を見る'));
- el.innerHTML=`<div class="dp73-age-head"><span class="dp73-age-icon" aria-hidden="true">${vicon('activity',21)}</span><div><b>${L('AI 推算健康年齡','AI 推算健康年龄','AI-estimated biological age','AI 추정 생체 나이','AI推定生理年齢')}</b><small>${L('依個體健康趨勢估算','依个体健康趋势估算','Based on this pet’s health trends','반려동물 건강 추세 기반','個体の健康傾向から推定')}</small></div><span class="dp73-age-chevron" aria-hidden="true">${vicon('chev',20)}</span></div><div class="dp73-age-figures"><div class="dp73-estimated"><small>${L('推算年齡','推算年龄','Estimated age','추정 나이','推定年齢')}</small><strong>${valid?bio.bio.toFixed(1):'—'}<em>${t('years')}</em></strong></div><div class="dp73-age-comparison"><small>${L('實際年齡','实际年龄','Actual age','실제 나이','実年齢')}</small><b>${num(currentDog().age,1)} ${t('years')}</b>${valid?`<span class="dp73-difference">${sign}${Math.abs(diff).toFixed(1)} ${t('years')}</span>`:''}</div></div><p class="dp73-age-why">${valid?escT(ageExplanation()):escT(L('有效監測資料正在累積，尚無足夠資料推算年齡。','有效监测数据正在累积，暂不能推算年龄。','Valid observations are still building; an estimate is not available yet.','유효 기록을 더 수집해야 합니다.','有効な記録を蓄積中です。'))}</p><span class="dp73-age-detail-label">${L('點擊查看趨勢與詳細說明','点击查看趋势与详细说明','View trend and detailed explanation','추세와 자세한 설명 보기','傾向と詳しい説明を見る')} →</span>`;
+ el.innerHTML=`<div class="dp73-age-head"><span class="dp73-age-icon" aria-hidden="true">${vicon('activity',21)}</span><div><b>${L('AI 推算健康年齡','AI 推算健康年龄','AI-estimated health age','AI 추정 생체 나이','AI推定健康年齢')}</b><small>${L('依個體健康趨勢估算','依个体健康趋势估算','Based on this pet’s health trends','반려동물 건강 추세 기반','個体の健康傾向から推定')}</small></div><span class="dp73-age-chevron" aria-hidden="true">${vicon('chev',20)}</span></div><div class="dp73-age-figures"><div class="dp73-estimated"><small>${L('推算年齡','推算年龄','Estimated age','추정 나이','推定年齢')}</small><strong>${valid?bio.bio.toFixed(1):'—'}<em>${t('years')}</em></strong></div><div class="dp73-age-comparison"><small>${L('實際年齡','实际年龄','Actual age','실제 나이','実年齢')}</small><b>${num(currentDog().age,1)} ${t('years')}</b>${valid?`<span class="dp73-difference">${sign}${Math.abs(diff).toFixed(1)} ${t('years')}</span>`:''}</div></div><p class="dp73-age-why">${valid?escT(ageExplanation()):escT(L('有效監測資料正在累積，尚無足夠資料推算年齡。','有效监测数据正在累积，暂不能推算年龄。','Valid observations are still building; an estimate is not available yet.','유효 기록을 더 수집해야 합니다.','有効な記録を蓄積中です。'))}</p><span class="dp73-age-detail-label">${L('點擊查看趨勢與詳細說明','点击查看趋势与详细说明','View trend and detailed explanation','추세와 자세한 설명 보기','傾向と詳しい説明を見る')} →</span>`;
  age.replaceWith(el);}
  return html(root);};
 })();
@@ -10115,7 +10403,7 @@ deepView=function(){
 const oldAge=dpAgeFullPage;
 dpAgeFullPage=function(){
  const root=document.createElement('div');root.innerHTML=oldAge();
- const title=root.querySelector('.dp-independent-head b');if(title)title.textContent=L('AI 推算健康年齡','AI推算生理年龄','AI estimated biological age','AI 추정 생리 나이','AI 推定生理年齢');
+ const title=root.querySelector('.dp-independent-head b');if(title)title.textContent=L('AI 推算健康年齡','AI推算健康年龄','AI-estimated health age','AI 추정 생리 나이','AI推定健康年齢');
  root.querySelectorAll('[data-action="age-detail-back"]').forEach((el,i)=>{if(!el.closest('.dp-independent-head'))el.remove();});
  return root.innerHTML;
 };
@@ -10374,7 +10662,7 @@ function calendar(rows,metric,unmeasured=false){
  const first=list[0]?.row.date,weekday=first?((new Date(first+'T12:00:00').getDay()+6)%7):0;
  const blank=Array.from({length:weekday},()=>'<span class="dp905-cal-empty" aria-hidden="true"></span>').join('');
  const cells=list.map(({row,score})=>{
-  const grade=unmeasured?'none':dayGrade(row,metric),mark=score===null?'—':score>=90?'✓':'•',flag=!unmeasured&&typeof dp911EventFor==='function'&&['heart','breath'].includes(metric)?dp911EventFor(row.date,metric):null;
+  const grade=unmeasured?'none':dayGrade(row,metric),mark=score===null?'—':String(Math.round(score)),flag=!unmeasured&&typeof dp911EventFor==='function'&&['heart','breath'].includes(metric)?dp911EventFor(row.date,metric):null;
   return `<button class="dp905-cal-day dp908-solid-day ${grade}" data-action="dp905-date-open" data-kind="${metric}" data-date="${row.date}" data-score="${score===null?'':score}" title="${row.date} ${ratingText(score)}${score===null?'':` ${score}/100`}" aria-label="${row.date} ${ratingText(score)} ${score===null?'':score+'/100'}"><small>${row.date.slice(5,7)}/${row.date.slice(8)}</small><strong>${row.date.slice(8)}</strong><span class="dp908-day-mark" aria-hidden="true">${mark}</span>${flag?`<span class="dp911-calendar-flag" aria-label="${T('需回看變化','需回看变化','Flagged change','주의 변화','確認する変化')}">!</span>`:''}</button>`;
  }).join('');
  const legend=[['normal',T('健康','健康','Healthy','건강','健康')],['light',T('低風險','低风险','Mild','낮은 위험','低リスク')],['medium',T('中風險','中风险','Moderate','중간 위험','中リスク')],['high',T('高風險','高风险','Risk','높은 위험','高リスク')]].map(([k,label])=>`<span><i class="${k}"></i>${label}</span>`).join('');
@@ -12350,13 +12638,21 @@ function family(name){const n=String(name||'').toUpperCase();
  if(/GLU|FRUCTOSAMINE|\bBCS\b|CHOL|TRIG|TRIGLY|BODY CONDITION|OBESITY|肥胖|體況|体况|糖|體重|体重/.test(n))return 'metabolic';
  return 'blood';
 }
-const normUnit=s=>String(s||'').toLowerCase().replace(/μ|µ/g,'u').replace(/\s/g,'');
+const normUnit=s=>String(s||'').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g,m=>'^'+[...m].map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c)).join('')).normalize('NFKC').toLowerCase().replace(/μ|µ/g,'u').replace(/\s/g,'').replace(/^[x×](?=10)/,'');
 const conversion={
   'crea':{ 'mg/dl>umol/l':88.4,'umol/l>mg/dl':1/88.4 },
   'creatinine':{'mg/dl>umol/l':88.4,'umol/l>mg/dl':1/88.4},
   'glu':{'mg/dl>mmol/l':1/18.018,'mmol/l>mg/dl':18.018},
-  'glucose':{'mg/dl>mmol/l':1/18.018,'mmol/l>mg/dl':18.018}
+  'glucose':{'mg/dl>mmol/l':1/18.018,'mmol/l>mg/dl':18.018},
+  'hct':{'%>l/l':.01,'l/l>%':100},
+  'hgb':{'g/dl>g/l':10,'g/l>g/dl':.1},
+  'alb':{'g/dl>g/l':10,'g/l>g/dl':.1},
+  'tp':{'g/dl>g/l':10,'g/l>g/dl':.1},
+  'glob':{'g/dl>g/l':10,'g/l>g/dl':.1},
+  'mchc':{'g/dl>g/l':10,'g/l>g/dl':.1}
 };
+for(const n of ['wbc','plt','neu','lym','mono','eos','baso'])conversion[n]={'10^9/l>10^3/ul':1,'10^3/ul>10^9/l':1,'10^9/l>k/ul':1,'k/ul>10^9/l':1,'10^3/ul>k/ul':1,'k/ul>10^3/ul':1};
+conversion.rbc={'10^12/l>10^6/ul':1,'10^6/ul>10^12/l':1,'10^12/l>m/ul':1,'m/ul>10^12/l':1,'10^6/ul>m/ul':1,'m/ul>10^6/ul':1};
 function matchUnit(value,unit,refUnit,name){const a=normUnit(unit),b=normUnit(refUnit);if(!a||!b)return {value:null,unit:b,error:'reference_unit_required'};if(a===b)return {value,unit:b,converted:false};const n=String(name||'').trim().toLowerCase(),factor=(conversion[n]||{})[a+'>'+b];return factor?{value:value*factor,unit:b,converted:true}:{value:null,unit:b,error:'unit_mismatch'};}
 function context(profile={},day){profile=profile&&typeof profile==='object'?profile:{};
  let years=birthAge(profile.birthDate,day);const weight=num(profile.weightKg??profile.weight),height=num(profile.heightCm);
@@ -12368,6 +12664,7 @@ function context(profile={},day){profile=profile&&typeof profile==='object'?prof
 }
 function reference(row,profile={},date){profile=profile&&typeof profile==='object'?profile:{};
  if(!row||typeof row!=='object'||!strictDate(date))return {ok:false,reason:'invalid_date_or_record'};
+ if(row.reportedOnly===true)return {ok:false,reason:'reported_observation_unscored'};
  if(strictDate(profile.birthDate)&&date<profile.birthDate)return {ok:false,reason:'before_birth'};
  const provided=v=>v!==null&&v!==undefined&&!(typeof v==='string'&&!v.trim());
  const fields=['referenceLow','referenceHigh','refLow','refHigh','ageAtExamYears','weightAtExamKg','referenceAgeMinYears','referenceAgeMaxYears','referenceWeightMinKg','referenceWeightMaxKg','referenceHeightMinCm','referenceHeightMaxCm'];
@@ -13336,7 +13633,7 @@ function harmonizeCalendar(){
   node.dataset.score=valid(n)?String(n):'';
   node.title=`${node.dataset.date} · ${grade(n)} · ${format(n)}/100`;
   node.setAttribute('aria-label',node.title);
-  const mark=node.querySelector('.dp908-day-mark');if(mark)mark.textContent=!valid(n)?'—':n>=90?'✓':'•';
+  const mark=node.querySelector('.dp908-day-mark');if(mark)mark.textContent=!valid(n)?'—':String(Math.round(n));
  });
 }
 function harmonizeAge(){
@@ -13611,7 +13908,8 @@ function localizeExamMarkup(html){
  protectedSpans.forEach((block,i)=>{out=out.replace(`__DP921_RAW_${i}__`,block);});
  return out;
 }
-const dateToday=()=>typeof iso==='function'?iso(localDate()):new Date().toISOString().slice(0,10);
+// Report validation must use the wall-clock date, not the showroom's historical health snapshot.
+const dateToday=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');};
 const dateBefore=(days)=>{const d=new Date(dateToday()+'T12:00:00Z');d.setUTCDate(d.getUTCDate()-days);return d.toISOString().slice(0,10)};
 const validExamDate=value=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;const d=new Date(value+'T12:00:00Z');return Number.isFinite(d.getTime())&&d.toISOString().slice(0,10)===value&&value<=dateToday()};
 const profile=petIndex=>({...allPets()[petIndex],...(state.petOverrides?.[petIndex]||{})});
@@ -13734,13 +14032,20 @@ function detailRow(x){
  const reference=escapeHTML(x.referenceSource||ref.referenceSource||'unverified');
  return `<details class="dp920-lab-row ${graded(displayScore)}"><summary><span><strong>${escapeHTML(labelTest(x.name))}</strong><small>${escapeHTML(x.value)} ${escapeHTML(x.unit)}</small></span><span class="dp920-risk">${grade(displayScore)}</span><b class="dp938-score-ring">${finite(displayScore)?Math.round(displayScore):'N/A'}<small>${finite(displayScore)?'/100':''}</small></b></summary><div class="dp920-lab-detail">
  <div>${loc('檢測值','Test result','검사 결과','検査値')}<b>${escapeHTML(x.value)} ${escapeHTML(x.unit)}</b></div>
- <div>${loc('參考下限','Reference lower bound','참고 하한','基準範囲下限')}<b>${referenceReady?escapeHTML(ref.low):'—'} ${escapeHTML(unit)}</b></div>
- <div>${loc('參考上限','Reference upper bound','참고 상한','基準範囲上限')}<b>${referenceReady?escapeHTML(ref.high):'—'} ${escapeHTML(unit)}</b></div>
+ <div>${loc('參考下限','Reference lower bound','참고 하한','基準範囲下限')}<b>${referenceReady?escapeHTML(ref.low):x.reportedOnly&&String(x.referenceLow??'').trim()?escapeHTML((x.reportedReferenceComparator&&/[>≥]/.test(x.reportedReferenceComparator)?x.reportedReferenceComparator:'')+x.referenceLow):'—'} ${escapeHTML(unit)}</b></div>
+ <div>${loc('參考上限','Reference upper bound','참고 상한','基準範囲上限')}<b>${referenceReady?escapeHTML(ref.high):x.reportedOnly&&String(x.referenceHigh??'').trim()?escapeHTML((x.reportedReferenceComparator&&/[<≤]/.test(x.reportedReferenceComparator)?x.reportedReferenceComparator:'')+x.referenceHigh):'—'} ${escapeHTML(unit)}</b></div>
  <div>${loc('偏離方向','Deviation direction','이탈 방향','逸脱方向')}<b class="dp938-risk-value">${direction}</b></div>
  <div>${loc('超出幅度','Deviation amount','이탈 정도','逸脱量')}<b class="dp938-risk-value">${width}</b></div>
  <p>${loc('參考依據','Reference source','참고 근거','基準の出典')}: <span data-dp921-raw>${reference}</span> · ${conflicting?loc('原報告標註與數值不一致；此項暫不評分。如原報告標示危急，請儘快聯絡獸醫核對。','The report label conflicts with the test value. If marked critical, contact your vet promptly to check the original report; scoring is withheld.','검사표 표시와 측정값이 달라 점수를 보류합니다. 위급 표시가 있으면 신속히 수의사에게 원본 확인을 요청하세요.','検査票の判定と数値が異なるため採点を保留します。危急の表示がある場合は速やかに獣医師に確認してください。'):ok?loc('按適用上下限及偏離幅度計算，並非疾病機率。','Calculated from applicable reference bounds and deviation; not a disease probability.','적용 참고 범위와 이탈 정도로 계산하며 질병 확률을 뜻하지 않습니다.','適用基準範囲と逸脱量から算出し、疾患の確率ではありません。'):loc('數值、單位或適用上下限未核對，暫不評分。','Values, units or reference bounds are unverified; no score yet.','검사 값·단위·참고 범위가 확인되지 않아 점수를 보류합니다.','数値・単位・基準範囲を確認できないため採点を保留します。')}</p></div></details>`;
 }
-function listPage(){const groups=getGroups();return `<div class="app-pad care-record-page dp921-page"><section class="dp921-heading"><button class="dp916-back" data-dp921="back-health">‹ ${loc('返回健康管理','Back to Health','건강으로 돌아가기','健康へ戻る')}</button><h2>${loc('體檢分析','Exam analysis','검진 분석','検診分析')}</h2><p>${escapeHTML(currentDog().name)} · ${groups.length} ${loc('份獨立體檢報告（依實際檢測日排序）','separate examinations, ordered by test date','개 검사 결과','件の検診結果')}</p></section>${savedBanner?`<p class="dp921-success">${escapeHTML(savedBanner)}</p>`:''}<button class="dp916-primary dp921-full" data-dp921="choose-source">＋ ${loc('上傳體檢報告','Upload examination report','검진 보고서 업로드','検診結果をアップロード')}</button><div class="dp921-reports">${groups.map((g,i)=>{const view=examView(g);return `<button class="dp921-report-entry" data-dp921="open-report" data-id="${escapeHTML(g.key)}"><span class="dp921-report-index">${i+1}</span><span class="dp921-report-copy"><strong>${escapeHTML(g.date)}</strong><small>${escapeHTML(g.clinic==='DeepPet · 內建參考檢驗'&&g.source==='sample'&&g.id?.startsWith('demo-v921-')?loc('DeepPet · 內建參考檢驗','DeepPet · Built-in reference exam','DeepPet · 내장 참고 검진','DeepPet · 参考検査'):g.clinic)} · ${g.rows.length} ${loc('項檢驗','tests','개 항목','項目')}</small></span><span class="dp921-score ${graded(view.score)}">${finite(view.score)?Math.round(view.score):'—'}<small>${grade(view.score)}</small></span><span class="dp921-arrow">›</span></button>`}).join('')||'<p class="dp916-muted">尚無體檢報告</p>'}</div><p class="dp916-muted">每份報告獨立計分；即使檢測日期相同，也能分開查看。只有實際檢測日期決定今日證據時效，與上傳時間無關。</p></div>`;}
+function dpR24ClinicalTrends(groups,species,matcher){const by=new Map();for(const g of groups||[]){if(!g.date||g.source==='sample'||g.source==='showcase'||!/^\d{4}-\d{2}-\d{2}$/.test(g.date)||!Number.isFinite(Date.parse(g.date+'T12:00:00Z'))||new Date(g.date+'T12:00:00Z').toISOString().slice(0,10)!==g.date)continue;for(const r of g.rows||[]){const name=String(r.name||'').trim().toUpperCase(),unit=String(r.unit||'').trim(),value=Number(r.value),method=String(r.methodId||'').trim(),clinic=String(g.clinic||'').trim();if(!name||!unit||r.sample||r.demoTemplate||r.reportedOnly||r.referenceSpecies!==species||dpExamResultType(r.value)!=='numeric'||!Number.isFinite(value)||!dpExamKnownUnitValid(name,unit)||(!method&&(!clinic||clinic==='—')))continue;const key=JSON.stringify([name,species,method?'method:'+method:'clinic:'+clinic]);let sets=by.get(key);if(!sets){sets=[];by.set(key,sets);}let matched=null,converted=null;for(const v of sets){const x=matcher(value,unit,v.unit,name);if(x&&!x.error&&Number.isFinite(x.value)){matched=v;converted=x.value;break;}}if(!matched){matched={name,unit,method,clinic,rows:[]};sets.push(matched);converted=value;}matched.rows.push({date:g.date,time:r.examTime||'',key:g.key,value:converted,originalValue:value,originalUnit:unit,referenceLow:r.referenceLow,referenceHigh:r.referenceHigh,referenceUnit:r.referenceUnit||unit});}}
+ return [...by.values()].flat().map(m=>({...m,rows:m.rows.sort((a,b)=>(a.date+' '+a.time+' '+a.key).localeCompare(b.date+' '+b.time+' '+b.key))})).filter(m=>new Set(m.rows.map(r=>r.key)).size>=2).sort((a,b)=>a.name.localeCompare(b.name));}
+function dpR24TrendMarkup(groups){if(!dp335CanWrite()||!root.DeepPetLabEvidence?.matchUnit)return '';const series=dpR24ClinicalTrends(groups,profile(state.dog).species,root.DeepPetLabEvidence.matchUnit);if(!series.length)return '';const L=({zht:['歷次檢驗趨勢','點擊檢驗紀錄查看原報告。方法未記載時，僅比較同一醫療機構並審慎解讀。','原始結果','參考區間','未記載'],zh:['历次检验趋势','点击检验记录查看原报告。方法未记载时，仅比较同一医疗机构并谨慎解读。','原始结果','参考区间','未记载'],en:['Laboratory trends','Select a result to open its report. If methods are undocumented, only results from the same clinic are grouped; compare cautiously.','Original result','Reference range','Not reported'],ko:['검사 결과 추세','검사 기록을 선택하면 원본 보고서를 볼 수 있습니다. 검사법이 없으면 같은 병원의 기록만 신중히 비교합니다.','원본 결과','참고 범위','미기록']}[state.lang]||[]);return `<details class="card dp379r24-trends"><summary>${L[0]} · ${series.length}</summary><p class="dp916-muted">${L[1]}</p>${series.map(m=>{const values=m.rows.map(r=>r.value),lo=Math.min(...values),hi=Math.max(...values),span=hi-lo||Math.max(1,Math.abs(hi)*.1),pad=span*.12,min=lo-pad,max=hi+pad;const dates=m.rows.map(r=>Date.parse(r.date+'T12:00:00Z')),first=dates[0],last=dates.at(-1);const x=i=>24+272*(last===first?i/Math.max(1,values.length-1):(dates[i]-first)/(last-first)),y=v=>74-58*(v-min)/(max-min);const path=m.rows.map((r,i)=>`${i?'L':'M'}${x(i).toFixed(1)} ${y(r.value).toFixed(1)}`).join(' ');return `<details class="dp924-editor-group"><summary><b>${escapeHTML(m.name)} · ${escapeHTML(m.unit)}</b><span>${m.rows.length}</span></summary><svg viewBox="0 0 320 94" style="width:100%;height:auto" aria-hidden="true"><path d="${path}" fill="none" stroke="#8065b8" stroke-width="2"/>${m.rows.map((r,i)=>`<circle cx="${x(i)}" cy="${y(r.value)}" r="3" fill="#8065b8"/>`).join('')}<text x="24" y="90" font-size="10">${escapeHTML(m.rows[0].date)}</text><text x="296" y="90" text-anchor="end" font-size="10">${escapeHTML(m.rows.at(-1).date)}</text></svg>${m.rows.map(r=>`<button class="dp921-report-entry" data-dp921="open-report" data-id="${escapeHTML(r.key)}"><span class="dp921-report-copy"><strong>${escapeHTML(r.date)} ${escapeHTML(r.time)}</strong><small>${L[2]} · ${escapeHTML(r.originalValue)} ${escapeHTML(r.originalUnit)}</small><small>${L[3]} · ${r.referenceLow!==''&&r.referenceLow!=null&&r.referenceHigh!==''&&r.referenceHigh!=null?escapeHTML(r.referenceLow)+'–'+escapeHTML(r.referenceHigh)+' '+escapeHTML(r.referenceUnit):L[4]}</small></span><span>›</span></button>`).join('')}</details>`;}).join('')}</details>`;}
+function dpR24TrashMarkup(){if(!dp335CanWrite())return '';const rows=state.dpR24ReportTrash?.[String(state.dog)]||[];if(!rows.length)return '';const L=({zht:['近期刪除','30天內可復原；可隨時永久刪除。','復原','永久刪除','已超過復原期限'],zh:['近期删除','30天内可恢复；可随时永久删除。','恢复','永久删除','已超过恢复期限'],en:['Recently deleted','Restore within 30 days, or permanently delete at any time.','Restore','Delete permanently','Restore period expired'],ko:['최근 삭제','30일 이내 복원하거나 언제든 영구 삭제할 수 있습니다.','복원','영구 삭제','복원 기간 만료']}[state.lang]||[]);return `<details class="card dp379r24-trash"><summary>${L[0]} · ${rows.length}</summary><p class="dp916-muted">${L[1]}</p>${rows.map(x=>`<div style="padding:8px 0;border-bottom:1px solid #ddd"><b>${escapeHTML(x.date)} · ${escapeHTML(x.clinic||'')}</b><div>${Date.now()-x.deletedAt<=30*86400000?`<button class="dp916-secondary" data-dp921="restore-deleted" data-id="${escapeHTML(x.key)}">${L[2]}</button>`:`<small>${L[4]}</small>`}<button class="dp916-secondary" data-dp921="purge-deleted" data-id="${escapeHTML(x.key)}">${L[3]}</button></div></div>`).join('')}</details>`;}
+function dpR25ExpireReportTrash(now=Date.now()){if(!dp335CanWrite())return 0;const pet=String(state.dog),all=state.dpR24ReportTrash?.[pet];if(!Array.isArray(all))return 0;const expired=all.filter(x=>Number.isFinite(x.deletedAt)&&x.deletedAt>=0&&now-x.deletedAt>30*86400000);if(!expired.length)return 0;const previous=state.dpR25AttachmentCleanup||[];const ids=expired.flatMap(x=>(x.rows||[]).flatMap(r=>[r.attachmentId,...(r.attachmentIds||[])])).filter(Boolean);state.dpR25AttachmentCleanup=[...new Set([...previous,...ids])];state.dpR24ReportTrash[pet]=all.filter(x=>!expired.includes(x));if(!persist()){state.dpR24ReportTrash[pet]=all;state.dpR25AttachmentCleanup=previous;return 0;}return expired.length;}
+let dpR25CleanupRunning=false;
+async function dpR25RetryAttachmentCleanup(){if(dpR25CleanupRunning||!dp335CanWrite()||typeof dpDeleteReportFile!=='function')return;dpR25CleanupRunning=true;try{const pending=Array.isArray(state.dpR25AttachmentCleanup)?state.dpR25AttachmentCleanup.slice():[];for(const id of pending){if(!dp335CanWrite()||!state.dpR25AttachmentCleanup?.includes(id)||localStorage.getItem('deeppet-walkthrough-v274-local')!==dpPersistLastRaw)break;const referenced=()=>[...Object.values(state.userReportEntries||{}).flat(),...Object.values(state.dpR24ReportTrash||{}).flat().flatMap(x=>x?.rows||[]),...(state.reportUploads||[])].some(r=>r?.attachmentId===id||r?.attachmentIds?.includes(id))||state.importFileId===id;if(referenced())continue;try{await dpDeleteReportFile(id);}catch(e){console.warn('Attachment cleanup deferred',e);continue;}const before=state.dpR25AttachmentCleanup;state.dpR25AttachmentCleanup=before.filter(x=>x!==id);if(!persist()){state.dpR25AttachmentCleanup=before;break;}}}catch(e){console.warn('Attachment cleanup deferred',e);}finally{dpR25CleanupRunning=false;}}
+function listPage(){dpR25ExpireReportTrash();void dpR25RetryAttachmentCleanup();const groups=getGroups();return `<div class="app-pad care-record-page dp921-page"><section class="dp921-heading"><button class="dp916-back" data-dp921="back-health">‹ ${loc('返回健康管理','Back to Health','건강으로 돌아가기','健康へ戻る')}</button><h2>${loc('體檢分析','Exam analysis','검진 분석','検診分析')}</h2><p>${escapeHTML(currentDog().name)} · ${groups.length} ${loc('份獨立體檢報告（依實際檢測日排序）','separate examinations, ordered by test date','개 검사 결과','件の検診結果')}</p></section>${savedBanner?`<p class="dp921-success">${escapeHTML(savedBanner)}</p>`:''}<button class="dp916-primary dp921-full" data-dp921="choose-source">＋ ${loc('上傳體檢報告','Upload examination report','검진 보고서 업로드','検診結果をアップロード')}</button><div class="dp921-reports">${groups.map((g,i)=>{const view=examView(g);return `<button class="dp921-report-entry" data-dp921="open-report" data-id="${escapeHTML(g.key)}"><span class="dp921-report-index">${i+1}</span><span class="dp921-report-copy"><strong>${escapeHTML(g.date)}</strong><small>${escapeHTML(g.clinic==='DeepPet · 內建參考檢驗'&&g.source==='sample'&&g.id?.startsWith('demo-v921-')?loc('DeepPet · 內建參考檢驗','DeepPet · Built-in reference exam','DeepPet · 내장 참고 검진','DeepPet · 参考検査'):g.clinic)} · ${g.rows.length} ${loc('項檢驗','tests','개 항목','項目')}</small></span><span class="dp921-score ${graded(view.score)}">${finite(view.score)?Math.round(view.score):'—'}<small>${grade(view.score)}</small></span><span class="dp921-arrow">›</span></button>`}).join('')||'<p class="dp916-muted">尚無體檢報告</p>'}</div><p class="dp916-muted">每份報告獨立計分；即使檢測日期相同，也能分開查看。只有實際檢測日期決定今日證據時效，與上傳時間無關。</p>${dpR24TrendMarkup(groups)}${dpR24TrashMarkup()}</div>`;}
 function comparableExamChange(current,previous){
  if(!previous||!current.clinic||!previous.clinic||current.clinic!==previous.clinic)return '';
  const byName=new Map(previous.rows.map(r=>[String(r.name||'').toUpperCase(),r]));
@@ -13795,8 +14100,9 @@ function detailPage(){const g=getGroups().find(g=>g.key===selectedReport);if(!g)
  return `<div class="app-pad care-record-page dp921-page"><button class="dp916-back" data-dp921="list">‹ ${loc('返回體檢報告列表','Back to reports','검사 보고서 목록','検診結果一覧へ')}</button><div class="dp921-details-head"><div><p class="dp916-eyebrow">${escapeHTML(pet.name)} · ${pet.species==='cat'?loc('貓','Cat','고양이','猫'):loc('犬','Dog','개','犬')}</p><h2>${loc('體檢分析 · 檢測報告','Examination report','검진 보고서','検診報告')}</h2><p><b>${loc('檢測日期','Test date','검사일','検査日')}：</b>${escapeHTML(g.date)}${g.rows[0]?.examTime?' · '+escapeHTML(g.rows[0].examTime):''} · ${d} ${loc('天前','days ago','일 전','日前')}</p><p><b>${loc('檢測機構','Clinic','검사 기관','検査施設')}：</b>${escapeHTML(g.clinic==='DeepPet · 內建參考檢驗'&&g.source==='sample'&&g.id?.startsWith('demo-v921-')?loc('DeepPet · 內建參考檢驗','DeepPet · Built-in reference exam','DeepPet · 내장 참고 검진','DeepPet · 参考検査'):g.clinic)}</p><p><b>${loc('數據','Tests','검사 항목','検査項目')}：</b>${g.rows.length} ${loc('項檢驗','tests','개 검사','項目')}</p></div><span class="dp921-score dp921-big ${graded(view.score)}">${finite(view.score)?Math.round(view.score):'—'}<small>${grade(view.score)}</small></span></div>${finite(view.score)&&view.score<80?`<section class="dp283-lab-summary"><b>${loc('主要低分原因','Why this report scored low','낮은 점수의 주요 원인','低得点の主な理由')}</b><p>${(a.domains||[]).filter(z=>finite(z.score)&&z.score<90).sort((x,y)=>x.score-y.score).map(z=>`${cats.find(c=>c[0]===z.key)?.[1]||z.key} ${Math.round(z.score)}/100`).join(' · ')}</p><p>${loc('以下為偏離參考區間最明顯的檢驗項目，請優先核對。','The tests with the largest deviations are listed below for review.','아래에 기준에서 크게 벗어난 항목을 표시합니다.','基準から大きく外れた項目を以下に表示します。')}</p>${g.source==='sample'?`<p>${loc('參考紀錄，非實際檢驗報告。','Reference record, not an actual lab report.','참고 기록이며 실제 검사 보고서가 아닙니다.','内蔵のデモ検査で、実際の検査報告ではありません。')}</p>`:''}</section>`:''}${view.provisional?`<p class="dp918-pending-notice">${pendingExamCopy()}</p>`:''}${a?.reason==='report_profile_conflict'?`<p class="dp918-pending-notice">${loc('同一份報告的檢測當日年齡或體重不一致，請核對後才計分。','The examination has conflicting age or weight snapshots. Review before scoring.','검사 당시 나이 또는 체중이 서로 달라 확인 전에는 점수를 산정하지 않습니다.','検査時の年齢または体重に矛盾があります。確認まで採点しません。')}</p>`:''}<div class="dp920-levels">${stats.map((n,i)=>`<span class="${['healthy','mild','moderate','risk'][i]}"><b>${n}</b>${[loc('健康','Healthy','건강','健康'),loc('低風險','Mild','낮은 위험','低リスク'),loc('中風險','Moderate','중간 위험','中リスク'),loc('高風險','Risk','높은 위험','高リスク')][i]}</span>`).join('')}</div><p class="dp920-profile">${loc('判讀背景：檢測當日的年齡與體重須與報告一致；參考區間須符合物種、年齡、體重、檢驗方法和來源。','Interpretation requires test-day age and weight and appropriate species-, method- and source-matched ranges.','검사일의 나이와 체중, 종·검사 방법·출처에 맞는 참고 범위를 확인해야 합니다.','検査当日の年齢・体重と、種・方法・出典に適合する基準範囲が必要です。')} ${Number.isFinite(a?.profile?.ageYears)?a.profile.ageYears.toFixed(1):'—'} ${loc('歲','yr','세','歳')} · ${escapeHTML(a?.profile?.weightKg??pet.weight??'—')} kg。</p>${priority}${chunks||`<p class="dp916-muted">${loc('此報告尚無可顯示的檢驗數值。','No verifiable results available in this report.','표시할 수 있는 검사값이 없습니다.','表示できる検査値がありません。')}</p>`}${comparison}<div class="dp921-actions"><button data-dp921="edit-report" data-id="${escapeHTML(g.key)}" class="dp916-primary">${loc('編輯這份報告','Edit report','보고서 편집','報告書を編集')}</button><button data-dp921="delete-report" data-id="${escapeHTML(g.key)}" class="dp916-secondary">${loc('刪除報告','Delete report','보고서 삭제','報告書を削除')}</button></div><p class="dp916-muted">${loc('體檢分級只供健康監測，不能代替獸醫診斷。','These categories support monitoring and are not a veterinary diagnosis.','분류는 모니터링용이며 수의사 진단이 아닙니다.','分類は経過観察用であり獣医師の診断ではありません。')}</p></div>`;}
 // Let owners reopen the actual IndexedDB attachment from the existing report
 // details page. A PDF/image saved with a numeric report must not be stranded.
+function dpExamDateSummary(meta){if(!meta)return '';const labels={zht:['採樣日期','檢測日期','收件日期','報告日期'],zh:['采样日期','检测日期','收件日期','报告日期'],en:['Collection','Test','Received','Issued'],ko:['채혈일','검사일','접수일','발급일']}[state.lang]||['Collection','Test','Received','Issued'];return ['collection','exam','receipt','report'].map((k,i)=>{const r=meta[k];return r?.date?`<div><strong>${labels[i]}</strong> · ${escapeHTML([r.date,r.time,r.timezone].filter(Boolean).join(' '))}</div>`:'';}).join('');}
 const originalDetailPage=detailPage;
-detailPage=function(){const html=originalDetailPage(),g=getGroups().find(x=>x.key===selectedReport);if(!g)return html;const ids=[...new Set(g.rows.flatMap(x=>[x.attachmentId,...(x.attachmentIds||[])]).filter(Boolean))];const raw=g.rows.find(x=>x.ocrText)?.ocrText||'';return html.replace('<div class="dp921-actions">',`<div class="dp921-actions">${(dp335CanWrite()?ids:[]).map((id,i)=>`<button data-dp921="open-attachment" data-id="${escapeHTML(g.key)}" data-index="${i}" class="dp916-secondary">${ic().original} ${i+1}</button>`).join('')}${raw&&dp335CanWrite()?`<details class="dp379r13-raw"><summary>${ic().raw}</summary><pre data-dp921-raw>${escapeHTML(raw)}</pre></details>`:''}`);};
+detailPage=function(){const html=originalDetailPage(),g=getGroups().find(x=>x.key===selectedReport);if(!g)return html;const ids=[...new Set(g.rows.flatMap(x=>[x.attachmentId,...(x.attachmentIds||[])]).filter(Boolean))];const raw=g.rows.find(x=>x.ocrText)?.ocrText||'';return html.replace('<div class="dp921-actions">',`<div class="dp921-actions">${dp335CanWrite()?dpExamDateSummary(g.rows[0]?.reportedDates):''}${(dp335CanWrite()?ids:[]).map((id,i)=>`<button data-dp921="open-attachment" data-id="${escapeHTML(g.key)}" data-index="${i}" class="dp916-secondary">${ic().original} ${i+1}</button>`).join('')}${raw&&dp335CanWrite()?`<details class="dp379r13-raw"><summary>${ic().raw}</summary><pre data-dp921-raw>${escapeHTML(raw)}</pre></details>`:''}`);};
 function defaultTemplate(){const rows=demoRows(state.dog,0),preFill=isDemoGallery(state.dog)&&!root.DeepPetProductionMode;
  // Only gallery identities may prefill synthetic lab example values. Real pets get empty inputs.
  return rows.map(r=>({name:r.name,value:preFill?r.value:'',unit:preFill?r.unit:'',referenceUnit:preFill?r.unit:'',status:'unknown',referenceLow:preFill?r.referenceLow:'',referenceHigh:preFill?r.referenceHigh:'',referenceSource:preFill?'user_reviewed_template':'unreviewed',referenceSpecies:r.referenceSpecies,dp248EmptyTemplate:!preFill}));}
@@ -13809,6 +14115,19 @@ const ic=()=>({...intakeCopy[state.lang]||intakeCopy.en,...intakeR15Copy[state.l
 // R18: shared source selector for new and additional report pages.
 const intakeR18Copy={zht:{prompt:'選擇報告來源',cameraDesc:'逐頁拍攝紙本體檢報告',photoDesc:'從相簿選擇一張或多張圖片',fileDesc:'選擇 PDF 或純文字報告',foot:'辨識後可核對、修改並保存。',more:'新增報告檔案',less:'收起來源',close:'關閉'},zh:{prompt:'选择报告来源',cameraDesc:'逐页拍摄纸本体检报告',photoDesc:'从相册选择一张或多张图片',fileDesc:'选择 PDF 或纯文本报告',foot:'识别后可核对、修改并保存。',more:'新增报告文件',less:'收起来源',close:'关闭'},en:{prompt:'Choose a report source',cameraDesc:'Capture paper reports, one page at a time',photoDesc:'Select one or more images from your library',fileDesc:'Select a PDF or plain text report',foot:'Review and edit the results before saving.',more:'Add report files',less:'Hide sources',close:'Close'},ko:{prompt:'보고서 가져오기',cameraDesc:'종이 검진 보고서를 한 장씩 촬영',photoDesc:'앨범에서 사진을 한 장 이상 선택',fileDesc:'PDF 또는 텍스트 보고서 선택',foot:'인식 결과를 확인하고 수정한 후 저장하세요.',more:'보고서 파일 추가',less:'접기',close:'닫기'}};
 const intakeUI=()=>intakeR18Copy[state.lang]||intakeR18Copy.en;
+function dp41IntakeRoster(){
+ const name=escapeHTML(String(currentDog()?.name||''));
+ const label=({zht:'本次報告',zh:'本次报告',en:'Report for',ja:'対象のペット',ko:'검진 대상'})[state.lang]||'Report for';
+ const who='<span style="font-weight:650;overflow-wrap:anywhere">'+label+' · '+name+'</span>';
+ if(state.dpExternalPublic||window.DeepPetPrivacy375?.restricted?.())return '<p>'+who+'</p>';
+ const all=allPets(),core=showcasePetCore(),other=all.map((p,i)=>i).filter(i=>!core.includes(i));
+ const show=i=>{
+  const pet={...all[i],...(state.petOverrides?.[i]||{})};
+  return '<span data-dp41-pet="'+i+'" style="display:block;overflow-wrap:anywhere;padding:3px 0;'+(Number(state.dog)===i?'font-weight:750;':'')+'">'+(Number(state.dog)===i?'✓ ':'')+escapeHTML(String(dp58FreshDisplayName(pet)||pet.name||''))+'</span>';
+ };
+ const group=(title,items,kind)=>items.length?'<div style="font-weight:650;margin:9px 0 3px">'+escapeHTML(title)+'</div><div data-dp41-group="'+kind+'" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 12px">'+items.map(show).join('')+'</div>':'';
+ return '<details class="dp41-intake-roster" style="text-align:left;margin:6px 0 12px;font-size:13px;line-height:1.45;color:inherit"><summary style="cursor:pointer;min-height:32px;padding:7px 4px;box-sizing:border-box">'+who+' <span style="font-size:12px;text-decoration:underline">'+escapeHTML(dpR34AllPetsLabel())+' ('+all.length+')</span></summary><div style="max-height:28vh;overflow-y:auto;overscroll-behavior:contain;padding:0 8px 8px">'+group(dpR34RosterLabel(),core,'core')+group(dpR34OtherPetsLabel(),other,'other')+'</div></details>';
+}
 function intakeSourceCards(){const l=ic(),u=intakeUI(),icons={camera:'<path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/>',photo:'<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 5-5 4 4 4-5 5 6"/>',file:'<path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/>'};return `<div class="dp379r18-sources" role="group" aria-label="${u.prompt}">${['camera','photo','file'].map(k=>`<button type="button" class="dp379r18-source" data-dp921="source" data-source="${k}"><span class="dp379r18-source-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${icons[k]}</svg></span><span class="dp379r18-source-text"><strong>${l[k]}</strong><small>${u[k+'Desc']}</small></span><svg class="dp379r18-chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 6 6 6-6 6"/></svg></button>`).join('')}</div>`;}
 function intakeSourceHeader(){const l=ic(),u=intakeUI();return `<button type="button" class="dp916-x dp379r18-close" data-dp921="cancel" aria-label="${u.close}">×</button><h2>${l.title}</h2><p class="dp379r18-prompt">${u.prompt}</p>`;}
 function intakeSourceFooter(){return `<p class="dp379r18-source-foot">${intakeUI().foot}<br>${ic().limit}</p>`;}
@@ -13820,41 +14139,382 @@ function intakeCancel(){const e=editor;if(!e){closeEditor();return;}if(e.saving)
 function intakeUnreview(e){if(!e)return;e.reviewed=false;const c=document.getElementById('dp921-review-confirm');if(c)c.checked=false;}
 function intakeOriginalIds(rows){return [...new Set((rows||[]).flatMap(x=>[x.attachmentId,...(x.attachmentIds||[])]).filter(Boolean))];}
 function intakeSuspectUnit(unit){return /\d\s*[*°º%]\s*\d|(?:^|[x×])10\d+\s*\/[uµμm]?l$/i.test(String(unit||''));}
-function intakeReviewSnapshot(e){return JSON.stringify([e.date,e.examTime||'',e.clinic,e.ageAtExamYears,e.weightAtExamKg,e.raw,e.items.map(x=>[x.name,x.value,x.unit,x.referenceUnit,x.referenceLow,x.referenceHigh,x.status]),e.files?.map(x=>[x.file.name,x.file.size,x.file.lastModified]),e.originalIds]);}
+function intakeReviewSnapshot(e){return JSON.stringify([e.date,e.examTime||'',e.clinic,e.ageAtExamYears,e.weightAtExamKg,e.raw,e.reportedDates||null,e.items.map(x=>[x.name,x.value,x.unit,x.referenceUnit,x.referenceLow,x.referenceHigh,x.status,x.reportedOnly,x.reportedReferenceComparator]),e.files?.map(x=>[x.file.name,x.file.size,x.file.lastModified]),e.originalIds]);}
 function intakeCanContinue(e,run){return intakeValid(e)&&e.ocrRun===run&&!run.stopped;}
 function intakeRun(e,timeout=180000){let rejectStop;const run={stopped:false,reason:'',worker:null,pdf:null,render:null,stop(reason){if(this.stopped)return;this.stopped=true;this.reason=reason;clearTimeout(this.timer);rejectStop(Error(reason));if(this.render)try{this.render.cancel();}catch{}if(this.pdf)try{Promise.resolve(this.pdf.destroy()).catch(()=>{});}catch{}if(this.worker)try{Promise.resolve(this.worker.terminate()).catch(()=>{});}catch{}},check(){if(!intakeCanContinue(e,this))throw Error(this.reason||'Canceled');},wait(p){return Promise.race([p,this.signal]);}};run.signal=new Promise((_,reject)=>{rejectStop=reject;});run.signal.catch(()=>{});run.timer=setTimeout(()=>run.stop('OCR timeout'),timeout);return run;}
 
-function intakeSource(source){if(!dp335CanWrite()||!['camera','photo','file'].includes(source)||editor?.busy||editor?.saving)return;if(editor?.imported&&!editor.id&&intakeValid(editor)&&!editor.busy&&!editor.saving&&document.getElementById('dp921-import-picker')){editorSource=source;editor.sourceChoice=false;paintIntake();document.getElementById('dp921-import-picker')?.click();return;}closeEditor();editorSource=source;editor={id:null,originalDate:null,date:'',examTime:'',clinic:'',ageAtExamYears:'',weightAtExamKg:'',file:null,files:[],items:[],raw:'',imported:true,reviewed:false,pet:state.dog,epoch:state.dpPetEpoch,openGroup:'blood',busy:false};paintIntake();document.getElementById('dp921-import-picker')?.click();}
+function intakeSource(source){if(!dp335CanWrite()||!['camera','photo','file'].includes(source)||editor?.busy||editor?.saving)return;if(editor?.imported&&!editor.id&&intakeValid(editor)&&!editor.busy&&!editor.saving&&document.getElementById('dp921-import-picker')){editor.retake=null;editorSource=source;editor.sourceChoice=false;paintIntake();document.getElementById('dp921-import-picker')?.click();return;}closeEditor();editorSource=source;editor={id:null,originalDate:null,date:'',examTime:'',clinic:'',ageAtExamYears:'',weightAtExamKg:'',file:null,files:[],items:[],raw:'',imported:true,reviewed:false,pet:state.dog,epoch:state.dpPetEpoch,openGroup:'blood',busy:false};paintIntake();document.getElementById('dp921-import-picker')?.click();}
 let intakePickerSeq=0;
 function intakeInput(){const camera=editorSource==='camera',accept=editorSource==='file'?'application/pdf,text/plain,image/*':'image/*';editor.pickerToken=String(++intakePickerSeq);return `<input data-picker-token="${editor.pickerToken}" id="dp921-import-picker" type="file" accept="${accept}" ${camera?'capture="environment"':'multiple'} style="position:absolute;opacity:0;width:1px;height:1px;pointer-events:none" tabindex="-1" aria-hidden="true">`;}
 function intakeFilesMarkup(e,editable){const l=ic();return `<div class="dp379r13-file-list">${(e.files||[]).map((x,i)=>`<div class="dp379r13-file" data-ocr-state="${escapeHTML(x.status||'pending')}" data-ocr-error="${escapeHTML(x.error||'')}"><details ${editable&&!e.busy&&x.preview&&i===e.files.length-1?'open':''}><summary><span data-dp921-raw>${escapeHTML(x.file.name)}</span> · ${escapeHTML(l[x.status||'pending']||l.pending)}</summary>${x.status==='fail'?`<p class="dp916-muted">${l.empty}</p>`:''}${x.preview?`<img src="${escapeHTML(x.preview)}" alt="${escapeHTML(x.file.name)}">`:''}${x.text?`<pre data-dp921-raw>${escapeHTML(x.text)}</pre>`:''}</details>${editable&&!e.busy?`<button type="button" data-dp921="import-remove" data-index="${i}" class="dp916-secondary">${l.remove}</button>`:''}</div>`).join('')}</div>`;}
-function paintIntake(){const e=editor;if(!e||!intakeValid(e))return;let host=document.getElementById('dp921-editor');if(!host){host=document.createElement('div');host.id='dp921-editor';document.body.append(host);}const l=ic(),u=intakeUI(),empty=!e.files.length;host.innerHTML=`<div class="dp916-shade"><section class="dp916-sheet dp921-sheet dp379r18-intake ${empty?'dp379r18-source-sheet':''}" role="dialog" aria-modal="true" aria-label="${l.title}">${empty?intakeSourceHeader():`<button type="button" class="dp916-x dp379r18-close" data-dp921="cancel" aria-label="${u.close}">×</button><h2>${l.title}</h2><p class="dp379r18-file-count">${l.original} · ${e.files.length}</p>`}${intakeInput()}${empty?intakeSourceCards():intakeFilesMarkup(e,true)}${e.message?`<p role="status" aria-live="polite">${escapeHTML(e.message)}</p>`:''}${e.busy?`<button class="dp916-secondary dp921-full" data-dp921="import-stop">${l.stop}</button>`:empty?'':`<button type="button" class="dp916-secondary dp921-full dp379r18-add" data-dp921="import-switch" aria-expanded="${!!e.sourceChoice}">${e.sourceChoice?u.less:'＋ '+u.more}</button>${e.sourceChoice?intakeSourceCards():''}<button class="dp916-primary dp921-full" data-dp921="import-read">${l.read}</button><button class="dp916-secondary dp921-full" data-dp921="import-review">${l.manual}</button>`}${empty?intakeSourceFooter():`<p class="dp379r18-source-foot">${l.limit}<br>${l.network}</p>`}</section></div>`;}
+function paintIntake(){const e=editor;if(!e||!intakeValid(e))return;let host=document.getElementById('dp921-editor');if(!host){host=document.createElement('div');host.id='dp921-editor';document.body.append(host);}const l=ic(),u=intakeUI(),empty=!e.files.length;host.innerHTML=`<div class="dp916-shade"><section class="dp916-sheet dp921-sheet dp379r18-intake ${empty?'dp379r18-source-sheet':''}" role="dialog" aria-modal="true" aria-label="${l.title}">${empty?intakeSourceHeader():`<button type="button" class="dp916-x dp379r18-close" data-dp921="cancel" aria-label="${u.close}">×</button><h2>${l.title}</h2><p class="dp379r18-file-count">${l.original} · ${e.files.length}</p>`}${dp41IntakeRoster()}${intakeInput()}${empty?intakeSourceCards():intakeFilesMarkup(e,true)}${e.message?`<p role="status" aria-live="polite">${escapeHTML(e.message)}</p>`:''}${e.busy?`<button class="dp916-secondary dp921-full" data-dp921="import-stop">${l.stop}</button>`:empty?'':`${e.files.length===1&&e.files[0].source==='camera'&&e.files[0].status==='fail'?'<button type="button" class="dp916-primary dp921-full" data-dp921="import-add" data-retake="1">'+dp37Retake(true)+'</button>':''}<button type="button" class="dp916-secondary dp921-full dp379r18-add" data-dp921="import-switch" aria-expanded="${!!e.sourceChoice}">${e.sourceChoice?u.less:'＋ '+u.more}</button>${e.sourceChoice?intakeSourceCards():''}<button class="dp916-primary dp921-full" data-dp921="import-read">${l.read}</button><button class="dp916-secondary dp921-full" data-dp921="import-review">${l.manual}</button>`}${empty?intakeSourceFooter():`<p class="dp379r18-source-foot">${l.limit}<br>${l.network}</p>`}</section></div>`;}
 const DP_EXAM_TEXT_LIMIT=180000;
-function intakeAdd(files){const e=editor;if(!e||!intakeValid(e)||e.busy||e.saving)return;const l=ic();let error='';for(const f of files){if(!intakeType(f)){error=l.unsupported;continue;}if(e.files.length>=10||f.size>20*1024*1024||!f.size){error=l.limit;continue;}e.files.push({file:f,source:editorSource,preview:intakePreview(f),status:'',text:''});}e.raw='';e.reviewed=false;e.message=error;paintIntake();}
+function intakeAdd(files){const e=editor;if(!e||!intakeValid(e)||e.busy||e.saving)return;if(!files.length)return;const l=ic();let error='';for(const f of files){if(!intakeType(f)){error=l.unsupported;continue;}if(e.files.length>=10||f.size>20*1024*1024||!f.size){error=l.limit;continue;}if(e.files.some(x=>x.file===f)){continue;}if(editorSource==='camera'&&e.retake&&e.files.length===1&&e.files[0]===e.retake&&e.retake.status==='fail'&&intakeType(f)==='image'){const old=e.files.pop();if(old.preview)URL.revokeObjectURL(old.preview);}e.retake=null;e.files.push({file:f,source:editorSource,preview:intakePreview(f),status:'',text:''});}e.raw='';e.reviewed=false;e.message=error;paintIntake();}
+function dpR26ShowSourceLine(e,index,rowEl){
+ document.querySelector('#dp-r26-source-line')?.remove();const src=dpR26FindSourceLine(e?.files,e?.items?.[index]||{});if(!src||!rowEl)return;
+ const figure=document.createElement('figure');figure.id='dp-r26-source-line';figure.style.cssText='margin:8px 0;padding:8px;border:1px solid #c6b8e5;border-radius:9px;grid-column:1/-1';const caption=document.createElement('figcaption');caption.textContent=({zht:'原始圖片對應區域，請核對',zh:'原始图片对应区域，请核对',en:'Original image region — please verify',ko:'원본 이미지 영역을 확인하세요',ja:'原本の該当箇所を確認してください'})[state.lang]||'Original image region — please verify';const canvas=document.createElement('canvas');canvas.style.cssText='width:100%;height:auto;display:block;margin-top:6px';figure.append(caption,canvas);rowEl.after(figure);const img=new Image();img.onerror=()=>figure.remove();img.onload=()=>{if(!intakeValid(e)||!figure.isConnected||img.naturalWidth!==src.width||img.naturalHeight!==src.height){figure.remove();return;}const b=src.bbox,pad=Math.max(4,(b.y1-b.y0)*.25),x=Math.max(0,Math.floor(b.x0-pad)),y=Math.max(0,Math.floor(b.y0-pad)),w=Math.min(src.width-x,Math.ceil(b.x1+pad)-x),h=Math.min(src.height-y,Math.ceil(b.y1+pad)-y);if(w<1||h<1){figure.remove();return;}const scale=Math.min(1,1200/w);canvas.width=Math.max(1,Math.round(w*scale));canvas.height=Math.max(1,Math.round(h*scale));try{canvas.getContext('2d').drawImage(img,x,y,w,h,0,0,canvas.width,canvas.height);}catch{figure.remove();}};img.src=src.preview;
+}
+// Locate a contiguous light page on a dark surround. Reject ambiguous crops.
+function dp37Page(src){
+ const c=document.createElement('canvas'),s=Math.min(1,500/Math.max(src.width,src.height));
+ const w=c.width=Math.max(1,Math.round(src.width*s)),h=c.height=Math.max(1,Math.round(src.height*s)),ctx=c.getContext('2d');
+ ctx.drawImage(src,0,0,w,h);
+ const p=ctx.getImageData(0,0,w,h).data,n=w*h,mask=new Uint8Array(n),queue=new Int32Array(n);
+ c.width=c.height=0;
+ let peak=0;
+ for(let i=0;i<n;i++)peak=Math.max(peak,p[i*4+1]);
+ for(let i=0;i<n;i++)mask[i]=(p[i*4]+2*p[i*4+1]+p[i*4+2])*.25>Math.max(62,peak*.37)?1:0;
+ let area=n*.095,quad=null;
+ for(let start=0;start<n;start++){
+  if(!mask[start])continue;
+  let tail=1,a=Infinity,b=-Infinity,d=-Infinity,e=Infinity,tl,tr,br,bl;
+  function push(k){if(mask[k]){queue[tail++]=k;mask[k]=0;}}
+  mask[start]=0;queue[0]=start;
+  for(let i=0;i<tail;i++){
+   const k=queue[i],x=k%w,y=k/w|0,u=x+y,v=x-y;
+   if(u<a){a=u;tl=[x,y]}if(v>b){b=v;tr=[x,y]}if(u>d){d=u;br=[x,y]}if(v<e){e=v;bl=[x,y]}
+   if(x)push(k-1);if(x+1<w)push(k+1);if(y)push(k-w);if(y+1<h)push(k+w);
+  }
+  if(tail>area){area=tail;quad=[tl,tr,br,bl];}
+ }
+ if(!quad)return null;
+ const sides=quad.map((a,i)=>Math.hypot(a[0]-quad[(i+1)%4][0],a[1]-quad[(i+1)%4][1]));
+ const size=(sides[0]+sides[2])*(sides[1]+sides[3])/4;
+ if(Math.min(...sides)<Math.min(w,h)*.23||size>n*.97||area/size<.56||area/size>1.12)return null;
+ for(let i=0;i<4;i++){
+  const [x,y]=quad[i],[u,v]=quad[(i+1)%4],[a,b]=quad[(i+3)%4];
+  if(Math.abs((u-x)*(a-x)+(v-y)*(b-y))>.45*sides[i]*sides[(i+3)%4])return null;
+ }
+ return quad.map(([x,y])=>[(x+.5)*src.width/w,(y+.5)*src.height/h]);
+}
+// Retain the inverse perspective map to locate rows on the untouched original.
+function dp37Plane(src,quad){
+ const [a,b,c,d]=quad||[[0,0],[src.width,0],[src.width,src.height],[0,src.height]];
+ const len=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]);
+ const w=(len(a,b)+len(d,c))/2,h=(len(a,d)+len(b,c))/2;
+ const X=b[0]-c[0],Y=b[1]-c[1],U=d[0]-c[0],V=d[1]-c[1],D=X*V-U*Y;
+ const k=a[0]-b[0]+c[0]-d[0],l=a[1]-b[1]+c[1]-d[1];
+ const g=(k*V-l*U)/D,f=(l*X-k*Y)/D;
+ const ax=b[0]*(1+g)-a[0],ay=b[1]*(1+g)-a[1],bx=d[0]*(1+f)-a[0],by=d[1]*(1+f)-a[1];
+ return {w,h,detected:!!quad,map(u,v,out){const z=1+u*g+v*f;out[0]=(a[0]+u*ax+v*bx)/z;out[1]=(a[1]+u*ay+v*by)/z;return out;}};
+}
+function dp37Raster(src,pixels,plane,turn,edge,contrast){
+ const {w,h,map}=plane,ratio=Math.min(2.3,edge/Math.max(w,h)),out=document.createElement('canvas');
+ const W=out.width=Math.max(1,Math.round((turn%2?h:w)*ratio)),H=out.height=Math.max(1,Math.round((turn%2?w:h)*ratio));
+ const ctx=out.getContext('2d'),dst=ctx.createImageData(W,H),q=dst.data,X=src.width,Y=src.height;
+ function back(x,y,pt){const u=x/W,v=y/H;return turn===1?map(v,1-u,pt):turn===2?map(1-u,1-v,pt):turn===3?map(1-v,u,pt):map(u,v,pt)}
+ const pt=[0,0],rows=new Float64Array(H),cols=new Float64Array(W);
+ for(let y=0,i=0;y<H;y++)for(let x=0;x<W;x++,i+=4){
+  back(x+.5,y+.5,pt);
+  const u=Math.min(X-1.001,Math.max(0,pt[0]-.5)),v=Math.min(Y-1.001,Math.max(0,pt[1]-.5)),s=u|0,t=v|0;
+  const j=t*X+s,fx=u-s,fy=v-t;
+  q[i]=(1-fy)*(pixels[j]*(1-fx)+pixels[j+1]*fx)+fy*(pixels[j+X]*(1-fx)+pixels[j+X+1]*fx);q[i+3]=255;
+ }
+ const stride=W+1,integral=new Uint32Array(stride*(H+1)),r=contrast===2?Math.max(5,Math.round(Math.min(W,H)*.0075)):Math.max(13,Math.round(Math.min(W,H)*.022));
+ for(let y=0,i=0;y<H;y++){let sum=0;for(let x=0;x<W;x++,i+=4){sum+=q[i];integral[(y+1)*stride+x+1]=integral[y*stride+x+1]+sum;}}
+ for(let y=0,i=0;y<H;y++){
+  const a=Math.max(0,y-r),b=Math.min(H,y+r+1);
+  for(let x=0;x<W;x++,i+=4){
+   const l=Math.max(0,x-r),m=Math.min(W,x+r+1);
+   const mean=(integral[b*stride+m]-integral[b*stride+l]-integral[a*stride+m]+integral[a*stride+l])/((m-l)*(b-a));
+   // Exclude the screen bezel from the rectified OCR copy only. Keep the original for review.
+   const edgeNoise=plane.detected && (x<W*.009||x>W*.991||y<H*.009||y>H*.991);
+   const ratio=q[i]/Math.max(32,mean);
+   const z=edgeNoise?255:contrast===2?Math.max(0,Math.min(255,(ratio-.58)*740)):
+     contrast?Math.max(0,Math.min(255,(ratio-.22)*380)):q[i];
+   q[i]=q[i+1]=q[i+2]=z;
+   if(z<130){rows[y]++;cols[x]++}
+  }
+ }
+ ctx.putImageData(dst,0,0);
+ const energy=(arr,span)=>arr.reduce((s,n)=>s+n*n,0)/span;
+ return {canvas:out,back,sideways:energy(cols,H)>1.35*energy(rows,W)};
+}
+function dp37Retake(label=false){
+ const words={en:['No readable test values. Fill the frame with the full page, avoid glare and retake the photo.','Retake photo'],zht:['未讀到檢驗數值。請讓整張報告填滿畫面，避開反光，對焦後重拍。','重新拍攝'],zh:['未读到检验数值。请让整张报告填满画面，避开反光，对焦后重拍。','重新拍摄'],ja:['検査値を読み取れません。反射を避け、用紙全体にピントを合わせて撮り直してください。','撮り直す'],ko:['검사값을 읽지 못했습니다. 반사를 피하고 보고서 전체에 초점을 맞춘 뒤 다시 촬영하세요.','다시 촬영']};
+ return (words[state.lang]||words.en)[label?1:0];
+}
+// Work on one rectified capture only. The input bitmap and its stored file never change.
+// Follow horizontal ink bands, shrink unusually wide gaps between columns and add
+// vertical white space. Map line highlights back through the original perspective map.
+function dp39Bands(frame){
+ const c=frame.canvas,w=c.width,h=c.height;
+ if(w<300||h<220||frame.sideways)return frame;
+ const a=c.getContext('2d').getImageData(0,0,w,h).data;
+ const bands=[],margin=Math.max(4,Math.floor(w*.018)),threshold=Math.max(5,w*.006);
+ let start=-1,last=-1;
+ for(let y=0;y<h;y++){
+  let ink=0;
+  for(let x=margin;x<w-margin;x++)if(a[(y*w+x)*4]<146)ink++;
+  if(ink>threshold&&ink<w*.65){if(start<0)start=y;last=y}
+  if(start>=0&&(y-last>=4||y===h-1)){
+   const height=last-start+1;
+   if(height>=8&&height<h*.13)bands.push({y:start,end:last+1,height});
+   start=-1;
+  }
+ }
+ if(bands.length<4||bands.length>95)return frame;
+ const median=bands.map(b=>b.height).sort((a,b)=>a-b)[bands.length>>1];
+ const pad=Math.max(4,Math.round(median*.2)),space=Math.round(median*.7);
+ let top=space,right=0;
+ for(const b of bands){
+  const minGap=Math.ceil(b.height*1.15),pieces=[];let x0=-1,x1=-1,dx=space;
+  for(let x=0;x<=w;x++){
+   let ink=0;
+   if(x<w)for(let y=b.y;y<b.end;y++)if(a[(y*w+x)*4]<180)ink++;
+   if(ink){if(x0<0)x0=x;x1=x}
+   if(x0>=0&&(x-x1>=minGap||x===w)){
+    const left=Math.max(0,x0-2),width=Math.min(w,x1+3)-left;
+    pieces.push({left,width,dx});dx+=width+Math.round(median*.85);x0=-1;
+   }
+  }
+  b.pieces=pieces;b.srcY=Math.max(0,b.y-pad);b.hh=Math.min(h,b.end+pad)-b.srcY;
+  b.top=top;top+=b.hh+space;right=Math.max(right,dx);
+ }
+ if(!right||top*right>4600000||top>3300)return frame;
+ const out=document.createElement('canvas');out.width=right;out.height=top;
+ const ctx=out.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,right,top);
+ for(const b of bands)for(const p of b.pieces)ctx.drawImage(c,p.left,b.srcY,p.width,b.hh,p.dx,b.top,p.width,b.hh);
+ const back=(x,y,pt)=>{
+  const b=bands.find(r=>r.top+r.hh+space/2>=y)||bands[bands.length-1];
+  const p=b.pieces.find(q=>x<=q.dx+q.width)||b.pieces[b.pieces.length-1];
+  return frame.back(p?p.left+Math.max(0,Math.min(x-p.dx,p.width)):x,b.srcY+y-b.top,pt);
+ };
+ c.width=c.height=0;
+ return {canvas:out,back,sideways:false,bands:bands.length};
+}
+function dp39Evidence(passes,best){
+ const unit=u=>String(u).normalize('NFKC').replace(/[µμ]/g,'u').replace(/\s/g,'').toLowerCase();
+ const numeric=r=>JSON.stringify([+r.value,+r.referenceLow,+r.referenceHigh]);
+ const result={rows:best.rows.slice(),recovered:[],uncertain:[],conflict:[],sources:[]};
+ const usable=passes.filter(p=>p.turn===best.turn&&p.rows.length);
+ const same=(a,b)=>!a||!b||a===b;
+ const identity=dpExamImportIdentity(best.text);
+ const reasons=new Set();
+ const compatible=[];
+ for(const p of usable){
+  const who=dpExamImportIdentity(p.text);
+  if(who.names.length>1||who.species.length>1||!same(who.names[0],identity.names[0])||!same(who.species[0],identity.species[0])){reasons.add('identity');continue}
+  if(p.dates.conflict||!same(p.dates.date,best.dates.date)||!same(p.dates.time,best.dates.time)){reasons.add('date/time');continue}
+  for(const name of p.diag.conflicts)reasons.add(name);
+  compatible.push(p);
+ }
+ // A second pass may never supply a different name or date to a missing header.
+ for(const key of ['names','species'])if(new Set(usable.flatMap(p=>dpExamImportIdentity(p.text)[key])).size>1)reasons.add('identity');
+ for(const key of ['date','time'])if(new Set(usable.map(p=>p.dates[key]).filter(Boolean)).size>1)reasons.add('date/time');
+ if(reasons.has('identity')||reasons.has('date/time')){result.conflict=[...reasons];return result}
+ const by=new Map();
+ for(const p of compatible)for(const row of p.rows){
+  if(!by.has(row.name))by.set(row.name,[]);
+  by.get(row.name).push({row,p});
+ }
+ for(const [name,entries] of by){
+  const i=result.rows.findIndex(x=>x.name===name);
+  const valid=entries.filter(({row:r})=>dpExamKnownUnitValid(name,r.unit)&&!intakeSuspectUnit(r.unit));
+  const values=new Set(entries.map(x=>numeric(x.row))),units=new Set(valid.map(x=>unit(x.row.unit)));
+  if(values.size>1||units.size>1||reasons.has(name)){reasons.add(name);continue}
+  if(!valid.length){result.uncertain.push(name);continue}
+  if(i>=0&&valid.some(x=>x.p===best))continue;
+  // Add a missing row only after independent transforms saw the same complete row.
+  // A damaged unit needs the identical value and interval plus a real unit read.
+  if(i<0&&new Set(valid.map(x=>x.p.variant)).size<2){result.uncertain.push(name);continue}
+  const {row,p}=valid[0];
+  if(i<0)result.rows.push({...row});else result.rows[i]={...row};
+  result.recovered.push(name);
+  result.sources.push({name,variant:p.variant});
+ }
+ result.conflict=[...reasons];return result;
+}
+function dp39Changed(names){
+ const label={en:'Read again from the same photo. Compare with the original',zht:'已從同一張照片重新讀取，請與原圖核對',zh:'已从同一张照片重新读取，请与原图核对',ja:'同じ写真から再読取しました。原本と照合してください',ko:'같은 사진에서 다시 읽었습니다. 원본과 대조하세요'};
+ return (label[state.lang]||label.en)+' · '+names.join(', ');
+}
+
+window.DeepPetCameraRevision='R41';
+async function dp37Camera(bitmap,run,item,multilingual=false){
+ const W=bitmap.width,H=bitmap.height,log=window.__dp37CameraQA=[{width:W,height:H}],src=document.createElement('canvas');
+ item.sourceGeometry=null;item.cameraReview=false;item.cameraRows=null;item.cameraEvidence=null;item.cameraConflict=false;
+ if(Math.min(W,H)<64)return '';
+ const scale=Math.min(1,2400/Math.max(W,H)),X=src.width=Math.max(2,Math.round(W*scale)),Y=src.height=Math.max(2,Math.round(H*scale));
+ const ctx=src.getContext('2d',{willReadFrequently:true});
+ ctx.fillStyle='white';ctx.fillRect(0,0,X,Y);ctx.imageSmoothingQuality='high';ctx.drawImage(bitmap,0,0,X,Y);
+ const quad=dp37Page(src),full=dp37Plane(src,null),page=quad?dp37Plane(src,quad):full;
+ function grayscale(){
+  const rgba=ctx.getImageData(0,0,X,Y).data,g=new Uint8Array(X*Y);
+  for(let i=0;i<g.length;i++)g[i]=(rgba[i*4]+2*rgba[i*4+1]+rgba[i*4+2])>>2;
+  return g;
+ }
+ const pixels=grayscale(),passes=[];let best=null;
+ try{
+  run.check();
+  if(run.worker.setParameters)await run.wait(run.worker.setParameters({tessedit_pageseg_mode:'6',preserve_interword_spaces:'1',user_defined_dpi:'300'}));
+  // Preserve fine glyphs for multilingual OCR by keeping the page at its
+  // measured resolution within the supported raster bounds.
+  const firstEdge=multilingual?Math.min(1800,Math.max(1270,Math.round(Math.max(page.w,page.h)))):1270;
+  const queue=[[page,0,quad?firstEdge:1800,quad?2:true]];
+  for(let pass=0;queue.length&&pass<6;pass++){
+   const [plane,turn,edge,contrast,bands]=queue.shift();
+   run.check();
+   let frame=dp37Raster(src,pixels,plane,turn,edge,contrast);
+   if(bands)frame=dp39Bands(frame);
+   try{
+    const result=await run.wait(run.worker.recognize(frame.canvas));run.check();
+    const text=result?.data?.text||'',diag={},rows=dp280ExamTextRows(text,diag),dates=dpExamImportDates(text,dateToday());
+    const valid=rows.filter(x=>dpExamKnownUnitValid(x.name,x.unit)).length;
+    const identity=dpExamImportIdentity(text);
+    const score=valid*18+rows.length*3+Number(!!dates.date)*9+Number(!!dates.time)*6+
+      Number(identity.names.length===1)*10+Number(identity.species.length===1)*8-diag.conflicts.length*14-diag.unparsed.length;
+    const variant=[plane===full?'frame':'page',turn,edge,contrast===2?'local':contrast?'contrast':'gray',frame.bands?'bands':'flat'].join('-');
+    log.push({variant,bands:frame.bands||0,crop:plane!==full,rotation:turn*90,edge,contrast,characters:text.length,rows:rows.length,validUnits:valid,date:!!dates.date,time:!!dates.time,conflicts:diag.conflicts.length,unparsed:diag.unparsed.length});
+    if(rows.length){
+     const lines=[];
+     for(const line of (result?.data?.lines||[]).slice(0,1500)){
+      if(!line.bbox||typeof line.text!=='string')continue;
+      const {x0,y0,x1,y1}=line.bbox,pts=[[x0,y0],[x1,y0],[x0,y1],[x1,y1]].map(([x,y])=>frame.back(x,y,[]));
+      const xs=pts.map(p=>p[0]*W/X),ys=pts.map(p=>p[1]*H/Y);
+      lines.push({text:line.text,bbox:{x0:Math.min(...xs),x1:Math.max(...xs),y0:Math.min(...ys),y1:Math.max(...ys)}});
+     }
+     const reading={score,text,turn,lines,rows,dates,variant,diag,incomplete:valid!==rows.length||!!diag.unparsed.length||!!diag.conflicts.length||dates.conflict};
+     passes.push(reading);
+     if(!best||score>best.score)best=reading;
+     if(!reading.incomplete&&dates.date&&dates.time&&identity.names.length===1&&identity.species.length===1&&passes.length>=2){
+      const key=r=>JSON.stringify([r.name,+r.value,+r.referenceLow,+r.referenceHigh,r.unit.toLowerCase()]);
+      const keys=reading.rows.map(key).sort().join('|');
+      if(passes.some(p=>p!==reading&&p.variant!==reading.variant&&!p.incomplete&&p.rows.map(key).sort().join('|')===keys)&&best.rows.length<=reading.rows.length)break;
+     }
+    }
+    if(!pass&&!text.trim()&&pixels.every(v=>v>=235))break;
+    if(!pass){
+     const turns=frame.sideways?[3,1,2]:[2,3,1];
+     if(!rows.length&&frame.sideways)queue.push([page,turns.shift(),1800,true],[page,turns.shift(),1800,true]);
+     if(rows.length){
+      if(quad)queue.push([page,0,1510,2,true],[page,0,1080,2],[page,0,1680,2,true],[page,0,1200,true]);
+      else queue.push([page,0,1550,true,true],[page,0,1200,true],[page,0,1960,true,true],[page,0,1440,true]);
+     }
+     queue.push([page,0,2050,false]);
+     if(quad&&!rows.length)queue.push([full,0,2100,false]);
+     if(!rows.length)for(const n of turns)queue.push([page,n,1800,true]);
+    }else if(rows.length&&turn&&edge===1800){queue.splice(0,queue.length,[page,turn,1550,true,true],[page,turn,1200,true],[page,turn,2050,false]);}
+    else if(best&&turn===0)while(queue.length&&queue[0][1]!==0)queue.shift();
+   }finally{frame.canvas.width=frame.canvas.height=0;}
+  }
+  if(best){
+   const evidence=dp39Evidence(passes,best);
+   item.cameraConflict=evidence.conflict.length>0;
+   item.cameraReview=!!(best.incomplete||item.cameraConflict||evidence.uncertain.length||evidence.recovered.length);
+   item.cameraEvidence={base:best.variant,from:evidence.sources,conflicts:evidence.conflict,uncertain:evidence.uncertain};
+   item.cameraRows=evidence.rows;
+   log.push({revision:'R41',...item.cameraEvidence,finalRows:evidence.rows.length,validUnits:evidence.rows.filter(r=>dpExamKnownUnitValid(r.name,r.unit)).length});
+   const lines=best.lines.slice();
+   for(const v of new Set(evidence.sources.map(x=>x.variant))){
+    const pass=passes.find(p=>p.variant===v);
+    if(pass)lines.push(...pass.lines);
+   }
+   if(lines.length)item.sourceGeometry={width:W,height:H,lines:lines.slice(0,1500)};
+  }
+  return best?.text||'';
+ }finally{
+  src.width=src.height=0;
+  if(run.worker&&!run.stopped){const worker=run.worker;run.worker=null;try{await run.wait(worker.terminate())}catch{run.check()}}
+ }
+}
+
+function dp37ReviewMessage(){
+ const m={en:'Some readings are incomplete or inconsistent. Check each value, unit and date against the original photo.',zht:'有欄位未讀全或辨識結果不一致。請對照原圖，逐項核對數值、單位和日期。',zh:'有字段未读全或识别结果不一致。请对照原图，逐项核对数值、单位和日期。',ja:'読み取りに不足や不一致があります。元の写真で各数値、単位、日付をご確認ください。',ko:'읽지 못했거나 일치하지 않는 항목이 있습니다. 원본 사진과 각 수치, 단위, 날짜를 대조하세요.'};
+ return m[state.lang]||m.en;
+}
+
+function dp36RecoverRows(original,alternative){
+ const a={},b={};dp280ExamTextRows(original,a);dp280ExamTextRows(alternative,b);
+ if(a.conflicts.length||b.conflicts.length)return original;
+ const normalize=line=>line.normalize('NFKC').trim().replace(/\s/g,'').toUpperCase();
+ const additions=[];
+ for(const line of a.unparsed){
+  if(!line.includes('©'))continue;
+  const matches=alternative.split(/\r?\n/).filter(s=>normalize(s)===normalize(line.replace(/©/g,'0')));
+  if(matches.length!==1)continue;
+  const parsed=dp280ExamTextRows(matches[0]);
+  if(parsed.length!==1||!dpExamKnownUnitValid(parsed[0].name,parsed[0].unit))continue;
+  additions.push(matches[0]);
+ }
+ if(!additions.length)return original;
+ const combined=original+'\n'+additions.join('\n'),check={};dp280ExamTextRows(combined,check);
+ return check.conflicts.length?original:combined;
+}
+function dp36Incomplete(stopped){
+ const words={zht:['已停止辨識','部分檔案未讀取完成','請重試或移除無法讀取的檔案。已完成的結果會保留。'],zh:['已停止识别','部分文件未读取完成','请重试或移除无法读取的文件。已完成的结果会保留。'],en:['Recognition stopped','Some files could not be read','Retry or remove unreadable files. Completed results are kept.'],ja:['読み取りを停止しました','一部のファイルを読み取れませんでした','再試行するか、読み取れないファイルを削除してください。完了した結果は保持されます。'],ko:['인식 중지됨','일부 파일을 읽을 수 없습니다','다시 시도하거나 읽을 수 없는 파일을 삭제하세요. 완료된 결과는 유지됩니다.']};
+ const w=words[state.lang]||words.en;return w[stopped?0:1]+' · '+w[2];
+}
 async function intakeReadFile(f,recognize,readPdf){const type=intakeType(f);if(type==='text')return await f.text();if(type==='image')return await recognize(f);if(type==='pdf')return await readPdf(f,recognize);throw Error('Unsupported');}
 async function intakeRecognize(e){if(!intakeValid(e)||e.busy||e.saving)return;const run=intakeRun(e);e.ocrRun=run;e.busy=true;intakeUnreview(e);const lang=state.lang;
- const recognize=async file=>{run.check();await run.wait(loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js','Tesseract'));run.check();if(!run.worker){const created=Promise.resolve(Tesseract.createWorker(lang==='ko'?'eng+kor':lang==='en'?'eng':'eng+chi_tra+chi_sim',1));created.then(w=>{if(!intakeCanContinue(e,run))try{Promise.resolve(w.terminate()).catch(()=>{});}catch{}},()=>{});run.worker=await run.wait(created);}run.check();const result=await run.wait(run.worker.recognize(file));run.check();return result?.data?.text||'';};
- try{for(let i=0;i<e.files.length;i++){if(!intakeCanContinue(e,run))break;const x=e.files[i];if(x.status==='done')continue;x.status='reading';e.message=`${ic().reading} ${i+1}/${e.files.length}`;paintIntake();try{const text=await run.wait(intakeReadFile(x.file,recognize,(f,r)=>intakeReadPdf(f,r,run)));run.check();if(text.length+e.files.filter(y=>y!==x&&y.status==='done').reduce((n,y)=>n+(y.text||'').length,0)>DP_EXAM_TEXT_LIMIT)throw Error('Recognized text exceeds the draft limit; split the report.');x.text=text;x.status=text.trim()?'done':'fail';x.error=text.trim()?'':'No text recognized';}catch(err){if(!intakeValid(e)||e.ocrRun!==run)return;x.status='fail';x.text='';x.error=String(err?.message||err).slice(0,180);if(run.stopped)break;}}
- if(!intakeValid(e)||e.ocrRun!==run)return;for(const x of e.files)if(x.status!=='done'){x.status='fail';x.error=x.error||run.reason||'Recognition incomplete';}e.raw=e.files.map(x=>x.text).filter(Boolean).join('\n\n');e.message=e.files.some(x=>x.status==='fail')?ic().partial:ic().done;e.busy=false;intakeReview(e);
+ const recognize=async file=>{run.check();await run.wait(loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js','Tesseract'));run.check();if(!run.worker){const created=Promise.resolve(Tesseract.createWorker(lang==='ko'?'eng+kor':lang==='ja'?'eng+jpn':lang==='en'?'eng':'eng+chi_tra+chi_sim',1,window.DeepPetR27OCR?.workerOptions()||{}));created.then(w=>{if(!intakeCanContinue(e,run))try{Promise.resolve(w.terminate()).catch(()=>{});}catch{}},()=>{});run.worker=await run.wait(created);}run.check();let result,bitmap=null,scaled=null,ratio=1;
+ try{
+  if(file instanceof Blob){
+   bitmap=await run.wait(createImageBitmap(file).then(b=>{if(!intakeCanContinue(e,run)){b.close();throw Error('Canceled');}return b;}));run.check();
+   const edge=Math.max(bitmap.width,bitmap.height);
+   if(!edge)throw Error('Unreadable image');
+   const cameraItem=e.files.find(x=>x.file===file&&x.source==='camera');
+   if(cameraItem)return await dp37Camera(bitmap,run,cameraItem,lang!=='en');
+   if(edge>2200){ratio=2200/edge;scaled=document.createElement('canvas');scaled.width=Math.max(1,Math.round(bitmap.width*ratio));scaled.height=Math.max(1,Math.round(bitmap.height*ratio));const ctx=scaled.getContext('2d');ctx.imageSmoothingQuality='high';ctx.drawImage(bitmap,0,0,scaled.width,scaled.height);}
+  }
+  result=await run.wait(run.worker.recognize(scaled||file));run.check();
+  if(scaled&&result?.data?.text?.includes('©')){
+   const second=document.createElement('canvas');
+   try{
+    const q=1800/Math.max(bitmap.width,bitmap.height);
+    second.width=Math.max(1,Math.round(bitmap.width*q));second.height=Math.max(1,Math.round(bitmap.height*q));
+    const ctx=second.getContext('2d');ctx.imageSmoothingQuality='high';ctx.drawImage(bitmap,0,0,second.width,second.height);
+    const again=await run.wait(run.worker.recognize(second));run.check();
+    result.data.text=dp36RecoverRows(result.data.text,again?.data?.text||'');
+   }finally{second.width=second.height=0;}
+  }
+ }finally{bitmap?.close();if(scaled)scaled.width=scaled.height=0;}
+ const source=e.files.find(x=>x.file===file&&x.preview);if(source){source.sourceGeometry=null;try{const image=await run.wait(createImageBitmap(file));try{const lines=(result?.data?.lines||[]).filter(l=>typeof l.text==='string'&&l.bbox).slice(0,1500).map(l=>({text:l.text,bbox:{x0:l.bbox.x0/ratio,y0:l.bbox.y0/ratio,x1:l.bbox.x1/ratio,y1:l.bbox.y1/ratio}}));run.check();if(lines.length)source.sourceGeometry={width:image.width,height:image.height,lines};}finally{image.close();}}catch{run.check();}}return result?.data?.text||'';};
+ try{for(let i=0;i<e.files.length;i++){if(!intakeCanContinue(e,run))break;const x=e.files[i];if(x.status==='done')continue;if(x.source==='camera')window.__dp37CameraQA=[];x.status='reading';x.error='';e.message=`${ic().reading} ${i+1}/${e.files.length}`;paintIntake();try{const text=await run.wait(intakeReadFile(x.file,recognize,(f,r)=>intakeReadPdf(f,r,run)));run.check();if(text.length+e.files.filter(y=>y!==x&&y.status==='done').reduce((n,y)=>n+(y.text||'').length,0)>DP_EXAM_TEXT_LIMIT)throw Error('Recognized text exceeds the draft limit; split the report.');x.text=text;x.status=text.trim()?'done':'fail';x.error=text.trim()?'':'No text recognized';}catch(err){if(!intakeValid(e)||e.ocrRun!==run)return;x.status='fail';x.text='';x.error=String(err?.message||err).slice(0,180);if(run.stopped)break;}}
+ if(!intakeValid(e)||e.ocrRun!==run)return;for(const x of e.files)if(x.status!=='done'){x.status='fail';x.error=x.error||run.reason||'Recognition incomplete';}e.raw=e.files.map(x=>x.text).filter(Boolean).join('\n\n');e.busy=false;
+ if(run.stopped||e.files.some(x=>x.status!=='done')){e.message=!run.stopped&&e.files.some(x=>x.source==='camera'&&x.status==='fail'&&x.error==='No text recognized')?dp37Retake():dp36Incomplete(run.reason==='Canceled');paintIntake();return;}
+ e.message=ic().done;intakeReview(e);
  }finally{run.stop('Finished');if(e.ocrRun===run){e.ocrRun=null;e.busy=false;}}}
-async function intakeReadPdf(f,recognize,run){const check=()=>run?.check();check();await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js','pdfjsLib');check();pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';const data=new Uint8Array(await f.arrayBuffer());check();const job=pdfjsLib.getDocument({data,isEvalSupported:false,enableScripting:false});if(run)run.pdf=job;try{const pdf=await job.promise;check();if(pdf.numPages>20)throw Error('PDF exceeds 20 pages');const all=[];for(let n=1;n<=pdf.numPages;n++){check();const page=await pdf.getPage(n);try{const content=await page.getTextContent(),lines=new Map();check();for(const x of content.items){if(!x.str)continue;const y=Math.round(x.transform[5]/3)*3;if(!lines.has(y))lines.set(y,[]);lines.get(y).push(x);}let text=[...lines.entries()].sort((a,b)=>b[0]-a[0]).map(([,xs])=>xs.sort((a,b)=>a.transform[4]-b.transform[4]).map(x=>x.str).join(' ')).join('\n');if(text.trim().length<30||!dp280ExamTextRows(text).length){const v=page.getViewport({scale:1}),scale=Math.min(2.5,2000/Math.max(v.width,v.height)),viewport=page.getViewport({scale}),canvas=document.createElement('canvas');try{canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);const task=page.render({canvasContext:canvas.getContext('2d'),viewport});if(run)run.render=task;await task.promise;check();const scanned=await recognize(canvas);check();if(scanned.trim()&&(!text.trim()||dp280ExamTextRows(scanned).length>=dp280ExamTextRows(text).length))text=scanned;}finally{if(run)run.render=null;canvas.width=canvas.height=0;}}all.push(text);}finally{page.cleanup();}}return all.join('\n\n');}finally{if(run?.pdf===job)run.pdf=null;if(!run?.stopped)await job.destroy();}}
-function intakeReview(e){if(!intakeValid(e)||e.busy||e.saving)return;e.raw=e.raw||e.files.map(x=>x.text).filter(Boolean).join('\n\n');const meta=dpExamImportDates(e.raw,dateToday());if(!e.date||e.date===e.autoDate){e.date=meta.date;e.autoDate=meta.date;}if(!e.examTime||e.examTime===e.autoTime){e.examTime=e.date===meta.date?meta.time:'';e.autoTime=e.examTime;}const diagnostic={};e.items=dp280ExamTextRows(e.raw,diagnostic);e.extractionNote=[diagnostic.conflicts.length?ic().conflicts+diagnostic.conflicts.join(', '):'',!e.items.length?ic().noRows:''].filter(Boolean).join(' · ');if(!e.items.length)e.items=[{name:'',value:'',unit:'',referenceUnit:'',referenceLow:'',referenceHigh:'',status:'unknown'}];e.openGroup=root.DeepPetLabEvidence?.family(e.items[0].name)||'blood';e.reviewed=false;paintEditor('edit');}
-function intakeAuditMarkup(e){const m=dpExamImportDates(e.raw,dateToday()),identity=dpExamImportIdentity(e.raw),d={};const parsed=dp280ExamTextRows(e.raw,d);const nameMismatch=dpExamNameMismatch(identity,typeof profile==='function'?profile(state.dog):null);const suspect=parsed.filter(x=>intakeSuspectUnit(x.unit)).map(x=>`${x.name}: ${x.unit}`);const labels={zht:['日期及時間核對','採樣或檢測日期優先；收件及出報日期不可代替。無法確定時請手動填寫。','未完整辨識的檢驗行，請與原件核對並補填。','同一份報告含不同採樣日期或時間，請分開上傳。'],zh:['日期及时间核对','采样或检测日期优先；收件及出报告日期不可代替。无法确定时请手动填写。','未完整识别的检验行，请与原件核对并补填。','同一份报告含不同采样日期或时间，请分开上传。'],en:['Review dates and times','Use the actual sampling or examination date, not receipt or issue date. Enter it manually if uncertain.','Unparsed test lines: check the original and add missing results.','Different sampling dates or times detected. Import as separate reports.'],ko:['날짜 및 시간 확인','접수일이나 발급일이 아닌 실제 채혈일 또는 검사일을 확인하세요. 불확실하면 직접 입력하세요.','인식되지 않은 검사 항목을 원본과 대조하여 추가하세요.','채혈일이 다른 보고서는 나누어 가져오세요.']}[state.lang]||['Review dates and times','Check the actual test date.','Check unparsed rows.','Separate reports by sampling date.'];return `<details class="dp379r13-raw" ${!m.date||m.conflict||nameMismatch||d.unparsed.length||suspect.length?'open':''}><summary>${labels[0]}${d.unparsed.length?' · '+d.unparsed.length:''}</summary><p>${labels[1]}</p>${nameMismatch?`<p role="alert">${escapeHTML(dpExamNameWarning(state.lang))}</p>`:''}${m.conflict?`<p role="alert">${labels[3]}</p>`:''}${m.results.length||identity.lines.length?`<pre data-dp921-raw>${escapeHTML([...identity.lines,...m.results.map(x=>x.raw)].join('\n'))}</pre>`:''}${d.unparsed.length?`<p>${labels[2]}</p><pre data-dp921-raw>${escapeHTML(d.unparsed.join('\n'))}</pre>`:''}${suspect.length?`<p role="alert">${loc('請核對可疑單位','Check uncertain units','단위를 확인하세요','単位を確認してください')}</p><pre data-dp921-raw>${escapeHTML(suspect.join('\n'))}</pre>`:''}</details>`;}
-function intakeReviewMarkup(e){const l=ic();return `<section class="dp379r13-review"><h3>${l.original} · ${(e.originalIds||[]).length+e.files.length}</h3>${(e.originalIds||[]).map((id,i)=>`<button class="dp916-secondary dp921-full" data-dp921="saved-attachment" data-index="${i}">${l.original} ${i+1}</button>`).join('')}${intakeFilesMarkup(e,false)}${intakeAuditMarkup(e)}<p role="status">${escapeHTML(e.message||'')}</p>${e.extractionNote?`<p class="dp916-muted" role="status">${escapeHTML(e.extractionNote)}</p>`:''}<label>${l.raw}<textarea id="dp921-raw-text" rows="6" data-dp921-raw>${escapeHTML(e.raw||'')}</textarea></label><button class="dp916-secondary dp921-full" data-dp921="import-apply">${l.apply}</button>${e.id?'':`<button class="dp916-secondary dp921-full" data-dp921="import-back">${e.files.some(x=>x.status==='fail')?l.retry:l.backFiles}</button>`}</section>`;}
+async function intakeReadPdf(f,recognize,run){const check=()=>run?.check();check();await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js','pdfjsLib');check();pdfjsLib.GlobalWorkerOptions.workerSrc=window.DeepPetR27OCR?.pdfWorker('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js')||'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';const data=new Uint8Array(await f.arrayBuffer());check();const job=pdfjsLib.getDocument({data,isEvalSupported:false,enableScripting:false});if(run)run.pdf=job;try{const pdf=await job.promise;check();if(pdf.numPages>20)throw Error('PDF exceeds 20 pages');const all=[];for(let n=1;n<=pdf.numPages;n++){check();const page=await pdf.getPage(n);try{const content=await page.getTextContent();check();let text=dpR30PdfLines(content);if(dpR30PdfNeedsScan(text)){const v=page.getViewport({scale:1}),scale=Math.min(2.5,2000/Math.max(v.width,v.height)),viewport=page.getViewport({scale}),canvas=document.createElement('canvas');try{canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);const task=page.render({canvasContext:canvas.getContext('2d'),viewport});if(run)run.render=task;await task.promise;check();const scanned=await recognize(canvas);check();text=dpR30ChoosePdfText(text,scanned);}finally{if(run)run.render=null;canvas.width=canvas.height=0;}}if(!text.trim())throw Error('Unreadable PDF page '+n);all.push(text);}finally{page.cleanup();}}return all.join('\n\n');}finally{if(run?.pdf===job)run.pdf=null;if(!run?.stopped)await job.destroy();}}
+function dp35UnitDraft(rows){
+ const changes=[];
+ for(const row of rows){
+  const raw=String(row.unit||'').trim();
+  if(!/^(?:WBC|RBC|PLT|NEU|LYM|MONO|EOS|BASO)$/i.test(row.name)||!raw||raw!==String(row.referenceUnit||'').trim())continue;
+  const draft=dpR26UnitProposal(row.name,raw);
+  if(!draft||!draft.includes('^'))continue;
+  changes.push(row.name+' '+raw+' → '+draft);
+  row.unit=row.referenceUnit=draft;
+ }
+ return changes;
+}
+function intakeReview(e){if(!intakeValid(e)||e.busy||e.saving)return;e.raw=e.raw||e.files.map(x=>x.text).filter(Boolean).join('\n\n');const meta=dpExamImportDates(e.raw,dateToday());e.reportedDates=dpExamRoleDraft(meta);if(!e.date||e.date===e.autoDate){e.date=meta.date;e.autoDate=meta.date;}if(!e.examTime||e.examTime===e.autoTime){e.examTime=e.date===meta.date?meta.time:'';e.autoTime=e.examTime;}const diagnostic={};e.items=dp280ExamTextRows(e.raw,diagnostic);
+ const single=e.files.length===1&&e.files[0].source==='camera'&&e.raw===e.files[0].text?e.files[0]:null;
+ if(single?.cameraRows?.length)e.items=single.cameraRows.map(r=>({...r}));
+ const changes=dp35UnitDraft(e.items);e.extractionNote=[
+ single?.cameraEvidence?.from.length?dp39Changed(single.cameraEvidence.from.map(x=>x.name)):'',
+ single?.cameraEvidence?.conflicts.length?ic().conflicts+single.cameraEvidence.conflicts.join(', '):'',
+ e.files.some(x=>x.source==='camera'&&x.cameraReview)?dp37ReviewMessage():'',changes.length?(({zht:'單位建議，請對照原件確認',zh:'单位建议，请对照原件确认',ja:'単位の候補を原本と照合してください',ko:'제안 단위를 원본과 대조하세요',en:'Check suggested units against the original'})[state.lang]||'Check suggested units')+' · '+changes.join(' · '):'',diagnostic.conflicts.length?ic().conflicts+diagnostic.conflicts.join(', '):'',!e.items.length?ic().noRows:''].filter(Boolean).join(' · ');if(!e.items.length)e.items=[{name:'',value:'',unit:'',referenceUnit:'',referenceLow:'',referenceHigh:'',status:'unknown'}];e.openGroup=root.DeepPetLabEvidence?.family(e.items[0].name)||'blood';e.reviewed=false;paintEditor('edit');}
+function intakeAuditMarkup(e){const m=dpExamImportDates(e.raw,dateToday()),identity=dpExamImportIdentity(e.raw),d={};const parsed=dp280ExamTextRows(e.raw,d);const nameMismatch=dpExamNameMismatch(identity,typeof profile==='function'?profile(state.dog):null);const suspect=parsed.filter(x=>intakeSuspectUnit(x.unit)||!dpExamKnownUnitValid(x.name,x.unit)).map(x=>`${x.name}: ${x.unit}`);const labels={zht:['日期及時間核對','採樣或檢測日期優先；收件及出報日期不可代替。無法確定時請手動填寫。','未完整辨識的檢驗行，請與原件核對並補填。','同一份報告含不同採樣日期或時間，請分開上傳。'],zh:['日期及时间核对','采样或检测日期优先；收件及出报告日期不可代替。无法确定时请手动填写。','未完整识别的检验行，请与原件核对并补填。','同一份报告含不同采样日期或时间，请分开上传。'],en:['Review dates and times','Use the actual sampling or examination date, not receipt or issue date. Enter it manually if uncertain.','Unparsed test lines: check the original and add missing results.','Different sampling dates or times detected. Import as separate reports.'],ko:['날짜 및 시간 확인','접수일이나 발급일이 아닌 실제 채혈일 또는 검사일을 확인하세요. 불확실하면 직접 입력하세요.','인식되지 않은 검사 항목을 원본과 대조하여 추가하세요.','채혈일이 다른 보고서는 나누어 가져오세요.']}[state.lang]||['Review dates and times','Check the actual test date.','Check unparsed rows.','Separate reports by sampling date.'];return `<details class="dp379r13-raw" ${!m.date||m.conflict||nameMismatch||d.unparsed.length||suspect.length?'open':''}><summary>${labels[0]}${d.unparsed.length?' · '+d.unparsed.length:''}</summary><p>${labels[1]}</p>${typeof profile==='function'&&profile(state.dog)?.name?`<p>${loc('目前寵物','Selected pet','선택한 반려동물','選択中のペット')} · <strong>${escapeHTML(profile(state.dog).name)}</strong></p>`:''}${nameMismatch?`<p role="alert">${escapeHTML(dpExamNameWarning(state.lang))}</p>`:''}${m.conflict?`<p role="alert">${labels[3]}</p>`:''}${m.results.length||identity.lines.length?`<pre data-dp921-raw>${escapeHTML([...identity.lines,...m.results.map(x=>x.raw)].join('\n'))}</pre>`:''}${d.unparsed.length?`<p>${labels[2]}</p><pre data-dp921-raw>${escapeHTML(d.unparsed.join('\n'))}</pre>`:''}${suspect.length?`<p role="alert">${loc('請核對可疑單位','Check uncertain units','단위를 확인하세요','単位を確認してください')}</p><pre data-dp921-raw>${escapeHTML(suspect.join('\n'))}</pre>`:''}</details>`;}
+function dpExamReviewCounts(e){const rows=e.items||[],m=dpExamImportDates(e.raw||''),identity=dpExamImportIdentity(e.raw||''),diagnostic={};dp280ExamTextRows(e.raw||'',diagnostic);const mandatory=rows.map((r,i)=>({r,i})).filter(({r})=>!String(r.name||'').trim()||dpExamResultType(r.value)==='invalid'||(dpExamResultType(r.value)!=='qualitative'&&(!String(r.unit||'').trim()||!String(r.referenceUnit||'').trim()||intakeSuspectUnit(r.unit)||intakeSuspectUnit(r.referenceUnit)||!dpExamKnownUnitValid(r.name,r.unit)||!dpExamKnownUnitValid(r.name,r.referenceUnit))));return {mandatory:mandatory.map(x=>x.i),date:!e.date||m.conflict,identity:identity.species.length>1||identity.names.length>1||(identity.species.length===1&&typeof profile==='function'&&identity.species[0]!==profile(state.dog)?.species)||dpExamNameMismatch(identity,typeof profile==='function'?profile(state.dog):null),unparsed:diagnostic.unparsed?.length||0,extracted:rows.filter(r=>r.name&&dpExamResultType(r.value)!=='invalid').length};}
+function dpExamPriorityMarkup(e){const q=dpExamReviewCounts(e),labels=({zht:['優先核對','日期或身份','格式或單位待核對','未完整辨識','已提取（仍需核對）'],zh:['优先核对','日期或身份','格式或单位待核对','未完整识别','已提取（仍需核对）'],en:['Review priorities','Date or identity','Format or unit to check','Unparsed lines','Extracted (still review)'],ko:['우선 확인','날짜 또는 동물 정보','형식 또는 단위 확인','미인식 행','추출됨 (확인 필요)'],ja:['優先確認','日付または個体情報','形式・単位を確認','未認識の行','抽出済み（要確認）']}[state.lang]||['Review priorities','Date or identity','Format or unit to check','Unparsed lines','Extracted (still review)']);return `<section class="dp379r24-review-priority" style="padding:10px;margin:8px 0;background:#f5f2fa;border-radius:10px" role="status"><strong>${labels[0]}</strong>${q.date||q.identity?`<p>${labels[1]}</p>`:''}<p>${labels[2]} · ${q.mandatory.length}</p>${q.mandatory.map(i=>`<button type="button" class="dp916-secondary" data-dp921="focus-review-row" data-index="${i}">${escapeHTML(e.items[i]?.name||String(i+1))} · ${escapeHTML(e.items[i]?.unit||'—')}</button>${dpR26UnitProposal(e.items[i]?.name,e.items[i]?.unit)?`<small class="dp916-muted" style="display:block">${({zht:'可能的單位（請比對原圖）',zh:'可能的单位（请比对原图）',en:'Possible unit (check original)',ko:'가능한 단위 (원본 확인)',ja:'単位の候補（原本を確認）'})[state.lang]||'Possible unit (check original)'}: <span data-dp921-raw>${escapeHTML(dpR26UnitProposal(e.items[i]?.name,e.items[i]?.unit))}</span></small>`:''}`).join('')}${q.unparsed?`<p>${labels[3]} · ${q.unparsed}</p>`:''}<p>${labels[4]} · ${q.extracted}</p></section>`;}
+function intakeReviewMarkup(e){const l=ic();return `<section class="dp379r13-review"><h3>${l.original} · ${(e.originalIds||[]).length+e.files.length}</h3>${(e.originalIds||[]).map((id,i)=>`<button class="dp916-secondary dp921-full" data-dp921="saved-attachment" data-index="${i}">${l.original} ${i+1}</button>`).join('')}${intakeFilesMarkup(e,false)}${dpExamPriorityMarkup(e)}${intakeAuditMarkup(e)}<p role="status">${escapeHTML(e.message||'')}</p>${e.extractionNote?`<p class="dp916-muted" role="status">${escapeHTML(e.extractionNote)}</p>`:''}<label>${l.raw}<textarea id="dp921-raw-text" rows="6" data-dp921-raw>${escapeHTML(e.raw||'')}</textarea></label><button class="dp916-secondary dp921-full" data-dp921="import-apply">${l.apply}</button>${dpExamSupplementRows(e.raw).some(x=>!e.items.some(y=>String(y.name).toUpperCase()===x.name))?`<button class="dp916-secondary dp921-full" data-dp921="import-special">${loc('加入特殊結果（不評分）','Add special results (unscored)','특수 결과 추가 (점수 제외)','特殊結果を追加（採点対象外）')}</button>`:''}${e.id?'':`<button class="dp916-secondary dp921-full" data-dp921="import-back">${e.files.some(x=>x.status==='fail')?l.retry:l.backFiles}</button>`}</section>`;}
 function intakeApply(){if(!editor||!intakeValid(editor)||editor.busy||editor.saving)return;captureEditor();const diagnostic={};const rows=dp280ExamTextRows(editor.raw,diagnostic);if(!rows.length){alert(diagnostic.conflicts.length?ic().conflicts+diagnostic.conflicts.join(', '):ic().noRows);return;}if(editor.items.some(r=>r.name||r.value)&&!confirm(ic().replace))return;editor.extractionNote=diagnostic.conflicts.length?ic().conflicts+diagnostic.conflicts.join(', '):'';editor.items=rows;editor.openGroup=root.DeepPetLabEvidence?.family(rows[0].name)||'blood';editor.reviewed=false;paintEditor('edit');}
 
-function openWizard(source='manual',id=null){if(!dp335CanWrite())return;if(!id){chooseSource();return;}closeEditor();editorSource=source;const g=getGroups().find(g=>g.key===id);if(!g)return;const originalIds=intakeOriginalIds(g.rows),imported=g.rows.some(x=>x.ocrReviewed===true)||originalIds.length>0;editorSource=imported?(g.rows[0]?.source||source):source;editor={imported,reviewed:false,pet:state.dog,epoch:state.dpPetEpoch,originalIds,files:[],raw:g.rows.find(x=>x.ocrText)?.ocrText||'',id:g?.id||null,originalDate:g?.date||null,date:g?.date||dateToday(),examTime:g?.rows?.[0]?.examTime||'',clinic:g?.clinic||'',ageAtExamYears:g?.rows?.[0]?.ageAtExamYears??'',weightAtExamKg:g?.rows?.[0]?.weightAtExamKg??'',file:null,openGroup:g?null:'blood',items:g?g.rows.map(x=>({...x})):[{name:'',value:'',unit:'',referenceUnit:'',referenceLow:'',referenceHigh:'',status:'unknown',referenceSource:'unreviewed',dp248EmptyTemplate:true}]};paintEditor('edit');}
+function openWizard(source='manual',id=null){if(!dp335CanWrite())return;if(!id){chooseSource();return;}closeEditor();editorSource=source;const g=getGroups().find(g=>g.key===id);if(!g)return;const originalIds=intakeOriginalIds(g.rows),imported=g.rows.some(x=>x.ocrReviewed===true)||originalIds.length>0;editorSource=imported?(g.rows[0]?.source||source):source;editor={imported,reviewed:false,reportedDates:dpExamRoleDraft(g.rows[0]?.reportedDates||dpExamImportDates(g.rows.find(x=>x.ocrText)?.ocrText||'',dateToday())),uploadedAt:g.rows[0]?.uploadedAt||null,pet:state.dog,epoch:state.dpPetEpoch,originalIds,files:[],raw:g.rows.find(x=>x.ocrText)?.ocrText||'',id:g?.id||null,originalDate:g?.date||null,date:g?.date||dateToday(),examTime:g?.rows?.[0]?.examTime||'',clinic:g?.clinic||'',ageAtExamYears:g?.rows?.[0]?.ageAtExamYears??'',weightAtExamKg:g?.rows?.[0]?.weightAtExamKg??'',file:null,openGroup:g?null:'blood',items:g?g.rows.map(x=>({...x})):[{name:'',value:'',unit:'',referenceUnit:'',referenceLow:'',referenceHigh:'',status:'unknown',referenceSource:'unreviewed',dp248EmptyTemplate:true}]};paintEditor('edit');}
+function dpExamRoleEditor(e){const m=dpExamRoleDraft(e.reportedDates),L=({zht:['原始報告日期','採樣','檢測','收件','發行','日期','時間','時區（如 +08:00）','上傳時間'],zh:['原始报告日期','采样','检测','收件','发行','日期','时间','时区（如 +08:00）','上传时间'],en:['Report dates','Collection','Test','Received','Issued','Date','Time','Time zone (e.g. +08:00)','Uploaded'],ko:['보고서 날짜','채취','검사','접수','발급','날짜','시간','시간대 (예: +08:00)','업로드 시간']}[state.lang]||[]);return `<details class="dp379r24-role-dates" ${Object.values(m).some(r=>r.date)?'open':''}><summary>${L[0]}</summary>${DP_EXAM_ROLES.map((k,i)=>`<fieldset style="min-width:0;margin:8px 0;padding:8px;border:1px solid #ded9e8;border-radius:8px"><legend>${L[i+1]}</legend><div class="dp921-meta"><label>${L[5]}<input type="date" max="${dateToday()}" data-dp-exam-role="${k}" data-role-field="date" value="${escapeHTML(m[k].date)}"></label><label>${L[6]}<input type="time" step="1" data-dp-exam-role="${k}" data-role-field="time" value="${escapeHTML(m[k].time)}"></label><label>${L[7]}<input type="text" maxlength="6" data-dp-exam-role="${k}" data-role-field="timezone" value="${escapeHTML(m[k].timezone)}"></label></div></fieldset>`).join('')}${e.uploadedAt?`<p>${L[8]} · ${escapeHTML(e.uploadedAt)}</p>`:''}</details>`;}
 function paintEditor(mode){let host=document.getElementById('dp921-editor');if(!host){host=document.createElement('div');host.id='dp921-editor';document.body.append(host);}const title=loc('體檢報告核對','Review examination','검진 결과 확인','検診内容確認');
- if(mode==='choice'){const l=ic();host.innerHTML=`<div class="dp916-shade"><section class="dp916-sheet dp921-sheet dp379r18-source-sheet" role="dialog" aria-modal="true" aria-label="${l.title}">${intakeSourceHeader()}${intakeSourceCards()}${intakeSourceFooter()}</section></div>`;return;}
+ if(mode==='choice'){const l=ic();host.innerHTML=`<div class="dp916-shade"><section class="dp916-sheet dp921-sheet dp379r18-source-sheet" role="dialog" aria-modal="true" aria-label="${l.title}">${intakeSourceHeader()}${dp41IntakeRoster()}${intakeSourceCards()}${intakeSourceFooter()}</section></div>`;return;}
  if(!editor){host.innerHTML='';return;}
- const rowParts=editor.items.map((x,i)=>`<section class="dp921-editor-row" data-dp921-row="${i}"><div class="dp921-test-head"><b>${i+1}. ${escapeHTML(x.name?labelTest(x.name):label3('新增項目','New test','새 검사 항목'))}</b><button data-dp921="remove-item" data-index="${i}" type="button">刪除</button></div><div class="dp921-fields"><label>指標代碼／名稱<input data-field="name" value="${escapeHTML(x.name)}" placeholder="指標名稱"/></label><label>結果<input data-field="value" type="number" step="any" value="${escapeHTML(x.value)}"/></label><label>結果單位<input data-field="unit" value="${escapeHTML(x.unit)}"/></label><label>參考區間單位<input data-field="referenceUnit" value="${escapeHTML(x.referenceUnit||'')}" placeholder="必填"/></label><label>參考下限<input data-field="referenceLow" type="number" step="any" value="${escapeHTML(x.referenceLow)}"/></label><label>參考上限<input data-field="referenceHigh" type="number" step="any" value="${escapeHTML(x.referenceHigh)}"/></label><label>報告標註<select data-field="status">${[['unknown','按數值評估'],['normal','原單標示正常'],['alert','原單標示異常'],['critical','原單標示嚴重異常']].map(([v,t])=>`<option value="${v}" ${x.status===v?'selected':''}>${t}</option>`).join('')}</select></label></div></section>`);
+ const rowParts=editor.items.map((x,i)=>`<section class="dp921-editor-row" data-dp921-row="${i}"><div class="dp921-test-head"><b>${i+1}. ${escapeHTML(x.name?labelTest(x.name):label3('新增項目','New test','새 검사 항목'))}</b><button data-dp921="remove-item" data-index="${i}" type="button">刪除</button></div><div class="dp921-fields"><label>指標代碼／名稱<input data-field="name" value="${escapeHTML(x.name)}" placeholder="指標名稱"/></label><label>結果<input data-field="value" type="text" inputmode="text" value="${escapeHTML(x.value)}"/></label><label>結果單位<input data-field="unit" value="${escapeHTML(x.unit)}"/></label><label>參考區間單位<input data-field="referenceUnit" value="${escapeHTML(x.referenceUnit||'')}" placeholder="必填"/></label><label>參考下限<input data-field="referenceLow" type="number" step="any" value="${escapeHTML(x.referenceLow)}"/></label><label>參考上限<input data-field="referenceHigh" type="number" step="any" value="${escapeHTML(x.referenceHigh)}"/></label><label>報告標註<select data-field="status">${[['unknown','按數值評估'],['normal','原單標示正常'],['alert','原單標示異常'],['critical','原單標示嚴重異常']].map(([v,t])=>`<option value="${v}" ${x.status===v?'selected':''}>${t}</option>`).join('')}</select></label></div></section>`);
  const groupNames=[['blood','血液與其他'],['hepatic','肝功能'],['renal','腎功能'],['metabolic','代謝與體況'],['cardiac','心臟與循環'],['resp','呼吸與氧合']];
  const itemGroups=editor.items.map((x,i)=>({group:root.DeepPetLabEvidence?.family(x.name)||'blood',html:rowParts[i]}));
  const chunks=groupNames.map(([id,title])=>{const entries=itemGroups.filter(x=>x.group===id);if(!entries.length)return '';return `<details class="dp924-editor-group" data-group="${id}" ${editor.openGroup===id?'open':''}><summary><strong>${title}</strong><span>${entries.length} 項指標 · ${loc('點擊展開核對','Tap to review','눌러 확인','タップして展開')}</span></summary><div class="dp924-editor-group-body">${entries.map(e=>e.html).join('')}</div></details>`;}).filter(Boolean).join('');
- host.innerHTML=`<div class="dp916-shade"><section class="dp916-sheet dp921-sheet" role="dialog" aria-modal="true" aria-label="${title}"><button class="dp916-x" data-dp921="cancel">×</button><h2>${editor.id?'編輯體檢報告':title}</h2><p class="dp921-template-note">${editor.imported?ic().reviewNote:loc('核對檢驗數值與參考區間。','Review results and reference ranges.','검사 결과와 참고 범위를 확인하세요.','結果と基準範囲を確認してください。')}</p>${editor.imported?intakeReviewMarkup(editor):''}<div class="dp921-meta"><label>實際檢測日期<input id="dp921-date" type="date" max="${dateToday()}" value="${escapeHTML(editor.date)}" required/></label><label>${loc('檢測時間（選填）','Test time (optional)','검사 시간(선택)','検査時刻（任意）')}<input id="dp921-exam-time" type="time" step="1" value="${escapeHTML(editor.examTime||'')}"/></label><label>醫療機構<input id="dp921-clinic" value="${escapeHTML(editor.clinic)}" required/></label><label>檢測當日年齡（歲，可選）<input id="dp921-age-at-exam" type="number" min="0" max="40" step=".1" value="${escapeHTML(editor.ageAtExamYears)}"/></label><label>檢測當日體重（kg，可選）<input id="dp921-weight-at-exam" type="number" min=".1" max="200" step=".1" value="${escapeHTML(editor.weightAtExamKg)}"/></label></div><p class="dp916-muted">檢測日期是唯一的時效基準，上傳日期不影響計分。</p><h3>檢驗結果 · ${editor.items.length} 項（可逐項修改）</h3><div class="dp921-editor-results">${chunks}</div><button class="dp916-secondary dp921-full" data-dp921="add-item">＋ 新增一項檢驗指標</button><div class="dp921-sticky">${editor.imported?`<label class="dp379r13-confirm"><input id="dp921-review-confirm" type="checkbox" ${editor.reviewed?'checked':''}/> ${ic().confirm}</label>`:''}<button class="dp916-secondary" data-dp921="cancel">取消</button><button class="dp916-primary" data-dp921="save">確認並保存完整報告</button></div></section></div>`;
+ host.innerHTML=`<div class="dp916-shade"><section class="dp916-sheet dp921-sheet" role="dialog" aria-modal="true" aria-label="${title}"><button class="dp916-x" data-dp921="cancel">×</button><h2>${editor.id?'編輯體檢報告':title}</h2>${dp41IntakeRoster()}<p class="dp921-template-note">${editor.imported?ic().reviewNote:loc('核對檢驗數值與參考區間。','Review results and reference ranges.','검사 결과와 참고 범위를 확인하세요.','結果と基準範囲を確認してください。')}</p>${editor.imported?intakeReviewMarkup(editor):''}<div class="dp921-meta"><label>${loc('採樣／檢測日期','Collection / test date','채혈 / 검사일','採取・検査日')}<input id="dp921-date" type="date" max="${dateToday()}" value="${escapeHTML(editor.date)}" required/></label><label>${loc('檢測時間（選填）','Test time (optional)','검사 시간(선택)','検査時刻（任意）')}<input id="dp921-exam-time" type="time" step="1" value="${escapeHTML(editor.examTime||'')}"/></label><label>醫療機構<input id="dp921-clinic" value="${escapeHTML(editor.clinic)}" required/></label><label>檢測當日年齡（歲，可選）<input id="dp921-age-at-exam" type="number" min="0" max="40" step=".1" value="${escapeHTML(editor.ageAtExamYears)}"/></label><label>檢測當日體重（kg，可選）<input id="dp921-weight-at-exam" type="number" min=".1" max="200" step=".1" value="${escapeHTML(editor.weightAtExamKg)}"/></label></div>${dpExamRoleEditor(editor)}<p class="dp916-muted">${loc("採樣日期優先定位健康紀錄；上傳時間不影響計分。","Collection date takes priority for health history; upload time does not affect scoring.","채취일을 건강 기록의 기준으로 사용하며 업로드 시간은 점수에 영향을 주지 않습니다.","採取日を優先します。")}</p><h3>檢驗結果 · ${editor.items.length} 項（可逐項修改）</h3><div class="dp921-editor-results">${chunks}</div><button class="dp916-secondary dp921-full" data-dp921="add-item">＋ 新增一項檢驗指標</button><div class="dp921-sticky">${editor.imported?`<label class="dp379r13-confirm"><input id="dp921-review-confirm" type="checkbox" ${editor.reviewed?'checked':''}/> ${ic().confirm}</label>`:''}<button class="dp916-secondary" data-dp921="cancel">取消</button><button class="dp916-primary" data-dp921="save">確認並保存完整報告</button></div></section></div>`;
 }
-function captureEditor(){if(!editor)return;editor.date=document.getElementById('dp921-date')?.value??editor.date;editor.examTime=document.getElementById('dp921-exam-time')?.value??editor.examTime??'';editor.clinic=document.getElementById('dp921-clinic')?.value??editor.clinic;editor.ageAtExamYears=document.getElementById('dp921-age-at-exam')?.value??editor.ageAtExamYears;editor.weightAtExamKg=document.getElementById('dp921-weight-at-exam')?.value??editor.weightAtExamKg;
+function captureEditor(){if(!editor)return;const previousDate=editor.date,previousTime=editor.examTime||'',previousRoles=JSON.stringify(dpExamRoleDraft(editor.reportedDates));editor.date=document.getElementById('dp921-date')?.value??editor.date;editor.examTime=document.getElementById('dp921-exam-time')?.value??editor.examTime??'';editor.clinic=document.getElementById('dp921-clinic')?.value??editor.clinic;editor.ageAtExamYears=document.getElementById('dp921-age-at-exam')?.value??editor.ageAtExamYears;editor.weightAtExamKg=document.getElementById('dp921-weight-at-exam')?.value??editor.weightAtExamKg;
  if(editor.imported){editor.raw=document.getElementById('dp921-raw-text')?.value??editor.raw;editor.reviewed=document.getElementById('dp921-review-confirm')?.checked===true;}
+ const roleInputs=[...document.querySelectorAll('#dp921-editor [data-dp-exam-role]')];if(roleInputs.length){editor.reportedDates=dpExamRoleDraft(editor.reportedDates);for(const inp of roleInputs){const k=inp.dataset.dpExamRole,f=inp.dataset.roleField;if(DP_EXAM_ROLES.includes(k)&&['date','time','timezone'].includes(f))editor.reportedDates[k][f]=inp.value;}dpExamRoleSync(editor,previousDate,previousTime,JSON.stringify(editor.reportedDates)!==previousRoles);const d=document.getElementById('dp921-date'),t=document.getElementById('dp921-exam-time');if(d)d.value=editor.date;if(t)t.value=editor.examTime||'';}
  const previous=editor.items;
  // Preserve non-editable provenance, per-test age/weight applicability and
  // original attachment IDs. Rebuilding only the visible inputs silently erased
@@ -13872,7 +14532,8 @@ function releaseUnreferencedAttachments(ids){
  if(typeof dpDiscardUncommittedReportFile!=='function')return;
  const kept=new Set(Object.values(state.userReportEntries||{}).flatMap(rows=>Array.isArray(rows)?rows:[]).flatMap(row=>[row?.attachmentId,...(row?.attachmentIds||[])]).filter(Boolean));
  // Older in-app attachment workflows can also own these IndexedDB blobs.
- for(const row of state.reportUploads||[])if(row?.attachmentId)kept.add(row.attachmentId);
+ for(const trash of Object.values(state.dpR24ReportTrash||{}))for(const entry of Array.isArray(trash)?trash:[])for(const row of entry.rows||[])for(const id of [row.attachmentId,...(row.attachmentIds||[])])if(id)kept.add(id);
+ for(const row of state.reportUploads||[])for(const id of [row?.attachmentId,...(Array.isArray(row?.attachmentIds)?row.attachmentIds:[])])if(id)kept.add(id);
  if(state.importFileId)kept.add(state.importFileId);
  for(const id of new Set(ids.filter(Boolean)))if(!kept.has(id))dpDiscardUncommittedReportFile(id);
 }
@@ -13882,7 +14543,7 @@ const EXAM_NOTICE={
  invalidMeta:['請填寫有效的實際檢測日期與醫療機構。','Enter a valid test date and veterinary clinic.','유효한 검사 날짜와 동물병원을 입력하세요.','有効な検査日と動物病院名を入力してください。'],
  incompleteTest:['有檢驗項目尚未填完整。請補上名稱和結果，或刪除不需要的項目。','A test is unfinished. Enter its name and result, or remove it.','입력이 끝나지 않은 검사 항목이 있습니다. 이름과 결과를 입력하거나 삭제하세요.','未入力の検査項目があります。名称と結果を入力するか削除してください。'],
  noTests:['請至少保留一項檢驗結果。','Keep at least one test result.','검사 결과를 한 항목 이상 입력하세요.','検査結果を1項目以上入力してください。'],
- invalidValue:['檢驗數值必須是有效數字。','Each test result must be a valid number.','검사 결과는 유효한 숫자여야 합니다.','検査値は有効な数値にしてください。'],
+ invalidValue:['請填寫有效數字、不等式結果或定性結果（例如陰性）。','Enter a valid number, comparison or qualitative result (e.g. Negative).','유효한 수치, 부등호 결과 또는 정성 결과를 입력하세요.','検査値は有効な数値にしてください。'],
  missingUnit:['請核對結果單位與參考區間單位；兩者不能留白。','Both result and reference units are required.','결과 단위와 참고 범위 단위를 모두 입력하세요.','結果単位と基準範囲の単位を入力してください。'],
  invalidBounds:['檢驗參考上限必須大於下限。','The reference upper bound must exceed the lower bound.','참고 상한은 하한보다 커야 합니다.','基準範囲の上限は下限より大きくしてください。'],
  unitMismatch:['檢驗數值單位與參考區間單位不相容，請先修正。','Result and reference units are incompatible. Correct them first.','결과 단위와 참고 범위 단위가 호환되지 않습니다. 먼저 수정하세요.','結果単位と基準範囲の単位が一致しません。修正してください。'],
@@ -13901,23 +14562,25 @@ function dp248ExamRowsForSave(rows){
  }return {items,incomplete};
 }
 async function save(){if(!dp335CanWrite()||!editor||editor.saving||editor.busy)return;captureEditor();const e=editor;if(!intakeValid(e))return;if(e.imported&&!e.reviewed){alert(ic().need);return;}if(!validExamDate(e.date)||(e.examTime&&!/^([01]\d|2[0-3]):[0-5]\d(?::[0-5]\d)?$/.test(e.examTime))||!e.clinic.trim()||(e.ageAtExamYears!==''&&(!Number.isFinite(+e.ageAtExamYears)||+e.ageAtExamYears<0||+e.ageAtExamYears>40))||(e.weightAtExamKg!==''&&(!Number.isFinite(+e.weightAtExamKg)||+e.weightAtExamKg<=0||+e.weightAtExamKg>200))){alert(examNotice('invalidMeta'));return;}
+ if(e.reportedDates&&dpExamRoleErrors(e.reportedDates,typeof dateToday==='function'?dateToday():new Date().toISOString().slice(0,10)).length){alert(loc('請核對各日期、時間與時區。','Check report dates, times and time zones.','보고서 날짜, 시간 및 시간대를 확인하세요.','日付と時刻を確認してください。'));return;}
  if(e.imported){const identity=dpExamImportIdentity(e.raw);if(identity.species.length>1||identity.names.length>1||(identity.species.length===1&&identity.species[0]!==profile(state.dog).species)){alert(loc('報告的寵物或物種不一致，請確認後分開上傳。','Report pet or species does not match. Check and import separately.','보고서의 동물 또는 종이 다릅니다. 확인 후 따로 가져오세요.','ペットまたは種が一致しません。確認して分けてください。'));return;}}
  if(e.imported&&dpExamNameMismatch(dpExamImportIdentity(e.raw),profile(state.dog))&&!confirm(dpExamNameWarning(state.lang)))return;
  if(e.imported&&dpExamImportDates(e.raw).conflict){alert(loc('同一份報告含不同採樣日期或時間，請分開上傳。','Different sampling dates or times detected. Import as separate reports.','채혈일이 다른 보고서는 나누어 가져오세요.','採取日が異なる報告書は分けてください。'));return;}
  const {items,incomplete}=dp248ExamRowsForSave(e.items);if(incomplete){alert(examNotice('incompleteTest'));return;}if(!items.length){alert(examNotice('noTests'));return;}
  if(e.imported&&String(e.raw||'').length>180000){alert(examNotice('rawTooLong'));return;}
- for(const x of items){if(e.imported&&(intakeSuspectUnit(x.unit)||intakeSuspectUnit(x.referenceUnit))){alert(examNotice('suspectUnit'));return;}if(!Number.isFinite(Number(x.value))){alert(examNotice('invalidValue'));return;}if(!x.unit?.trim()||!x.referenceUnit?.trim()){alert(examNotice('missingUnit'));return;}
-  // A half-entered interval is not an absent interval. Validate both bounds
-  // at the save boundary, not only once the laboratory engine later refuses
-  // to score this test.
-  if(!dpReportBoundsValid(x.referenceLow,x.referenceHigh)){alert(examNotice('invalidBounds'));return;}
-  if(String(x.referenceLow??'').trim()!==''&&root.DeepPetLabEvidence.matchUnit(Number(x.value),x.unit,x.referenceUnit,x.name).error){alert(examNotice('unitMismatch'));return;}}
+ for(const x of items){if((e.imported&&(intakeSuspectUnit(x.unit)||intakeSuspectUnit(x.referenceUnit)))||(dpExamResultType(x.value)!=='qualitative'&&(!dpExamKnownUnitValid(x.name,x.unit)||!dpExamKnownUnitValid(x.name,x.referenceUnit)))){alert(examNotice('suspectUnit'));return;}const resultType=dpExamResultType(x.value);if(resultType==='invalid'){alert(examNotice('invalidValue'));return;}if(resultType!=='qualitative'&&(!x.unit?.trim()||!x.referenceUnit?.trim())){alert(examNotice('missingUnit'));return;}
+  // A single explicit bound may be retained as an unscored observation.
+  // Never infer the opposite bound or pass an invalid interval to scoring.
+  const lo=String(x.referenceLow??'').trim(),hi=String(x.referenceHigh??'').trim(),single=(!lo!==!hi)&&Number.isFinite(Number(lo||hi));if(!single&&!dpReportBoundsValid(x.referenceLow,x.referenceHigh)){alert(examNotice('invalidBounds'));return;}if(resultType!=='numeric'||single){x.reportedOnly=true;}else{x.reportedOnly=false;x.reportedReferenceComparator='';}
+  if(resultType==='numeric'&&!single&&String(x.referenceLow??'').trim()!==''&&root.DeepPetLabEvidence.matchUnit(Number(x.value),x.unit,x.referenceUnit,x.name).error){alert(examNotice('unitMismatch'));return;}}
+ const duplicateConfirmed=!e.id&&e.imported&&dpExamDuplicateGroup(typeof getGroups==='function'?getGroups():[],e,items);if(duplicateConfirmed&&!confirm(loc('已有相同日期及檢驗內容的報告。確定是新的獨立檢驗？','A report with the same date and results already exists. Save as a separate examination?','같은 날짜와 결과의 보고서가 있습니다. 별도 검사로 저장할까요?','同じ日付と結果の報告書があります。別の検査として保存しますか？')))return;
  // The IndexedDB upload may take seconds. Do not let a pet switch attach A's
  // examination to B, or replace an editor B opened while A was uploading.
  const pet=String(state.dog),petEpoch=state.dpPetEpoch;
- const reviewedSnapshot=intakeReviewSnapshot(e);e.saving=true;const unlock=()=>{e.saving=false;if(typeof document!=='undefined'&&editor===e){const host=document.getElementById('dp921-editor');if(host)host.inert=false;}};if(typeof document!=='undefined'){const host=document.getElementById('dp921-editor');if(host)host.inert=true;}const newAttachments=[];const files=e.imported?e.files.map(x=>x.file):e.file?[e.file]:[];try{for(const file of files){if(!dp335CanWrite()||String(state.dog)!==pet||state.dpPetEpoch!==petEpoch||editor!==e)throw Error('Pet changed');newAttachments.push(await dpSaveReportFile(file));}}catch(err){releaseUnreferencedAttachments(newAttachments);unlock();if(editor===e)alert(examNotice('attachmentFailed'));return;}const attachmentId=newAttachments[0]||null;
+ const reviewedSnapshot=intakeReviewSnapshot(e);e.saving=true;const unlock=()=>{e.saving=false;if(typeof document!=='undefined'&&editor===e){const host=document.getElementById('dp921-editor');if(host)host.inert=false;}};if(typeof document!=='undefined'){const host=document.getElementById('dp921-editor');if(host)host.inert=true;}const newAttachments=[];const files=e.imported?e.files.map(x=>x.file):e.file?[e.file]:[];let fileHashes=[];try{fileHashes=await dpExamAttachmentHashes(files);if(!dp335CanWrite()||String(state.dog)!==pet||state.dpPetEpoch!==petEpoch||editor!==e||intakeReviewSnapshot(e)!==reviewedSnapshot)throw Error('Pet changed');if(!duplicateConfirmed&&!e.id&&fileHashes.length&&Object.values(state.userReportEntries?.[pet]||[]).some(row=>JSON.stringify(row.reportFileHashes||[])===JSON.stringify(fileHashes))&&!confirm(loc('已存在相同原始報告檔案。確定另存一份？','These original files already exist. Save a separate report?','같은 원본 파일이 이미 있습니다. 별도 저장할까요?','同じ原本ファイルがあります。別途保存しますか？'))){unlock();return;}for(const file of files){if(!dp335CanWrite()||String(state.dog)!==pet||state.dpPetEpoch!==petEpoch||editor!==e)throw Error('Pet changed');newAttachments.push(await dpSaveReportFile(file));}}catch(err){releaseUnreferencedAttachments(newAttachments);unlock();if(editor===e)alert(examNotice('attachmentFailed'));return;}const attachmentId=newAttachments[0]||null;
  if(!dp335CanWrite()||String(state.dog)!==pet||state.dpPetEpoch!==petEpoch||editor!==e||intakeReviewSnapshot(e)!==reviewedSnapshot){releaseUnreferencedAttachments(newAttachments);unlock();if(editor===e)closeEditor();return;}
  const id=e.id||`user-${Date.now()}-${Math.floor(Math.random()*100000)}`;
+ const importedMeta=e.imported?dpExamImportDates(e.raw):null;const reportedDates=e.reportedDates?dpExamRoleDraft(e.reportedDates):importedMeta?dpExamRoleDraft(importedMeta):null;const uploadedAt=e.uploadedAt||new Date().toISOString();
  state.userReportEntries??={};state.userReportEntries[pet]??=[];
  const previousReports=state.userReportEntries[pet].slice(),previousReplacements=(state.dp921ReplacedReports?.[pet]||[]).slice();
  const oldAttachments=state.userReportEntries[pet].filter(x=>String(x.reportId)===id&&x.date===e.originalDate).flatMap(x=>[x.attachmentId,...(x.attachmentIds||[])]);
@@ -13929,19 +14592,21 @@ async function save(){if(!dp335CanWrite()||!editor||editor.saving||editor.busy)r
    if(!state.dp921ReplacedReports[pet].includes(key))state.dp921ReplacedReports[pet].push(key);
   }
  }
- const wasDemoTemplate=isDemoGallery(state.dog)&&((!!e.id&&String(e.id).startsWith('demo-v921'))||items.some(x=>x.demoTemplate===true||String(x.referenceSource||'').includes('user_reviewed_template')));for(let i=0;i<items.length;i++){const x=items[i];state.userReportEntries[pet].push({...x,id:`${id}-${i}`,reportId:id,date:e.date,examTime:e.examTime||null,clinic:e.clinic,ageAtExamYears:e.ageAtExamYears===''?null:Number(e.ageAtExamYears),weightAtExamKg:e.weightAtExamKg===''?null:Number(e.weightAtExamKg),source:editorSource,referenceSpecies:profile(state.dog).species,referenceSource:wasDemoTemplate?'user_reviewed_template':'user_entered_unverified',verifiedByVet:false,demoTemplate:wasDemoTemplate,sample:wasDemoTemplate||x.sample===true,attachmentId:selectedAttachment,attachmentIds:selectedAttachments,ocrText:i===0?(e.imported?e.raw:(e.items.find(r=>r.ocrText)?.ocrText||'')):undefined,ocrReviewed:e.imported?true:e.items.some(r=>r.ocrReviewed===true)});}
+ const wasDemoTemplate=isDemoGallery(state.dog)&&((!!e.id&&String(e.id).startsWith('demo-v921'))||items.some(x=>x.demoTemplate===true||String(x.referenceSource||'').includes('user_reviewed_template')));for(let i=0;i<items.length;i++){const x=items[i];state.userReportEntries[pet].push({...x,id:`${id}-${i}`,reportId:id,date:e.date,examTime:e.examTime||null,reportedDates:reportedDates||x.reportedDates||null,sourceReportedDates:x.sourceReportedDates||(importedMeta?dpExamRoleDraft(importedMeta):x.reportedDates||null),uploadedAt:x.uploadedAt||uploadedAt,clinic:e.clinic,ageAtExamYears:e.ageAtExamYears===''?null:Number(e.ageAtExamYears),weightAtExamKg:e.weightAtExamKg===''?null:Number(e.weightAtExamKg),source:editorSource,referenceSpecies:profile(state.dog).species,referenceSource:wasDemoTemplate?'user_reviewed_template':'user_entered_unverified',verifiedByVet:false,demoTemplate:wasDemoTemplate,sample:wasDemoTemplate||x.sample===true,attachmentId:selectedAttachment,attachmentIds:selectedAttachments,reportFileHashes:[...new Set([...fileHashes,...e.items.flatMap(row=>row.reportFileHashes||[])])].sort(),cameraReadSources:i===0?(e.imported&&e.files.length===1&&e.files[0].source==='camera'?e.files[0].cameraEvidence:e.items.find(r=>r.cameraReadSources)?.cameraReadSources):undefined,ocrText:i===0?(e.imported?e.raw:(e.items.find(r=>r.ocrText)?.ocrText||'')):undefined,ocrReviewed:e.imported?true:e.items.some(r=>r.ocrReviewed===true)});}
  root.DeepPetSignalScoring?.invalidate(state.dog);const stored=persist();
  if(!stored){state.userReportEntries[pet]=previousReports;if(state.dp921ReplacedReports?.[pet])state.dp921ReplacedReports[pet]=previousReplacements;root.DeepPetSignalScoring?.invalidate(state.dog);releaseUnreferencedAttachments(newAttachments);unlock();alert(examNotice('saveFailed'));return;}
  releaseUnreferencedAttachments(oldAttachments);unlock();closeEditor();savedBanner=loc(`已保存 ${e.date} 的體檢報告，共 ${items.length} 項檢驗結果。`,`Saved examination ${e.date} with ${items.length} results.`,`검진 보고서 ${e.date} · 검사 결과 ${items.length}개를 저장했습니다.`,`検診レポート ${e.date} に検査結果 ${items.length} 件を保存しました。`);showList();
 }
+function dpR24TrashAction(key,action){if(!dp335CanWrite()||!['restore','purge'].includes(action))return false;const pet=String(state.dog),trash=state.dpR24ReportTrash?.[pet]||[],entry=trash.find(x=>x.key===key);if(!entry||action==='restore'&&(!Number.isFinite(entry.deletedAt)||Date.now()-entry.deletedAt>30*86400000))return false;const prev=(state.userReportEntries?.[pet]||[]).slice(),hidden=(state.dp921HiddenReports?.[pet]||[]).slice();if(action==='restore'&&prev.some(x=>String(x.reportId||'legacy:'+x.date)===entry.id&&x.date===entry.date))return false;if(action==='purge'&&!confirm(loc('永久刪除原始報告與附件？此操作無法復原。','Permanently delete the report and attachments? This cannot be undone.','보고서와 첨부파일을 영구 삭제할까요?','完全に削除しますか？')))return false;if(!dp335CanWrite()||String(state.dog)!==pet)return false;const previousCleanup=state.dpR25AttachmentCleanup;state.dpR24ReportTrash[pet]=trash.filter(x=>x!==entry);if(action==='purge')state.dpR25AttachmentCleanup=[...new Set([...(Array.isArray(previousCleanup)?previousCleanup:[]),...entry.rows.flatMap(r=>[r.attachmentId,...(r.attachmentIds||[])]).filter(Boolean)])];if(action==='restore'){state.userReportEntries??={};state.userReportEntries[pet]=[...prev,...entry.rows];state.dp921HiddenReports??={};state.dp921HiddenReports[pet]=hidden.filter(x=>x!==entry.key);}root.DeepPetSignalScoring?.invalidate(state.dog);if(!persist()){state.dpR25AttachmentCleanup=previousCleanup;state.dpR24ReportTrash[pet]=trash;state.userReportEntries??={};state.userReportEntries[pet]=prev;state.dp921HiddenReports??={};state.dp921HiddenReports[pet]=hidden;root.DeepPetSignalScoring?.invalidate(state.dog);alert(examNotice('saveFailed'));return false;}if(action==='purge')void dpR25RetryAttachmentCleanup();showList();return true;}
 function deleteReport(id){if(!dp335CanWrite())return;const g=getGroups().find(g=>g.key===id);if(!g)return;if(!confirm(examMessage(`確定刪除 ${g.date} 的整份體檢報告（${g.rows.length} 項）？`,`Delete the entire examination report dated ${g.date} (${g.rows.length} tests)?`,`검사 날짜 ${g.date}의 보고서 전체(${g.rows.length}개 항목)를 삭제하시겠습니까?`,`検査日 ${g.date} のレポート全体（${g.rows.length} 項目）を削除しますか？`)))return;const pet=String(state.dog),attachments=g.rows.flatMap(row=>[row.attachmentId,...(row.attachmentIds||[])]);
  state.userReportEntries??={};
- const previousReports=(state.userReportEntries?.[pet]||[]).slice(),previousHidden=(state.dp921HiddenReports?.[pet]||[]).slice();
- state.userReportEntries[pet]=(state.userReportEntries?.[pet]||[]).filter(x=>!(String(x.reportId)===g.id&&x.date===g.date));
+ const previousReports=(state.userReportEntries?.[pet]||[]).slice(),previousHidden=(state.dp921HiddenReports?.[pet]||[]).slice(),previousTrash=(state.dpR24ReportTrash?.[pet]||[]).slice();
+ if(previousTrash.some(x=>x.key===g.key))return;state.dpR24ReportTrash??={};state.dpR24ReportTrash[pet]=[...previousTrash,{key:g.key,id:g.id,date:g.date,clinic:g.clinic,deletedAt:Date.now(),rows:previousReports.filter(x=>String(x.reportId||'legacy:'+x.date)===g.id&&x.date===g.date)}];
+ state.userReportEntries[pet]=(state.userReportEntries?.[pet]||[]).filter(x=>!(String(x.reportId||'legacy:'+x.date)===g.id&&x.date===g.date));
  state.dp921HiddenReports??={};state.dp921HiddenReports[pet]??=[];if(!state.dp921HiddenReports[pet].includes(g.key))state.dp921HiddenReports[pet].push(g.key);
  root.DeepPetSignalScoring?.invalidate(state.dog);const stored=persist();
- if(!stored){state.userReportEntries[pet]=previousReports;state.dp921HiddenReports[pet]=previousHidden;root.DeepPetSignalScoring?.invalidate(state.dog);alert(examNotice('deleteFailed'));return;}
- releaseUnreferencedAttachments(attachments);savedBanner=loc('已刪除指定體檢報告。','Selected examination report deleted.','선택한 검진 보고서를 삭제했습니다.','選択した検診レポートを削除しました。');showList();}
+ if(!stored){state.userReportEntries[pet]=previousReports;state.dp921HiddenReports[pet]=previousHidden;state.dpR24ReportTrash[pet]=previousTrash;root.DeepPetSignalScoring?.invalidate(state.dog);alert(examNotice('deleteFailed'));return;}
+ savedBanner=loc('已刪除指定體檢報告。','Selected examination report deleted.','선택한 검진 보고서를 삭제했습니다.','選択した検診レポートを削除しました。');showList();}
 // V10.139 revised deterministic synthetic per-beat interval simulator for gallery pets.
 // Minute-average HR by itself CANNOT yield RMSSD; never claim otherwise.
 // The separate gallery scenario seed controls respiratory/slow beat variation,
@@ -14056,10 +14721,11 @@ render=function(reset){oldRender(reset);if(state.tab==='home'&&!state.emptyPrevi
  }};
 document.addEventListener('click',e=>{const el=e.target?.closest?.('[data-dp921="open-attachment"]');if(!el)return;
  e.preventDefault();e.stopImmediatePropagation();const g=getGroups().find(x=>x.key===el.dataset.id),ids=[...new Set((g?.rows||[]).flatMap(x=>[x.attachmentId,...(x.attachmentIds||[])]).filter(Boolean))],id=ids[Number(el.dataset.index)||0];if(id&&dp335CanWrite()&&typeof dpOpenReportFile==='function')dpOpenReportFile(id);},true);
+document.addEventListener('change',e=>{if(editor&&!editor.saving&&e.target?.closest?.('#dp921-editor')&&(e.target.matches('[data-dp-exam-role],#dp921-date,#dp921-exam-time'))){captureEditor();if(editor.reportedDates)for(const inp of document.querySelectorAll('#dp921-editor [data-dp-exam-role]'))inp.value=editor.reportedDates[inp.dataset.dpExamRole][inp.dataset.roleField];intakeUnreview(editor);}},true);
 document.addEventListener('input',e=>{if(editor?.imported&&e.target?.closest?.('#dp921-editor')&&e.target.id!=='dp921-review-confirm')intakeUnreview(editor);},true);
 document.addEventListener('change',e=>{if(e.target?.id==='dp921-import-picker'){if(editor&&intakeValid(editor)&&e.target.dataset.pickerToken===editor.pickerToken&&e.target===document.getElementById('dp921-import-picker'))intakeAdd(Array.from(e.target.files||[]));return;}if(editor?.imported&&e.target?.closest?.('#dp921-editor')&&e.target.id!=='dp921-review-confirm')intakeUnreview(editor);},true);
 document.addEventListener('click',e=>{const el=e.target?.closest?.('[data-dp921]');if(!el)return;e.preventDefault();e.stopPropagation();const a=el.dataset.dp921;if(editor?.saving&&el.closest('#dp921-editor'))return;if(dp335ExamActions.has(a)&&!dp335CanWrite())return;
- if(a==='back-health'){state.detail=null;render(true)}else if(a==='list')showList();else if(a==='open-report')showReport(el.dataset.id);else if(a==='choose-source')chooseSource();else if(a==='source')intakeSource(el.dataset.source);else if(a==='import-add'){if(editor&&intakeValid(editor)&&!editor.busy)document.getElementById('dp921-import-picker')?.click();}else if(a==='import-stop'){if(editor&&intakeValid(editor)&&editor.busy)editor.ocrRun?.stop('Canceled');}else if(a==='import-switch'){if(editor&&intakeValid(editor)&&!editor.busy&&!editor.saving){editor.sourceChoice=!editor.sourceChoice;paintIntake();}}else if(a==='import-remove'){if(editor&&intakeValid(editor)&&!editor.busy){const i=Number(el.dataset.index);if(!Number.isInteger(i)||i<0||i>=editor.files.length)return;const x=editor.files.splice(i,1)[0];if(x?.preview)URL.revokeObjectURL(x.preview);editor.raw='';paintIntake();}}else if(a==='import-read'){if(editor&&intakeValid(editor)&&!editor.busy&&editor.files.length)void intakeRecognize(editor);}else if(a==='import-review'){if(editor&&intakeValid(editor)&&editor.files.length)intakeReview(editor);}else if(a==='saved-attachment'){if(editor&&intakeValid(editor)&&!editor.saving){const id=editor.originalIds?.[Number(el.dataset.index)];if(id)void dpOpenReportFile(id);}}else if(a==='import-apply')intakeApply();else if(a==='import-back'){if(editor&&intakeValid(editor)&&!editor.saving&&confirm(ic().backWarning)){captureEditor();editor.raw='';intakeUnreview(editor);paintIntake();}}else if(a==='edit-report')openWizard('manual',el.dataset.id);else if(a==='delete-report')deleteReport(el.dataset.id);else if(a==='cancel')intakeCancel();else if(a==='add-item'){if(!editor||!intakeValid(editor)||editor.busy||editor.saving)return;captureEditor();intakeUnreview(editor);editor.items.push({name:'',value:'',unit:'',referenceUnit:'',status:'unknown',referenceLow:'',referenceHigh:''});editor.openGroup='blood';paintEditor('edit')}else if(a==='remove-item'){if(!editor||!intakeValid(editor)||editor.busy||editor.saving)return;const key=el.dataset.index;if(!/^\d+$/.test(key||''))return;const i=Number(key);if(!Number.isSafeInteger(i)||i<0||i>=editor.items.length)return;captureEditor();intakeUnreview(editor);editor.openGroup=el.closest('.dp924-editor-group')?.dataset.group||null;editor.items.splice(i,1);paintEditor('edit')}else if(a==='save')save();else if(a==='all-alerts'){state.tab='health';state.detail='dp921-alerts';render(true)}else if(a==='back-home'){state.tab='home';state.detail=null;render(true)}else if(a==='go-alert'){state.tab='deep';state.detail=null;state.deepType=0;render(true)}
+ if(a==='back-health'){state.detail=null;render(true)}else if(a==='list')showList();else if(a==='open-report')showReport(el.dataset.id);else if(a==='choose-source')chooseSource();else if(a==='source')intakeSource(el.dataset.source);else if(a==='import-add'){if(editor&&intakeValid(editor)&&!editor.busy&&!editor.saving){if(el.dataset.retake==='1'){editor.retake=editor.files[0];editorSource='camera';paintIntake();}document.getElementById('dp921-import-picker')?.click();}}else if(a==='import-stop'){if(editor&&intakeValid(editor)&&editor.busy)editor.ocrRun?.stop('Canceled');}else if(a==='import-switch'){if(editor&&intakeValid(editor)&&!editor.busy&&!editor.saving){editor.sourceChoice=!editor.sourceChoice;paintIntake();}}else if(a==='import-remove'){if(editor&&intakeValid(editor)&&!editor.busy){const i=Number(el.dataset.index);if(!Number.isInteger(i)||i<0||i>=editor.files.length)return;const x=editor.files.splice(i,1)[0];if(x?.preview)URL.revokeObjectURL(x.preview);editor.raw='';editor.message='';intakeUnreview(editor);paintIntake();}}else if(a==='import-read'){if(editor&&intakeValid(editor)&&!editor.busy&&editor.files.length)void intakeRecognize(editor);}else if(a==='import-review'){if(editor&&intakeValid(editor)&&editor.files.length)intakeReview(editor);}else if(a==='saved-attachment'){if(editor&&intakeValid(editor)&&!editor.saving){const id=editor.originalIds?.[Number(el.dataset.index)];if(id)void dpOpenReportFile(id);}}else if(a==='focus-review-row'){if(!editor||!intakeValid(editor)||!dp335CanWrite()||editor.saving||editor.busy)return;const i=Number(el.dataset.index);if(!Number.isSafeInteger(i)||i<0||i>=editor.items.length)return;const row=document.querySelector('#dp921-editor [data-dp921-row="'+i+'"]');if(!row)return;const group=row.closest('details');if(group)group.open=true;const fields=[...row.querySelectorAll('[data-field]')],field=fields.find(x=>x.dataset.field==='name'&&!x.value.trim()||x.dataset.field==='value'&&dpExamResultType(x.value)==='invalid'||['unit','referenceUnit'].includes(x.dataset.field)&&(!x.value.trim()||intakeSuspectUnit(x.value)||!dpExamKnownUnitValid(editor.items[i].name,x.value)))||fields[0];dpR26ShowSourceLine(editor,i,row);row.scrollIntoView({block:'center'});field?.focus({preventScroll:true});}else if(a==='import-apply')intakeApply();else if(a==='import-special'){if(editor&&intakeValid(editor)&&!editor.busy&&!editor.saving){captureEditor();intakeUnreview(editor);const extra=dpExamSupplementRows(editor.raw).filter(x=>!editor.items.some(y=>String(y.name).toUpperCase()===x.name));editor.items.push(...extra);if(extra.length)editor.openGroup=root.DeepPetLabEvidence?.family(extra[0].name)||'blood';paintEditor('edit');}}else if(a==='import-back'){if(editor&&intakeValid(editor)&&!editor.saving&&confirm(ic().backWarning)){captureEditor();editor.raw='';intakeUnreview(editor);paintIntake();}}else if(a==='edit-report')openWizard('manual',el.dataset.id);else if(a==='delete-report')deleteReport(el.dataset.id);else if(a==='restore-deleted')dpR24TrashAction(el.dataset.id,'restore');else if(a==='purge-deleted')dpR24TrashAction(el.dataset.id,'purge');else if(a==='cancel')intakeCancel();else if(a==='add-item'){if(!editor||!intakeValid(editor)||editor.busy||editor.saving)return;captureEditor();intakeUnreview(editor);editor.items.push({name:'',value:'',unit:'',referenceUnit:'',status:'unknown',referenceLow:'',referenceHigh:''});editor.openGroup='blood';paintEditor('edit')}else if(a==='remove-item'){if(!editor||!intakeValid(editor)||editor.busy||editor.saving)return;const key=el.dataset.index;if(!/^\d+$/.test(key||''))return;const i=Number(key);if(!Number.isSafeInteger(i)||i<0||i>=editor.items.length)return;captureEditor();intakeUnreview(editor);editor.openGroup=el.closest('.dp924-editor-group')?.dataset.group||null;editor.items.splice(i,1);paintEditor('edit')}else if(a==='save')save();else if(a==='all-alerts'){state.tab='health';state.detail='dp921-alerts';render(true)}else if(a==='back-home'){state.tab='home';state.detail=null;render(true)}else if(a==='go-alert'){state.tab='deep';state.detail=null;state.deepType=0;render(true)}
 },true);
 root.DeepPetExam921={recordsForPet,getGroups,showList,openLatest,openWizard,showReport,resetEditor:closeEditor,source:'candidate-demo-data',intakeType};
 root.DeepPetSignalScoring?.invalidate();
@@ -14361,7 +15027,7 @@ return {version:'10.226',evaluate,labCalibration,ageFromScore,triage};
    'This reflects the last 30 days, not just today. Check Home for today’s alerts.',
    '최근 30일 전체 점수이며 오늘 점수는 아닙니다. 오늘의 이상은 홈 알림을 확인하세요.',
    '直近30日間の総合点で、今日だけの点数ではありません。今日の異常はホームの通知をご確認ください。');
- const modelNote=m=>[m.dp267DemoWellness?t('合成波形估算，非實測。','Synthetic waveform estimate, not measured.','합성 파형 추정 · 실측 아님','デモデータ：合成波形による推定、実測ではありません。'):'',legacyModelNote(m),m.dp245SourceText].filter(Boolean).join(' ');
+ const modelNote=m=>[({zht:'健康年齡為研究估算，並非臨床測得的生理年齡。',zh:'健康年龄为研究估算，并非临床测得的生理年龄。',en:'Wellness age is a research estimate, not a clinically measured biological age.',ko:'건강 나이는 연구 추정치이며 임상적으로 측정한 생물학적 나이가 아닙니다.'}[state.lang]||'Research estimate, not clinically measured.'),m.dp267DemoWellness?t('合成波形估算，非實測。','Synthetic waveform estimate, not measured.','합성 파형 추정 · 실측 아님','デモデータ：合成波形による推定、実測ではありません。'):'',legacyModelNote(m),m.dp245SourceText].filter(Boolean).join(' ');
  function sharedModelCard(m,detailMode=false){
    return `<${detailMode?'div':'button'} class="card dp928-model-card ${detailMode?'dp928-in-detail':''}" ${detailMode?'':'type="button" data-action="dp925-wellness-open"'}>
     <div class="dp928-model-head"><span class="dp928-model-symbol">✦</span><span class="dp928-model-title"><b>${detailMode?t('近三十天身體健康數據分析','Analysis of Body Health Data over the Last 30 Days','최근 30일 신체 건강 데이터 분석','過去30日間の健康データ分析'):title()}</b><small>${t('最近 30 天','Last 30 days','최근 30일','直近30日')}</small></span>${detailMode?'':'<span class="dp928-model-arrow">›</span>'}</div>
@@ -14826,110 +15492,6 @@ function tourContentV939(){
 })(window);
 
 
-;/* assets/onboarding/onboarding.js */
-/* DeepPet V8.63: exact original PNGs; all controls are invisible hit targets. */
-(()=>{
- 'use strict';
- const root=document.getElementById('dp-intro-root');if(!root)return;
- const stage=root.querySelector('.dp-intro-stage');
- const frame=root.querySelector('.dp-intro-frame');
- const rail=root.querySelector('.dp-intro-rail');
- const slides=[...root.querySelectorAll('.dp-intro-slide')];
- const dots=[...root.querySelectorAll('[data-intro-dot]')];
- const start=root.querySelector('.dp-intro-start-zone');
- let current=0,gesture=null,lock=false;
- const app=document.getElementById('app');
- function introCopy(){const lang=(typeof state!=='undefined'&&state.lang)||window.__dpBootLang||'en';return ({zht:['開始使用','DeepPet 無法完成啟動','部分程式或儲存資料未能正確載入。請重新載入頁面。','重新載入'],zh:['开始使用','DeepPet 无法完成启动','部分程序或存储数据未能正确加载。请重新加载页面。','重新加载'],en:['Get started','DeepPet could not start','Some resources or saved data could not load. Please reload the page.','Reload'],ko:['시작하기','DeepPet을 시작할 수 없습니다','일부 리소스 또는 저장된 데이터를 불러오지 못했습니다. 페이지를 다시 불러오세요.','다시 불러오기']}[lang]||['Get started','DeepPet could not start','Some resources or saved data could not load. Please reload the page.','Reload']);}
- document.body.classList.add('dp-intro-active');
- if(app)app.setAttribute('inert','');
- function layout(){
-  if(!stage.isConnected)return;
-  const bounds=frame.getBoundingClientRect();
-  const scale=Math.min(bounds.width/941,bounds.height/1672);
-  stage.style.width=`${Math.floor(941*scale)}px`;
-  stage.style.height=`${Math.floor(1672*scale)}px`;
- }
- function loadSlide(i){
-  const img=slides[i]?.querySelector('img[data-src]');
-  if(img){img.src=img.dataset.src;img.removeAttribute('data-src');img.decoding='async';}
- }
- function go(num){
-  if(window.__dpPendingIntroStart&&current===4)return;
-  current=Math.min(4,Math.max(0,Number(num)||0));
-  loadSlide(current);loadSlide(Math.min(4,current+1));
-  rail.style.transform=`translate3d(-${current*100}%,0,0)`;
-  start.hidden=current!==4;
-  root.dataset.introPage=String(current+1);
-  const currentImage=slides[current]?.querySelector('img');
-  const updateFallback=()=>{if(!root.isConnected||slides[current]?.querySelector('img')!==currentImage)return;const failed=currentImage?.complete&&!currentImage.naturalWidth;start.classList.toggle('dp-intro-fallback-visible',!!failed);start.textContent=failed?introCopy()[0]:'';dots.forEach((dot,i)=>{dot.classList.toggle('dp-intro-fallback-visible',!!failed);dot.textContent=failed?String(i+1):'';});};
-  if(currentImage){if(!currentImage.complete){currentImage.addEventListener('error',updateFallback,{once:true});currentImage.addEventListener('load',updateFallback,{once:true});}updateFallback();}
-  slides.forEach((slide,i)=>slide.setAttribute('aria-hidden',i===current?'false':'true'));
-  dots.forEach((dot,i)=>dot.setAttribute('aria-current',i===current?'step':'false'));
- }
- function finish(){
-  if(current!==4||lock)return;
-  if(window.__dpIntroPreparing){if(window.__dpRequestStart314)window.__dpRequestStart314();else{window.__dpPendingIntroStart=true;document.dispatchEvent(new Event("dp-intro-start-request"));}return;}
-  lock=true;
-  // Investor gallery: first run starts with Milo; revisits keep their last
-  // selected pet, whether monitored, Blank, or New Pet.
-  try {
-   if(typeof state!=='undefined'){
-    state.tab='home';state.detail=null;state.modal='';
-    if(typeof render==='function'&&!app?.querySelector('.app-main'))render(true);
-   }
-  } catch(err){console.error('DeepPet gallery initialization failed',err);}
-  // Never dismiss the introduction into a silent blank screen.
-  const ready=!!app?.querySelector('.app-main') && (app.innerText||'').trim().length>35;
-  if(!ready && app){
-   app.innerHTML='<div class="dp-boot-error" role="alert" style="padding:60px 25px;color:#413568;text-align:center;line-height:1.8"><h2>'+introCopy()[1]+'</h2><p>'+introCopy()[2]+'</p><button type="button" style="background:#6856ce;border:0;color:white;border-radius:12px;padding:13px 20px;font-weight:bold" onclick="location.reload()">'+introCopy()[3]+'</button></div>';
-  }
-  document.body.classList.remove('dp-intro-active');
-  root.remove();
-  if(app)app.removeAttribute('inert');
- }
- start.addEventListener('click',finish);
- dots.forEach((dot,i)=>{
-  let touchOrigin=null;
-  dot.addEventListener('touchstart',e=>{const t=e.touches[0];touchOrigin=e.touches.length===1&&t?{x:t.clientX,y:t.clientY}:null;},{passive:true});
-  dot.addEventListener('touchcancel',()=>{touchOrigin=null;},{passive:true});
-  dot.addEventListener('touchend',e=>{const t=e.changedTouches[0],a=touchOrigin;touchOrigin=null;
-   if(!a||!t||e.changedTouches.length!==1||Math.hypot(t.clientX-a.x,t.clientY-a.y)>18)return;
-   e.preventDefault();gesture=null;go(i);
-  },{passive:false});
-  dot.addEventListener('click',()=>go(i));
- });
- frame.addEventListener('touchstart',e=>{
-  if(e.touches.length===1)gesture={x:e.touches[0].clientX,y:e.touches[0].clientY,kind:'touch'};
- },{passive:true});
- frame.addEventListener('touchend',e=>{
-  if(!gesture||gesture.kind!=='touch'||e.changedTouches.length!==1)return;
-  const dx=e.changedTouches[0].clientX-gesture.x,dy=e.changedTouches[0].clientY-gesture.y;
-  gesture=null;if(Math.abs(dx)>44&&Math.abs(dx)>Math.abs(dy)*1.15)go(current+(dx<0?1:-1));
- },{passive:true});
- frame.addEventListener('pointerdown',e=>{
-  if(e.pointerType==='mouse'&&e.button===0)gesture={x:e.clientX,y:e.clientY,kind:'mouse'};
- });
- frame.addEventListener('pointerup',e=>{
-  if(e.pointerType!=='mouse'||!gesture||gesture.kind!=='mouse')return;
-  const dx=e.clientX-gesture.x,dy=e.clientY-gesture.y;
-  gesture=null;if(Math.abs(dx)>44&&Math.abs(dx)>Math.abs(dy)*1.15)go(current+(dx<0?1:-1));
- });
- document.addEventListener('keydown',e=>{
-  if(!root.isConnected)return;
-  if(e.key==='ArrowRight'){e.preventDefault();go(current+1)}
-  if(e.key==='ArrowLeft'){e.preventDefault();go(current-1)}
-  if((e.key==='Enter'||e.key===' ')&&current===4&&!e.target.closest('button')){e.preventDefault();finish()}
- });
- window.addEventListener('resize',layout,{passive:true});
- window.addEventListener('orientationchange',layout,{passive:true});
- // No localStorage bypass: reloading always starts at page 1.
- layout();go(0);
- window.__DeepPetOnboarding={get index(){return current},get visible(){return root.isConnected},go,finish};
-})();
-
-
-
-
 ;/* assets/js/ux_v931.js */
 /* DeepPet V9.31 — unified first-visit UX and transparent display-only patch.
    Keeps the V9.30 scoring engine unchanged; no zero placeholders enter scoring. */
@@ -15007,8 +15569,8 @@ async function savePhoto(file,target){
   if(!stillCurrent())return;
   if(img.naturalWidth<20||img.naturalHeight<20)throw Error('invalid photo dimensions');
   const s=Math.min(1,720/Math.max(img.naturalWidth,img.naturalHeight)),cv=document.createElement('canvas');
-  cv.width=Math.max(1,Math.round(img.naturalWidth*s));cv.height=Math.max(1,Math.round(img.naturalHeight*s));
-  cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+  const edge=Math.min(img.naturalWidth,img.naturalHeight);cv.width=cv.height=Math.max(1,Math.round(edge*s));
+  cv.getContext('2d').drawImage(img,(img.naturalWidth-edge)/2,(img.naturalHeight-edge)/2,edge,edge,0,0,cv.width,cv.height);
   const photo=cv.toDataURL('image/jpeg',.78);
   if(!stillCurrent())return;
   state.petOverrides??={};const had=Object.prototype.hasOwnProperty.call(state.petOverrides,target),previous=state.petOverrides[target];
@@ -16307,6 +16869,9 @@ onAction=function(el){if(mustGateAction(el?.dataset?.action||'',el))return;retur
 root.addEventListener('click',ev=>{const el=ev.target?.closest?.('button,[role="button"],a');if(!el||!fresh())return;
   // Closing a read-only Heart Moment is always allowed even with an incomplete profile.
   if(el.id==='dp54-exit'||el.id==='dp-story-close')return;
+  // R34: the mandatory first avatar must be crop-able before the profile is complete.
+  // The crop editor's own epoch/owner checks still govern acceptance.
+  if(el.matches('#dp379-square-crop button[data-crop=apply],#dp379-square-crop button[data-crop=cancel]')&&!state.dpExternalPublic&&(state.modal==='pet-add'||(['edit-pet','avatar-choice'].includes(state.modal)&&dp227CanEditProfile())))return;
   // DP327: browsing empty step history is read-only. Permit only the new Home
   // entry and the owned step dialog's date/back buttons; do not exempt writing,
   // pairing, alerts, unrelated dialog controls or public viewers.
@@ -18665,7 +19230,7 @@ return {version:'9.95',strictDate,ownerValid,realQuality,kindOf,admitted,scoreCh
 (function(root){'use strict';
  const previousAction=onAction;
  onAction=function(target){
-  if(target?.dataset?.action==='today-open'&&target.dataset.page==='reports'&&target.dataset.reportKey&&!selectedBlank()){
+  if(target?.dataset?.action==='today-open'&&target.dataset.page==='reports'&&target.dataset.reportKey&&!selectedBlank()&&(target.dataset.pet===undefined||target.dataset.pet===String(state.dog))){
    const exact=root.DeepPetExam921?.getGroups?.().find(x=>x.key===target.dataset.reportKey);
    if(exact&&typeof root.DeepPetExam921?.showReport==='function'){
     root.DeepPetExam921.showReport(exact.key);
@@ -19343,7 +19908,12 @@ return {version:'9.95',strictDate,ownerValid,realQuality,kindOf,admitted,scoreCh
     document.querySelector('#app .baseline-detail-wrap')||document.querySelector('#app .dp-owner-baseline-me');
    if(target){
     try{
-     const baseline=baselineProfile(),ready=baseline.ready===true&&baseline.days>=14;
+     // Reuse the actual baseline computed for the visible card. The animation
+     // must never force a second score calculation on opening Me.
+     const card=target.matches('.dp-owner-baseline-me')?target:null;
+     const flag=card?.getAttribute('data-dp40-baseline-ready');
+     const baseline=flag==null?baselineProfile():null;
+     const ready=flag==null?(baseline.ready===true&&baseline.days>=14):flag==='true';
      const last=baselineObserved.get(previousPet);
      baselineObserved.set(previousPet,ready);
      if(last===false&&ready){
@@ -19615,9 +20185,9 @@ return {version:'9.95',strictDate,ownerValid,realQuality,kindOf,admitted,scoreCh
   {key:'care',image:'assets/onboarding/scenes/scene_03.webp',title:say('完整健康追蹤，讓日常管理更有方向','Full health tracking in one place','健康記録をまとめて管理','건강 기록과 관리를 한곳에서'),
    desc:say('體檢報告、用藥、疫苗，以及飲食與活動紀錄，都能在同一處管理。已儲存且完成核對的體檢報告會自動納入 AI 寵物健康模型校正，使後續分析更貼近寵物本身。','Manage examinations, medication, vaccines, food and activity together. Saved and reviewed examination results automatically inform personalization of the pet AI wellness model.','検診・投薬・予防接種・食事・活動をまとめて管理。保存・確認した検診結果はAIペット健康モデルの個別調整に自動反映します。','검진·투약·예방접종·식사·활동을 관리합니다. 저장하고 확인한 검진 결과를 AI 반려동물 건강 모델 보정에 자동 반영합니다.'),
    tiles:[['exam',say('體檢報告','Exam reports','健康診断','건강 검진')],['med',say('用藥紀錄','Medication','投薬記録','투약 기록')],['vax',say('疫苗紀錄','Vaccinations','予防接種','예방접종')],['food',say('飲食與活動','Food & activity','食事と活動','식사와 활동')]]},
-  {key:'model',image:'assets/onboarding/scenes/scene_05.webp',title:say('AI 推算健康年齡與整體健康評分','AI biological age & overall wellness','AI推定生理年齢と総合健康スコア','AI 추정 생리 나이와 종합 건강 점수'),
-   desc:say('基於前三步的深度分析，Deep AI 依長期有效監測整理完整的健康評分，並結合實際年齡推算 AI 生理年齡；體重與年齡也用於個體化預防建議及適用體檢參考，幫助你掌握寵物的身體狀態、長期變化與值得關注的方向。','Building on the first three steps, Deep AI uses valid long-term readings for a wellness score and combines that score with actual age to estimate AI biological age. Weight and age also personalize preventive advice and applicable exam references, helping you follow changes and what needs attention.','最初の3ステップの分析と有効な長期記録から健康スコアを算出し、実年齢と合わせてAI推定生理年齢を示します。体重と年齢は個別の予防アドバイスや検診基準にも活用し、変化と注意点を分かりやすく伝えます。','앞선 세 단계의 분석과 유효한 장기 기록으로 건강 점수를 만들고 실제 나이와 함께 AI 추정 생리 나이를 제시합니다. 체중과 나이는 맞춤 예방 안내와 적절한 검진 기준에도 활용하여 건강 변화와 주의점을 이해하도록 돕습니다.'),
-   tiles:[['age',say('AI 推算健康年齡','AI Health Age','AI推定生理年齢','AI 추정 생리 나이')],['wellness',say('整體健康評分','Overall health score','総合健康スコア','종합 건강 점수')]]}
+  {key:'model',image:'assets/onboarding/scenes/scene_05.webp',title:say('AI 推算健康年齡與整體健康評分','AI biological age & overall wellness','AI推定健康年齢と総合健康スコア','AI 추정 생리 나이와 종합 건강 점수'),
+   desc:say('基於前三步的深度分析，Deep AI 依長期有效監測整理完整的健康評分，並結合實際年齡推算 AI 生理年齡；體重與年齡也用於個體化預防建議及適用體檢參考，幫助你掌握寵物的身體狀態、長期變化與值得關注的方向。','Building on the first three steps, Deep AI uses valid long-term readings for a wellness score and combines that score with actual age to estimate AI biological age. Weight and age also personalize preventive advice and applicable exam references, helping you follow changes and what needs attention.','最初の3ステップの分析と有効な長期記録から健康スコアを算出し、実年齢と合わせてAI推定健康年齢を示します。体重と年齢は個別の予防アドバイスや検診基準にも活用し、変化と注意点を分かりやすく伝えます。','앞선 세 단계의 분석과 유효한 장기 기록으로 건강 점수를 만들고 실제 나이와 함께 AI 추정 생리 나이를 제시합니다. 체중과 나이는 맞춤 예방 안내와 적절한 검진 기준에도 활용하여 건강 변화와 주의점을 이해하도록 돕습니다.'),
+   tiles:[['age',say('AI 推算健康年齡','AI Health Age','AI推定健康年齢','AI 추정 생리 나이')],['wellness',say('整體健康評分','Overall health score','総合健康スコア','종합 건강 점수')]]}
  ];
  // Preserve existing tour actions and stage state. Only the interior scrolls;
  // both action buttons stay at the same bottom position on all four stages.
@@ -23328,8 +23898,7 @@ return Object.freeze({version:'10.44',create,waveformPresent});
  function combineForHome(timed,low,rapid=[]){
   // A six-second change that later becomes a four-minute episode is one
   // owner event, not two competing alerts about the same interval.
-  const duplicated=x=>rapid.some(e=>e.date===x.date&&Math.abs(Math.floor(e.localSecond/60)-x.minute)<=5&&
-   e.observations.some(o=>(x.kind==='combined'?x.primary?.kind===o.kind||x.secondary?.kind===o.kind:x.kind===o.kind)&&o.type===x.type));
+  const duplicated=x=>{const parts=x.kind==='combined'?[x.primary,x.secondary]:[x];return parts.every(Boolean)&&rapid.some(e=>e.date===x.date&&Number.isInteger(e.localSecond)&&Number.isInteger(x.minute)&&Math.abs(Math.floor(e.localSecond/60)-x.minute)<=5&&parts.every(p=>(e.observations||[]).some(o=>o.kind===p.kind&&o.type===(p.type||x.type))));};
   const classify=e=>{
    if(Number.isInteger(e.second))return e.durationClass;
    // A sustained change and an abrupt change are distinct claims. Classify
@@ -23349,7 +23918,7 @@ return Object.freeze({version:'10.44',create,waveformPresent});
   // clock order, yesterday's/early-morning episode can hide a newer emergency.
   // Retain second precision for real verified events and minute precision for
   // illustrated showroom episodes; daily-score statuses never join this list.
-  const stamped=[...rapid,...timed.filter(x=>!duplicated(x)).map(x=>({...x,durationClass:classify(x),source:'timed'}))];
+  const seen=new Set();const stamped=[...rapid,...timed.filter(x=>!duplicated(x)).map(x=>({...x,durationClass:classify(x),source:'timed'}))].filter(e=>{const observations=e.source==='rapid'?e.observations:e.kind==='combined'?[e.primary,e.secondary]:[e];const k=JSON.stringify([e.date,e.localSecond??e.minute*60,(observations||[]).filter(Boolean).map(o=>[o.kind,o.type,o.value]).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b)))]);if(seen.has(k))return false;seen.add(k);return true;});
   const seconds=e=>Number.isInteger(e.localSecond)?e.localSecond:Number.isInteger(e.minute)?e.minute*60:-1;
   stamped.sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||seconds(b)-seconds(a));
   return [...stamped,...low];
@@ -23380,7 +23949,7 @@ return Object.freeze({version:'10.44',create,waveformPresent});
   const todayLocal=`${clock.getFullYear()}-${String(clock.getMonth()+1).padStart(2,'0')}-${String(clock.getDate()).padStart(2,'0')}`;
   const minuteNow=clock.getHours()*60+clock.getMinutes();
   const alerts=allAlerts.filter(e=>{
-    if(String(e?.date||'')!==todayLocal)return true;
+    if(!e?.date||e.date>todayLocal)return false;if(e.date<todayLocal)return true;
     if(Number.isInteger(e?.localSecond))return e.localSecond<=minuteNow*60+clock.getSeconds();
     const minute=Number.isFinite(e?.minute)?e.minute:
       /^\d{1,2}:\d{2}/.test(String(e?.time||''))?Number(e.time.split(':')[0])*60+Number(e.time.split(':')[1]):null;
@@ -23396,11 +23965,13 @@ return Object.freeze({version:'10.44',create,waveformPresent});
   const summary=panel.closest?.('.home-page-v30')?.querySelector('.summary-card');
   if(summary&&summary.parentElement===panel.parentElement)summary.before(panel);
   if(!alerts.length){
+   panel.hidden=true;
    const p=document.createElement('p');p.className='dp936-urgent-empty';
    p.textContent=scored&&root.DeepPetContextAlerts1061?L('目前沒有符合條件的異常事件','No qualifying anomaly events','該当する変化はありません','해당 이상 변화 없음'):scored?L('目前沒有需要關注的變化','No changes need attention','注意が必要な変化はありません','주의할 변화가 없습니다'):
     L('尚無有效量測','No verified readings yet','有効な測定はまだありません','유효한 측정 기록이 없습니다');
    panel.append(p);return;
   }
+  panel.hidden=false;const hero=panel.closest?.('.home-page-v30')?.querySelector('.home-hero-poster,.dp58-first-hero,.dp935-empty-hero');if(hero&&hero.parentElement===panel.parentElement)hero.before(panel);
   const list=document.createElement('div');list.className='dp1059-alert-list dp1060-alert-list';
   const visible=expanded?alerts:alerts.slice(0,3);
   list.innerHTML=visible.map(e=>e.source==='rapid'?root.DeepPetUrgentEvents1062.alertMarkup(e):root.DeepPetUX1059.alertMarkup(e)).join('');
@@ -23539,25 +24110,14 @@ return Object.freeze({version:'10.44',create,waveformPresent});
   let trigger=block.querySelector('.dp1063-upload-trigger');if(!trigger){trigger=document.createElement('button');trigger.type='button';trigger.className='dp1063-upload-trigger';trigger.innerHTML=`${icon('camera',19)} <span>${loc('拍照或上傳圖片','Take photo or upload image','撮影または画像をアップロード','사진 촬영 또는 업로드')}</span>`;file.insertAdjacentElement('afterend',trigger);trigger.addEventListener('click',()=>file.click());}
   const legacy=block.querySelector('label');if(legacy)legacy.hidden=true;
   const note=block.querySelector('small');if(note)note.textContent=loc('上傳後可拖動、縮放並裁切頭像','Drag, zoom and crop after selecting a photo','選択後、移動・拡大して切り抜けます','선택 후 이동·확대·자르기');
-  if(!file.dataset.dp1063Crop){file.dataset.dp1063Crop='1';file.addEventListener('change',()=>{const chosen=file.files?.[0];if(chosen&&chosen.type.startsWith('image/'))openCrop(file,chosen);});}
+  if(!file.dataset.dp1063Crop){file.dataset.dp1063Crop='1';file.addEventListener('change',()=>{const chosen=file.files?.[0];if(chosen&&chosen.type.startsWith('image/')){file.value='';openCrop(file,chosen);}});}
   for(const id of ['addPetAge','addPetWeight','addPetHeight']){const el=document.getElementById(id);if(el){el.placeholder='';if(state.modal==='pet-add'&&!el.dataset.dp1063Clean){el.value='';el.dataset.dp1063Clean='1';}}}
   document.getElementById('addPetBcs')?.closest('div')?.remove();return result;
  };
  function openCrop(file,chosen){
-  document.getElementById('dp1063-crop-overlay')?.remove();
-  const url=URL.createObjectURL(chosen),photo=new Image();photo.onload=()=>{
-   const overlay=document.createElement('div');overlay.className='dp1063-crop-overlay';overlay.id='dp1063-crop-overlay';overlay.innerHTML=`<div class="dp1063-crop-sheet" role="dialog" aria-modal="true" aria-label="${loc('調整寵物頭像','Crop pet photo','ペットの写真を調整','반려동물 사진 조정')}"><h3>${loc('調整寵物頭像','Crop pet photo','写真を調整','사진 자르기')}</h3><p>${loc('移動照片，將寵物頭部放在圓框中央','Drag to center the face in the circle','顔を円の中央に移動','얼굴을 원 중앙에 배치')}</p><div class="dp1063-crop-stage"><canvas id="dp1063-crop-canvas" width="640" height="640"></canvas><div class="dp1063-crop-circle" aria-hidden="true"></div></div><label>${loc('縮放','Zoom','拡大','확대')}<input type="range" id="dp1063-crop-zoom" min="1" max="3" step="0.01" value="1"/></label><div class="dp1063-crop-actions"><button type="button" data-dp1063-crop="cancel">${loc('取消','Cancel','キャンセル','취소')}</button><button type="button" data-dp1063-crop="save">${loc('使用裁切照片','Use cropped photo','この写真を使用','자른 사진 사용')}</button></div></div>`;
-   document.body.appendChild(overlay);const canvas=overlay.querySelector('canvas'),ctx=canvas.getContext('2d'),slider=overlay.querySelector('input'),side=640;let zoom=1,dx=0,dy=0,down=null;
-   const dimensions=()=>{const factor=Math.max(side/photo.width,side/photo.height)*zoom;return [photo.width*factor,photo.height*factor];};
-   const draw=()=>{const [w,h]=dimensions();dx=Math.max((side-w)/2,Math.min((w-side)/2,dx));dy=Math.max((side-h)/2,Math.min((h-side)/2,dy));ctx.clearRect(0,0,side,side);ctx.drawImage(photo,(side-w)/2+dx,(side-h)/2+dy,w,h);};draw();
-   slider.addEventListener('input',()=>{zoom=Number(slider.value);draw();});
-   canvas.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY,dx,dy};canvas.setPointerCapture(e.pointerId);});
-   canvas.addEventListener('pointermove',e=>{if(!down)return;const ratio=side/(canvas.getBoundingClientRect().width||side);dx=down.dx+(e.clientX-down.x)*ratio;dy=down.dy+(e.clientY-down.y)*ratio;draw();});
-   canvas.addEventListener('pointerup',()=>{down=null;});canvas.addEventListener('pointercancel',()=>{down=null;});
-   const cleanup=()=>{overlay.remove();URL.revokeObjectURL(url);};
-   overlay.querySelector('[data-dp1063-crop="cancel"]').addEventListener('click',()=>{file.value='';cleanup();});
-   overlay.querySelector('[data-dp1063-crop="save"]').addEventListener('click',()=>{draw();canvas.toBlob(blob=>{if(!blob)return;try{const transfer=new DataTransfer();transfer.items.add(new File([blob],`deeppet-pet-${Date.now()}.jpg`,{type:'image/jpeg',lastModified:Date.now()}));file.files=transfer.files;}catch(e){console.warn('Crop file assignment unavailable',e);return;}let preview=file.parentElement.querySelector('.dp1063-cropped-preview');if(!preview){preview=document.createElement('img');preview.className='dp1063-cropped-preview';file.parentElement.appendChild(preview);}preview.src=canvas.toDataURL('image/jpeg',.85);cleanup();},'image/jpeg',.92);});
-  };photo.onerror=()=>{URL.revokeObjectURL(url);file.value='';};photo.src=url;
+  const pet=state.dog,epoch=state.dpPetEpoch,modal=state.modal,url=URL.createObjectURL(chosen),photo=new Image(),serial=String(Number(file.dataset.dpCropSerial||0)+1);file.dataset.dpCropSerial=serial;file.parentElement.querySelector('.dp1063-cropped-preview')?.remove();
+  const valid=()=>file.isConnected&&file.dataset.dpCropSerial===serial&&state.dog===pet&&state.dpPetEpoch===epoch&&state.modal===modal&&['pet-add','edit-pet'].includes(modal)&&(modal==='pet-add'?(!state.dpExternalPublic&&(state.emptyPreview||dp227CanEditProfile())):dp227CanEditProfile());
+  photo.onload=()=>{URL.revokeObjectURL(url);if(!valid())return;file.value='';dpAvatarSquareEditor(photo,valid,src=>{try{const bytes=atob(src.split(',')[1]),data=Uint8Array.from(bytes,c=>c.charCodeAt(0));const transfer=new DataTransfer();transfer.items.add(new File([data],`deeppet-pet-${Date.now()}.jpg`,{type:'image/jpeg'}));file.files=transfer.files;let preview=file.parentElement.querySelector('.dp1063-cropped-preview');if(!preview){preview=document.createElement('img');preview.className='dp1063-cropped-preview';file.parentElement.appendChild(preview);}preview.src=src;}catch(e){file.value='';toast(label3('無法保存裁切照片，請重試','Unable to use the cropped photo. Try again.','자른 사진을 사용할 수 없습니다. 다시 시도하세요.'));}},()=>{file.value='';});};photo.onerror=()=>{URL.revokeObjectURL(url);if(valid()){file.value='';toast(label3('無法讀取照片','Cannot open photo','사진을 열 수 없습니다'));}};photo.src=url;
  }
  // All tour openings, including those reached through an old modal link,
  // must start at stage one. Stepping within a currently open tour is preserved.
@@ -25715,7 +26275,7 @@ function dp367CleanVirtualBindings(){
  return cleaned;
 }
 function dp368NotesMarkup(){
- const copy={zht:['額外紀錄','補充健康與照顧相關資訊'],zh:['额外记录','补充健康与照顾相关信息'],en:['Additional records','Additional health and care information'],ko:['추가 기록','건강과 돌봄 관련 추가 정보']}[state.lang]||['Additional records','Additional health and care information'];
+ const copy={zht:['額外紀錄','補充健康與照顧相關資訊'],zh:['额外记录','补充健康与照顾相关信息'],en:['Additional records','Additional health and care information'],ko:['추가 기록','건강과 돌봄 관련 추가 정보'],ja:['追加記録','健康やお世話に関する補足情報']}[state.lang]||['Additional records','Additional health and care information'];
  return `<button type="button" class="dp368-notes-entry" data-dp368-notes="1"><span class="thumb" aria-hidden="true">${vicon('notes',23)}</span><span class="grow"><span class="lbl">${copy[0]}</span><span class="hint">${copy[1]}</span></span><span aria-hidden="true">${vicon('chev',19)}</span></button>`;
 }
 function dp367EnsureNotes(){
