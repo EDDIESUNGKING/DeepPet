@@ -33,7 +33,34 @@
  // View read-only reminder details, no accidental confirmation of an illustrative prescription.
  const todayAttrs=dpTodayActionClickAttrs;dpTodayActionClickAttrs=function(item){if(item.type==='preview-care')return `data-action="dp224-preview-care" data-id="${esc(item.id)}"`;return todayAttrs(item);};
  const markup=dpUpcomingCareMarkup;dpUpcomingCareMarkup=function(items){return items.map(x=>x.type==='preview-care'||x.type==='birthday'?`<button type="button" class="care-action dp-upcoming-action" data-action="${x.type==='birthday'?'dp224-birthday':'dp224-preview-care'}" data-id="${esc(x.id)}"><span class="care-action-icon">${vicon(x.icon,18)}</span><span class="grow"><b>${esc(x.title)}</b><small>${esc(x.detail)}</small></span>${vicon('chev',17)}</button>`:markup([x])).join('')||markup([]);};
- const action=onAction;onAction=function(el){if(el?.dataset?.action==='dp224-birthday'){const b=birthday();if(b)toast(b.title+' · '+b.detail);return;}if(el?.dataset?.action==='dp224-preview-care'){const r=scenario().find(x=>x.id===el.dataset.id);if(r)toast(r.title+' · '+r.detail);return;}return action.apply(this,arguments);};
+ // Read-only task details use the same return handler as the other Home sheets.
+ // Keep only an ID and the initiating context. Never copy a schedule into records.
+ let reminder;
+ function taskRow(){
+  if(!reminder||reminder.pet!==dpPetId(state.dog)||reminder.epoch!==state.dpPetEpoch||
+    state.emptyPreview||state.dpExternalPublic||root.DeepPetPrivacy375?.restricted?.())return null;
+  return reminder.kind==='birthday'?birthday():scenario().find(r=>r.id===reminder.id);
+ }
+ root.dp46Reminder=()=>{
+  const r=taskRow();
+  if(!r)return null;
+  const labels={
+   'care-review':'投薬予定の確認','next-med':'次回の投薬予定','vax':'次回の予防接種',
+   'exam':'次回の定期健診','exam-followup':'健診結果の確認'
+  };
+  const personal=reminder.kind==='birthday';
+  const title=state.lang!=='ja'?r.title:personal?'誕生日のお知らせ':labels[r.id]||r.title;
+  const desc=personal?(state.lang==='ja'?r.age+'歳のお誕生日です。':r.detail):
+   dp42Words('這是待確認的行程，尚未預約，也不是醫囑。','这是待确认的行程，尚未预约，也不是医嘱。','This proposed time is unconfirmed. It does not indicate a booking or a prescription.','未確定の予定です。予約や獣医師の指示ではありません。','미확정 일정입니다. 실제 예약이나 처방이 아닙니다.');
+  const text=esc(dpFullDate(r.date)+(r.time?' · '+r.time:''));
+  return {title:esc(title),body:'<section class="dp46-task-info"><strong>'+esc(currentDog()?.name||'')+'</strong><p>'+text+'</p><small>'+esc(desc)+'</small></section>'};
+ };
+ const action=onAction;onAction=function(el){
+  const a=el?.dataset?.action;
+  if(a!=='dp224-birthday'&&a!=='dp224-preview-care')return action.apply(this,arguments);
+  reminder={kind:a==='dp224-birthday'?'birthday':'care',pet:dpPetId(state.dog),epoch:state.dpPetEpoch,id:el.dataset.id};
+  if(taskRow())openModal('dp46-reminder');
+ };
  // R46. A background repaint must not replace an active profile form. Tie
  // the draft to its current DOM node, pet identity, selection epoch and route.
  // No unsaved values are copied, cached or shared with another session.

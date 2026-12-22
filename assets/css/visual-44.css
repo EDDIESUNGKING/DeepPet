@@ -8,7 +8,6 @@
 #app#app#app [data-d44=home] .pet-pill{width:62px!important;min-width:62px!important;flex:0 0 62px!important;padding:2px 0!important;background:none!important;box-shadow:none!important;border:0!important;color:#506077!important}
 #app#app#app [data-d44=home] .pet-pill :is(img,.pet-blank-avatar,.pet-add-circle){width:47px!important;height:47px!important;border-radius:50%!important;border:2px solid #e3e8ef!important;box-shadow:none!important;background:#f3f6ff!important;color:#4056df!important}
 #app#app#app [data-d44=home] .pet-pill.active{color:#4056df!important}
-#app#app#app [data-d44=home] .pet-pill.active img{border:2px solid #4056df!important;box-shadow:0 0 0 2px #fff,0 0 0 3px #4056df99!important}
 #app#app#app [data-d44=home] .pet-pill>span:last-child{font-size:11px!important;line-height:1.2!important}
 #app#app#app [data-d44=home] .pet-strip-scrollbar{position:static!important;background:transparent!important;box-shadow:none!important;border:0!important;width:100%!important;height:16px!important;margin:0!important;display:flex!important;align-items:center!important}
 #app#app#app [data-d44=home] .pet-top-strip-wrap{position:relative!important;top:auto!important}
@@ -30,8 +29,6 @@
 #app#app#app [data-d44=home] .summary-day strong{font-size:19px!important;color:#15243d!important;letter-spacing:-.035em!important}
 #app#app#app [data-d44=home] .dp-summary-lanes{gap:11px!important;background:none!important}
 #app#app#app [data-d44=home] .dp-lane-copy small{color:#506077!important;font-size:11px!important}
-#app#app#app [data-d44] [data-arc44]>svg{opacity:0!important}
-#app#app#app [data-d44] [data-arc44]::before{content:''!important;display:block!important;position:absolute!important;inset:3%!important;width:94%!important;height:94%!important;pointer-events:none;transform:none!important;border:0!important;border-radius:50%!important;background:conic-gradient(from -27deg,var(--score-color,var(--dp-dots,var(--sc,#4056df))) var(--dp-arc),#e8edf6 0)!important;-webkit-mask:radial-gradient(closest-side,transparent 84%,black 85%);mask:radial-gradient(closest-side,transparent 84%,black 85%)}
 #app#app#app#app [data-d44=home] .home-hero-poster img.dp298-hero-image{object-position:50% 21%!important}
 #app#app#app#app [data-d44=home] .hero-overlay .hero-meta{margin:0!important}
 #app#app#app#app [data-d44=home] .pet-top-strip-wrap{height:auto!important;min-height:0!important}
@@ -56,9 +53,6 @@ html:lang(ja) #app#app#app [data-d44=home] .pet-pill>span:last-child{max-width:8
 #app#app#app#app [data-d44=home] .summary-card.dp68-summary{border:0!important;background:transparent!important;box-shadow:none!important}
 #app#app#app#app [data-d44=home] .dp-summary-lane{box-shadow:none!important;border-radius:21px!important;background:#f6f8fc!important;border:0!important}
 #app#app#app#app [data-d44=home] .dp-rhythm-lane{background:#f2f6ff!important}
-#app#app#app [data-d44] [data-arc44]{position:relative!important;background:transparent!important;isolation:isolate}
-#app#app#app [data-d44] [data-arc44] strong{color:var(--ink44)!important;-webkit-text-fill-color:var(--ink44)!important;letter-spacing:-.045em!important}
-#app#app#app [data-d44] [data-arc44] small{color:var(--sub44)!important;-webkit-text-fill-color:var(--sub44)!important}
 #app#app#app [data-d44=home] .dp-lane-copy small{color:var(--sub44)!important;font-size:11px!important}
 #app#app#app [data-d44=home] .dp-today-action{background:#f7f9fd!important;box-shadow:none!important;border:none!important}
 #app#app#app .bottom-nav{padding:5px 8px max(6px,env(safe-area-inset-bottom))!important;background:#fffffff7!important;box-shadow:0 -8px 23px #21315907!important;border:0!important;border-top:1px solid var(--hair44)!important}
@@ -136,3 +130,56 @@ html:lang(ja) #app#app#app [data-d44=home] .pet-pill>span:last-child{max-width:8
 #app#app#app#app [data-d44=me] :is(.dp928-wellness-metric small,.dp928-age-metric small,.dp367-breed,.dp367-age-weight,.dp932-age-status,.dp932-model-status,.dp-profile-id,.dp-owner-baseline-me small,.dp928-model-title small,.dp928-actual){color:#52617c!important}
 #app#app#app#app [data-d44=health] :is(.dp1071-exam-status.healthy,.dp1096-exam-score.healthy,.dp1096-exam-score.healthy strong){color:#147850!important}
 #app#app#app#app [data-d44] .dp-unread-dot{background:#ef3f54!important;box-shadow:0 0 0 2px white!important}
+
+/* R46 Fix 4. Keep pet selection separate from today's physiological grade. */
+#app#app#app .pet-top-strip button.pet-pill[data-dp267-health-ring]{
+ position:relative!important;display:flex!important;flex-direction:column!important;align-items:center!important;
+ justify-content:flex-start!important;padding:4px 0 2px!important;gap:9px!important;
+ height:auto!important;box-shadow:none!important;flex-shrink:0!important;min-width:58px!important;
+}
+#app#app#app .pet-top-strip button.pet-pill[data-dp267-health-ring] > img,
+#overlay-root .pet-switch-grid .pet-switch-item[data-dp267-health-ring] > img{
+ border:0!important;box-shadow:none!important;outline:none!important;margin:0!important;
+ position:static!important;border-radius:50%!important;width:47px!important;height:47px!important;
+ flex:none!important;object-fit:cover!important;
+}
+#app#app#app .pet-top-strip button.pet-pill[data-action="select-pet"].active > span:last-child{
+ font-weight:800!important;color:#4056df!important;
+}
+#app#app#app .pet-top-strip button.pet-pill > svg.dp46-pet-ring,
+#overlay-root .pet-switch-grid button.pet-switch-item > svg.dp46-pet-ring{
+ display:block!important;position:absolute!important;width:55px!important;height:55px!important;left:50%!important;
+ margin:0!important;top:0!important;transform:translateX(-50%)!important;pointer-events:none!important;
+ padding:0!important;box-shadow:none!important;border:0!important;opacity:1!important;overflow:visible!important;
+}
+#overlay-root .pet-switch-grid button.pet-switch-item[data-dp267-health-ring]{
+ position:relative!important;gap:10px!important;padding-top:12px!important;
+}
+#overlay-root .pet-switch-grid button.pet-switch-item > svg.dp46-pet-ring{top:8px!important}
+:is(#app,#overlay-root,#dp-story-panel) svg.dp46-pet-ring circle{stroke:none!important}
+#app#app#app [data-d44=home] .pet-strip-scroll .pet-pill:not([data-dp267-health-ring]){padding-top:4px!important;gap:9px!important}
+:is(#app,#overlay-root) :is(.dp-status-score,.dp-dotted-meter,.dp-uniform-dotted,.dp1096-exam-score,.dp1058-exam-dots){
+ background-image:none!important;border:0!important;box-shadow:none!important;
+}
+:is(#app,#overlay-root) :is(.dp-status-score,.dp-dotted-meter,.dp-uniform-dotted,.dp1096-exam-score,.dp1058-exam-dots)>svg{
+ display:block!important;opacity:1!important;visibility:visible!important;
+}
+:is(#app,#overlay-root) :is(.dp-status-score,.dp-dotted-meter,.dp-uniform-dotted,.dp1096-exam-score,.dp1058-exam-dots)>svg circle{stroke:none!important}
+#app .dp-summary-lane .dp-dotted-meter{filter:none!important}
+:is(#app,#overlay-root) :is(.dp90-grade.high,.dp90-indicator.high .dp90-status,.dp903-score-col.high .dp903-grade,.dp901-score-col.high .dp901-score-tag,.dp920-lab-row.risk,.dp920-domain.risk,.dp920-levels span.risk){
+ border-color:#FF0000!important;
+}
+#app#app .app-main .dp905-calendar-grid .dp908-solid-day:is(.normal,.medium,.high) :is(small,strong,span){
+ color:#0b1322!important;text-shadow:none!important;
+}
+#app#app .app-main .dp905-calendar-grid .dp908-solid-day.high :is(small,strong,span){
+ color:#000!important;
+}
+#app#app .app-main :is(.dp905-calendar-legend,.dp908-four-legend) i{
+ background:none!important;border:2px dotted currentColor!important;width:13px!important;height:13px!important;border-radius:50%!important;
+}
+#app#app .app-main :is(.dp905-calendar-legend,.dp908-four-legend) i.normal{color:#24a56c!important}
+#app#app .app-main :is(.dp905-calendar-legend,.dp908-four-legend) i.light{color:#2f6fe4!important}
+#app#app .app-main :is(.dp905-calendar-legend,.dp908-four-legend) i.medium{color:#E68714!important}
+#app#app .app-main :is(.dp905-calendar-legend,.dp908-four-legend) i.high{color:#FF0000!important}
+#app#app .app-main :is(.dp905-calendar-legend,.dp908-four-legend) i.none{color:#8590a3!important}

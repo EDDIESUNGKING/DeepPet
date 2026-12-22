@@ -70,15 +70,6 @@ function update(){
    pad.querySelector('.home-hero-poster img')?.animate?.([{opacity:.75,transform:'scale(1.025)'},{opacity:1,transform:'none'}],{duration:215,easing:'ease-out'});
   }
   lastPet=pet;
-  for(const meter of pad.querySelectorAll('.dp-status-score[data-score]')){
-   const raw=meter.getAttribute('data-score'),value=Number(raw);
-   if(!raw?.trim()||!Number.isFinite(value)||value<0||value>100||!meter.querySelector('.dp-dot-meter-center,.stat-inner')){
-    meter.removeAttribute('data-arc44');continue;
-   }
-   const end=(value*3.6).toFixed(2)+'deg';
-   if(meter.style.getPropertyValue('--dp-arc')!==end)meter.style.setProperty('--dp-arc',end);
-   set(meter,'data-arc44','');
-  }
   const card=pad.querySelector('[data-dp44-days]'),copy=card?.querySelector('.grow');
   if(copy){
    const raw=card.dataset.dp44Days,days=Number(raw);

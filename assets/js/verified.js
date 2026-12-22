@@ -1579,7 +1579,7 @@ function breedInvalid(){toast(label3('請從清單選擇品種（可選混種／
 // Imported/legacy fields can be strings. Only a finite 0–100 reading is a
 // score; an empty field, whitespace or out-of-range number is unavailable.
 function dpScoreValue(value){if((typeof value!=='number'&&typeof value!=='string')||(typeof value==='string'&&!value.trim()))return null;const n=Number(value);return Number.isFinite(n)&&n>=0&&n<=100?n:null;}
-function scoreScheme(raw){const n=dpScoreValue(raw);if(n===null)return {color:'#7d8795',bg:'#f2f4f7',soft:'#e9edf1',tone:'unavailable'};return n>=90?{color:'#24a56c',bg:'#ecf8f0',soft:'#d9f2e4',tone:'excellent'}:n>=80?{color:'#2f6fe4',bg:'#edf4ff',soft:'#dbe8ff',tone:'good'}:n>=60?{color:'#d58b2d',bg:'#fff4e6',soft:'#ffe4bf',tone:'watch'}:{color:'#d9534f',bg:'#ffefef',soft:'#ffd8d7',tone:'risk'}}
+function scoreScheme(raw){const n=dpScoreValue(raw);if(n===null)return {color:'#7d8795',bg:'#f2f4f7',soft:'#e9edf1',tone:'unavailable'};return n>=90?{color:'#24a56c',bg:'#ecf8f0',soft:'#d9f2e4',tone:'excellent'}:n>=80?{color:'#2f6fe4',bg:'#edf4ff',soft:'#dbe8ff',tone:'good'}:n>=60?{color:'#E68714',bg:'#fff4e6',soft:'#ffe4bf',tone:'watch'}:{color:'#FF0000',bg:'#ffefef',soft:'#ffd8d7',tone:'risk'}}
 function activityText(){const d=currentDog(),a=dpTodayUnifiedScores()?.energyActivity;if(selectedBlank()||d.dpFreshPet||d.freeCare||!Number.isFinite(a))return 'N/A';if(state.lang==='en') return a>=88?'Relaxed':a>=70?'Active':'Needs rest'; if(state.lang==='ko') return a>=88?'안정':a>=70?'활동 중':'주의 필요'; if(state.lang==='ja') return a>=88?'安静':a>=70?'活動中':'休息が必要'; return state.lang==='zht'?(a>=88?'休息中':a>=70?'活動中':'需要留意'):(a>=88?'休息中':a>=70?'活动中':'需要留意')}
 function smoothPath(points){if(points.length<2)return ''; let d=`M ${points[0][0]} ${points[0][1]}`; for(let i=0;i<points.length-1;i++){const p0=points[i-1]||points[i],p1=points[i],p2=points[i+1],p3=points[i+2]||p2; const cp1x=p1[0]+(p2[0]-p0[0])/6, cp1y=p1[1]+(p2[1]-p0[1])/6; const cp2x=p2[0]-(p3[0]-p1[0])/6, cp2y=p2[1]-(p3[1]-p1[1])/6; d += ` C ${cp1x} ${cp1y}, ${cp2x} ${cp2y}, ${p2[0]} ${p2[1]}`;} return d}
 function liveSeries(kind,seed=0){
@@ -1946,7 +1946,7 @@ const JA_PHRASES={
 "今天需要處理":"今日確認する項目",
 "今日最值得知道":"今日の重要なポイント",
 "今天沒有需要處理的健康事項。":"今日確認する健康管理項目はありません。",
-"今天尚無待辦事項":"今日の予定はありません。",
+"今天尚無代辦事項":"今日の予定はありません。",
 "今日未讀留言":"今日の未読メッセージ",
 "用藥待確認":"投薬状況を確認",
 "即將接種疫苗":"予防接種の予定",
@@ -4760,7 +4760,7 @@ function dpDotScore(n,type='health'){
  const dots=Array.from({length:count},(_,i)=>{const angle=(i/count)*Math.PI*2-Math.PI/2,cx=57+48*Math.cos(angle),cy=57+48*Math.sin(angle);return `<circle cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" r="2.25" fill="${color}" opacity="${i<fill?'1':'.19'}"/>`}).join('');
  return `<span class="dp-dotted-meter dp-status-score ${type==='health'?'health':'rhythm'}" style="--score-color:${color}" data-score="${value===null?'':Math.round(value)}" role="img" aria-label="${value===null?'—':value+' / 100'}"><svg viewBox="0 0 114 114" aria-hidden="true">${dots}</svg><span class="dp-dot-meter-center"><strong>${value===null?'N/A':Math.round(value)}</strong>${value===null?'':'<small>/100</small>'}</span></span>`;
 }
-function scoreRing(raw,large=false){const n=dpScoreValue(raw),valid=n!==null,s=valid?scoreScheme(n):{color:'#aab0bc'};return `<div class="score-visual dp-uniform-dotted ${large?'score-large':''}" style="--sc:${s.color};--val:${valid?n:0}" role="img" aria-label="${valid?n+'/100':'—'}">${dpDottedSvg(valid?n:0,s.color)}<div class="score-core"><strong>${valid?n:'N/A'}</strong>${valid?'<small>/100</small>':''}</div></div>`}
+function scoreRing(raw,large=false){const n=dpScoreValue(raw),valid=n!==null,s=valid?scoreScheme(n):{color:'#aab0bc'};return `<div data-score="${valid?n:''}" class="score-visual dp-uniform-dotted ${large?'score-large':''}" style="--sc:${s.color};--val:${valid?n:0}" role="img" aria-label="${valid?n+'/100':'—'}">${dpDottedSvg(valid?n:0,s.color)}<div class="score-core"><strong>${valid?n:'N/A'}</strong>${valid?'<small>/100</small>':''}</div></div>`}
 function restingPanel(){return sleepSummaryCard()}
 
 function heartbeatSVG(){
@@ -5090,7 +5090,7 @@ function dpTodayActionCard(item){
  const maxReasons=state.tab==='home'&&state.detail==='today-all'?Infinity:Number.isFinite(item.score)?item.score<20?6:item.score<60?5:item.score<80?3:2:3;
  const reason=item.type==='deep'?[...new Set((item.lines||[]).slice(1))].slice(0,maxReasons).map(x=>`<p>${esc(x)}</p>`).join(''):`<p>${esc(item.detail)}</p>`;
  const isCoreDeep=item.type==='deep'&&/^deep-[012]$/.test(String(item.id));
- return `<button class="ai-suggestion-card dp-today-action dp-today-${item.type}" ${dpTodayActionClickAttrs(item)}><div class="ai-suggestion-top"><div class="ai-suggestion-icon">${vicon(item.icon,18)}</div><div class="grow"><div class="ai-suggestion-title">${esc(item.title)}</div><div class="ai-suggestion-sub">${item.type==='deep'?(isCoreDeep?label3('今天這項分數需要留意','This score needs attention today','오늘 점수 확인 필요'):label3('有一段變化值得回看','Review this change','변화 확인 필요')):item.type==='chat'?label3('今日未讀留言','Unread today','오늘 안 읽은 메시지'):label3('今天需要處理','Action for today','오늘 처리할 일')}</div></div>${vicon('chev',17)}</div><div class="ai-suggestion-body">${reason}</div></button>`;
+ return `<button class="ai-suggestion-card dp-today-action dp-today-${item.type}" ${dpTodayActionClickAttrs(item)}${isCoreDeep&&Number.isFinite(item.score)&&item.score>=0&&item.score<=100?' data-task-score="'+item.score+'" data-task-tier="'+(item.score>=90?'healthy':item.score>=80?'mild':item.score>=60?'moderate':'high')+'"':''}><div class="ai-suggestion-top"><div class="ai-suggestion-icon">${vicon(item.icon,18)}</div><div class="grow"><div class="ai-suggestion-title">${esc(item.title)}</div><div class="ai-suggestion-sub">${item.type==='deep'?(isCoreDeep?label3('今天這項分數需要留意','This score needs attention today','오늘 점수 확인 필요'):label3('有一段變化值得回看','Review this change','변화 확인 필요')):item.type==='chat'?label3('今日未讀留言','Unread today','오늘 안 읽은 메시지'):label3('今天需要處理','Action for today','오늘 처리할 일')}</div></div>${vicon('chev',17)}</div><div class="ai-suggestion-body">${reason}</div></button>`;
 }
 function dpHealthTodayTasksMarkup(items){return items.length?items.map(item=>`<button class="care-action" ${dpTodayActionClickAttrs(item)}><div class="care-action-icon">${vicon(item.icon,18)}</div><div class="grow"><b>${esc(item.title)}</b><div class="subtitle">${esc(item.detail)}</div></div>${vicon('chev',17)}</button>`).join(''):`<div class="empty-inline">${vicon('check',17)} ${label3('今天沒有需要處理的健康事項。','No health tasks to handle today.','오늘 처리할 건강 관리 항목이 없습니다.')}</div>`}
 function dpAllTodayAttentionItems(){
@@ -5099,14 +5099,14 @@ function dpAllTodayAttentionItems(){
 }
 function dpTodayMorePage(){
  const all=dpAllTodayAttentionItems();
- return `<div class="app-pad dp-today-more-page"><div class="dp-independent-head"><button type="button" data-action="today-more-back" aria-label="${label3('返回首頁','Back to Home','홈으로 돌아가기')}">←</button><b>${label3('今日最值得知道','Most important today','오늘 가장 알아야 할 것')}</b></div><p class="dp-today-all-context">${label3(`今天共有 ${all.length} 項值得留意與處理的內容。點選任何一項，可直接查看相應的健康或 Deep 頁面。`,`There are ${all.length} things to review today. Select an item to open its Health or Deep details.`,`오늘 확인할 항목이 ${all.length}건 있습니다. 항목을 선택하면 해당 건강 또는 Deep 페이지로 이동합니다.`)}</p><div class="dp-today-list">${all.map(dpTodayActionCard).join('')}</div><div class="footer-space"></div></div>`;
+ return `<div class="app-pad dp-today-more-page"><div class="dp-independent-head"><button type="button" data-action="today-more-back" aria-label="${label3('返回首頁','Back to Home','홈으로 돌아가기')}">←</button><b>${dp42Words('代辦事項','代办事项','To-do list','やることリスト','할 일')}</b></div><p class="dp-today-all-context">${label3(`今天共有 ${all.length} 項值得留意與處理的內容。點選任何一項，可直接查看相應的健康或 Deep 頁面。`,`There are ${all.length} things to review today. Select an item to open its Health or Deep details.`,`오늘 확인할 항목이 ${all.length}건 있습니다. 항목을 선택하면 해당 건강 또는 Deep 페이지로 이동합니다.`)}</p><div class="dp-today-list">${all.map(dpTodayActionCard).join('')}</div><div class="footer-space"></div></div>`;
 }
 function focusCard(){
  const all=dpAllTodayAttentionItems();
- const title=label3('今日最值得知道','Most important today','오늘 가장 알아야 할 것');
+ const title=dp42Words('代辦事項','代办事项','To-do list','やることリスト','할 일');
  // Every identity, including a measured pet with zero tasks, uses the same
  // brown/spark/0-count card. A zero task count is not proof of good health.
- if(!all.length)return `<section class="focus-feature focus-watch dp-today-focus dp1001-empty-todos"><div class="row spread"><span class="focus-eyebrow">${vicon('spark',17)} ${title}</span><span class="focus-count">0 ${label3('項','items','건')}</span></div><p>${label3('今天尚無待辦事項','No to-dos for today','오늘 할 일이 없습니다')}</p></section>`;
+ if(!all.length)return `<section class="focus-feature focus-watch dp-today-focus dp1001-empty-todos"><div class="row spread"><span class="focus-eyebrow">${vicon('spark',17)} ${title}</span><span class="focus-count">0 ${label3('項','items','건')}</span></div><p>${label3('今天尚無代辦事項','No to-dos for today','오늘 할 일이 없습니다')}</p></section>`;
  const critical=x=>x?.priority<=2||(x?.type==='deep'&&Number.isFinite(x.score)&&x.score<60);
  const selected=all.filter((x,i)=>i<5||critical(x));const shown=selected.length;
  return `<section class="focus-feature focus-watch dp-today-focus"><div class="row spread"><span class="focus-eyebrow">${vicon('spark',17)} ${title}</span><span class="focus-count">${all.length} ${label3('項',all.length===1?'item':'items','건')}</span></div><div class="dp-today-list">${selected.map(dpTodayActionCard).join('')}</div>${all.length>shown?`<button type="button" class="dp-today-more-button" data-action="today-more-open">${label3('查看全部','View all','모두 보기')} ${vicon('chev',17)}</button>`:''}</section>`;
@@ -7514,6 +7514,10 @@ function dp224ReadProfile(prefix,oldAge){
 }
 
 function modalUI(){const d=currentDog(),m=state.modal;if(!m)return '';const f=(name,inner)=>`<div class="modal-head"><h2>${name}</h2><button class="x-button" data-action="modal-close" aria-label="${t('close')}">×</button></div>${inner}`;
+ if(m==='dp46-reminder'){
+  const row=window.dp46Reminder?.();
+  return f(row?.title||dp42Words('提醒','提醒','Reminder','お知らせ','알림'), row?.body||'');
+ }
  if(m==='fit-guide')return f(label3('正確佩戴 DeepPet 項圈','Fit the DeepPet collar','DeepPet 목걸이 착용'),`<div class="dp-fit-guide"><div class="dp-fit-visual"><svg viewBox="0 0 300 132" role="img" aria-label="Collar fit guidance"><ellipse cx="80" cy="67" rx="45" ry="36" fill="#e8d8c4"/><path d="M46 48 36 16 63 30 M101 48 119 16 96 30" fill="#d9baa0" stroke="#bc9e84" stroke-width="3"/><path d="M39 78 Q80 111 122 78" stroke="#3a9ad6" stroke-width="13" fill="none"/><rect x="70" y="88" width="22" height="17" rx="6" fill="#225e9b"/><path d="M180 57 h76" stroke="#5b8ca5" stroke-width="5" stroke-linecap="round"/><path d="M182 79 h72" stroke="#e67a69" stroke-width="5" stroke-dasharray="7 6"/><text x="180" y="45" font-size="13" fill="#277c66">✓ Contact</text><text x="180" y="108" font-size="13" fill="#be625e">✕ Loose</text></svg></div><p>${label3('將項圈調整至與狗狗或貓咪頸部毛髮穩定貼合，不要鬆垮晃動，也不要勒緊。確認不影響正常呼吸、吞嚥與活動。','Keep the collar in steady contact through the fur without wobbling. Do not overtighten: breathing, swallowing and moving must remain comfortable.','목걸이가 털과 목에 안정적으로 닿도록 하되 너무 조이지 마세요. 호흡과 움직임이 편안해야 합니다.')}</p><p class="notices">${label3('尚未完成實際項圈配對或佩戴驗證。','Collar pairing and fit are not verified yet.','실제 목걸이 연결과 착용 상태는 아직 확인되지 않았어요.')}</p><button class="cta full" data-action="fit-guide-done">${label3('了解，開始使用','Understood · Continue','확인 · 계속')}</button></div>`);
 if(m==='empty-collar-guide')return f(label3('連接 DeepPet 項圈','Pair a DeepPet collar','DeepPet 목걸이 연결'),`<div class="empty-guide-modal"><p>${label3('首先建立寵物檔案，再配對 4G + GPS 項圈；累積有效量測後即可查看個體化分析。','Create a pet profile, pair a 4G + GPS collar and collect valid readings for personalized analysis.','반려동물 프로필을 만들고 4G + GPS 기기를 연결하세요.')}</p><div class="empty-guide-steps"><div>1 · ${label3('新增寵物','Add your pet','반려동물 추가')}</div><div>2 · ${label3('連接項圈','Pair the collar','목걸이 연결')}</div><div>3 · ${label3('逐步建立有效基準','Build valid baseline','기준 측정')}</div></div><p class="notices">${label3('目前尚未連線 DeepPet 項圈。','No DeepPet collar is currently connected.','기기가 실제로 연결되지 않았습니다.')}</p>${isFreePet()?`<p class="notices">${label3('目前這隻寵物使用免費健康管理；正式連接功能需與實際項圈 SDK 整合。','This pet uses free care; real pairing requires the collar SDK integration.','현재는 무료 건강관리이며 실제 페어링에는 기기 SDK가 필요합니다.')}</p>`:`<button class="cta full" data-action="empty-start-profile">${label3('先建立檔案','Create pet profile','프로필 만들기')}</button>`}<button class="empty-secondary-action" data-action="shop-open">${label3('查看項圈款式','See collar models','목걸이 보기')}</button></div>`);
  if(m==='free-record')return f(label3('新增健康記錄','Add health record','건강 기록 추가'),freeRecordModal());
@@ -7662,7 +7666,7 @@ async function processImportFile(file){
  state.importText=userEdited||text;
  if($('#ocrText')&&!userEdited)$('#ocrText').value=text;
 }
-function renderModal(){if(dp44OldDiscovery(state.modal))state.modal='';let root=$('#overlay-root');if(!state.modal){root.innerHTML='';root.dataset.currentModal='';return}const same=root.dataset.currentModal===state.modal;const scroll=same?(root.querySelector('.modal-sheet')?.scrollTop||0):0;const modal=`<div class="overlay-backdrop ${['show-summary','age-detail','night-detail','sleep-day','heart-moment','heart-preview','dp-events','dp-solo','rhythm-detail','garden-detail','garden-chat','garden-profile','shop','shop-checkout','pair-wizard','device-detail','baseline-detail','quality-day','care-detail','family-detail','privacy-detail','alerts','live-heart','live-breath','tour','care-plan','behavior-detail','weekly-story','vet-brief','empty-collar-guide','free-record','avatar-choice'].includes(state.modal)?'center-backdrop':''}" data-action="modal-outside"><div class="modal-sheet" role="dialog" aria-modal="true">${modalUI()}</div></div>`;root.innerHTML=state.lang==='zht'?toTraditional(modal):state.lang==='zh'?toSimplified(modal):modal;root.dataset.currentModal=state.modal;const sheet=root.querySelector('.modal-sheet');if(sheet&&same)sheet.scrollTop=scroll;}
+function renderModal(){if(dp44OldDiscovery(state.modal))state.modal='';let root=$('#overlay-root');if(!state.modal){root.innerHTML='';root.dataset.currentModal='';return}const same=root.dataset.currentModal===state.modal;const scroll=same?(root.querySelector('.modal-sheet')?.scrollTop||0):0;const modal=`<div class="overlay-backdrop ${['dp46-reminder','show-summary','age-detail','night-detail','sleep-day','heart-moment','heart-preview','dp-events','dp-solo','rhythm-detail','garden-detail','garden-chat','garden-profile','shop','shop-checkout','pair-wizard','device-detail','baseline-detail','quality-day','care-detail','family-detail','privacy-detail','alerts','live-heart','live-breath','tour','care-plan','behavior-detail','weekly-story','vet-brief','empty-collar-guide','free-record','avatar-choice'].includes(state.modal)?'center-backdrop':''}" data-action="modal-outside"><div class="modal-sheet" role="dialog" aria-modal="true">${modalUI()}</div></div>`;root.innerHTML=state.lang==='zht'?toTraditional(modal):state.lang==='zh'?toSimplified(modal):modal;root.dataset.currentModal=state.modal;const sheet=root.querySelector('.modal-sheet');if(sheet&&same)sheet.scrollTop=scroll;}
 function downloadFile(filename,content,mime){const blob=new Blob([content],{type:mime});const href=URL.createObjectURL(blob);const a=document.createElement('a');a.href=href;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),2000)}
 function downloadHeart(){dpDownloadPoster();}
 
@@ -8458,7 +8462,7 @@ blankMeView=function(){const root=dom(oldBlankMe());const anchor=root.querySelec
 function dailyGrade(score){return score>=90?0:score>=80?1:score>=60?2:3;}
 function gradeLabel(g){return g<0?L('无数据','無資料','No data','데이터 없음'):[L('健康','健康','Healthy','건강'),L('轻风险','輕風險','Mild','낮은 위험'),L('中风险','中風險','Moderate','중간 위험'),L('高风险','高風險','Risk','높은 위험')][g];}
 function gradeShort(g){return g<0?L('—','—','—','—'):[L('健康','健康','Healthy','건강'),L('轻风险','輕風險','Mild','낮은 위험'),L('中风险','中風險','Moderate','중간 위험'),L('高风险','高風險','Risk','높은 위험')][g];}
-function gradeColor(g){return ['#24a56c','#2f6fe4','#d58b2d','#d9534f'][Math.max(0,g)];}
+function gradeColor(g){return ['#24a56c','#2f6fe4','#E68714','#FF0000'][Math.max(0,g)];}
 function periodHeart(days,cp){const rows=dayRowsWithIndex(days),valid=rows.filter(r=>validDaySample(r,r.idx).valid);if(!valid.length)return `<section class="card"><h2>${L('這段時間有效資料不足','這段時間有效資料不足','Not enough valid days','유효한 기록이 부족합니다')}</h2></section>`;const mean=vals=>vals.reduce((a,b)=>a+b,0)/vals.length;const scores=valid.map(r=>dpHeartComposite(r)),heartMean=mean(valid.map(r=>Number(r.heart))),breathMean=mean(valid.map(r=>Number(r.breath))),avg=Math.round(mean(scores)),counts=[0,0,0,0],states=rows.map(row=>{const ok=validDaySample(row,row.idx).valid,s=ok?dpHeartComposite(row):null,g=ok?Math.max(dailyGrade(s),dp66VitalGrade(row,'heart'),dp66VitalGrade(row,'breath')):-1;if(g>=0)counts[g]++;return {row,s,g};});const dayCards=states.map(({row,s,g})=>`<button class="dp68-risk-day dp68-risk-${g}" data-action="deep-day-view" data-date="${row.date}" title="${row.date} · ${gradeLabel(g)}"><b>${row.date.slice(5).replace('-','/')}</b><i></i><span>${gradeShort(g)}</span></button>`).join('');return `<section class="card dp68-period-heart"><div class="dp68-period-overall"><div><h2>${L('心肺綜合狀態','心肺綜合狀態','Heart & Breathing Overview','심폐 종합 상태')}</h2><p>${L(`${days} 天中 ${valid.length} 天有有效資料`,`${days} 天中 ${valid.length} 天有有效資料`,`${valid.length} valid days out of ${days}`,`${days}일 중 유효 ${valid.length}일`)}</p></div>${dpDeepDottedScore(avg,'#cf6684')}</div><h3>${L('每日心肺狀態','每日心肺狀態','Daily heart & breathing status','일별 심폐 상태')}</h3><p class="dp68-period-lead">${L('點擊日期，可查看當天心跳與呼吸詳情。','點擊日期，可查看當天心跳與呼吸詳情。','Tap any date to review heart and breathing details.','날짜를 누르면 심박과 호흡을 자세히 볼 수 있어요.')}</p><div class="dp68-risk-counts">${counts.map((n,g)=>`<div class="dp68-risk-count dp68-risk-${g}"><b>${n}</b><small>${gradeLabel(g)}</small></div>`).join('')}</div><div class="dp68-risk-calendar ${days===7?'is-week':'is-month'}">${dayCards}</div><p class="dp68-period-avg">${L('期間平均','期間平均','Period averages','기간 평균')} · ${L('心率','心率','Heart rate','심박수')} <b>${heartMean.toFixed(0)} bpm</b> · ${L('呼吸','呼吸','Breathing','호흡')} <b>${breathMean.toFixed(1)} /min</b></p><details class="dp68-period-trends"><summary>${L('展開心跳與呼吸趨勢圖','展開心跳與呼吸趨勢圖','Show heart & breathing charts','심박·호흡 그래프 펼치기')}</summary>${dpOwnerPeriodMetricChart(valid,'heart','#d1708e')}${dpOwnerPeriodMetricChart(valid,'breath','#599ddd')}</details><p class="dp68-data-disclaimer">${L('分級依模擬評分與相對變化整理，用於展示觀察重點，不是已驗證的疾病風險。','分級依模擬評分與相對變化整理，用於展示觀察重點，不是已驗證的疾病風險。','Demo grades summarize wellness scores and relative changes; they are not validated disease-risk levels.','데모 분류는 점수와 상대적 변화를 요약하며 검증된 질병 위험도는 아닙니다.')}</p></section>`;}
 function periodRhythm(rows,cp){const all=rhythmData().values||[];return `<section class="dp68-rhythm-period">${[['calm',L('放鬆與平穩度','放鬆與平穩度','Rest & Steadiness','이완 및 안정도'),'#4ca8a5'],['load',L('活動與休息平衡','活動與休息平衡','Load Regulation','부하 조절 능력'),'#548cdd']].map(([k,title,color])=>{const points=rows.map(r=>({r,v:all[r.idx]})).filter(x=>x.v),vals=points.map(x=>dpOwnerQualityValue(rhythmPositiveValue(k,x.v))),s=vals.length?Math.round(vals.reduce((a,b)=>a+b,0)/vals.length):null;return `<div class="card dp68-rhythm-chart"><div class="dp68-rhythm-head"><b>${title}</b><span class="dp68-rhythm-score">${s===null?'—':s}<small>/100</small></span></div><p>${s===null?L('有效資料不足','有效資料不足','Not enough data','기록 부족'):s>=80?L('這段時間整體接近平常','這段時間整體接近平常','Generally steady over this period','이 기간 대체로 안정적입니다'):L('這段時間有值得留意的波動','這段時間有值得留意的波動','Changes worth reviewing','변화를 살펴보세요')}</p>${points.length>1?dpOwnerPeriodMetricChart(points.map(x=>x.r),k,color,vals,'/100'):`<p>${L('累積更多有效資料後顯示曲線','累積更多有效資料後顯示曲線','Chart appears after more valid days','유효한 기록이 더 필요해요')}</p>`}</div>`;}).join('')}</section>`;}
 dpOwnerPeriodDetail=function(kind,cp,days){if(kind===0)return periodHeart(days,cp);const raw=oldPeriod(kind,cp,days);if(kind!==2)return raw;const rows=dayRowsWithIndex(days).filter(r=>validDaySample(r,r.idx).valid);const root=dom(raw);root.querySelector('.dp66-extra')?.remove();const last=root.querySelector('.dp-period-activity')||root.querySelector('.dp-owner-period-card');if(last)last.insertAdjacentHTML('afterend',periodRhythm(rows,cp));return html(root);};
@@ -8560,7 +8564,7 @@ dpOwnerPeriodDetail=function(kind,cp,days){const root=dom(oldPeriod(kind,cp,days
 };
 function annotatedTrend(kind,date){const row=rowOn(date),grade=row?dp66VitalGrade(row,kind):-1,windows=reviewWindows(date,kind,grade),arr=dpSignals(date,[kind])?.[kind];if(!arr||arr.length!==1440||arr.some(v=>!Number.isFinite(Number(v))))return `<p class="dp69-no-data">${T('目前沒有可呈現的當日分鐘資料。','No valid minute readings for this date.','해당 날짜의 분 단위 기록이 없습니다.')}</p>`;
  const values=arr.map(Number),W=360,H=197,l=38,r=8,t=16,b=33,lo=Math.min(...values),hi=Math.max(...values),pad=Math.max(1,(hi-lo)*.1),min=Math.max(0,lo-pad),max=hi+pad,x=m=>l+(W-l-r)*m/1439,y=v=>t+(max-v)/(max-min)*(H-t-b);let path='';for(let i=0;i<values.length;i+=4){path+=(path?' L ':'M ')+x(i).toFixed(1)+' '+y(values[i]).toFixed(1);}path+=' L '+x(1439).toFixed(1)+' '+y(values[1439]).toFixed(1);
- const alertColor=grade>=3?'#c64a59':grade===2?'#d28b22':'#347ddb';const background=windows.map(w=>`<rect x="${x(w.start).toFixed(1)}" y="${t}" width="${Math.max(2,x(w.end)-x(w.start)).toFixed(1)}" height="${H-t-b}" rx="2" fill="${alertColor}" opacity=".24"/><line x1="${x(w.start).toFixed(1)}" x2="${x(w.start).toFixed(1)}" y1="${t}" y2="${H-b}" stroke="${alertColor}" stroke-width="1.4" stroke-dasharray="3 3"/>`).join('');const ticks=[0,360,720,1080,1439].map(min=>`<text x="${x(min).toFixed(1)}" y="${H-6}" fill="#718198" font-size="10" text-anchor="${min===0?'start':min===1439?'end':'middle'}">${infoTime(min)}</text>`).join('');const horiz=[0,.5,1].map(p=>`<line x1="${l}" x2="${W-r}" y1="${t+p*(H-t-b)}" y2="${t+p*(H-t-b)}" stroke="#e5eaf2"/><text x="${l-5}" y="${t+p*(H-t-b)+3}" fill="#8190a3" font-size="9" text-anchor="end">${Math.round(max-(max-min)*p)}</text>`).join('');const svg=`<svg class="dp69-trend-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${kind==='heart'?T('當日心跳趨勢與關注時段','Daily heart-rate trend with review windows','하루 심박 추세와 확인 구간'):T('當日呼吸趨勢與關注時段','Daily breathing trend with review windows','하루 호흡 추세와 확인 구간')}">${horiz}${background}<path d="${path}" fill="none" stroke="${kind==='heart'?'#d37392':'#3f94d4'}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>${ticks}</svg>`;
+ const alertColor=grade>=3?'#FF0000':grade===2?'#E68714':'#2f6fe4';const background=windows.map(w=>`<rect x="${x(w.start).toFixed(1)}" y="${t}" width="${Math.max(2,x(w.end)-x(w.start)).toFixed(1)}" height="${H-t-b}" rx="2" fill="${alertColor}" opacity=".24"/><line x1="${x(w.start).toFixed(1)}" x2="${x(w.start).toFixed(1)}" y1="${t}" y2="${H-b}" stroke="${alertColor}" stroke-width="1.4" stroke-dasharray="3 3"/>`).join('');const ticks=[0,360,720,1080,1439].map(min=>`<text x="${x(min).toFixed(1)}" y="${H-6}" fill="#718198" font-size="10" text-anchor="${min===0?'start':min===1439?'end':'middle'}">${infoTime(min)}</text>`).join('');const horiz=[0,.5,1].map(p=>`<line x1="${l}" x2="${W-r}" y1="${t+p*(H-t-b)}" y2="${t+p*(H-t-b)}" stroke="#e5eaf2"/><text x="${l-5}" y="${t+p*(H-t-b)+3}" fill="#8190a3" font-size="9" text-anchor="end">${Math.round(max-(max-min)*p)}</text>`).join('');const svg=`<svg class="dp69-trend-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${kind==='heart'?T('當日心跳趨勢與關注時段','Daily heart-rate trend with review windows','하루 심박 추세와 확인 구간'):T('當日呼吸趨勢與關注時段','Daily breathing trend with review windows','하루 호흡 추세와 확인 구간')}">${horiz}${background}<path d="${path}" fill="none" stroke="${kind==='heart'?'#d37392':'#3f94d4'}" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>${ticks}</svg>`;
  const name=kind==='heart'?T('今日心跳趨勢','Today’s heart-rate trend','오늘 심박 추세'):T('今日呼吸趨勢','Today’s breathing trend','오늘 호흡 추세');const unit=kind==='heart'?'bpm':T('次／分','breaths/min','회/분');const alerts=windows.length?`<div class="dp69-window-list"><b>${T('值得回看的時段','Review These Periods','확인이 필요한 시간대')}</b>${windows.map(w=>`<div class="dp69-window ${riskClass(grade)}"><time>${timeSpan(w)}</time><span>${T(`${w.direction==='up'?'高於':'低於'}參考值 ${fmt(w.dev)} ${unit} · 區間平均 ${fmt(w.average)} ${unit}`,`${fmt(w.dev)} ${unit} ${w.direction==='up'?'above':'below'} reference · interval mean ${fmt(w.average)} ${unit}`,`참고값보다 ${fmt(w.dev)} ${unit} ${w.direction==='up'?'높음':'낮음'} · 구간 평균 ${fmt(w.average)} ${unit}`)}</span></div>`).join('')}</div>`:`<p class="dp69-no-alert">${T('今天沒有標示需優先回看的時間段。','No priority review periods flagged today.','오늘 우선 확인할 시간대가 없습니다.')}</p>`;
  return `<section class="dp69-annotated-trend"><h3>${name}</h3><p class="dp69-trend-date">${date} · ${T('當日分鐘記錄','minute readings for the selected day','선택한 날짜 분 단위 기록')}</p>${svg}<div class="dp69-legend"><i style="background:${kind==='heart'?'#d37392':'#3f94d4'}"></i><span>${T('當日模擬趨勢','Daily Trend','일간 추세')}</span>${windows.length?`<i style="background:${alertColor}"></i><span>${T('複核時段','Review window','확인 시간대')}</span>`:''}</div>${alerts}<p class="dp69-chart-caution">${T('標記依當日 20 分鐘平均與過往有效日或當日平均的偏離程度產生，與上圖使用同一分鐘序列。這是模擬觀察線索，不等於已診斷心律不整或呼吸疾病。','Markers use rolling 20-minute averages from the same minute series and comparisons with earlier valid days or the current-day mean. These are demo review cues, not diagnosed arrhythmia or respiratory disease.','표시는 같은 분 단위 기록의 20분 평균과 이전 유효일 또는 당일 평균 비교로 생성됩니다. 진단이 아닌 데모 확인 신호입니다.')}</p></section>`;
 }
@@ -10239,25 +10243,12 @@ modalUI=function(){
 };
 // Tap a rhythm score => go to the exact Deep metric, scroll and outline in red temporarily.
 const oldAction=onAction;
-let highlightTimer=null;
 onAction=function(target){
  if(target?.dataset?.action==='dp90-rhythm-nav'){
   const k=target.dataset.key==='stable'?'stable':'calm';
   state.modal='';state.tab='deep';state.detail=null;state.deepType=k==='stable'?0:2;state.range=1;
   state.deepSelectedDate=iso(localDate());state.dp1007DayManuallyChosen=false;
   render(true);
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{
-   const sc=document.getElementById('main-scroll');
-   const el=document.querySelector(k==='stable'?'.dp901-rhythm-card':'.dp902-calm-target');
-   if(!sc||!el)return;
-   const box=el.getBoundingClientRect(),cont=sc.getBoundingClientRect();
-   const targetY=box.top-cont.top+sc.scrollTop-Math.max(24,(sc.clientHeight-box.height)*.28);
-   sc.scrollTo({top:Math.max(0,targetY),behavior:'instant'});
-   document.querySelectorAll('.dp902-jump-highlight').forEach(x=>x.classList.remove('dp902-jump-highlight'));
-   el.classList.add('dp902-jump-highlight');
-   if(highlightTimer)clearTimeout(highlightTimer);
-   highlightTimer=setTimeout(()=>{if(el.isConnected)el.classList.remove('dp902-jump-highlight');},3700);
-  }));
   return;
  }
  return oldAction(target);
@@ -10549,15 +10540,6 @@ onAction=function(target){
   const isStable=target.dataset.key==='stable';
   state.modal='';state.tab='deep';state.detail=null;state.deepType=isStable?0:2;state.range=1;
   state.deepSelectedDate=iso(localDate());state.dp1007DayManuallyChosen=false;render(true);
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{
-    const selector=isStable?'[data-dp903-metric="stable"]':'.dp902-calm-target';
-    const el=document.querySelector(selector),sc=document.getElementById('main-scroll');
-    if(!el||!sc)return;
-    const pos=el.getBoundingClientRect().top-sc.getBoundingClientRect().top+sc.scrollTop-25;
-    sc.scrollTo({top:Math.max(0,pos),behavior:'instant'});
-    el.classList.add('dp902-jump-highlight');
-    setTimeout(()=>{if(el.isConnected)el.classList.remove('dp902-jump-highlight');},3700);
-  }));
   return;
  }
  if(dp44DiscoveryAction(target))return;
@@ -11240,7 +11222,7 @@ function decorateHome(root){
  const heading=root.querySelector('.dp905-milo-heading b,.dp66-urgent-header strong');
  if(heading)heading.textContent=L('應急提醒','应急提醒','Urgent alerts','긴급 알림','緊急のお知らせ');
  root.querySelectorAll('.dp-today-focus .focus-eyebrow,.dp-today-more-page .dp-independent-head b').forEach(el=>{
-  el.textContent=L('待辦事項','待办事项','To-do items','할 일','対応事項');
+  el.textContent=dp42Words('代辦事項','代办事项','To-do list','やることリスト','할 일');
  });
  root.classList.toggle('dp909-full-tasks',state.detail==='today-all');
  for(const [selector,value] of [
@@ -11299,7 +11281,7 @@ function updateAfterRender(){
  prune(root);decorateDeep(root);decorateHome(root);decorateHealth(root);cleanRepetitiveNotices(root);
  // From a dedicated To-do list, keep a direct route back from child sections.
  if(state.dp909FromTodo&&(state.tab==='deep'||state.tab==='health')&&state.detail!=='today-all'&&!root.querySelector('.dp909-back-tasks')){
-  const main=root.querySelector('.app-main');if(main)main.insertAdjacentHTML('afterbegin',`<button data-action="dp909-back-to-list" class="dp909-back-tasks">← ${L('返回待辦事項','返回待办事项','Back to to-do items','할 일로 돌아가기','対応事項に戻る')}</button>`);
+  const main=root.querySelector('.app-main');if(main)main.insertAdjacentHTML('afterbegin',`<button data-action="dp909-back-to-list" class="dp909-back-tasks">← ${L('返回代辦事項','返回代办事项','Back to to-do items','할 일로 돌아가기','対応事項に戻る')}</button>`);
  }
 }
 const priorRender=render;
@@ -14816,7 +14798,7 @@ dp66UrgentHome=function(){const html=oldUrgent();if(state.emptyPreview===true)re
 // Demonstrate more than three alerts if generated, without inventing extra signal events.
 const oldRender=render;
 render=function(reset){oldRender(reset);if(state.tab==='home'&&!state.emptyPreview){
- const lane=document.querySelector('#app .dp-health-lane .dp-lane-description');if(!lane)return;const d=root.DeepPetSignalScoring?.getDaily(state.dog)?.find(x=>x?.date===iso(localDate()));if(d?.scoreLineage&&finite(d.scoreLineage.final))lane.title=`今日身體狀態 ${d.scoreLineage.final} 分；點擊查看今日摘要`;
+ const lane=document.querySelector('#app .dp-health-lane .dp-lane-description');if(!lane)return;const d=root.DeepPetSignalScoring?.getDaily(state.dog)?.find(x=>x?.date===iso(localDate()));if(d?.scoreLineage&&finite(d.scoreLineage.final))lane.title=`今日生理狀態 ${d.scoreLineage.final} 分，查看今日總結`;
  }};
 document.addEventListener('click',e=>{const el=e.target?.closest?.('[data-dp921="open-attachment"]');if(!el)return;
  e.preventDefault();e.stopImmediatePropagation();const g=getGroups().find(x=>x.key===el.dataset.id),ids=[...new Set((g?.rows||[]).flatMap(x=>[x.attachmentId,...(x.attachmentIds||[])]).filter(Boolean))],id=ids[Number(el.dataset.index)||0];if(id&&dp335CanWrite()&&typeof dpOpenReportFile==='function')dpOpenReportFile(id);},true);
@@ -15093,7 +15075,7 @@ return {version:'10.226',evaluate,labCalibration,ageFromScore,triage};
   const chosen=demo?.available?demo:result,used=demo?.available?demonstration:days;
   return {...chosen,dp267DemoWellness:!!demo?.available,dp245SourceText:root.DeepPetDepth245?.sourceText(root.DeepPetUnifiedDeep.period(used,30,'physiol',asOf),state.lang)||''};
  };
- const color=s=>!finite(s)?'#94a3b8':s>=90?'#249c70':s>=80?'#3c91cc':s>=60?'#e89a32':'#de5b65';
+ const color=s=>!finite(s)?'#94a3b8':scoreScheme(s).color;
  const grade=s=>!finite(s)?t('尚無長期結果','Long-term result pending','장기 결과 없음','長期結果を準備中'):s>=90?t('健康','Healthy','양호','良好'):s>=80?t('低風險','Mild','낮은 위험','軽度'):s>=60?t('中風險','Moderate','보통 위험','中程度'):t('需要留意','Needs attention','주의 필요','要注意');
  const empty=()=>selectedBlank()||dp58FreshPet()||isFreePet();
  // Consumer results use one shared card in Home, Me and the full-detail page.
@@ -15114,10 +15096,10 @@ return {version:'10.226',evaluate,labCalibration,ageFromScore,triage};
    return t('與實際年齡接近','Close to actual age','실제 나이와 비슷','実年齢に近い');
  };
  function dotRing(v){
-   const count=48,active=finite(v)?Math.round(Math.max(0,Math.min(100,v))*count/100):0,c=color(v);
+   const count=54,active=finite(v)?Math.round(Math.max(0,Math.min(100,v))*count/100):0,c=color(v);
    const dots=Array.from({length:count},(_,i)=>{
      const a=(i/count)*Math.PI*2-Math.PI/2,x=68+55*Math.cos(a),y=68+55*Math.sin(a);
-     return `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="3.8" fill="${i<active?c:'#dfe6f1'}" />`;
+     return `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="2.55" fill="${i<active?c:'#dfe6f1'}" />`;
    }).join('');
    return `<div class="dp928-ring" role="img" aria-label="${h(t('整體健康評分','Overall wellness score','전체 점수','総合スコア'))}: ${scoreText(v)}"><svg viewBox="0 0 136 136" aria-hidden="true">${dots}</svg><span class="dp928-ring-center" style="color:${c}">${scoreText(v)}<small>${finite(v)?'/100':''}</small></span></div>`;
  }
@@ -17746,7 +17728,7 @@ return {version:'9.95',strictDate,ownerValid,realQuality,kindOf,admitted,scoreCh
    title.insertAdjacentHTML('beforeend',todayDelta(change));
   }
  }
- const todayTodoLabel=()=>state.lang==='en'?"Today's Care":state.lang==='ko'?'오늘의 돌봄':state.lang==='ja'?'今日のタスク':state.lang==='zh'?'今日照顾':'今日照顧';
+ const todayTodoLabel=()=>dp42Words('代辦事項','代办事项','To-do list','やることリスト','할 일');
  function restoreTodayTodo(main){
   const focus=main.querySelector('.dp-today-focus .focus-eyebrow');
   if(focus){const label=todayTodoLabel();
@@ -17876,7 +17858,7 @@ return {version:'9.95',strictDate,ownerValid,realQuality,kindOf,admitted,scoreCh
 (function(root){'use strict';
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const label=(zh,en,ko,ja)=>state.lang==='en'?en:state.lang==='ko'?ko:state.lang==='ja'?ja:state.lang==='zh'&&typeof toSimplified==='function'?toSimplified(zh):zh;
- const todayTitle=()=>label('今日待辦','Today’s to-dos','오늘의 돌봄','今日のタスク');
+ const todayTitle=()=>dp42Words('代辦事項','代办事项','To-do list','やることリスト','할 일');
  const nameOf=d=>typeof dp58FreshDisplayName==='function'?dp58FreshDisplayName(d):String(d.name||'New Pet');
  const breedOf=d=>typeof breedText==='function'?breedText(d):d.breed?.en||'';
  const profileOnly=()=>!selectedBlank()&&(dp58FreshPet()||isFreePet());
@@ -17891,7 +17873,7 @@ return {version:'9.95',strictDate,ownerValid,realQuality,kindOf,admitted,scoreCh
   const content=empty?
    // Exactly the same focus-watch header, spark icon and color inherited by
    // the measured pet's active Today To-dos. Only its list is empty.
-   `<section class="focus-feature focus-watch dp-today-focus dp1001-empty-todos"><div class="row spread"><span class="focus-eyebrow">${vicon('spark',17)} ${todayTitle()}</span><span class="focus-count">0 ${label('項','items','건','件')}</span></div><p>${label('今天尚無待辦事項','No to-dos for today','오늘 할 일이 없습니다','本日の予定はありません')}</p></section>`:
+   `<section class="focus-feature focus-watch dp-today-focus dp1001-empty-todos"><div class="row spread"><span class="focus-eyebrow">${vicon('spark',17)} ${todayTitle()}</span><span class="focus-count">0 ${label('項','items','건','件')}</span></div><p>${label('今天尚無代辦事項','No to-dos for today','오늘 할 일이 없습니다','本日の予定はありません')}</p></section>`:
    typeof focusCard==='function'?focusCard():'';
   if(!content)return;
   const anchor=main.querySelector('.dp936-urgent,.summary-card,.dp-combined-summary');
@@ -23242,7 +23224,7 @@ return Object.freeze({version:'10.44',create,waveformPresent});
    const n=valid(number)?number:null;
    node.classList.add('dp1058-exam-dots');
    if(n===null)return;
-   const color=getComputedStyle(node).color,svg=document.createElementNS(svgNS,'svg');
+   const color=scoreScheme(n).color,svg=document.createElementNS(svgNS,'svg');
    svg.setAttribute('viewBox','0 0 114 114');svg.setAttribute('aria-hidden','true');svg.classList.add('dp1058-exam-svg');
    const count=54,lit=Math.round(n/100*count);
    for(let i=0;i<count;i++){
@@ -23492,7 +23474,7 @@ return Object.freeze({version:'10.44',create,waveformPresent});
   const values={};for(const k of [kind,peer].filter(Boolean)){
    const originalRaw=k===kind?button.dataset.value:button.dataset.peerValue;
    const originalValue=typeof originalRaw==='string'&&originalRaw.trim()!==''?Number(originalRaw):NaN;
-   const measured=verifiedSecond?null:gallerySignal(k,date,minute);
+   const measured=verifiedSecond||Number.isFinite(originalValue)?null:gallerySignal(k,date,minute);
    values[k]=Number.isFinite(measured)&&measured>0?measured:Number.isFinite(originalValue)&&originalValue>0?originalValue:null;
   }
   const seconds=typeof button.dataset.second==='string'&&/^\d{1,2}$/.test(button.dataset.second)?Number(button.dataset.second):null;
@@ -23517,9 +23499,9 @@ return Object.freeze({version:'10.44',create,waveformPresent});
   if(button.dataset.action==='dp1059-alert-open')openAlert(button);
   else{
    const focus=state.dp1059AlertFocus;if(!focus||!focus.peer)return;
-   const old=focus.kind;focus.kind=focus.peer;focus.peer=old;
+   state.dp1059AlertFocus={...focus,kind:focus.peer,peer:focus.kind};
    state.dp1099AlertNeedsScroll=true;
-   state.dp90WaveKind=focus.kind;state.dp932WaveMinute=focus.minute;render(true);
+   state.dp90WaveKind=state.dp1059AlertFocus.kind;state.dp932WaveMinute=focus.minute;render(true);
   }
  },true);
  const before=render;
@@ -24064,7 +24046,7 @@ return Object.freeze({version:'10.44',create,waveformPresent});
   const historical=alerts.length>0&&alerts.every(a=>a.date<todayLocal);
   panel.dataset.historyOnly=String(historical);
   if(title){
-    const label=historical?dp42Words('歷史提醒','历史提醒','Past alerts','過去の通知','지난 알림'):dp42Words('應急提醒','应急提醒','Urgent alerts','緊急のお知らせ','긴급 알림');
+    const label=dp42Words('應急提醒','应急提醒','Urgent alerts','緊急のお知らせ','긴급 알림');
     if(title.textContent!==label)title.textContent=label;
   }
   // Keep this card in one fixed location even for blank or currently stable
@@ -24817,7 +24799,7 @@ return Object.freeze({version:'10.44',create,waveformPresent});
   // All three destinations use the SAME score-dependent 54-dot ring as Deep.
   const ring=rootEl.querySelector('.dp1068-detail-score .dp1068-detail-ring');
   if(ring&&!ring.classList.contains('dp1071-dotted')){
-   const number=Number(ring.textContent.trim()),valid=Number.isFinite(number)&&ring.textContent.trim()!=='N/A';
+   const number=dpScoreValue(ring.textContent),valid=number!==null;
    const score=valid?Math.max(0,Math.min(100,number)):null;
    const color=score===null?'#aab0bc':typeof scoreScheme==='function'?scoreScheme(score).color:'#aab0bc';
    ring.classList.add('dp1071-dotted','dp-uniform-dotted','dp-status-score');
@@ -25147,7 +25129,7 @@ return Object.freeze({version:'10.44',create,waveformPresent});
   // or move it out of the Exam card during subsequent DOM passes.
   const dots=score===null?'':`<svg class="dp1096-exam-dots" width="70" height="70" viewBox="0 0 70 70" aria-hidden="true">${Array.from({length:54},(_,i)=>{
    const angle=i*2*Math.PI/54-Math.PI/2,cx=(35+29*Math.cos(angle)).toFixed(2),cy=(35+29*Math.sin(angle)).toFixed(2);
-   return `<circle cx="${cx}" cy="${cy}" r="1.38" fill="currentColor" opacity="${i<Math.round(score/100*54)?'1':'.19'}"/>`;
+   return `<circle cx="${cx}" cy="${cy}" r="1.38" fill="${scoreScheme(score).color}" opacity="${i<Math.round(score/100*54)?'1':'.19'}"/>`;
   }).join('')}</svg>`;
   const value=`<div class="dp1096-exam-score ${grade}" data-score-state="${score===null?'missing':'scored'}"><span class="dp1096-exam-score-value"><strong>${score??'—'}</strong>${score===null?'':'<small>/100</small>'}</span>${dots}</div>`;
   return `<section class="dp916-health-card dp1070-exam dp1071-exam dp1075-exam" aria-label="${reportTitle()}"><div class="dp916-between"><div class="dp1071-exam-copy"><div class="dp1071-exam-heading"><span class="dp914-report-illustration" aria-hidden="true">${vicon('report',27)}</span><div><h3>${reportTitle()}</h3><p>${description}</p></div></div></div><div class="dp1071-exam-score-col">${value}<span class="dp1071-exam-status ${grade}">${status}</span></div></div><div class="dp916-actions"><button type="button" class="dp916-primary" ${action}>${vicon('plus',16)} ${label}</button><button type="button" class="dp916-secondary" ${noProfile()?'data-action="health-detail" data-page="reports"':'data-dp916="open"'}>${L('查看體檢報告','View examination reports','検診結果を見る','검진 보고서 보기')}</button></div></section>`;
@@ -25306,9 +25288,92 @@ return Object.freeze({version:'10.44',create,waveformPresent});
   return f;
  }
  const glyph='<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>';
+ // Deep links carry the target selected in the source sheet. Never jump again
+ // when the user changes a filter, taps a chart or returns to a saved scroll.
+ const sectionLinks={
+  '0':'.dp903-overview-head,.dp903-overview,.dp1046-primary-head',
+  '1':'.dp235-sleep-head,.dp1048-sleep-day-head,.dp-owner-sleep,.dp1046-primary-head',
+  '2':'.dp901-overall-head,.dp901-health-score,.dp1046-primary-head',
+  'stable':'[data-dp903-metric="stable"]','calm':'.dp902-calm-target'
+ };
+ function sectionTarget(key,m){
+  for(const selector of (sectionLinks[key]||'').split(',')){
+   const el=selector&&m.querySelector(selector);if(el&&el.getClientRects().length)return el;
+  }
+ }
+ function landOnSection(key){
+  if(!Object.prototype.hasOwnProperty.call(sectionLinks,key)||!valid(parent())||state.tab!=='deep'||state.detail)return;
+  const view=current,category=state.deepType,control=new AbortController(),signal=control.signal;
+  stopAlign();
+  const stop=()=>control.abort();
+  stopAlign=stop;
+  for(const name of ['pointerdown','touchstart','wheel','keydown'])
+   root.addEventListener(name,stop,{capture:true,passive:true,signal});
+  const align=()=>{
+   if(signal.aborted||view!==current||!valid(view)||state.tab!=='deep'||state.detail||state.deepType!==category)return;
+   const m=scroller();if(!m)return;
+   const target=sectionTarget(key,m);if(!target)return;
+   if(target.dataset.dp46Anchor!==key)target.dataset.dp46Anchor=key;
+   const offset=target.getBoundingClientRect().top-m.getBoundingClientRect().top-14;
+   if(Math.abs(offset)>1)m.scrollTop=Math.max(0,m.scrollTop+offset);
+  };
+  align();requestAnimationFrame(()=>{align();requestAnimationFrame(align);});
+  setTimeout(align,160);setTimeout(align,410);setTimeout(()=>{align();stop();},900);
+ }
+ function eventKey(f){
+  return f?[f.pet,f.kind,f.date,f.minute,f.second??'',f.type].join('|'):'';
+ }
+ function eventLayout(m){
+  if(state.tab!=='deep'||state.detail!=='dp90-waveform')return;
+  const page=m.querySelector('.dp932-wave-page,.dp904-wave-page,.app-pad');if(!page)return;
+  const head=page.querySelector(':scope > .dp-independent-head');
+  if(head&&head!==page.firstElementChild)page.prepend(head);
+  const f=state.dp1059AlertFocus;
+  if(!f||f.pet!==state.dog||f.date!==state.dp90WaveDate||f.kind!==state.dp90WaveKind||
+     !Number.isInteger(f.minute)||f.minute!==state.dp932WaveMinute)return;
+  const evidence=page.querySelector(':scope > .dp1065-evidence-card');
+  const zoom=page.querySelector('.dp932-zoom-stats')?.closest('.dp932-wave-section,.dp904-wave-card');
+  const target=evidence||zoom||page.querySelector('.dp288-event,.dp1059-focus-unavailable');
+  if(!target)return;
+  page.classList.add('dp46-alert-view');
+  const ds=target.dataset;
+  ds.dp46Event=eventKey(f);ds.kind=f.kind;ds.date=f.date;ds.minute=String(f.minute);
+  if(Number.isInteger(f.second))ds.second=String(f.second);else delete ds.second;
+  const value=f.values?.[f.kind];
+  if(Number.isFinite(value)&&value>0)ds.value=String(value);else delete ds.value;
+  // An event marker is temporal. Its height must never be invented from
+  // a minute-average, an interval peak, or the nearest point across a gap.
+  if(!zoom||evidence)return;
+  const number=n=>String(n).padStart(2,'0');
+  const stamp=f.date+' '+number(Math.floor(f.minute/60))+':'+number(f.minute%60)+
+   (Number.isInteger(f.second)?':'+number(f.second):'');
+  const label=zoom.querySelector('.dp932-zoom-stats'),when=label?.querySelector('span'),
+    amount=label?.querySelector('strong'),note=label?.querySelector('small');
+  const reading=Number.isFinite(value)&&value>0?(Math.round(value*10)/10)+' '+(f.kind==='heart'?'bpm':'/min'):'—';
+  const copy=(n,t)=>{if(n&&n.textContent!==t)n.textContent=t;};
+  copy(when,stamp);copy(amount,reading);
+  const zoomPlot=zoom.querySelector('svg.dp932-chart');
+  if(zoomPlot?.dataset.dp46Start!==undefined)copy(note,L('虛線標記事件時間','Dashed line marks the event time','破線はイベント時刻','점선은 이벤트 시각'));
+  copy(page.querySelector('.dp21-vital-readout'),stamp+' · '+reading);
+  for(const svg of page.querySelectorAll('.dp932-wave-section svg.dp932-chart')){
+   const a=Number(svg.dataset.dp46Start),b=Number(svg.dataset.dp46End);
+   if(!Number.isFinite(a)||!Number.isFinite(b)||b<=a)continue;
+   const time=f.minute+(Number.isInteger(f.second)?f.second/60:0);
+   if(time<a||time>b)continue;
+   const key=eventKey(f);
+   if(svg.querySelector('[data-dp46-cursor]')?.dataset.dp46Cursor===key)continue;
+   svg.querySelectorAll('[data-dp46-cursor],.dp21-vital-cursor,.dp1059-focus-halo').forEach(n=>n.remove());
+   const x=37+313*(time-a)/(b-a);
+   const line=document.createElementNS('http://www.w3.org/2000/svg','line');
+   for(const [name,v] of Object.entries({x1:x,x2:x,y1:20,y2:146,stroke:'#FF0000','stroke-width':2,'stroke-dasharray':'4 3','pointer-events':'none','data-dp46-cursor':key}))line.setAttribute(name,String(v));
+   svg.append(line);
+   svg.setAttribute('aria-label',stamp+' · '+reading);
+  }
+ }
  function decorate(){
   const m=scroller(),app=m?.parentElement;
   if(!app)return;
+  eventLayout(m);
   const old=app.querySelector(':scope > #dp-route-head');
   if(!valid(parent())||restricted()){
    old?.remove();m.removeAttribute('data-dp-drill');
@@ -25321,7 +25386,8 @@ return Object.freeze({version:'10.44',create,waveformPresent});
    }
    m.setAttribute('data-dp-drill','1');
    const btn=bar.firstElementChild,title=bar.lastElementChild;
-   const text=backLabel(),page=m.querySelector('.dp-independent-head > b,.dp70-detail-nav > b')?.textContent?.trim()||tabLabel();
+   const text=backLabel(),wave=state.tab==='deep'&&state.detail==='dp90-waveform'&&!m.querySelector('.dp21-period-detail');
+   const page=wave?(state.dp90WaveKind==='breath'?dp42Words('呼吸詳情','呼吸详情','Breathing Details','呼吸詳細','호흡 상세'):dp42Words('心率詳情','心率详情','Heart Rate Details','心拍詳細','심박수 상세')):m.querySelector('.dp-independent-head > b,.dp70-detail-nav > b')?.textContent?.trim()||tabLabel();
    if(btn.lastElementChild.textContent!==text)btn.lastElementChild.textContent=text;
    btn.setAttribute('aria-label',text);
    if(title.textContent!==page)title.textContent=page;
@@ -25356,7 +25422,9 @@ return Object.freeze({version:'10.44',create,waveformPresent});
   if(intent&&!e.isTrusted&&intent.event?.eventPhase)return;
   position();if(valid(current))settings(current);
   const direct=b.closest('#app .bottom-nav button[data-action="nav"]')?.dataset.page;
-  const a={event:e,direct,day:b.hasAttribute('data-dp21-date'),filter:b.matches('[data-dp21-energy-range],[data-dp936="energy-range"]'),
+  const anchor=b.matches('[data-action="summary-category"],[data-action="today-open"][data-page="deep"]')?b.dataset.index:
+    b.matches('[data-action="dp90-rhythm-nav"]')?b.dataset.key:null;
+  const a={event:e,direct,anchor,alert:b.matches('[data-action="dp1059-alert-open"],[data-action="dp1059-alert-peer"]'),day:b.hasAttribute('data-dp21-date'),filter:b.matches('[data-dp21-energy-range],[data-dp936="energy-range"]'),
    exit:b.matches('[data-action="shop-back"],[data-action="shop-finish"],[data-action="shop-close"],[data-action="shop-payment-back"],[data-dp921="delete-report"]')};
   intent=a;
   if(direct)resetFlags();
@@ -25373,7 +25441,8 @@ return Object.freeze({version:'10.44',create,waveformPresent});
   const was=current.route;
   const direct=gesture?.direct===next.tab&&!next.detail&&!next.modal;
   const openedDay=gesture?.day&&next.tab==='deep'&&was.range!==1&&next.range===1;
-  const moved=next.tab!==was.tab||(!gesture?.filter&&next.detail!==was.detail)||
+  const openedEvent=gesture?.alert&&next.detail==='dp90-waveform'&&eventKey(current.alert)!==eventKey(state.dp1059AlertFocus);
+  const moved=openedEvent||next.tab!==was.tab||(!gesture?.filter&&next.detail!==was.detail)||
    (next.tab==='deep'&&!next.detail&&next.deepType!==was.deepType)||openedDay;
   if(direct||moved){
    const from=current, useSlot=modalSlot;
@@ -25403,6 +25472,7 @@ return Object.freeze({version:'10.44',create,waveformPresent});
    else if(before!==routeKey(current.route))mark(false);
   }
   decorate();
+  if(moved&&gesture?.anchor!=null)landOnSection(gesture.anchor);
  }
  // A single tap can trigger several nested render() and renderModal() calls.
  // Only the final rendered destination belongs in history.
@@ -25924,19 +25994,9 @@ return Object.freeze({version:'10.44',create,waveformPresent});
  function focusAlert(){
   const token=state.dp1059AlertFocus;
   if(!state.dp1099AlertNeedsScroll||!matches(token))return false;
-  const element=landing();if(!element)return false;
-  element.classList.add('dp1099-alert-destination');
-  element.dataset.dp1099Time=`${token.date} ${String(Math.floor(token.minute/60)).padStart(2,'0')}:${String(token.minute%60).padStart(2,'0')}`;
-  // Wait for all nested legacy render wrappers to complete and for the card
-  // to have its final height. Scroll the actual mobile scroll container.
-  const date=token.date,kind=token.kind,minute=token.minute,pet=token.pet;
-  const scroll=()=>{
-   if(!matches({date,kind,minute,pet})||!element.isConnected)return;
-   try{element.scrollIntoView({block:'start',inline:'nearest',behavior:'instant'});}
-   catch{element.scrollIntoView(true);}
-  };
-  if(typeof requestAnimationFrame==='function')requestAnimationFrame(()=>requestAnimationFrame(scroll));
-  else setTimeout(scroll,0);
+  // The event, its time and selected zoom occupy the first view. Do not
+  // scroll to a section by numeric position: live and archived pages differ.
+  const sc=document.getElementById('main-scroll');if(sc)sc.scrollTop=0;
   state.dp1099AlertNeedsScroll=false;
   return true;
  }

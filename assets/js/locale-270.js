@@ -142,6 +142,9 @@
  }
  function recordText43(n,e,c){
   if(!e||!n)return n;
+  if(e.matches('.summary-day strong,.dp945-measured-summary-title'))return text43('今日總結','今日总结','Today’s summary','오늘의 요약','今日のまとめ');
+  if(e.matches('.dp-today-focus .focus-eyebrow,.dp-today-more-page .dp-independent-head b'))return text43('代辦事項','代办事项','To-do list','할 일','やることリスト');
+  if(e.matches('.dp275-urgent h4,.dp936-urgent-head b,.dp905-milo-heading b,.dp66-urgent-header strong'))return text43('應急提醒','应急提醒','Urgent alerts','긴급 알림','緊急のお知らせ');
   if(e.matches('.dp288-event .dp288-value')&&state.lang==='ja'&&/^(Heart rate|Breathing rate)$/.test(n))return n==='Heart rate'?'心拍数':'呼吸数';
   if(state.lang==='ja'&&e.matches('.mini-live-title')){if(n==='心跳')return '心拍';if(n==='呼吸')return '呼吸';}
   if(e.matches('.dp288-event .dp288-muted')&&/^\d{4}-\d\d-\d\d \d\d:\d\d$/.test(n)){
@@ -153,16 +156,12 @@
   }
   if(!c)return n;
   if(e.matches('[data-action="deep-day-jump"]'))return e.dataset.days==='-1'?c.prior:c.last;
-  if(e.matches('.summary-day strong,.dp-deep-alert-heading b')&&/^(?:今日總結|今日总结|Daily Summary|오늘 요약|今日のまとめ)$/i.test(n))return text43('當日摘要','当日摘要','Day summary','해당일 요약','当日のまとめ');
-  if(e.matches('.focus-eyebrow'))return text43('當日照顧','当日照顾','Care for this day','해당일 돌봄','当日のお世話');
   if(e.matches('.dp294-step-copy b'))return text43('當日步數','当日步数','Daily steps','일일 걸음 수','当日の歩数');
   if(e.matches('.ai-suggestion-sub')){
    if(/^(?:今天安排的用藥|今天安排的用药|Medication scheduled today|오늘 투약 예정|本日の投薬予定)/.test(n))return text43('當日用藥 · 待確認','当日用药 · 待确认','Scheduled dose · unconfirmed','해당일 투약 · 확인 필요','当日の投薬予定・要確認');
    if(/^(?:今天需要處理的健康紀錄|今天需要处理的健康记录|Care record to handle today|오늘 처리할 건강 기록|本日確認する健康記録)/.test(n))return text43('待確認的健康紀錄','待确认的健康记录','Care record to review','확인할 건강 기록','確認する健康記録');
   }
-  if(e.matches('.dp275-urgent h4'))return text43('歷史提醒','历史提醒','Past alerts','지난 알림','過去の通知');
   if(e.matches('.dp284-followup p'))return n.replace('本日',text43('當日','当日','this day','해당일','当日')).replace('今天','当日').replace('今日は','この日は').replace('오늘','해당일');
-  if(e.matches('.dp-deep-alert-lines p'))return n.replace('首頁應急提醒','首頁歷史提醒').replace('首页应急提醒','首页历史提醒').replace('ホームの重要な通知','ホームの過去の通知').replace('홈 긴급 알림','홈 지난 알림');
   if(e.matches('.subtitle')&&/8/.test(n)&&/波形|waveform|파형/.test(n))return text43('8 秒波形回放','8 秒波形回放','8-second replay','8초 파형 다시 보기','8秒間の波形再生');
   if(e.matches('small')&&/^(?:明天|Tomorrow|내일|明日)\s*·\s*\d\d:\d\d$/.test(n))return n.replace(/^\S+/,c.next);
   return n;
@@ -182,9 +181,9 @@
    }
    if(e.matches('.dp275-urgent,.dp-deep-alert-heading'))continue;
    let note=e.querySelector(':scope > [data-dp43-day]');
-   if(!c){note?.remove();continue;}
-   const summary=e.matches('.summary-day'),picker=e.matches('.deep-day-picker-top');
-   const label=(summary||picker)?text43('預載','预载','Preloaded','예제','見本'):text43('預載紀錄','预载记录','Preloaded records','미리 불러온 기록','サンプル記録')+' · '+c.key;
+   if(!c||e.matches('.summary-day')){note?.remove();continue;}
+   const picker=e.matches('.deep-day-picker-top');
+   const label=picker?text43('預載','预载','Preloaded','예제','見本'):text43('預載紀錄','预载记录','Preloaded records','미리 불러온 기록','サンプル記録')+' · '+c.key;
    if(!note){note=document.createElement('span');note.dataset.dp43Day='';note.style.cssText='display:inline-block;font-size:12px;font-weight:600;color:inherit;line-height:1.35;margin-inline-start:4px;white-space:normal';e.append(note);}
    if(note.textContent!==label)note.textContent=label;
   }

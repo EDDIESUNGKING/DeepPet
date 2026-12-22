@@ -35,15 +35,15 @@
 #app .app-main .dp-owner-deep.dp222-layout .dp222-child .dp215-guidance>.dp215-risk-label{margin:0 0 4px!important}
 #app .app-main .dp905-calendar-grid .dp908-solid-day.none{background:#e2e8f0!important;color:#374151!important;text-shadow:none!important}
 #app .app-main .dp905-calendar-grid .dp908-solid-day.none :is(small,strong,span){color:#374151!important;opacity:1!important}
-#app .app-main .dp905-calendar-grid .dp908-solid-day.normal{background:#177846!important}
-#app .app-main .dp905-calendar-grid .dp908-solid-day.light{background:#255ebd!important}
-#app .app-main .dp905-calendar-grid .dp908-solid-day.medium{background:#99550d!important}
-#app .app-main .dp905-calendar-grid .dp908-solid-day.high{background:#af3532!important}
+#app .app-main .dp905-calendar-grid .dp908-solid-day.normal{background:#24a56c!important}
+#app .app-main .dp905-calendar-grid .dp908-solid-day.light{background:#2f6fe4!important}
+#app .app-main .dp905-calendar-grid .dp908-solid-day.medium{background:#E68714!important}
+#app .app-main .dp905-calendar-grid .dp908-solid-day.high{background:#FF0000!important}
 #app .app-main .dp905-calendar-grid .dp908-solid-day:not(.none) :is(small,strong,span){color:#fff!important;opacity:1!important}
-#app .app-main :is(.dp905-calendar-legend,.dp908-four-legend) i.normal{background:#177846!important}
-#app .app-main :is(.dp905-calendar-legend,.dp908-four-legend) i.light{background:#255ebd!important}
-#app .app-main :is(.dp905-calendar-legend,.dp908-four-legend) i.medium{background:#99550d!important}
-#app .app-main :is(.dp905-calendar-legend,.dp908-four-legend) i.high{background:#af3532!important}
+#app .app-main :is(.dp905-calendar-legend,.dp908-four-legend) i.normal{background:#24a56c!important}
+#app .app-main :is(.dp905-calendar-legend,.dp908-four-legend) i.light{background:#2f6fe4!important}
+#app .app-main :is(.dp905-calendar-legend,.dp908-four-legend) i.medium{background:#E68714!important}
+#app .app-main :is(.dp905-calendar-legend,.dp908-four-legend) i.high{background:#FF0000!important}
 #app .app-main .dp294-meter-title,#app .app-main .dp301-preset-note{color:#526176!important}
 #app .app-main .dp301-wave-urgent :is(button, time){overflow-wrap:anywhere}
 #app .app-main .dp301-wave-urgent button:focus-visible,#app .app-main .dp301-care-row:focus-visible{outline:2px solid #315f9e;outline-offset:2px}

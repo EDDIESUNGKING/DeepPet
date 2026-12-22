@@ -55,29 +55,121 @@ function cleanup(app){if(!gallery())return;
 }
 
 const lastScore=new Map();
-function ringRevision(i){return dpGalleryRevision(i)+'|'+JSON.stringify(state.dpDemoDailySnapshots?.[i]||{});}
-function ringEntry(i,p,d,built){
- const id=dpPetId(i),revision=ringRevision(i),saved=lastScore.get(i),valid=saved&&saved.id===id&&saved.revision===revision&&saved.date===d;
- // A validated current-day result (including an explicit missing result) wins.
- if(valid&&i===p)return saved;
- const cached=built?root.DeepPetLazyData?.cachedRing?.(i,d):null;
- if(cached&&cached.date===d)return cached;
- if(valid&&built)return saved;
- // Historical preset rings are allowed only for unchanged bundled profiles;
- // display their actual source date, never present them as today's reading.
- const overrides=state.petOverrides?.[i]||{};
- const changed=state.baselineDaysByPet?.[i]!=null||Object.keys(overrides).some(k=>!['name','nameEn','photo','dpPhotoConfirmed','chestCm','neckCm','agePrecision'].includes(k))||Object.keys(state.dpDemoDailySnapshots?.[i]||{}).length>0;
- const archived=built&&!changed?root.DP267AvatarArchive?.[i]:null;
- return archived&&typeof archived.date==='string'&&archived.date<=d?archived:null;
+function ringRevision(i){
+ const bridge=root.DeepPetSignalBridge;
+ const rev=bridge?.getRevision?.(i)??bridge?.revisionByPet?.[i]??bridge?.revision??0;
+ return JSON.stringify([state.baselineDaysByPet?.[i]??null,dpScoreProfileOverrides(i),rev,state.dpDemoDailySnapshots?.[i]||{}]);
 }
-function rings(app=q('#app'),refresh=false){if(!app)return;if(typeof app.querySelector==='function'&&!app.querySelector('.pet-top-strip-wrap'))return;const p=Number(state.dog),d=iso(localDate()),allowed=i=>!state.dpExternalPublic&&!state.emptyPreview&&(root.DeepPetPrivacy375?.canShowRing?.(i)??(typeof dp273IsOwner==='function'&&dp273IsOwner(i)));
- const pending=typeof app.querySelector==='function'&&app.querySelector('.dp-gallery-loading,.dp258-pending,.dp-summary-updating');
- if(allowed(p)&&['home','deep','health'].includes(state.tab)&&!state.detail&&!root.__dp299Switching&&!root.__dpBooting&&!pending){try{const id=dpPetId(p),revision=ringRevision(p),cached=lastScore.get(p);if(refresh||!cached||cached.id!==id||cached.date!==d||cached.revision!==revision){const n=dpScoreValue(dpTodayUnifiedScores()?.physiol);lastScore.set(p,{score:n,date:d,id,revision});}}catch{lastScore.delete(p);}}
- let historical=false,dates=new Set();
- for(const el of qa('.pet-pill[data-action="select-pet"][data-index]',app)){const i=Number(el.dataset.index),im=q('img',el);if(!im)continue;el.querySelector('.dp274-score-badge')?.remove();if(!allowed(i)){el.style.removeProperty('--dp267-health-ring');el.removeAttribute('data-dp267-health-ring');el.removeAttribute('data-dp379r11-score-date');im.removeAttribute('title');continue;}
- const built=root.DeepPetShowroomMode===true&&root.DeepPetWalkthrough274?.isBuiltIn?.(i)===true&&!(state.petOverrides?.[i]?.dpFreshPet||state.petOverrides?.[i]?.dpOwnerReal||state.petOverrides?.[i]?.freeCare||dogs[i]?.dpFreshPet||dogs[i]?.freeCare);const entry=ringEntry(i,p,d,built),score=dpScoreValue(entry?.score),scheme=scoreScheme(score);if(el.style.getPropertyValue('--dp267-health-ring')!==scheme.color)el.style.setProperty('--dp267-health-ring',scheme.color);if(el.dataset.dp267HealthRing!==scheme.tone)el.dataset.dp267HealthRing=scheme.tone;const title=score===null?'':`${entry.date} · ${score}/100`;if(im.title!==title)im.title=title;if(score!==null){el.dataset.dp379r11ScoreDate=entry.date;if(entry.date!==d){historical=true;dates.add(entry.date);}}else el.removeAttribute('data-dp379r11-score-date');}
- // One short date note for the shared selector, not repeated on individual avatars.
- const strip=typeof app.querySelector==='function'?app.querySelector('.pet-top-strip-wrap'):null;if(strip){let note=strip.querySelector('.dp379r11-ring-note');const text=historical?({zht:'部分色環為歷史紀錄',zh:'部分色环为历史记录',en:'Some rings show past records',ko:'일부 색상은 이전 기록 기준'})[state.lang]||'Some rings show past records':'';if(text){if(!note){note=document.createElement('small');note.className='dp379r11-ring-note';strip.append(note);}const label=text+' · '+[...dates].sort().join(' / ');if(note.textContent!==label)note.textContent=label;}else note?.remove();}}
+function ringEntry(i,p,d,built){
+ const id=dpPetId(i),revision=ringRevision(i),saved=lastScore.get(i);
+ const valid=saved&&saved.id===id&&saved.revision===revision&&saved.date===d;
+ if(valid&&i===p)return saved;
+ if(i===0||!built){
+  // A profile in the real roster must not fall through to a demonstration score.
+  // Never recompute a different pet's entire waveform history just to draw its avatar.
+  if(valid)return saved;
+  if(i===0&&root.DeepPetLafaBackground258?.pendingRead?.()===true)return null;
+  const pet=allPets()[i];
+  if(!pet||pet.dpFreshDemo&&pet.freeCare)return null;
+  if(i===0&&d!==iso(localDate()))return null;
+  const n=i===0?
+   dpScoreValue(score(pet)):
+   dpScoreValue(root.DeepPetUnifiedDeep?.period?.((root.DeepPetSignalScoring?.getDaily?.(i)||[]).filter(row=>row?.date===d),1,'physiol',d)?.score);
+  const row={score:n,id,date:d,revision};
+  lastScore.set(i,row);return row;
+ }
+ const cached=root.DeepPetLazyData?.cachedRing?.(i,d);
+ if(cached?.date===d)return cached;
+ if(valid)return saved;
+ // Use only same-day, unchanged bundled results, prior to lazy loading a preset.
+ const changed=state.baselineDaysByPet?.[i]!=null||Object.keys(dpScoreProfileOverrides(i)).length>0||Object.keys(state.dpDemoDailySnapshots?.[i]||{}).length>0;
+ const archived=!changed&&root.DP267AvatarArchive?.[i];
+ return archived?.date===d?archived:null;
+}
+const avatarCount=36;
+const avatarDots=Array.from({length:avatarCount},(_,i)=>{
+ const a=2*Math.PI*i/avatarCount-Math.PI/2;
+ return [(27.5+25.45*Math.cos(a)).toFixed(2),(27.5+25.45*Math.sin(a)).toFixed(2)];
+});
+function drawPetRing(el,n,date){
+ const key=n===null?'':String(n),day=n===null?'':date;
+ const scheme=scoreScheme(n),color=n===null?'#aab0bc':scheme.color;
+ let svg=el.querySelector(':scope > svg.dp46-pet-ring');
+ if(svg&&svg.dataset.score===key&&svg.dataset.date===day&&svg.dataset.tone===scheme.tone)return;
+ const ns='http://www.w3.org/2000/svg';
+ if(!svg){
+  svg=document.createElementNS(ns,'svg');
+  svg.setAttribute('class','dp46-pet-ring');svg.setAttribute('viewBox','0 0 55 55');
+  svg.setAttribute('width','55');svg.setAttribute('height','55');svg.setAttribute('aria-hidden','true');
+  for(const [x,y] of avatarDots){
+   const c=document.createElementNS(ns,'circle');
+   c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r','1.55');svg.append(c);
+  }
+  el.querySelector('img').after(svg);
+ }
+ svg.dataset.score=key;svg.dataset.date=day;svg.dataset.tone=scheme.tone;
+ const lit=n===null||n===0?0:n===100?avatarCount:Math.min(avatarCount-1,Math.max(1,Math.round(n/100*avatarCount)));
+ for(let a=0;a<avatarCount;a++){
+  const dot=svg.children[a];
+  dot.setAttribute('fill',color);dot.setAttribute('opacity',a<lit?'1':n===null?'.45':'.20');
+ }
+ const title=n===null?'':day+' · '+key+'/100';
+ if(title){el.dataset.dp379r11ScoreDate=day;el.setAttribute('aria-description',title);}
+ else{el.removeAttribute('data-dp379r11-score-date');el.removeAttribute('aria-description');}
+ el.style.setProperty('--dp267-health-ring',color);
+ el.dataset.dp267HealthRing=scheme.tone;
+ const im=el.querySelector('img');if(title)im.title=title;else im.removeAttribute('title');
+}
+function clearPetRing(el){
+ el.querySelector('.dp46-pet-ring')?.remove();
+ el.style.removeProperty('--dp267-health-ring');el.removeAttribute('data-dp267-health-ring');
+ el.removeAttribute('data-dp379r11-score-date');el.removeAttribute('aria-description');el.querySelector('img')?.removeAttribute('title');
+}
+function rings(app=q('#app'),refresh=false){
+ if(!app||typeof app.querySelector!=='function'||root.__dp299Switching||root.__dpBooting)return;
+ const strip=app.querySelector('.pet-top-strip-wrap'),sheet=document.querySelector('#overlay-root .pet-switch-grid');
+ if(!strip&&!sheet)return;
+ const p=Number(state.dog),d=iso(localDate());
+ const allowed=i=>!state.dpExternalPublic&&!state.emptyPreview&&Number.isInteger(i)&&(root.DeepPetPrivacy375?.canShowRing?.(i)??(typeof dp273IsOwner==='function'&&dp273IsOwner(i)));
+ const pending=!!app.querySelector('.dp-gallery-loading,.dp258-pending,.dp-summary-updating');
+ if(allowed(p)&&!pending&&!state.detail&&['home','deep','health','me'].includes(state.tab)){
+  try{
+   const id=dpPetId(p),revision=ringRevision(p),cached=lastScore.get(p);
+   if(refresh||!cached||cached.id!==id||cached.date!==d||cached.revision!==revision){
+    const n=dpScoreValue(dpTodayUnifiedScores()?.physiol);lastScore.set(p,{score:n,date:d,id,revision});
+   }
+  }catch{lastScore.delete(p);}
+ }
+ const items=strip?qa('.pet-pill[data-action="select-pet"][data-index]',strip):[];
+ if(sheet)items.push(...qa('#overlay-root .pet-switch-item[data-action="select-pet"][data-index]'));
+ const rows=new Map(),historical=new Set();
+ for(const el of items){
+  const i=Number(el.dataset.index);if(!el.querySelector('img'))continue;
+  el.querySelector('.dp274-score-badge')?.remove();
+  if(!allowed(i)){lastScore.delete(i);clearPetRing(el);continue;}
+  if(!rows.has(i)){
+   const pet=dogs[i],over=state.petOverrides?.[i];
+   const built=root.DeepPetShowroomMode===true&&root.DeepPetWalkthrough274?.isBuiltIn?.(i)===true&&pet&&
+    ![pet,over].some(x=>x?.dpFreshPet||x?.dpOwnerReal||x?.freeCare||x?.dpFixtureInvalidated);
+   // Each preset uses its own dated model. Selecting a new owner profile
+   // changes localDate(), but must not silently change all its neighbors.
+   const day=i===p?d:built?(root.DeepPetWalkthrough274?.asOf||d):iso(new Date());
+   try{rows.set(i,ringEntry(i,p,day,built));}catch{rows.set(i,null);}
+  }
+  const row=rows.get(i),n=dpScoreValue(row?.score);
+  drawPetRing(el,n,row?.date||d);
+  if(n!==null&&row.date!==d)historical.add(row.date);
+ }
+ if(strip){
+  let note=strip.querySelector('.dp379r11-ring-note');
+  if(!historical.size)note?.remove();
+  else{
+   if(!note){note=document.createElement('small');note.className='dp379r11-ring-note';strip.append(note);}
+   const text=L('部分色環的紀錄日期','部分色环的记录日期','Other score dates','다른 점수의 기록일','一部のスコアの記録日')+' · '+[...historical].sort().join(' / ');
+   if(note.textContent!==text)note.textContent=text;
+  }
+ }
+}
 
 function dp367Profile(app){if(state.tab!=='me'||state.detail)return;const pad=q('#main-scroll .app-pad',app),head=q('.view-header',pad),plus=q('.profile-hero .dp-profile-social-plus',pad);if(head&&plus){head.classList.add('dp379r8-me-header');head.append(plus);}for(const cap of qa('.pet-profile .pet-caption',app)){if(cap.querySelector('.dp367-age-weight'))continue;const parts=cap.textContent.trim().split(/\s*·\s*/);if(parts.length<3)continue;const tail=parts.splice(-2).join(' · '),head=parts.join(' · ');if(!head||!tail)continue;const a=document.createElement('span'),b=document.createElement('span');a.className='dp367-breed';b.className='dp367-age-weight';a.textContent=head;b.textContent=tail;cap.replaceChildren(a,b);}const existing=q('.app-build-version',app);if(existing){existing.classList.add('dp367-version');set(existing,'DeepPet Version '+(root.DeepPetBuildVersion||'10.379'));}else{const pad=q('#main-scroll .app-pad',app)||q('#main-scroll',app);if(pad){const v=document.createElement('div');v.className='app-build-version dp367-version';v.textContent='DeepPet Version '+(root.DeepPetBuildVersion||'10.379');pad.append(v);}}}
 let dp367LastLang='';

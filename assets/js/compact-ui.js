@@ -224,7 +224,11 @@
     body.append(p);
     // V10.139: users already know the entire task card is clickable.
     // Retain severity; remove "tap / click for causes" in all locales.
-    if(sub)sub.textContent=window.DeepPetGuidance216?.labelFor(s.score)||lang('今日提醒','Today’s reminder','오늘 알림','今日の通知');
+    if(sub){
+     const taskScore=card.hasAttribute('data-task-score')?Number(card.dataset.taskScore):s.score;
+     sub.textContent=window.DeepPetGuidance216?.labelFor(taskScore)||lang('今日提醒','Today’s reminder','오늘 알림','今日の通知');
+     if(Number.isFinite(taskScore)&&taskScore>=0&&taskScore<=100)card.dataset.taskTier=taskScore>=90?'healthy':taskScore>=80?'mild':taskScore>=60?'moderate':'high';
+    }
    }else if(body){
     const first=body.querySelector('p')?.textContent||'';
     body.replaceChildren();const p=document.createElement('p');p.className='dp127-home-reason';p.textContent=first.slice(0,120);body.append(p);
@@ -235,7 +239,7 @@
   // Fix legacy mixed-English labels in the same owner-facing Home area.
   // This does not alter scores, translations stored in data, or any links.
   const counter=document.querySelector('#app .focus-count');
-  if(counter){const m=counter.textContent.match(/(\d+)/);if(m)counter.textContent=lang(`${m[1]} 項`,` ${m[1]} items`,`총 ${m[1]}개`,`全${m[1]}件`).trim();}
+  if(counter){const m=counter.textContent.match(/(\d+)/);if(m)counter.textContent=lang(`${m[1]} 項`,`${m[1]} ${m[1]==='1'?'item':'items'}`,`총 ${m[1]}개`,`全${m[1]}件`).trim();}
   const digest=document.querySelectorAll('#app .dp1029-today-digest > span');
   const bases=[
    [ '最高優先', 'Top priority', '최우선', '最優先' ],
