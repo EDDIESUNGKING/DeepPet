@@ -5152,7 +5152,7 @@ function carePlanModal(){const e=recoveryEvidence(),p=carePlanForPet(),q=signalQ
  ${(state.carePlanHistoryByPet?.[String(state.dog)]||[]).length?`<details class="care-older-cycles"><summary>${label3('歷次健康管理觀察','Past care checks','이전 건강 기록')}</summary>${state.carePlanHistoryByPet[String(state.dog)].map(c=>`<details class="care-older-cycle"><summary>${esc(c.started||'')} · ${(c.checkins||[]).length} ${label3('天紀錄','days logged','일 기록')}</summary><p>${label3('觀察原因','Reason','관찰 사유')}：${esc(c.reasonNote||c.reason||'—')}</p>${(c.checkins||[]).map(x=>`<p>${esc(x.date||'')} · ${label3('精神','Energy','활력')}: ${observationLabel(x.energy)} · ${label3('食慾','Appetite','식욕')}: ${observationLabel(x.appetite)} · ${label3('休息','Rest','휴식')}: ${observationLabel(x.rest)}${x.note?' · '+esc(x.note):''}</p>`).join('')}</details>`).join('')}</details>`:''}
  ${dpCareTimeline()}<div class="care-vet-rule"><b>${label3('何時聯絡獸醫','When to contact a vet','수의사 상담 시점')}</b><p>${recoveryVetRule()}</p></div>
  <small>${label3('健康管理觀察會保留在這隻寵物的紀錄中。','Care notes remain in this pet’s history.','돌봄 관찰은 이 반려동물 기록에 저장됩니다.')}</small>
- <button class="care-outline" data-action="care-to-deep">${label3('到 Deep 查看活動趨勢','Open activity trends in Deep','Deep 활동 추세 보기')} →</button></div>`;
+ <button class="care-outline" data-action="care-to-deep">${({"zht":"查看精力與恢復趨勢","zh":"查看精力与恢复趋势","en":"View energy and recovery trends","ja":"活力と回復の推移を見る","ko":"활력과 회복 추세 보기"}[state.lang]||"View energy and recovery trends")} →</button></div>`;
 }
 function logBehaviorToday(kind,choice){
  const valid=ENGAGEMENT_TYPES.some(x=>x[0]===kind)&&['yes','no'].includes(choice);if(!valid)return false;
@@ -7121,7 +7121,7 @@ function dpDeviceSignalAssistant(){
  return `<section class="dp-signal-assistant"><div class="dp-signal-head"><div><h3>${label3('佩戴與信號品質','Collar fit & signal quality','착용·신호 품질')}</h3><p>${dpDeviceSignalText()}</p></div><span class="dp-signal-status ${refit?'dp105-refit':''}">${refit?label3('請重新佩戴','Re-fit collar','다시 착용'):label3('待驗證','Pending','확인 필요')}</span></div><p class="dp-signal-explain">${explanation}</p></section>`;
 }
 
-function deviceCenter(){return `<section class="card device-center"><div class="device-center-top"><button type="button" class="dp-device-open" data-action="device-detail" aria-label="${tr('查看設備資料','Device information','기기 정보')}">${dpDevicePhoto()}</button><button type="button" class="grow dp-device-identity" data-action="device-detail"><b>${state.connected?tr('目前已配對的項圈','Paired collar','현재 페어링된 목걸이'):tr('我的設備','My device','내 기기')}</b><strong>${devName()}</strong><small>${state.connected?`${state.deviceType==='4g'?'4G LTE':'4G LTE'} · ${tr('已配對','Paired','연결됨')}`:tr('搜尋附近項圈並完成配對','Search nearby and pair a collar','주변 목걸이를 찾아 연결하세요')}</small></button><span class="pill ${state.connected?'ok':'purple'}">${state.connected?tr('已配對','Paired','연결됨'):tr('未連線','Not paired','연결 안 됨')}</span></div><div class="device-center-actions">${button(tr('配對項圈','Pair collar','목걸이 연결'),'device-find','cta full')}</div></section>`;}
+function deviceCenter(){return `<section class="card device-center"><div class="device-center-top"><button type="button" class="dp-device-open" data-action="device-detail" aria-label="${tr('查看設備資料','Device information','기기 정보')}">${dpDevicePhoto()}</button><button type="button" class="grow dp-device-identity" data-action="device-detail"><b>${state.connected?((state.connected===true&&/^DP-VIRTUAL-/i.test(String(state.connectedId||'')))?({"zht":"虛擬項圈","zh":"虚拟项圈","en":"Virtual collar","ja":"仮想の首輪","ko":"가상 목걸이"}[state.lang]||"Virtual collar"):tr('目前已配對的項圈','Paired collar','현재 페어링된 목걸이')):tr('我的設備','My device','내 기기')}</b><strong>${devName()}</strong><small>${state.connected?`${state.deviceType==='4g'?'4G LTE':'4G LTE'} · ${((state.connected===true&&/^DP-VIRTUAL-/i.test(String(state.connectedId||'')))?({"zht":"虛擬配對","zh":"虚拟配对","en":"Virtual pairing","ja":"仮想ペアリング","ko":"가상 페어링"}[state.lang]||"Virtual pairing"):tr('已配對','Paired','연결됨'))}`:tr('搜尋附近項圈並完成配對','Search nearby and pair a collar','주변 목걸이를 찾아 연결하세요')}</small></button><span class="pill ${state.connected?'ok':'purple'}">${state.connected?((state.connected===true&&/^DP-VIRTUAL-/i.test(String(state.connectedId||'')))?({"zht":"虛擬配對","zh":"虚拟配对","en":"Virtual pairing","ja":"仮想ペアリング","ko":"가상 페어링"}[state.lang]||"Virtual pairing"):tr('已配對','Paired','연결됨')):tr('未連線','Not paired','연결 안 됨')}</span></div><div class="device-center-actions">${button(tr('配對項圈','Pair collar','목걸이 연결'),'device-find','cta full')}</div></section>`;}
 function wizardTitle(){return state.pairType==='4g'?'4G + GPS':state.pairType==='bt'?'Bluetooth':tr('選擇搜尋方式','Choose a connection type','연결 방식 선택')}
 let dpVerifiedScan=[],dpScanRequest=0,dpPairCommitRequest=0;
 function dpPairSearchResults(){
@@ -7458,7 +7458,7 @@ function alertsContent(){
  alerts=[...dpPendingToMe().map(r=>({id:r.id,title:label3('新的好友申請','New friend request','새 친구 요청'),desc:dpPetDisplayName(dpPetFromPublicId(r.fromId)),page:'friend'})),...chatAlerts,...visibleHealthIssues.map((i,j)=>({id:'health'+j,title:i.title,desc:i.why,page:'deep',index:i.index})),...visibleMeds.map((m,j)=>({id:'med'+j,title:label3('下一次用藥','Next dose','다음 복약')+' · '+dpL10nSample(m.name),desc:m.time+' · '+label3('待服用','Due','예정'),page:'med'})),...visibleVaccines.map((v,j)=>({id:'vx'+j,title:label3('疫苗接種提醒','Vaccination reminder','예방접종 알림'),desc:dpL10nSample(v.name)+' · '+v.date,page:'vaccines'}))];
  return `<div class="alerts-v44"><div class="alerts-hero"><span>${vicon('bell',24)}</span><div><h3>${label3('健康管理提醒','Health & care reminders','건강 및 돌봄 알림')}</h3><p>${label3('將重要變化、下次用藥和疫苗安排集中在此。','Important changes, medication and vaccines appear here.','중요 변화와 복약, 예방접종 알림을 이곳에서 확인하세요.')}</p></div></div>${geoHistory.length?`<h4>${geoLocale('電子圍欄事件紀錄','Geofence event history','전자 울타리 이벤트')}</h4>${geoHistory.map(e=>`<div class="alert-item-v44"><span class="alert-item-icon">${vicon('bell',17)}</span><span><strong>${geoLocale('越界測試','Safe-zone Exit Test','안전 구역 이탈 테스트')}</strong><small>${esc(e.pet)} · ${new Date(e.time).toLocaleString(state.lang==='en'?'en-US':state.lang==='ko'?'ko-KR':'zh-TW')} · ${geoLocale('本機保存，非推播','Saved locally, not push','로컬 저장, 푸시 아님')}</small></span></div>`).join('')}<button type="button" class="geo-clear-history" data-action="gps-clear-alerts">${geoLocale('清除本機越界紀錄','Clear local alert history','기기 내 알림 기록 삭제')}</button>`:''}<h4>${label3('目前提醒','Current reminders','현재 알림')} · ${alerts.length}</h4>${alerts.length?alerts.map(a=>`<button class="alert-item-v44" data-action="alert-open" data-page="${a.page}" data-index="${a.index??0}" data-chat="${esc(a.chatId||'')}"><span class="alert-item-icon">${vicon(a.page==='chat'?'message':a.page==='deep'?'activity':a.page==='med'?'med':'vaccine',18)}</span><span><strong>${esc(a.title)}</strong><small>${esc(a.desc)}</small></span>${vicon('chev',16)}</button>`).join(''):`<div class="family-empty">${label3('目前沒有需要處理的提醒。','No action needed right now.','현재 처리할 알림이 없습니다.')}</div>`}<h4>${label3('提醒設定','Reminder settings','알림 설정')}</h4>${[['health',label3('健康變化','Health changes','건강 변화')],['med',label3('用藥時間','Medication schedule','복약 일정')],['vaccine',label3('疫苗與體檢','Vaccines & exams','예방접종 및 검진')],['fence',label3('電子圍欄','Geofence','전자 울타리')]].map(([id,title])=>`<div class="permission-line"><div><b>${title}</b><small>${label3('本機提醒清單偏好','In-app reminder list','앱 내부 알림 목록 설정')}</small></div><button class="toggle-track ${flags[DP_NOTIFICATION_KEYS[id]]!==false?'on':''}" data-action="setting-notify" data-which="${id}"><i></i></button></div>`).join('')}<p class="notices">${label3('此設定只控制 APP 內一般提醒；紅色高風險提示與既有事件紀錄仍可查看。手機推播尚未連接。','Settings filter in-app reminders only. High-risk health warnings and event history remain. Push notifications are not connected.','앱 내부 일반 알림만 바뀝니다. 높은 위험 경고와 이벤트 기록은 유지되며 푸시는 연결되지 않았습니다.')}</p></div>`;
 }
-function privacyContent(){const gps=!selectedBlank()&&!isFreePet()&&gpsForCurrentPet()&&state.gpsEnabled;const shared=!selectedBlank()&&!isFreePet()&&!!state.gardenVisible;return `<div class="privacy-v44">${dp335PublicControls()}<div class="privacy-hero"><span>${vicon('shield',26)}</span><div><h3>${label3('你決定哪些資訊可以被看見','You control what gets shared','공유 정보는 직접 결정해요')}</h3><p>${label3('健康資料、定位和家庭授權是不同權限。','Health records, location and family permissions are separate.','건강 정보, 위치, 가족 권한은 별도입니다.')}</p></div></div><div class="privacy-data-row"><b>${label3('日常健康紀錄','Daily health records','일상 건강 기록')}</b><span>${label3('目前儲存在本機瀏覽器','Stored in this browser','현재 브라우저에 저장됨')}</span></div><div class="privacy-data-row"><b>${label3('GPS 位置','GPS location','GPS 위치')}</b><span>${state.deviceType==='4g'?(gps?label3('目前已開啟','Currently on','켜짐'):label3('目前已關閉','Currently off','꺼짐')):label3('尚未取得 GPS 定位','No GPS fix','GPS 위치 없음')}</span></div>${DP44_DISCOVERY?`<div class="privacy-data-row"><b>${label3('附近寵物可見性','Nearby pet visibility','주변 반려동물 공개')}</b><span>${shared?label3('已選擇開啟','Opted in','동의함'):label3('關閉','Off','꺼짐')}</span></div>`:''}<div class="privacy-data-row"><b>${label3('家庭存取權限','Family access','가족 접근 권한')}</b><span>${(state.familyMembers||[]).filter(r=>(r.petIndex??0)===state.dog).length} ${label3('筆本機授權','local authorizations','건 로컬 승인')}</span></div><div class="privacy-action-row"><button data-action="privacy-to-device">${vicon('device',16)} ${label3('裝置與 GPS 設定','Device & GPS settings','기기 및 GPS 설정')}</button><button data-action="privacy-to-family">${vicon('users',16)} ${label3('本機家庭授權體驗','Local Family Access','가족 권한 관리')}</button></div><h4>${label3('資料處理說明','Data handling','데이터 처리 안내')}</h4><div class="privacy-bullets"><p>${label3('你為寵物編輯的資料儲存在目前瀏覽器。','Your pet record edits are saved in this browser.','반려동물 기록의 수정 내용은 현재 브라우저에 저장됩니다.')}</p><p>${label3('沒有實際連接醫療服務、雲端健康檔案或跨裝置家庭共享。','No clinical services, cloud medical records or real cross-device family sharing are connected.','실제 의료 서비스나 기기 간 가족 공유와 연결되지 않았습니다.')}</p><p>${label3('目前未提供雲端儲存及跨裝置權限管理。','Cloud storage and cross-device permissions are unavailable.','클라우드 저장 및 기기 간 권한 관리는 제공되지 않습니다.')}</p></div>${window.DeepPetR26ReportBackup?.markup?.()||''}</div>`;}
+function privacyContent(){const gps=!selectedBlank()&&!isFreePet()&&gpsForCurrentPet()&&state.gpsEnabled;const shared=!selectedBlank()&&!isFreePet()&&!!state.gardenVisible;return `<div class="privacy-v44">${dp335PublicControls()}<div class="privacy-hero"><span>${vicon('shield',26)}</span><div><h3>${label3('你決定哪些資訊可以被看見','You control what gets shared','공유 정보는 직접 결정해요')}</h3><p>${label3('健康資料、定位和家庭授權是不同權限。','Health records, location and family permissions are separate.','건강 정보, 위치, 가족 권한은 별도입니다.')}</p></div></div><div class="privacy-data-row"><b>${label3('日常健康紀錄','Daily health records','일상 건강 기록')}</b><span>${(/DeepPetAndroid\//.test(navigator.userAgent)?({"zht":"儲存在此裝置","zh":"保存在此设备","en":"Stored on this device","ja":"この端末に保存","ko":"이 기기에 저장됨"}[state.lang]||"Stored on this device"):({"zht":"儲存在此瀏覽器","zh":"保存在此浏览器","en":"Stored in this browser","ja":"このブラウザに保存","ko":"이 브라우저에 저장됨"}[state.lang]||"Stored in this browser"))}</span></div><div class="privacy-data-row"><b>${label3('GPS 位置','GPS location','GPS 위치')}</b><span>${state.deviceType==='4g'?(gps?label3('目前已開啟','Currently on','켜짐'):label3('目前已關閉','Currently off','꺼짐')):label3('尚未取得 GPS 定位','No GPS fix','GPS 위치 없음')}</span></div>${DP44_DISCOVERY?`<div class="privacy-data-row"><b>${label3('附近寵物可見性','Nearby pet visibility','주변 반려동물 공개')}</b><span>${shared?label3('已選擇開啟','Opted in','동의함'):label3('關閉','Off','꺼짐')}</span></div>`:''}<div class="privacy-data-row"><b>${label3('家庭存取權限','Family access','가족 접근 권한')}</b><span>${(state.familyMembers||[]).filter(r=>(r.petIndex??0)===state.dog).length} ${label3('筆本機授權','local authorizations','건 로컬 승인')}</span></div><div class="privacy-action-row"><button data-action="privacy-to-device">${vicon('device',16)} ${label3('裝置與 GPS 設定','Device & GPS settings','기기 및 GPS 설정')}</button><button data-action="privacy-to-family">${vicon('users',16)} ${label3('本機家庭授權體驗','Local Family Access','가족 권한 관리')}</button></div><h4>${label3('資料處理說明','Data handling','데이터 처리 안내')}</h4><div class="privacy-bullets"><p>${(/DeepPetAndroid\//.test(navigator.userAgent)?({"zht":"你編輯的寵物紀錄會儲存在此裝置。","zh":"你编辑的宠物记录会保存在此设备。","en":"Your edits to pet records are saved on this device.","ja":"編集したペットの記録はこの端末に保存されます。","ko":"수정한 반려동물 기록은 이 기기에 저장됩니다."}[state.lang]||"Your edits to pet records are saved on this device."):({"zht":"你編輯的寵物紀錄會儲存在此瀏覽器。","zh":"你编辑的宠物记录会保存在此浏览器。","en":"Your edits to pet records are saved in this browser.","ja":"編集したペットの記録はこのブラウザに保存されます。","ko":"수정한 반려동물 기록은 이 브라우저에 저장됩니다."}[state.lang]||"Your edits to pet records are saved in this browser."))}</p><p>${label3('沒有實際連接醫療服務、雲端健康檔案或跨裝置家庭共享。','No clinical services, cloud medical records or real cross-device family sharing are connected.','실제 의료 서비스나 기기 간 가족 공유와 연결되지 않았습니다.')}</p><p>${label3('目前未提供雲端儲存及跨裝置權限管理。','Cloud storage and cross-device permissions are unavailable.','클라우드 저장 및 기기 간 권한 관리는 제공되지 않습니다.')}</p></div>${window.DeepPetR26ReportBackup?.markup?.()||''}</div>`;}
 
 // Local preview ownership: LAFA (slot 0) and profiles added on this browser.
 // Gallery slots are read-only. This is a UI/local persistence guard, not server authentication.
@@ -7575,7 +7575,7 @@ if(m==='vax-delete')return f(label3('刪除疫苗紀錄','Delete vaccination','�
  <div class="fence-confirm"><p>${state.fenceEditMode?geoLocale('完成手繪後點「儲存並完成」，會立即套用新圍欄、儲存全部設定並返回首頁。','When done drawing, Save & finish applies the new safe zone, saves everything and returns Home.','그리기를 마친 뒤 저장하고 완료하면 울타리가 적용되고 홈으로 돌아갑니다.'):state.geofenceEnabled?geoLocale('目前圍欄已啟用。想調整範圍請點重新描繪。','Geofence is enabled. Tap Redraw to change its shape.','전자 울타리가 켜져 있습니다. 변경하려면 다시 그리세요.'):geoLocale('電子圍欄已關閉，仍可使用 GPS 查看寵物位置。','Geofence is off. GPS positioning still works.','전자 울타리가 꺼져 있어도 GPS 위치 확인이 가능합니다.')}</p>${state.fenceEditMode?`<button type="button" class="cta full" data-action="save-fence-shape" ${state.fenceDraft?.length>=3?'':'disabled'}>${geoLocale('儲存並完成','Save & finish','저장하고 완료')}</button>`:`<button class="cta full dp-save-geofence-settings" data-action="save-geofence-settings">${geoLocale('儲存並完成','Save & finish','저장하고 완료')}</button>`}</div>`:`<p class="gps-prereq">${label3('先開啟 GPS，才能畫出或啟用電子圍欄。','Turn on GPS before drawing or enabling a geofence.','GPS를 켜야 지오펜스를 설정할 수 있습니다.')}</p>`}</section>
  </div>`);
  if(m==='pair-wizard')return f(tr('尋找並配對項圈','Find & pair a collar','목걸이 검색 및 연결'),wizardView());
-if(m==='device-detail')return f(t('myDevice'),`<div class="device-modal-summary"><div class="pair-picked">${dpDevicePhoto()}<div><b>${devName()}</b><small>${state.connected?tr('目前已配對','Currently paired','현재 연결됨'):tr('尚未配對','Not paired','연결되지 않음')}</small></div></div><p class="notices">${state.connected&&state.deviceType==='4g'?tr('已配對 4G 項圈；可在我的頁面獨立控制 GPS 與電子圍欄。','4G collar paired; GPS and geofence can be controlled separately from Me.','4G 목걸이가 연결되었으며 GPS와 지오펜스를 별도로 설정할 수 있습니다.'):tr('裝置版本只能在完成配對後改變。','Device type changes only after pairing completes.','연결 완료 후에만 기기 종류가 변경됩니다.')}</p></div>${button(tr('配對項圈','Pair collar','목걸이 연결'),'device-find','cta full')}`);
+if(m==='device-detail')return f(t('myDevice'),`<div class="device-modal-summary"><div class="pair-picked">${dpDevicePhoto()}<div><b>${devName()}</b><small>${state.connected?((state.connected===true&&/^DP-VIRTUAL-/i.test(String(state.connectedId||'')))?({"zht":"虛擬配對","zh":"虚拟配对","en":"Virtual pairing","ja":"仮想ペアリング","ko":"가상 페어링"}[state.lang]||"Virtual pairing"):tr('目前已配對','Currently paired','현재 연결됨')):tr('尚未配對','Not paired','연결되지 않음')}</small></div></div><p class="notices">${state.connected&&state.deviceType==='4g'?((state.connected===true&&/^DP-VIRTUAL-/i.test(String(state.connectedId||'')))?({"zht":"尚未連接實體項圈。GPS 位置與圍欄狀態均為預載資料。","zh":"尚未连接实体项圈。GPS 位置与围栏状态均为预载数据。","en":"No physical collar is connected. GPS locations and geofence status use preloaded data.","ja":"実際の首輪は接続されていません。GPS 位置と安全エリアの状態には、あらかじめ用意したデータを使用しています。","ko":"실제 목걸이가 연결되지 않았습니다. GPS 위치와 지오펜스 상태는 미리 저장된 데이터입니다."}[state.lang]||"No physical collar is connected. GPS locations and geofence status use preloaded data."):tr('已配對 4G 項圈；可在我的頁面獨立控制 GPS 與電子圍欄。','4G collar paired; GPS and geofence can be controlled separately from Me.','4G 목걸이가 연결되었으며 GPS와 지오펜스를 별도로 설정할 수 있습니다.')):tr('裝置版本只能在完成配對後改變。','Device type changes only after pairing completes.','연결 완료 후에만 기기 종류가 변경됩니다.')}</p></div>${button(tr('配對項圈','Pair collar','목걸이 연결'),'device-find','cta full')}`);
 if(m==='shop')return f(tr('DeepPet 商城','DeepPet Store','DeepPet 스토어'),shopView());
 if(m==='language-detail')return f(t('language'),`<p class="notices">${tr('選擇介面語言。所有主頁、健康記錄、設備與商城的標籤將切換。','Select a language for the Home, Deep, Health, devices and Store screens.','홈, 심층, 건강, 기기 및 상점의 언어를 변경합니다.')}</p><div class="language-option-list">${[['zht',label3('繁體中文','Traditional Chinese','중국어 번체')],['zh',label3('簡體中文','Simplified Chinese','중국어 간체')],['en',label3('英文','English','영어')],['ko','한국어（Korean）'],['ja','日本語']].map(([id,name])=>`<button class="language-option ${state.lang===id?'active':''}" data-action="pick-language" data-lang="${id}"><span class="language-radio"></span><span>${name}</span>${state.lang===id?'<span class="lang-check">✓</span>':''}</button>`).join('')}</div><p class="notices">${tr('切換後會保留目前寵物與健康資料。','Your current pet and data will be preserved.','선택한 반려동물과 데이터는 유지됩니다.')}</p>`);
 if(m==='shop-checkout')return f(tr('訂購預覽','Order Summary','주문 미리보기'),shopCheckout());
@@ -7589,7 +7589,7 @@ if(m==='meal-edit')return f(label3('修改餐食紀錄','Edit meal record','식�
  if(m==='garden-profile')return f(tr('公開寵物主頁','Public pet profile','공개 반려동물 프로필'),gardenPublicProfile());
 if(m==='garden-chat')return f(tr('寵物私訊','Pet messages','펫 메시지'),chatView());
 if(m==='family-detail')return f(t('family'),`<p class="notices">${label3('家庭跨帳號授權尚未連線。','Approval is local; cross-device sharing is unavailable.','로컬 권한 체험입니다. 다른 기기나 계정에 실제 건강 기록 접근 권한이 주어지지 않습니다.')}</p>`+familyShareContent());
-if(m==='privacy-detail')return f(t('privacy'),selectedBlank()?`<div class="privacy-v44"><div class="privacy-hero"><span>${vicon('shield',26)}</span><div><h3>${label3('空白檔案尚無寵物健康資料','A blank profile has no pet health records','빈 프로필에는 반려동물 건강 정보가 없습니다.')}</h3><p>${label3('建立寵物檔案後，可在這裡管理各隻寵物自己的資料與權限。','Create a pet profile to manage its own records and permissions.','프로필을 만든 후 개별 기록과 권한을 관리하세요.')}</p></div></div><p class="notices">${label3('現階段所有自行輸入的紀錄僅保存在本機瀏覽器；尚未開放跨裝置家庭共享。','Pet record edits are stored in this browser. Cross-device family sharing is not available.','보호자 입력 기록은 이 브라우저에만 저장되며 기기 간 가족 공유는 지원되지 않습니다.')}</p></div>`:privacyContent());
+if(m==='privacy-detail')return f(t('privacy'),selectedBlank()?`<div class="privacy-v44"><div class="privacy-hero"><span>${vicon('shield',26)}</span><div><h3>${label3('空白檔案尚無寵物健康資料','A blank profile has no pet health records','빈 프로필에는 반려동물 건강 정보가 없습니다.')}</h3><p>${label3('建立寵物檔案後，可在這裡管理各隻寵物自己的資料與權限。','Create a pet profile to manage its own records and permissions.','프로필을 만든 후 개별 기록과 권한을 관리하세요.')}</p></div></div><p class="notices">${(/DeepPetAndroid\//.test(navigator.userAgent)?({"zht":"你輸入的紀錄會儲存在此裝置。目前尚未開放跨裝置家庭共享。","zh":"你输入的记录会保存在此设备。目前暂不支持跨设备家庭共享。","en":"Records you enter are saved on this device. Family sharing across devices is unavailable.","ja":"入力した記録はこの端末に保存されます。端末間の家族共有には対応していません。","ko":"입력한 기록은 이 기기에 저장됩니다. 기기 간 가족 공유는 지원되지 않습니다."}[state.lang]||"Records you enter are saved on this device. Family sharing across devices is unavailable."):({"zht":"你輸入的紀錄會儲存在此瀏覽器。目前尚未開放跨裝置家庭共享。","zh":"你输入的记录会保存在此浏览器。目前暂不支持跨设备家庭共享。","en":"Records you enter are saved in this browser. Family sharing across devices is unavailable.","ja":"入力した記録はこのブラウザに保存されます。端末間の家族共有には対応していません。","ko":"입력한 기록은 이 브라우저에 저장됩니다. 기기 간 가족 공유는 지원되지 않습니다."}[state.lang]||"Records you enter are saved in this browser. Family sharing across devices is unavailable."))}</p></div>`:privacyContent());
 if(m==='alerts')return f(t('alerts'),alertsContent());
 return f(t('preview'),'');
 }
@@ -8019,7 +8019,13 @@ case 'family-deny':{const id=target.dataset.id;if(!(state.familyJoinRequests||[]
 case 'family-revoke':{const id=target.dataset.id;if(!(state.familyMembers||[]).some(r=>r.id===id&&(r.petIndex??0)===state.dog))break;if(!dpRootCommit(['familyMembers','familyPermissions','dp335FamilyScopes'],()=>{if(state.dp335FamilyScopes)delete state.dp335FamilyScopes[dp335FamilyKey(state.dog,id)];const member=state.familyMembers.find(r=>r.id===id&&(r.petIndex??0)===state.dog);state.familyMembers=state.familyMembers.filter(r=>r.id!==id||(r.petIndex??0)!==state.dog);if(member&&state.familyPermissions)delete state.familyPermissions[`${state.dog}:${member.name}`];}))break;renderModal();toast(label3('已撤銷本機授權紀錄','Local authorization revoked','로컬 승인을 철회했습니다.'));break;}
 case 'privacy-to-family':openModal('family-detail');break;
 case 'privacy-to-device':closeModal();state.tab='me';render(true);openModal('device-detail');break;
-case 'summary-category':closeModal();state.tab='deep';state.deepType=Number(target.dataset.index)||0;render(true);break;
+case 'summary-category':{
+  const index=Number(target.dataset.index);
+  if(![0,1,2].includes(index))break;
+  closeModal();state.tab='deep';state.detail=null;state.deepType=index;state.range=1;
+  state.deepSelectedDate=iso(localDate());state.dp1007DayManuallyChosen=false;
+  state.chartPoint=-1;state.sleepMatrixExpanded=false;render(true);break;
+ }
  case 'rhythm-to-deep':{const k=target.dataset.key==='stable'?'stable':target.dataset.key==='load'?'load':'calm';state.modal='';state.tab='deep';state.detail=null;state.deepType=k==='stable'?0:2;state.range=1;state.deepSelectedDate=iso(localDate());state.dp1007DayManuallyChosen=false;render(true);requestAnimationFrame(()=>{const el=document.querySelector('.dp-component-entry[data-score-key="'+k+'"]')||document.querySelector('#dp-component-section');if(el){const pane=document.querySelector('#main-scroll');if(pane){pane.scrollTo({top:Math.max(0,el.getBoundingClientRect().top-pane.getBoundingClientRect().top+pane.scrollTop-28),behavior:'smooth'});}}});break;}
 case 'alert-open':{const page=target.dataset.page;if(page==='friend'){closeModal();dpOpenFriendsInbox();break;}if(page==='chat'){closeModal();state.tab='me';state.detail=null;render(true);dpOpenChat(target.dataset.chat);render();break;}closeModal();if(page==='deep'){state.tab='deep';state.deepType=Number(target.dataset.index)||0;}else{state.tab='health';state.detail=page;}render(true);break;}
 case 'dp335-public-field':if(dp335SetPublic(target.dataset.key))renderModal();break;
@@ -14222,7 +14228,7 @@ function dp41IntakeRoster(){
  return '<details class="dp41-intake-roster" style="text-align:left;margin:6px 0 12px;font-size:13px;line-height:1.45;color:inherit"><summary style="cursor:pointer;min-height:32px;padding:7px 4px;box-sizing:border-box">'+who+' <span style="font-size:12px;text-decoration:underline">'+escapeHTML(dpR34AllPetsLabel())+' ('+all.length+')</span></summary><div style="max-height:28vh;overflow-y:auto;overscroll-behavior:contain;padding:0 8px 8px">'+group(dpR34RosterLabel(),core,'core')+group(dpR34OtherPetsLabel(),other,'other')+'</div></details>';
 }
 function intakeSourceCards(){const l=ic(),u=intakeUI(),icons={camera:'<path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/>',photo:'<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 5-5 4 4 4-5 5 6"/>',file:'<path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/>'};return `<div class="dp379r18-sources" role="group" aria-label="${u.prompt}">${['camera','photo','file'].map(k=>`<button type="button" class="dp379r18-source" data-dp921="source" data-source="${k}"><span class="dp379r18-source-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${icons[k]}</svg></span><span class="dp379r18-source-text"><strong>${l[k]}</strong><small>${u[k+'Desc']}</small></span><svg class="dp379r18-chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 6 6 6-6 6"/></svg></button>`).join('')}</div>`;}
-function intakeSourceHeader(){const l=ic(),u=intakeUI();return `<button type="button" class="dp916-x dp379r18-close" data-dp921="cancel" aria-label="${u.close}">×</button><h2>${l.title}</h2><p class="dp379r18-prompt">${u.prompt}</p>`;}
+function intakeSourceHeader(){const l=ic(),u=intakeUI();return `<button type="button" class="dp916-x dp379r18-close" data-dp921="cancel" aria-label="${dp42Words('返回','返回','Back','戻る','뒤로')}"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><h2>${l.title}</h2><p class="dp379r18-prompt">${u.prompt}</p>`;}
 function intakeSourceFooter(){return `<p class="dp379r18-source-foot">${intakeUI().foot}<br>${ic().limit}</p>`;}
 function intakeValid(e){return dp335CanWrite()&&editor===e&&state.dog===e.pet&&state.dpPetEpoch===e.epoch;}
 function intakeType(f){return /^image\//i.test(f.type)||/\.(png|jpe?g|webp|bmp|gif|tiff?)$/i.test(f.name)?'image':f.type==='application/pdf'||/\.pdf$/i.test(f.name)?'pdf':f.type==='text/plain'||/\.txt$/i.test(f.name)?'text':'';}
@@ -14240,7 +14246,7 @@ function intakeSource(source){if(!dp335CanWrite()||!['camera','photo','file'].in
 let intakePickerSeq=0;
 function intakeInput(){const camera=editorSource==='camera',accept=editorSource==='file'?'application/pdf,text/plain,image/*':'image/*';editor.pickerToken=String(++intakePickerSeq);return `<input data-picker-token="${editor.pickerToken}" id="dp921-import-picker" type="file" accept="${accept}" ${camera?'capture="environment"':'multiple'} style="position:absolute;opacity:0;width:1px;height:1px;pointer-events:none" tabindex="-1" aria-hidden="true">`;}
 function intakeFilesMarkup(e,editable){const l=ic();return `<div class="dp379r13-file-list">${(e.files||[]).map((x,i)=>`<div class="dp379r13-file" data-ocr-state="${escapeHTML(x.status||'pending')}" data-ocr-error="${escapeHTML(x.error||'')}"><details ${editable&&!e.busy&&x.preview&&i===e.files.length-1?'open':''}><summary><span data-dp921-raw>${escapeHTML(x.file.name)}</span> · ${escapeHTML(l[x.status||'pending']||l.pending)}</summary>${x.status==='fail'?`<p class="dp916-muted">${l.empty}</p>`:''}${x.preview?`<img src="${escapeHTML(x.preview)}" alt="${escapeHTML(x.file.name)}">`:''}${x.text?`<pre data-dp921-raw>${escapeHTML(x.text)}</pre>`:''}</details>${editable&&!e.busy?`<button type="button" data-dp921="import-remove" data-index="${i}" class="dp916-secondary">${l.remove}</button>`:''}</div>`).join('')}</div>`;}
-function paintIntake(){const e=editor;if(!e||!intakeValid(e))return;let host=document.getElementById('dp921-editor');if(!host){host=document.createElement('div');host.id='dp921-editor';document.body.append(host);}const l=ic(),u=intakeUI(),empty=!e.files.length;host.innerHTML=`<div class="dp916-shade"><section class="dp916-sheet dp921-sheet dp379r18-intake ${empty?'dp379r18-source-sheet':''}" role="dialog" aria-modal="true" aria-label="${l.title}">${empty?intakeSourceHeader():`<button type="button" class="dp916-x dp379r18-close" data-dp921="cancel" aria-label="${u.close}">×</button><h2>${l.title}</h2><p class="dp379r18-file-count">${l.original} · ${e.files.length}</p>`}${dp41IntakeRoster()}${intakeInput()}${empty?intakeSourceCards():intakeFilesMarkup(e,true)}${e.message?`<p role="status" aria-live="polite">${escapeHTML(e.message)}</p>`:''}${e.busy?`<button class="dp916-secondary dp921-full" data-dp921="import-stop">${l.stop}</button>`:empty?'':`${e.files.length===1&&e.files[0].source==='camera'&&e.files[0].status==='fail'?'<button type="button" class="dp916-primary dp921-full" data-dp921="import-add" data-retake="1">'+dp37Retake(true)+'</button>':''}<button type="button" class="dp916-secondary dp921-full dp379r18-add" data-dp921="import-switch" aria-expanded="${!!e.sourceChoice}">${e.sourceChoice?u.less:'＋ '+u.more}</button>${e.sourceChoice?intakeSourceCards():''}<button class="dp916-primary dp921-full" data-dp921="import-read">${l.read}</button><button class="dp916-secondary dp921-full" data-dp921="import-review">${l.manual}</button>`}${empty?intakeSourceFooter():`<p class="dp379r18-source-foot">${l.limit}<br>${l.network}</p>`}</section></div>`;}
+function paintIntake(){const e=editor;if(!e||!intakeValid(e))return;let host=document.getElementById('dp921-editor');if(!host){host=document.createElement('div');host.id='dp921-editor';document.body.append(host);}const l=ic(),u=intakeUI(),empty=!e.files.length;host.innerHTML=`<div class="dp916-shade"><section class="dp916-sheet dp921-sheet dp379r18-intake ${empty?'dp379r18-source-sheet':''}" role="dialog" aria-modal="true" aria-label="${l.title}">${empty?intakeSourceHeader():`<button type="button" class="dp916-x dp379r18-close" data-dp921="cancel" aria-label="${dp42Words('返回','返回','Back','戻る','뒤로')}"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><h2>${l.title}</h2><p class="dp379r18-file-count">${l.original} · ${e.files.length}</p>`}${dp41IntakeRoster()}${intakeInput()}${empty?intakeSourceCards():intakeFilesMarkup(e,true)}${e.message?`<p role="status" aria-live="polite">${escapeHTML(e.message)}</p>`:''}${e.busy?`<button class="dp916-secondary dp921-full" data-dp921="import-stop">${l.stop}</button>`:empty?'':`${e.files.length===1&&e.files[0].source==='camera'&&e.files[0].status==='fail'?'<button type="button" class="dp916-primary dp921-full" data-dp921="import-add" data-retake="1">'+dp37Retake(true)+'</button>':''}<button type="button" class="dp916-secondary dp921-full dp379r18-add" data-dp921="import-switch" aria-expanded="${!!e.sourceChoice}">${e.sourceChoice?u.less:'＋ '+u.more}</button>${e.sourceChoice?intakeSourceCards():''}<button class="dp916-primary dp921-full" data-dp921="import-read">${l.read}</button><button class="dp916-secondary dp921-full" data-dp921="import-review">${l.manual}</button>`}${empty?intakeSourceFooter():`<p class="dp379r18-source-foot">${l.limit}<br>${l.network}</p>`}</section></div>`;}
 const DP_EXAM_TEXT_LIMIT=180000;
 function intakeAdd(files){const e=editor;if(!e||!intakeValid(e)||e.busy||e.saving)return;if(!files.length)return;const l=ic();let error='';for(const f of files){if(!intakeType(f)){error=l.unsupported;continue;}if(e.files.length>=10||f.size>20*1024*1024||!f.size){error=l.limit;continue;}if(e.files.some(x=>x.file===f)){continue;}if(editorSource==='camera'&&e.retake&&e.files.length===1&&e.files[0]===e.retake&&e.retake.status==='fail'&&intakeType(f)==='image'){const old=e.files.pop();if(old.preview)URL.revokeObjectURL(old.preview);}e.retake=null;e.files.push({file:f,source:editorSource,preview:intakePreview(f),status:'',text:''});}e.raw='';e.reviewed=false;e.message=error;paintIntake();}
 function dpR26ShowSourceLine(e,index,rowEl){
@@ -14603,7 +14609,7 @@ function paintEditor(mode){let host=document.getElementById('dp921-editor');if(!
  const groupNames=[['blood','血液與其他'],['hepatic','肝功能'],['renal','腎功能'],['metabolic','代謝與體況'],['cardiac','心臟與循環'],['resp','呼吸與氧合']];
  const itemGroups=editor.items.map((x,i)=>({group:root.DeepPetLabEvidence?.family(x.name)||'blood',html:rowParts[i]}));
  const chunks=groupNames.map(([id,title])=>{const entries=itemGroups.filter(x=>x.group===id);if(!entries.length)return '';return `<details class="dp924-editor-group" data-group="${id}" ${editor.openGroup===id?'open':''}><summary><strong>${title}</strong><span>${entries.length} 項指標 · ${loc('點擊展開核對','Tap to review','눌러 확인','タップして展開')}</span></summary><div class="dp924-editor-group-body">${entries.map(e=>e.html).join('')}</div></details>`;}).filter(Boolean).join('');
- host.innerHTML=`<div class="dp916-shade"><section class="dp916-sheet dp921-sheet" role="dialog" aria-modal="true" aria-label="${title}"><button class="dp916-x" data-dp921="cancel" aria-label="${intakeUI().close}">×</button><h2>${editor.id?dp42Words('編輯體檢報告','编辑体检报告','Edit checkup report','検査報告書を編集','검진 보고서 편집'):title}</h2>${dp41IntakeRoster()}<p class="dp921-template-note">${editor.imported?ic().reviewNote:loc('核對檢驗數值與參考區間。','Review results and reference ranges.','검사 결과와 참고 범위를 확인하세요.','結果と基準範囲を確認してください。')}</p>${editor.imported?intakeReviewMarkup(editor):''}<div class="dp921-meta"><label>${loc('採樣／檢測日期','Collection / test date','채혈 / 검사일','採取・検査日')}<input id="dp921-date" type="date" max="${dateToday()}" value="${escapeHTML(editor.date)}" required/></label><label>${loc('檢測時間（選填）','Test time (optional)','검사 시간(선택)','検査時刻（任意）')}<input id="dp921-exam-time" type="time" step="1" value="${escapeHTML(editor.examTime||'')}"/></label><label>醫療機構<input id="dp921-clinic" value="${escapeHTML(editor.clinic)}" required/></label><label>檢測當日年齡（歲，可選）<input id="dp921-age-at-exam" type="number" min="0" max="40" step=".1" value="${escapeHTML(editor.ageAtExamYears)}"/></label><label>檢測當日體重（kg，可選）<input id="dp921-weight-at-exam" type="number" min=".1" max="200" step=".1" value="${escapeHTML(editor.weightAtExamKg)}"/></label></div>${dpExamRoleEditor(editor)}<p class="dp916-muted">${loc("採樣日期優先定位健康紀錄；上傳時間不影響計分。","Collection date takes priority for health history; upload time does not affect scoring.","채취일을 건강 기록의 기준으로 사용하며 업로드 시간은 점수에 영향을 주지 않습니다.","採取日を優先します。")}</p><h3>檢驗結果 · ${editor.items.length} 項（可逐項修改）</h3><div class="dp921-editor-results">${chunks}</div><button class="dp916-secondary dp921-full" data-dp921="add-item">＋ 新增一項檢驗指標</button><div class="dp921-sticky">${editor.imported?`<label class="dp379r13-confirm"><input id="dp921-review-confirm" type="checkbox" ${editor.reviewed?'checked':''}/> ${ic().confirm}</label>`:''}<button class="dp916-secondary" data-dp921="cancel">取消</button><button class="dp916-primary" data-dp921="save">確認並保存完整報告</button></div></section></div>`;
+ host.innerHTML=`<div class="dp916-shade"><section class="dp916-sheet dp921-sheet" role="dialog" aria-modal="true" aria-label="${title}"><button class="dp916-x" data-dp921="cancel" aria-label="${dp42Words('返回','返回','Back','戻る','뒤로')}"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><h2>${editor.id?dp42Words('編輯體檢報告','编辑体检报告','Edit checkup report','検査報告書を編集','검진 보고서 편집'):title}</h2>${dp41IntakeRoster()}<p class="dp921-template-note">${editor.imported?ic().reviewNote:loc('核對檢驗數值與參考區間。','Review results and reference ranges.','검사 결과와 참고 범위를 확인하세요.','結果と基準範囲を確認してください。')}</p>${editor.imported?intakeReviewMarkup(editor):''}<div class="dp921-meta"><label>${loc('採樣／檢測日期','Collection / test date','채혈 / 검사일','採取・検査日')}<input id="dp921-date" type="date" max="${dateToday()}" value="${escapeHTML(editor.date)}" required/></label><label>${loc('檢測時間（選填）','Test time (optional)','검사 시간(선택)','検査時刻（任意）')}<input id="dp921-exam-time" type="time" step="1" value="${escapeHTML(editor.examTime||'')}"/></label><label>醫療機構<input id="dp921-clinic" value="${escapeHTML(editor.clinic)}" required/></label><label>檢測當日年齡（歲，可選）<input id="dp921-age-at-exam" type="number" min="0" max="40" step=".1" value="${escapeHTML(editor.ageAtExamYears)}"/></label><label>檢測當日體重（kg，可選）<input id="dp921-weight-at-exam" type="number" min=".1" max="200" step=".1" value="${escapeHTML(editor.weightAtExamKg)}"/></label></div>${dpExamRoleEditor(editor)}<p class="dp916-muted">${loc("採樣日期優先定位健康紀錄；上傳時間不影響計分。","Collection date takes priority for health history; upload time does not affect scoring.","채취일을 건강 기록의 기준으로 사용하며 업로드 시간은 점수에 영향을 주지 않습니다.","採取日を優先します。")}</p><h3>檢驗結果 · ${editor.items.length} 項（可逐項修改）</h3><div class="dp921-editor-results">${chunks}</div><button class="dp916-secondary dp921-full" data-dp921="add-item">＋ 新增一項檢驗指標</button><div class="dp921-sticky">${editor.imported?`<label class="dp379r13-confirm"><input id="dp921-review-confirm" type="checkbox" ${editor.reviewed?'checked':''}/> ${ic().confirm}</label>`:''}<button class="dp916-secondary" data-dp921="cancel">取消</button><button class="dp916-primary" data-dp921="save">確認並保存完整報告</button></div></section></div>`;
 }
 function captureEditor(){if(!editor)return;const previousDate=editor.date,previousTime=editor.examTime||'',previousRoles=JSON.stringify(dpExamRoleDraft(editor.reportedDates));editor.date=document.getElementById('dp921-date')?.value??editor.date;editor.examTime=document.getElementById('dp921-exam-time')?.value??editor.examTime??'';editor.clinic=document.getElementById('dp921-clinic')?.value??editor.clinic;editor.ageAtExamYears=document.getElementById('dp921-age-at-exam')?.value??editor.ageAtExamYears;editor.weightAtExamKg=document.getElementById('dp921-weight-at-exam')?.value??editor.weightAtExamKg;
  if(editor.imported){editor.raw=document.getElementById('dp921-raw-text')?.value??editor.raw;editor.reviewed=document.getElementById('dp921-review-confirm')?.checked===true;}
@@ -15205,11 +15211,11 @@ return {version:'10.226',evaluate,labCalibration,ageFromScore,triage};
   if(el?.dataset?.action==='dp928-model-back'){const origin=['home','health','me'].includes(state.dp928WellnessOrigin)?state.dp928WellnessOrigin:'me';state.tab=origin;state.detail=null;state.modal='';render(true);return;}
   if(el?.dataset?.action==='dp928-source'){const target=el.dataset.target;
     state.detail=null;state.modal='';
-    if(target==='exams'){state.tab='health';render(true);root.DeepPetExam921?.showList?.();return;}
+    if(target==='exams'){root.DeepPetExam921?.showList?.();return;}
     if(target==='baseline'){state.tab='me';state.detail='baseline-page';render(true);return;}
     state.tab='deep';state.deepType=target==='sleep'?1:target==='energy'?2:0;state.range=30;render(true);return;
   }
-  if(el?.dataset?.action==='dp925-open-exams'){state.tab='health';state.detail=null;state.modal='';render(true);root.DeepPetExam921?.showList?.();return;}
+  if(el?.dataset?.action==='dp925-open-exams'){state.modal='';root.DeepPetExam921?.showList?.();return;}
   return previousAction(el);
  };
  const priorRender=render;
@@ -25262,53 +25268,232 @@ return Object.freeze({version:'10.44',create,waveformPresent});
   dp90WaveDate:state.dp90WaveDate||null,dp932WaveMinute:state.dp932WaveMinute??null});
  const routeKey=r=>[r.owner,r.tab,r.detail,r.modal,r.deepType,r.range,r.deepSelectedDate,
   r.dp90WaveKind,r.dp90WaveDate,r.dp932WaveMinute].join('|');
- let last=snapshot(),restoring=false,historyReady=false,backDepth=0;
- function remember(next){
-  if(!root.history?.pushState||!root.history?.replaceState)return;
-  try{
-   if(!historyReady){root.history.replaceState({...(root.history.state||{}),deepPetRoute:last},'');historyReady=true;}
-   if(next.owner!==last.owner){
-    // Changing pets creates a new source-of-truth context; a browser Back
-    // must not resurrect a previous pet's cached scores or detail state.
-    root.history.replaceState({...(root.history.state||{}),deepPetRoute:next},'');
-   }else if(routeKey(next)!==routeKey(last)){
-    // UI back and successful editor dismissal must replace the route. The
-    // former unconditional push reopened the old detail/editor on Back.
-    const goingBack=backDepth>0||(last.modal&&!next.modal);
-    if(goingBack)root.history.replaceState({...(root.history.state||{}),deepPetRoute:next},'');
-    else root.history.pushState({deepPetRoute:next},'');
+ // R46 Fix 3. Keep the route of a page and the way it was opened separate.
+ // The browser only receives a visit token and the original route fields.
+ // Filter/scroll context stays in this document, isolated by profile + visit.
+ const frames=new Map(), tabs=['home','deep','health','me'];
+ const scroller=()=>root.document?.getElementById('main-scroll');
+ const tabLabel=()=>typeof t==='function'?t(state.tab):'';
+ const backLabel=()=>({zht:'返回',zh:'返回',en:'Back',ja:'戻る',ko:'뒤로'})[state.lang]||'Back';
+ const volatileKeys=('dp1007DayManuallyChosen dp90WaveKind dp90WaveDate dp932WaveMinute dp932WaveDays dp932EnergyMinute dp905WaveMode dp905WaveRange dp905OriginDetail dp905ChosenDate dp905PickedEvent dp904WaveSelected dp936EnergyDate dp936EnergyMinute dp70WatchCode dp909FromTodo dp909FromWatchAll dp932CareDetail dp934CareDetail healthReturnFromSummary healthSummaryDays reportListExpanded vetBackDetail dp928WellnessOrigin dp931ModelOrigin dp932AllAlerts sleepMatrixExpanded attentionExpanded showAllRec foodWindowMode foodSelectedDate chartPoint').split(' ');
+ let stopAlign=()=>{};
+ let serial=0, current=null, restoring=false, queued=false, intent=null, pending=null, modalSlot=false;
+ const restricted=()=>state.dpExternalPublic||root.DeepPetPrivacy375?.restricted?.();
+ const stamp=()=>({deepPetRoute:snapshot(),dpVisit:current?.id,dpSheet:modalSlot});
+ const valid=f=>!!f&&f.route.owner===ownIdentity();
+ const parent=()=>frames.get(current?.parent);
+ function mark(add){
+  if(!root.history?.pushState||!current)return false;
+  try{root.history[add?'pushState':'replaceState'](stamp(),'');return true;}catch{return false;}
+ }
+ function settings(frame){
+  frame.route={...snapshot(),modal:''};
+  frame.options=Object.fromEntries(volatileKeys.map(k=>[k,state[k]]));
+  frame.calendar=root.DeepPetR21History?.visit?.()||null;
+  frame.alert=state.dp1059AlertFocus||null;
+  frame.origin=state.dp919AlertReturnTab||null;
+ }
+ function position(){
+  const m=scroller();
+  if(!valid(current)||!m||restoring)return;
+  current.y=m.scrollTop;
+  current.x=m.querySelector('.pet-top-strip')?.scrollLeft||0;
+ }
+ function fresh(from){
+  const f={id:++serial,parent:from?.id||0,y:0,x:0,linked:false};
+  settings(f);frames.set(f.id,f);
+  if(frames.size>96)frames.delete(frames.keys().next().value);
+  return f;
+ }
+ const glyph='<svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>';
+ function decorate(){
+  const m=scroller(),app=m?.parentElement;
+  if(!app)return;
+  const old=app.querySelector(':scope > #dp-route-head');
+  if(!valid(parent())||restricted()){
+   old?.remove();m.removeAttribute('data-dp-drill');
+  }else{
+   let bar=old;
+   if(!bar){
+    bar=document.createElement('header');bar.id='dp-route-head';
+    bar.innerHTML='<button type="button" id="dp-route-back">'+glyph+'<span></span></button><strong></strong>';
+    m.before(bar);
    }
-   last=next;
-  }catch{}
+   m.setAttribute('data-dp-drill','1');
+   const btn=bar.firstElementChild,title=bar.lastElementChild;
+   const text=backLabel(),page=m.querySelector('.dp-independent-head > b,.dp70-detail-nav > b')?.textContent?.trim()||tabLabel();
+   if(btn.lastElementChild.textContent!==text)btn.lastElementChild.textContent=text;
+   btn.setAttribute('aria-label',text);
+   if(title.textContent!==page)title.textContent=page;
+   bar.inert=!!state.modal;
+  }
+  // The summary sheet keeps its own close handler. Do not reopen editors,
+  // importers or a summary popup when returning to the originating page.
+  const close=document.querySelector('#overlay-root .modal-sheet .modal-head > button.x-button[data-action="modal-close"]');
+  if(close&&state.modal&&!close.hasAttribute('data-route-close')){
+   close.setAttribute('data-route-close','1');close.setAttribute('aria-label',backLabel());
+   close.innerHTML=glyph;
+  }
+ }
+ function resetFlags(){
+  state.dp1059AlertFocus=null;state.dp919AlertReturnTab=null;
+  state.dp1099AlertNeedsScroll=false;state.dp1099EnergyNeedsScroll=false;
+  state.dp909FromTodo=false;state.dp909FromWatchAll=false;state.healthReturnFromSummary=false;
+  state.dp905WaveMode=null;state.dp905WaveRange=null;state.dp932WaveMinute=null;
+  state.dp204Calendar=null;root.DeepPetR21History?.resume?.(null);
+ }
+ function capture(e){
+  stopAlign();
+  if(restoring||!current||restricted())return;
+  const b=e.target?.closest?.('button,[role=button],a,[data-action]');
+  if(!b)return;
+  if(b.matches('#dp-route-back')){
+   e.preventDefault();e.stopImmediatePropagation();goBack();return;
+  }
+  if(b.matches('.hm-back')&&b.closest('#dp-story-panel.open')){
+   e.preventDefault();e.stopImmediatePropagation();document.querySelector('#dp-story-panel.open #dp54-exit')?.click();return;
+  }
+  if(intent&&!e.isTrusted&&intent.event?.eventPhase)return;
+  position();if(valid(current))settings(current);
+  const direct=b.closest('#app .bottom-nav button[data-action="nav"]')?.dataset.page;
+  const a={event:e,direct,day:b.hasAttribute('data-dp21-date'),filter:b.matches('[data-dp21-energy-range],[data-dp936="energy-range"]'),
+   exit:b.matches('[data-action="shop-back"],[data-action="shop-finish"],[data-action="shop-close"],[data-action="shop-payment-back"],[data-dp921="delete-report"]')};
+  intent=a;
+  if(direct)resetFlags();
+  setTimeout(()=>{if(intent===a)intent=null;},0);
+ }
+ function commit(){
+  queued=false;
+  if(restoring||root.__dpBooting||!scroller())return;
+  const next=snapshot(),gesture=intent;
+  if(restricted()||!valid(current)){
+   frames.clear();modalSlot=false;current=fresh(null);mark(false);
+   decorate();return;
+  }
+  const was=current.route;
+  const direct=gesture?.direct===next.tab&&!next.detail&&!next.modal;
+  const openedDay=gesture?.day&&next.tab==='deep'&&was.range!==1&&next.range===1;
+  const moved=next.tab!==was.tab||(!gesture?.filter&&next.detail!==was.detail)||
+   (next.tab==='deep'&&!next.detail&&next.deepType!==was.deepType)||openedDay;
+  if(direct||moved){
+   const from=current, useSlot=modalSlot;
+   modalSlot=false;
+   if(direct){
+    // A bottom tab, including a re-tap, starts a root with no breadcrumb.
+    // Retire intermediate ancestors so a hardware Back cannot reopen a
+    // discarded child when the user expressly switched sections.
+    for(let p=parent();p?.parent;p=frames.get(p.parent))p.retired=true;
+    current=fresh(null);mark(!useSlot&&!from.parent&&was.tab!==next.tab);
+   }else if(gesture?.exit&&valid(parent())&&parent().route.detail===next.detail&&parent().route.tab===next.tab){
+    const dest=parent();current=dest;settings(dest);
+    if(from.linked)root.history.back();else mark(false);
+   }else{
+    current=fresh(from);
+    current.linked=mark(!useSlot);
+   }
+  }else{
+   const before=routeKey(was);
+   settings(current);
+   if(!next.modal&&modalSlot){
+    modalSlot=false;
+    // A sheet closed on its own page. Retire its temporary entry without
+    // reconstructing the page (and without reopening a dismissed editor).
+    root.history.back();
+   }else if(!modalSlot&&next.modal){modalSlot=true;modalSlot=mark(true);}
+   else if(before!==routeKey(current.route))mark(false);
+  }
+  decorate();
+ }
+ // A single tap can trigger several nested render() and renderModal() calls.
+ // Only the final rendered destination belongs in history.
+ function remember(){
+  if(restoring||queued)return;
+  queued=true;queueMicrotask(commit);
+ }
+ function restore(f){
+  if(!valid(f)||restricted())return false;
+  restoring=true;intent=null;
+  try{
+   if(state.modal)closeModal();
+   if(state.tab==='me'&&state.detail==='chat')dpStopChatVoice();
+   current=f;modalSlot=false;
+   resetFlags();
+   const r=f.route;
+   state.tab=tabs.includes(r.tab)?r.tab:'home';state.detail=r.detail;state.modal='';
+   state.deepType=r.deepType;state.range=r.range;state.deepSelectedDate=r.deepSelectedDate;
+   Object.assign(state,f.options);
+   state.dp1059AlertFocus=f.alert;state.dp919AlertReturnTab=f.origin;
+   root.DeepPetR21History?.resume?.(f.calendar);
+   render(true);decorate();
+   // Some care sections are sized on the following frame. Keep the exact
+   // offset until those sections settle. A new gesture takes priority.
+   stopAlign();
+   const m=scroller(),y=f.y,x=f.x;
+   if(!m)return true;
+   const controller=new AbortController(),signal=controller.signal;
+   const stop=()=>{controller.abort();m.style.removeProperty('overflow-anchor');};
+   stopAlign=stop;
+   for(const name of ['pointerdown','touchstart','wheel','keydown'])
+    root.addEventListener(name,stop,{capture:true,passive:true,signal});
+   m.style.overflowAnchor='none';
+   const scroll=()=>{
+    if(signal.aborted||!m.isConnected||current!==f)return;
+    m.scrollTop=y;
+    const strip=m.querySelector('.pet-top-strip');
+    if(strip){strip.scrollLeft=x;strip.dispatchEvent(new Event('scroll'));}
+   };
+   scroll();
+   requestAnimationFrame(()=>{scroll();requestAnimationFrame(scroll);});
+   setTimeout(scroll,135);setTimeout(()=>{if(!signal.aborted){scroll();stop();}},360);
+   return true;
+  }finally{restoring=false;}
+ }
+ const editing=['pet-add','edit-pet','avatar-choice','record-editor','med-edit','vax-edit','report-edit','meal-edit','report-import','care-plan','med-manage'];
+ function discard(){
+  return !editing.includes(state.modal)||typeof root.confirm!=='function'||root.confirm(L('離開後未保存的修改將被捨棄，確定返回嗎？','Discard unsaved changes and go back?','保存していない変更を破棄して戻りますか？','저장하지 않은 변경 내용을 버리고 돌아갈까요?'));
+ }
+ function goBack(){
+  if(pending)return true;
+  if(root.__dp46ReportBack?.())return true;
+  if(state.modal||restricted()||!valid(parent()))return false;
+  position();const dest=parent();
+  if(current.linked&&root.history?.state?.dpVisit===current.id){
+   pending=dest;root.history.back();
+   setTimeout(()=>{if(pending===dest){pending=null;if(restore(dest))mark(false);}},750);
+  }else if(restore(dest))mark(false);
+  return true;
  }
  root.addEventListener?.('popstate',event=>{
-  const old=event.state?.deepPetRoute;
-  if(!old||restoring)return;
-  // Unsaved draft edits deserve the same confirmation as the visible Close.
-  const editing=['pet-add','edit-pet','avatar-choice','record-editor','med-edit','vax-edit','report-edit','meal-edit','report-import'];
-  if(state.modal&&editing.includes(state.modal)&&old.modal!==state.modal&&
-    typeof root.confirm==='function'&&!root.confirm(L('離開後未保存的修改將被捨棄，確定返回嗎？','Discard unsaved changes and go back?','保存していない変更を破棄して戻りますか？','저장하지 않은 변경 내용을 버리고 돌아갈까요?'))){
-   root.history?.forward?.();return;
+  if(restoring||restricted()||!current)return;
+  stopAlign();
+  const wanted=pending;pending=null;
+  if(state.modal&&!discard()){mark(true);return;}
+  if(state.modal&&modalSlot){
+   restoring=true;
+   try{closeModal();}finally{restoring=false;}
+   modalSlot=false;
+   if(event.state?.dpVisit!==current.id)mark(true);
+   decorate();return;
   }
-  restoring=true;
-  try{
-   if(state.modal&&typeof closeModal==='function')closeModal();
-   if(old.owner!==ownIdentity()){
-    // Do not switch identity as a side effect of a Back gesture.
-    state.tab='home';state.detail=null;state.modal='';
-   }else{
-    state.tab=['home','deep','health','me'].includes(old.tab)?old.tab:'home';
-    state.detail=old.detail;state.modal='';state.deepType=old.deepType;
-    state.range=old.range;state.deepSelectedDate=old.deepSelectedDate;
-    state.dp90WaveKind=old.dp90WaveKind;state.dp90WaveDate=old.dp90WaveDate;
-    state.dp932WaveMinute=old.dp932WaveMinute;
-   }
-   state.dp1059AlertFocus=null;state.dp919AlertReturnTab=null;
-   render(true);last=snapshot();
-   // Back/Forward never resurrects an old editor with stale, cross-pet data.
-   if(old.modal&&root.history?.replaceState)root.history.replaceState({...(root.history.state||{}),deepPetRoute:last},'');
-  }finally{restoring=false;}
+  const arrived=frames.get(event.state?.dpVisit);
+  if(!wanted&&arrived?.retired){root.history.go(arrived.id<current.id?-1:1);return;}
+  const dest=wanted||arrived;
+  if(!valid(dest)){
+   if(!valid(current))return;
+   if(valid(parent()))restore(parent());
+   mark(false);return;
+  }
+  if(current===dest){if(event.state?.dpSheet)mark(false);decorate();return;}
+  position();restore(dest);
+  if(dest!==arrived||event.state?.dpSheet)mark(false);
  });
+ root.DeepPetNavigation46=Object.freeze({capture,back:goBack,stamp,remember});
+ if(root.document?.getElementById&&root.MutationObserver){
+  const hooks=new MutationObserver(remember);
+  for(const id of ['app','overlay-root']){
+   const host=document.getElementById(id);if(host)hooks.observe(host,{childList:true});
+  }
+ }
  function simpleFinding(score){
   if(!Number.isFinite(score))return L('目前沒有足夠資料，暫時無法判斷。','Not enough data to assess this period.','データ不足のため判断できません。','데이터 부족으로 아직 판단할 수 없습니다.');
   if(score>=90)return L('有效觀測的評分良好；仍請留意個別指標及資料覆蓋。','Recorded scores are good; still check individual readings and coverage.','有効な観測の評価は良好です。個別の値と測定範囲も確認してください。','유효 관측의 점수는 양호합니다. 개별 측정값과 관측 범위도 확인하세요.');
@@ -25350,28 +25535,14 @@ return Object.freeze({version:'10.44',create,waveformPresent});
  }
  const previous=render;
  render=function(...args){
-  const next=snapshot();if(!restoring)remember(next);
   const value=previous.apply(this,args);
   briefDeepDetail();equalizeScoreAccessibility();canonicalVersion();
-  last=snapshot();return value;
+  remember();return value;
  };
- // Most dialogs only call renderModal(), not render(). They must participate
- // in Back history too, otherwise the browser leaves an editor on screen
- // while restoring its underlying page to an unrelated historical route.
  if(typeof renderModal==='function'){
   const oldModalRender=renderModal;
   renderModal=function(...args){
-   const next=snapshot();if(!restoring)remember(next);
-   const value=oldModalRender.apply(this,args);last=snapshot();return value;
-  };
- }
- if(typeof onAction==='function'){
-  const oldAction=onAction;
-  onAction=function(target){
-   const key=String(target?.dataset?.action||'');
-   const backwards=/(?:^|-)back(?:-|$)/.test(key)||['modal-close','modal-outside','shop-close'].includes(key);
-   if(backwards)backDepth++;
-   try{return oldAction.apply(this,arguments);}finally{if(backwards)backDepth--;}
+   const value=oldModalRender.apply(this,args);remember();return value;
   };
  }
  root.DeepPetUX1076=Object.freeze({version:'10.76',snapshot,routeKey,simpleFinding,canonicalVersion});

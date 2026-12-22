@@ -97,7 +97,10 @@ function polish(){if(origin&&(origin.pet!==petKey()||state.tab!=='deep'||(state.
 }
 root.addEventListener('click',e=>{const b=e.target.closest?.('[data-dp21-date],[data-dp21-back],[data-dp21-period-close],[data-dp21-energy-range]');if(!b||!permitted())return;e.preventDefault();e.stopImmediatePropagation();if(b.hasAttribute('data-dp21-date'))historyDay(b);else if(b.hasAttribute('data-dp21-back'))restore();else if(b.hasAttribute('data-dp21-energy-range')){const n=Number(b.dataset.dp21EnergyRange);if(![1,7,30].includes(n))return;origin=null;state.range=n;state.detail=n===1?'dp936-energy-detail':'dp908-energy-calendar';state.dp936EnergyDate=endDate();state.dp905ChosenDate=state.dp936EnergyDate;render(true);}else{state.detail=null;state.dp905WaveMode=null;state.dp905WaveRange=null;state.dp204Calendar=null;render(true);}},true);
 const previous=render;render=function(...args){const r=previous.apply(this,args);try{polish();}catch(e){console.error('R21 historical navigation',e);}return r;};
-root.DeepPetR21History=Object.freeze({dayRange,periodText,calendar,polish,historyDay,restore,stripLive});
+root.DeepPetR21History=Object.freeze({dayRange,periodText,calendar,polish,historyDay,restore,stripLive,
+  visit:()=>origin&&origin.pet===petKey()?{...origin}:null,
+  resume:o=>{origin=o&&o.pet===petKey()?{...o}:null;}
+ });
 })(window);
 
 }
