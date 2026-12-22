@@ -1,0 +1,45 @@
+#dp-safety-45{display:block;isolation:isolate;margin:10px 0 14px;min-width:0}
+:host{color:#15223b;font:14px/1.5 system-ui,-apple-system,sans-serif;color-scheme:light}
+:host *{box-sizing:border-box;overflow-wrap:anywhere}
+:host .safety{background:white;border-radius:17px;border:1px solid #dfe5f2;overflow:hidden}
+:host summary{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:13px 16px;min-height:52px;font-size:15px;font-weight:700;cursor:pointer;list-style:none}
+:host summary::-webkit-details-marker{display:none}
+:host summary::after{content:"";flex:none;width:7px;height:7px;border-right:2px solid #4056df;border-bottom:2px solid #4056df;transform:translateY(-2px) rotate(45deg)}
+:host details[open] summary::after{transform:translateY(2px) rotate(225deg)}
+:host details>section{padding:0 15px 14px}
+:host h3{font-size:13px;font-weight:660;color:#3449bf;margin:0 0 5px}
+:host p,:host small{display:block;font-size:13px;color:#53617c;margin:6px 0}
+:host .plans{border-top:1px solid #e3e9f5;margin-top:12px;padding-top:12px}
+:host strong{display:block;font-size:15px}
+:host ul{margin:9px 0 0;padding-left:20px}
+:host li::marker{color:#4056df}
+:host .note{white-space:pre-wrap;padding:9px;background:#f2f5fa;border-radius:9px;color:#132646;margin-top:7px}
+:host select,:host textarea{width:100%;display:block;min-height:44px;padding:9px 10px;border:1px solid #c2cadb;border-radius:11px;font:inherit;font-size:16px;background:white;color:#132646}
+:host textarea{margin-top:8px;resize:vertical}
+:host [hidden],:host p:empty{display:none!important}
+:host .actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+:host button{min-height:44px;min-width:60px;cursor:pointer;padding:8px 15px;font:inherit;font-weight:650;border:0;border-radius:12px;color:#3149c2;background:#f0f3ff}
+:host .save{background:#4056df;color:#fff}
+:host .clear,:host .confirm{color:#a4304b;background:#fff2f5}
+:host :focus-visible{outline:2px solid #4056df;outline-offset:-2px}
+:host .msg{font-weight:650;color:#344a96}
+/* Allergy information stays above the regular notes and vet content. */
+:host section.safety>.body{padding:14px 15px}
+:host .heading,:host .meta{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+:host .heading>div,:host .headline{min-width:0}
+:host .heading h3{margin:0 0 3px;font-size:14px}
+:host .heading button,:host .meta button{max-width:48%;flex-shrink:0}
+:host .meta{margin-top:6px}
+:host .meta .clear{font-size:13px;padding:6px 10px;background:transparent}
+:host .meta small{font-variant-numeric:tabular-nums}
+:host .sr-only{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+:host select{margin-top:7px}
+:host .flagged{border-color:#efae9c;border-inline-start:4px solid #c6482c;background:#fffaf7}
+:host .flagged .heading h3,:host .flagged .headline,:host .flagged .heading strong{color:#9a341d}
+:host .flagged .heading h3::before,:host .flagged .headline>span:first-child::before{content:"!";display:inline-flex;align-items:center;justify-content:center;vertical-align:1px;font-size:12px;font-weight:850;border-radius:50%;width:17px;height:17px;background:#ad351c;color:white;margin-inline-end:6px}
+:host .priority,:host .flagged .note{display:block;font-size:16px;color:#6e2418;font-weight:720;line-height:1.5;overflow-wrap:anywhere}
+:host .priority{margin-top:5px}
+:host .flagged .note{background:#ffede6;padding:10px 12px}
+:host [open] .priority{display:none}
+:host .flagged summary{padding-inline-start:14px}
+@media print{#dp-safety-45,:host{display:none!important}}

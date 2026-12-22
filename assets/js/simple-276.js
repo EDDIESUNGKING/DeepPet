@@ -1,6 +1,8 @@
 /* Keep the existing forms, persistence, score engine and navigation. Only simplify the owner-facing paths. */
 (function(root){'use strict';
-const L=(tw,cn,en,ko)=>({zht:tw,zh:cn,en,ko})[state.lang]||en;
+const ja42={"Log meal": "食事を記録", "Add medication": "投薬を追加", "Add vaccination": "予防接種を追加", "Photograph the label or enter manually.": "ラベルを撮影するか、手動で入力してください。", "Meal time (optional)": "食事時刻（任意）", "Photo / upload label": "ラベルを撮影・選択", "Reading label…": "ラベルを読み取り中…", "Verify the name, date and all other details before saving.": "保存前に名称、日付などすべての項目を確認してください。", "Could not read label. Enter manually.": "ラベルを読み取れませんでした。手動で入力してください。", "More dose times": "投薬時刻を追加", "Follow your veterinarian’s prescription.": "獣医師の処方に従ってください。", "Appointment time (optional)": "予約時刻（任意）", "Adjust the target to your pet’s body condition.": "体の状態に合わせて目標を調整してください。", "Create a pet profile to estimate a daily energy target.": "プロフィールを作成すると、1日の目標エネルギー量を推定できます。", "Calculated from product-label energy and consumed weight.": "製品表示のエネルギー量と実際に食べた重さから計算します。", "About calories": "カロリーについて", "Edit deworming": "駆虫記録を編集", "Add deworming": "駆虫記録を追加", "Notes (optional)": "メモ（任意）", "Verify product, dates, weight and dose.": "製品、日付、体重、投与量を確認してください。", "Age & weight at exam (optional)": "検査時の年齢と体重（任意）"};
+
+const L=(tw,cn,en,ko)=>({zht:tw,zh:cn,en,ko,ja:ja42[en]})[state.lang]||en;
 const q=(a,s)=>a?.querySelector(s), qa=(a,s)=>[...(a?.querySelectorAll(s)||[])];
 function label(el,value){if(el&&el.textContent!==value)el.textContent=value;}
 function collapse(nodes,caption,cls){nodes=nodes.filter(Boolean);if(!nodes.length||nodes[0].closest('.'+cls))return;const parent=nodes[0].parentElement;if(!nodes.every(n=>n.parentElement===parent))return;const d=document.createElement('details');d.className='dp276-optional '+cls;const h=document.createElement('summary');h.textContent=caption;d.append(h);parent.insertBefore(d,nodes[0]);nodes.forEach(n=>d.append(n));return d;}

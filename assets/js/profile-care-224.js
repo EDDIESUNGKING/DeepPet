@@ -34,7 +34,28 @@
  const todayAttrs=dpTodayActionClickAttrs;dpTodayActionClickAttrs=function(item){if(item.type==='preview-care')return `data-action="dp224-preview-care" data-id="${esc(item.id)}"`;return todayAttrs(item);};
  const markup=dpUpcomingCareMarkup;dpUpcomingCareMarkup=function(items){return items.map(x=>x.type==='preview-care'||x.type==='birthday'?`<button type="button" class="care-action dp-upcoming-action" data-action="${x.type==='birthday'?'dp224-birthday':'dp224-preview-care'}" data-id="${esc(x.id)}"><span class="care-action-icon">${vicon(x.icon,18)}</span><span class="grow"><b>${esc(x.title)}</b><small>${esc(x.detail)}</small></span>${vicon('chev',17)}</button>`:markup([x])).join('')||markup([]);};
  const action=onAction;onAction=function(el){if(el?.dataset?.action==='dp224-birthday'){const b=birthday();if(b)toast(b.title+' · '+b.detail);return;}if(el?.dataset?.action==='dp224-preview-care'){const r=scenario().find(x=>x.id===el.dataset.id);if(r)toast(r.title+' · '+r.detail);return;}return action.apply(this,arguments);};
- const modal=renderModal;renderModal=function(...args){const r=modal.apply(this,args);if(!['pet-add','edit-pet'].includes(state.modal))return r;const pre=state.modal==='pet-add'?'addPet':'pet',dob=document.getElementById(pre+'BirthDate'),age=document.getElementById(pre==='addPet'?'addPetAge':'petAgeInput');if(!dob||!age)return r;const sync=()=>{const a=U.ageOnDate(dob.value,today());age.readOnly=Number.isFinite(a);if(Number.isFinite(a))age.value=String(Math.round(a*10)/10);};dob.addEventListener('change',sync);dob.addEventListener('input',sync);if(dob.value)sync();return r;};
+ // R46. A background repaint must not replace an active profile form. Tie
+ // the draft to its current DOM node, pet identity, selection epoch and route.
+ // No unsaved values are copied, cached or shared with another session.
+ const forms=new WeakMap();
+ function profileRoute(){
+  if(!['pet-add','edit-pet'].includes(state.modal)||state.dpExternalPublic||root.DeepPetPrivacy375?.restricted?.()||
+      (state.tab==='me'&&['dp903-profile','dp903-garden','chat'].includes(state.detail))||
+      (state.modal==='edit-pet'&&!dp227CanEditProfile()))return null;
+  return JSON.stringify([state.modal,state.tab,state.detail||'',state.lang,!!state.emptyPreview,state.dog,
+   state.dpPetEpoch||0,state.emptyPreview?null:dpPetId(state.dog)]);
+ }
+ const modal=renderModal;renderModal=function(...args){
+  const route=profileRoute(),prior=route&&document.querySelector('#overlay-root [data-dp45-profile]');
+  if(prior&&forms.get(prior)===route){
+   root.DeepPetLive46?.refresh?.();
+   return;
+  }
+  const r=modal.apply(this,args);
+  if(!['pet-add','edit-pet'].includes(state.modal))return r;
+  const active=document.querySelector('#overlay-root [data-dp45-profile]');
+  if(active&&route&&route===profileRoute())forms.set(active,route);
+  const pre=state.modal==='pet-add'?'addPet':'pet',dob=document.getElementById(pre+'BirthDate'),age=document.getElementById(pre==='addPet'?'addPetAge':'petAgeInput');if(!dob||!age)return r;let estimate=dob.value?'':age.value;const sync=()=>{const a=U.ageOnDate(dob.value,today());if(Number.isFinite(a)){if(!age.readOnly)estimate=age.value;age.readOnly=true;age.value=String(Math.round(a*10)/10);}else if(age.readOnly){age.readOnly=false;age.value=estimate;}};dob.addEventListener('change',sync);dob.addEventListener('input',sync);if(dob.value)sync();return r;};
  const renderBefore=render;render=function(...args){const r=renderBefore.apply(this,args);try{popup();}catch(e){console.warn('Birthday reminder',e);}return r;};
  root.DeepPetProfileCare224=Object.freeze({birthdayWindow,birthday,scenario});
 })(window);

@@ -1,6 +1,6 @@
 /* V10.277: scoped simplification. Preserve actions, health scores, records and safety instructions. */
 (function(root){'use strict';
-const L=(tw,cn,en,ko)=>({zht:tw,zh:cn,en,ko})[state.lang]||en;
+const L=(tw,cn,en,ko,ja)=>({zht:tw,zh:cn,en,ko,ja})[state.lang]||en;
 const q=(a,s)=>a?.querySelector(s),qa=(a,s)=>[...(a?.querySelectorAll(s)||[])];
 const text=e=>e?.textContent?.trim()||'';const set=(e,s)=>{if(e&&e.textContent!==s)e.textContent=s;};
 const hide=e=>{if(e&&!e.classList.contains('dp277-redundant'))e.classList.add('dp277-redundant');};
@@ -11,7 +11,7 @@ function home(a){qa(a,'.dp1029-today-digest').forEach(hide);for(const e of qa(a,
  // Do not imply the pet is inside the fence if no live location exists.
  if(/no live location|尚無即時定位|尚无实时定位|未取得即時位置|未获取实时位置|未取得即時定位|未取得实时定位|未取得即时定位|실시간 위치 없음/i.test(text(status)))hide(fence);
 }
-function grade(n){return n>=90?L('健康','健康','Healthy','건강'):n>=80?L('輕風險','轻风险','Mild','낮은 위험'):n>=60?L('中風險','中风险','Moderate','중간 위험'):L('高風險','高风险','Risk','높은 위험');}
+function grade(n){return n>=90?L('健康','健康','Healthy','건강','良好'):n>=80?L('輕風險','轻风险','Mild','낮은 위험','軽度リスク'):n>=60?L('中風險','中风险','Moderate','중간 위험','中程度のリスク'):L('高風險','高风险','Risk','높은 위험','高リスク');}
 function scoreHeads(a){for(const h of qa(a,'.dp222-main-head,.dp222-child-head')){const rail=q(h,'.dp217-primary-score,.dp222-rail');if(!rail)continue;const ring=q(rail,'[data-score]');const raw=ring?.dataset.score||rail.dataset.score;const n=raw!==undefined&&raw!==''?Number(raw):NaN;const existing=qa(rail,'.dp-observation-grade,.dp277-grade');if(!Number.isFinite(n)||n<0||n>100){continue;}let label=existing[0];if(!label){label=document.createElement('span');label.className='dp277-grade';rail.append(label);}label.classList.add('dp277-grade');set(label,grade(n));existing.slice(1).forEach(hide);qa(h,'.dp222-main-risk').forEach(hide);const card=h.closest('.dp903-metric-card,.dp901-metric-card');if(card)qa(card,'.dp215-risk-label').forEach(hide);}}
 function deep(a){if(state.detail){qa(a,'.dp1055-bottom').forEach(hide);return;}scoreHeads(a);for(const g of qa(a,'.dp215-guidance')){const reason=q(g,'.dp215-reason');if(reason){const items=qa(reason,'li,p');const evidence=items.find(x=>/^(?:Data for this day:|Data for this period:|當日數據[:：]|当日数据[:：]|本期數據[:：]|本期数据[:：]|당일 데이터[:：])/.test(text(x)));if(evidence){const ev=text(evidence);const short=ev.replace(/^(?:Data for this day:|Data for this period:|當日數據[:：]|当日数据[:：]|本期數據[:：]|本期数据[:：]|당일 데이터[:：])\s*/,'');if(short!==ev)set(evidence,short);for(const item of items){if(item===evidence)continue;const v=text(item);const lower=v.match(/^These lower scores brought this health score down:\s*(.*?)[.]?$/i);if(lower&&short.includes(lower[1].replace(/[.]$/,'')))hide(item);}}const seen=new Set();for(const item of items){const s=text(item);if(!s||seen.has(s))hide(item);else seen.add(s);}}
  const advice=q(g,'.dp215-advice');if(advice){const seen=new Set();for(const p of qa(advice,'p,li')){const s=text(p);if(!s||seen.has(s))hide(p);else seen.add(s);}}

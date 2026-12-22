@@ -26,8 +26,183 @@
    ['新增寵物','新增宠物','New Pet','새 반려동물',['New Pet']],
    ['今日照顧','今日照顾',"Today's Care",'오늘의 돌봄',["Today’s to-dos","Today's to-dos"]]
   ];
- function clean(value,kind='text'){
+ // R42. Translate UI captions only. User entries, saved values and metrics never pass through the dictionaries.
+ const chromeLabels=[
+  ['DeepPet 商城','DeepPet 商城','DeepPet Store','DeepPet 스토어','DeepPet ショップ'],
+  ['新增好友與行動條碼','添加好友与二维码','Add friends and QR code','친구 추가 및 QR 코드','友だち追加とQRコード',['新增好友與 QR Code','新增好友与 QR Code']]
+ ];
+ const chromeMap=new Map();
+ for(const row of chromeLabels)for(const item of row.flat())chromeMap.set(item,row);
+ const mapText={Park:['公園','公园','Park','공원','公園'],'Park Rd.':['公園路','公园路','Park Rd.','공원로','公園通り'],'Pet Lane':['寵物巷','宠物巷','Pet Lane','반려동물길','ペット通り']};
+ const wordsJA={
+  'New User':'新規ユーザー','No pet yet: first-time experience':'ペット未登録の初回画面','Scroll through pets':'ペット一覧をスクロール',
+  'Review upcoming vaccination':'次の予防接種を確認','Review upcoming checkup':'次の健康診断を確認',
+  'Today’s steps':'今日の歩数','Preloaded (not measured)':'サンプル記録（実測値ではありません）','GPS Location':'GPSの位置情報','GPS location':'GPSの位置情報','Location & safe area':'位置情報と安全エリア','GPS on':'GPS オン','GPS off':'GPS オフ','View map & safe area':'地図と安全エリアを見る',
+  'Product walkthrough map, not actual GPS coordinates':'案内用の地図です。実際のGPS座標ではありません。','map of pet location and geofence':'ペットの位置と安全エリアの地図',
+  'Health change needs attention':'健康状態の変化を確認してください','Tasks due today':'本日の確認事項',
+  'Day':'1日','7 days':'7日間','30 days':'30日間','Choose a single day':'1日を選択','Choose date':'日付を選択','Previous day':'前日','Next day':'翌日',
+  'Detailed analysis':'詳しい分析','Overall heart rate, breathing, HRV and beat regularity.':'心拍数、呼吸数、HRV、心拍リズムを総合評価します。','Heart rate and its stability.':'心拍数とその安定性。','Breathing rate and stability.':'呼吸数とその安定性。','Variation in valid beat intervals.':'有効な心拍間隔のばらつき。','Regularity of valid heartbeats.':'有効な心拍の規則性。','Good. Maintain the usual routine.':'良好です。いつもの生活リズムを保ちましょう。','建議':'アドバイス','持續追蹤':'経過の確認','看7天趨勢':'7日間の推移','看30天趨勢':'30日間の推移',
+  '先讓寵物安靜休息，核對心跳、呼吸及項圈貼合；優先查看最低分項及波形。':'静かに休ませ、心拍、呼吸、首輪の装着状態を確認し、最も点数の低い項目と波形から見直してください。',
+  '在相同條件下追蹤；若異常持續或反覆出現，請諮詢獸醫。':'同じ条件で経過を観察し、異常が続く場合や繰り返す場合は獣医師に相談してください。',
+  '維持作息，持續追蹤。':'いつもの生活リズムを保ち、経過を見守りましょう。',
+  '在涼爽安靜處確認休息時呼吸頻率及是否費力；不要用運動測試呼吸。':'涼しく静かな場所で、安静時の呼吸数と息苦しさの有無を確認してください。呼吸を確かめるために運動させないでください。',
+  '確認佩戴與訊號品質，在相同安靜條件和相近量測長度下重新比較 RMSSD、SDNN；同時查看心跳、呼吸與精神。':'装着と信号の状態を確認し、同じ安静条件で測定時間をそろえて RMSSD と SDNN を比較してください。心拍、呼吸、元気の有無も確認しましょう。',
+  'Rest duration, sleep quality and continuity.':'休息時間、睡眠の質と連続性。','Awake':'覚醒','Hover to inspect each half-hour':'30分ごとの区間を選択して確認','Overnight heart–breathing × rest':'夜間の心拍・呼吸と休息','Rest and nighttime heart/breathing':'休息と夜間の心拍・呼吸','Observe':'経過観察','Co-occurrence is not proof that heart or breathing changes caused interrupted rest.':'同時に起きても、心拍や呼吸の変化が休息を中断させたとは限りません。',
+  'Overall energy, post-activity recovery and calmness.':'活力、活動後の回復、落ち着きを総合評価します。','Daily energy and activity.':'日々の活力と活動。','Heart rate and breathing recovery within two minutes after activity.':'活動後2分間の心拍数と呼吸数の回復。','Physiological stability during quiet rest.':'安静時の生理的な安定度。',
+  '立即停止額外運動，確認休息後心率與呼吸；不要為重測而增加運動。若有效讀數持續嚴重異常，立即聯絡獸醫。':'すぐに運動をやめ、休息後の心拍数と呼吸を確認してください。再測定のために運動を追加しないでください。有効な測定値に著しい異常が続く場合は、すぐに獣医師に連絡してください。',
+  '優先調整活動安排，追蹤精力、兩分鐘恢復及安靜平穩程度。':'活動量を見直し、活力、2分間の回復、安静時の落ち着きを確認してください。',
+  '觀察是否較平常不願活動、精神或食慾改變，核對休息及心肺紀錄；不要為提高分數而強迫活動。':'普段より動きたがらない、元気や食欲が変わったなどの様子に注意し、休息と心肺の記録を確認してください。点数を上げるために運動を強いないでください。',
+  '若現在有呼吸費力、牙齦發藍或蒼白、倒下或無法站立，立即聯絡獸醫急診；不要等待下一次量測。':'今、呼吸が苦しそう、歯ぐきが青い・白い、倒れた、立てないなどの症状があれば、次の測定を待たずに救急動物病院へ連絡してください。',
+  '減少噪音與刺激，讓寵物自行安定，核對安靜時呼吸、心跳及休息品質；觀察不適、疼痛或坐立不安是否持續。':'騒音や刺激を減らし、自然に落ち着くのを待って、安静時の呼吸、心拍、休息の質を確認してください。不快感や痛み、落ち着かない様子が続くか観察しましょう。',
+  '請優先處理此期間的持續偏離，先確認目前狀態；整理本週低分日期及近期變化。':'期間中の継続的な変化に注意し、まず現在の様子を確認してください。今週点数が低かった日と最近の変化を整理しましょう。',
+  'Daily review':'日別の記録','No score':'未評価','Heart rate (bpm)':'心拍数（bpm）','0 min':'0分','1 min (60s)':'1分（60秒）','2 min (120s)':'2分（120秒）','Time 0–2 min (120 sec)':'経過時間 0～2分（120秒）','Drag or tap for a value':'ドラッグまたはタップで値を確認','Minute-by-minute changes':'1分ごとの変化',
+  'The first point is the elevated observed rate; the next two correspond to 60 and 120 seconds. Minute summaries are estimates, not exact second-level measurements. Compare similar exertion and signal quality; the slope alone is not diagnostic.':'最初の点は上昇時の心拍数で、次の2点は60秒後と120秒後に対応します。分単位の集計は推定値で、秒単位の実測値ではありません。運動強度と信号の質が近い条件で比較してください。傾きだけでは診断できません。',
+  'Heart rate rebounded during the recovery. The rest reference is specific to this episode, not a universal normal value.':'回復中に心拍数が再上昇しました。安静時の基準は今回の記録に限ったもので、すべてのペットに共通する正常値ではありません。',
+  'DeepPet AI personalizes guidance using breed, age, weight and valid health records. Recorded height provides body-size context.':'DeepPet AI は品種、年齢、体重、有効な健康記録に基づいてお世話のヒントを提案します。体高が登録されている場合は体格の参考にします。','Generate Vet Visit Summary':'受診用のまとめを作成','14-day personal baseline':'この子の14日間の基準値','Paired':'ペアリング済み','Explore the 4G GPS health collar and service plans':'4G・GPS対応の健康管理首輪と料金プランを見る','Data sources and location sharing':'データの出所と位置情報の共有','良好・投薬・予防接種の通知':'健康状態・投薬・予防接種のお知らせ',
+  'Local weather and outing tips':'近くの天気とお出かけのヒント','Choose to use your phone location. This sends approximate coordinates to Open-Meteo; it does not store coordinates or locate you in the background.':'同意するとスマートフォンのおおよその位置情報を Open-Meteo に送信します。位置情報の保存やバックグラウンドでの測位は行いません。','Weather near your phone, not necessarily the collar’s location or body temperature.':'スマートフォン周辺の天気です。首輪の現在地やペットの体温を示すものではありません。','Agree and update weather':'同意して天気を更新','Open Heart Moments':'心拍の瞬間を開く','Change pet photo':'ペットの写真を変更','Device information':'デバイス情報',
+  'Private by default. New QR links contain only selected fields and pet ID. Previously sent QR links are static and cannot be revoked.':'初期設定は非公開です。新しいQRリンクには選択した項目とペットIDだけが含まれます。送信済みのQRリンクは固定され、取り消せません。','You control what gets shared':'共有する情報を選べます','Health records, location and family permissions are separate.':'健康記録、位置情報、家族のアクセス権は別々に設定します。','Stored in this browser':'このブラウザーに保存','Currently on':'有効','Nearby pet visibility':'近くのペットへの公開','Off':'オフ','Family access':'家族のアクセス権','Device & GPS settings':'デバイスとGPSの設定','Data handling':'データの取り扱い','Your pet record edits are saved in this browser.':'ペットの記録への変更はこのブラウザーに保存されます。','No clinical services, cloud medical records or real cross-device family sharing are connected.':'診療サービス、クラウドの診療記録、端末間の家族共有には接続していません。','Cloud storage and cross-device permissions are unavailable.':'クラウド保存と端末間の権限設定は利用できません。'
+ };
+ const termsJA={'Heart & breathing':'心肺','Heart & Breathing':'心肺','Heart rate':'心拍数','Breathing':'呼吸','Beat regularity':'心拍リズム','Heartbeat rhythm':'心拍リズム','Sleep & rest':'睡眠と休息','Sleep/rest':'睡眠と休息','Energy':'活力','Recovery':'回復','Rest & steadiness':'安静時の落ち着き','Energy & recovery':'活力と回復','Movement':'活動','Quiet rest':'安静','HRV':'HRV','Post-activity recovery':'活動後の回復','Recovery after activity':'活動後の回復','Resting steadiness':'安静時の落ち着き'};
+ const termJA=s=>s.replace(/[A-Za-z]+(?:[ &/-]+[A-Za-z]+)*/g,v=>termsJA[v]||v).replace(/, /g,'、');
+ const alertsJA={'優先處理':'優先して対応','需要改善':'見直しが必要','建議關注':'経過を確認','繼續保持':'今の状態を維持','立即處理':'直ちに対応','儘快處理':'早めに対応'};
+ const breedsJA={'Alaskan Malamute':'アラスカン・マラミュート','Golden Retriever':'ゴールデン・レトリーバー','Labrador Retriever':'ラブラドール・レトリーバー','Shiba Inu':'柴犬','Siberian Husky':'シベリアン・ハスキー','British Shorthair':'ブリティッシュショートヘア','American Shorthair':'アメリカンショートヘア','French Bulldog':'フレンチ・ブルドッグ','German Shepherd':'ジャーマン・シェパード','Poodle':'プードル','Border Collie':'ボーダー・コリー','Ragdoll':'ラグドール','Maine Coon':'メインクーン'};
+ function captionJA(n){
+  if(Object.hasOwn(wordsJA,n))return wordsJA[n];
+  let s=n;
+  if(s.includes(' · ')){
+   const [a,...rest]=s.split(' · '),tail=rest.join(' · ');
+   if(alertsJA[tail])return status(a)+' · '+alertsJA[tail];
+   if(Object.hasOwn(wordsJA,tail))return a+' · '+wordsJA[tail];
+  }
+  if(/^大きな変化：/.test(s))return s.replace(/活動後兩分鐘心率下降幅度/g,'活動後2分間の心拍数の低下幅').replace(/休息時心率/g,'安静時心拍数').replace(/次／分/g,'回／分');
+  if(s.startsWith('主な下位点：'))return s.replace('主な下位点：','主な項目：');
+  return s.replace(/^Preset battery (\d+%)$/,'表示用バッテリー残量 $1')
+   .replace(/^Progress (\d+%)$/,'記録の進捗 $1')
+   .replace(/^(\d+) local authorizations$/,'この端末の許可 $1件')
+   .replace(/^(\d+)\/14 valid days · building$/,'有効な記録 $1/14日 · 集計中')
+   .replace(/^(\d{4}\/\d+\/\d+ · \d\d:\d\d) · Unconfirmed schedule, not a booking or prescription$/,'$1 · 未確認の予定です。予約や処方ではありません')
+   .replace(/^Earliest unconfirmed: (.+?) · (\d\d:\d\d); (\d+) other doses? remain in Health\.$/,'最初の未確認分は $1（$2）です。ほかに$3件の投薬予定が健康管理にあります。')
+   .replace(/^Review: (.+) \/100\.$/,(_,list)=>'要確認：'+termJA(list)+'（100点満点）。')
+   .replace(/^Main inputs: (.+)\. (.+) is the weakest\.$/,(_,list,key)=>'主な項目：'+termJA(list)+'。最も点数が低いのは'+termJA(key)+'です。')
+   .replace(/^(Heart rate|Breathing) median ([\d.]+) (bpm|\/min), reference ([\d.]+) \3; (higher|lower|same|equal)\.$/,(_,k,v,u,b,y)=>termJA(k)+'の中央値は'+v+(u==='bpm'?' bpm':'回/分')+'、基準値は'+b+(u==='bpm'?' bpm':'回/分')+'です。'+(y==='higher'?'基準より高めです。':y==='lower'?'基準より低めです。':'基準と同じです。'))
+   .replace(/^Rate fit (\d+)\/100, stability (\d+)\/100, about ([\d.]+) minutes outside the reference band; the average alone is insufficient\.$/,'基準への適合度 $1/100、安定度 $2/100。基準範囲を外れた時間は約$3分です。平均値だけでは判断できません。')
+   .replace(/^HRV reflects beat-interval variation: RMSSD ([\d.]+|—) ms, SDNN ([\d.]+|—) ms\. A comparable personal baseline is not established; a decline from usual cannot be asserted\.$/,'HRV は心拍間隔のばらつきを表します。RMSSD $1 ms、SDNN $2 ms。比較できる個別の基準値がないため、普段より低いとは判断できません。')
+   .replace(/^上次 (\d+-\d+)：(\d+) 分；本日(下降|上升)(\d+)分。$/,(_,day,v,up,m)=>'前回（'+day+'）は'+v+'点。今日は'+m+'点'+(up==='下降'?'低下':'上昇')+'しました。')
+   .replace(/^上次 (\d+-\d+)：(\d+) 分；本日持平。$/,'前回（$1）は$2点。今日は同じ点数です。')
+   .replace(/^(7|30)天 (\d+)分（(\d+\/\d+)日有效） · (7|30)天 (\d+)分（(\d+\/\d+)日有效）$/,'$1日間 $2点（有効 $3日） · $4日間 $5点（有効 $6日）')
+   .replace(/^Generated records: (.+?) — review the reasons and advice in this section\.$/,(_,a)=>'サンプル記録：'+termJA(a)+'。この項目の理由とアドバイスを確認してください。')
+   .replace(/^Nighttime (heart rate|breathing) ([\d.]+) (bpm|breaths\/min), ([\d.]+)% (above|below) its recent night mean$/,(_,what,v,u,n,sign)=>'夜間の'+(what==='heart rate'?'心拍数':'呼吸数')+'は'+v+(u==='bpm'?' bpm':'回/分')+'。直近の夜間平均より'+n+'%'+(sign==='above'?'高め':'低め')+'です。')
+   .replace(/^(.+?) (\d+)\/100 — Review records promptly\.$/,(_,k,v)=>termJA(k)+' '+v+'/100。早めに記録を確認してください。')
+   .replace(/^Overall score is relatively good, but (.+) is (\d+)\/100 and merits closer monitoring\.$/,(_,k,v)=>'総合スコアは比較的良好です。'+termJA(k)+'は'+v+'/100のため、引き続き注意して見守りましょう。')
+   .replace(/^After activity, heart rate fell ([\d.]+) bpm \(([\d.]+) → ([\d.]+)\)\. Rest reference: ([\d.]+) bpm; returning to it would require a fall of about ([\d.]+) bpm\. At two minutes it was still ([\d.]+) bpm above reference, so a fall alone is not full recovery\.$/,'活動後の心拍数は $1 bpm 低下しました（$2 → $3）。安静時の基準 $4 bpm に戻るには約 $5 bpm の低下が必要です。2分後も基準より $6 bpm 高く、低下だけでは十分な回復とは判断できません。')
+   .replace(/^Breathing at two minutes: ([\d.]+)\/min vs rest reference ([\d.]+)\/min \(breathing recovery (\d+)\/100; heart recovery (\d+)\/100\)\. Both and the recovery trajectory affect the score\.$/,'2分後の呼吸数は$1回/分、安静時の基準は$2回/分です。呼吸の回復 $3/100、心拍の回復 $4/100と、その推移を評価に使います。')
+   .replace(/^Representative recovery window: observed elevated value at ([\d:]+), ([\d.]+) bpm; observation at ([\d:]+), ([\d.]+) bpm; about ([\d.]+) bpm lower over the two-minute window\.$/,'回復区間の例。$1 の上昇時に $2 bpm、$3 に $4 bpm を記録し、2分間で約 $5 bpm 低下しました。')
+   .replace(/^(\d+) valid days; (\d+) below 80\. Reasons below concern the lowest-scoring day ([\d-]+) \((\d+)\/100\)\.$/,'有効な$1日中、80点未満は$2日です。以下は最も点数が低かった$3（$4/100）の説明です。')
+   .replace(/^期間內 (\d+\/\d+) 個有效日低於80分；最低 (\d+) 分（([\d-]+)），最近有效日 (\d+) 分（([\d-]+)）。$/,'有効日のうち$1日が80点未満。最低$2点（$3）、直近の有効日は$4点（$5）。')
+   .replace(/^查看最低分日 ([\d-]+)$/,'最低点の日（$1）を見る');
+ }
+ // Calendar labels for preloaded walkthroughs. The effective record date is NOT the device's calendar.
+ // Re-evaluate once per pass. Never infer from a date, pet name, or score alone.
+ const text43=(tw,cn,en,ko,ja)=>[tw,cn,en,ko,ja][idx()];
+ function calendar43(){
+  if(typeof state==='undefined'||state.emptyPreview||state.dpExternalPublic||root.DeepPetShowroomMode!==true)return null;
+  try{
+   if(root.DeepPetWalkthrough274?.isBuiltIn?.()!==true||root.DeepPetPresentationMode299?.eligible?.()!==true)return null;
+   const date=localDate(),key=iso(date);
+   if(!/^\d{4}-\d\d-\d\d$/.test(key))return null;
+   const offset=n=>iso(new Date(date.getFullYear(),date.getMonth(),date.getDate()+n)).slice(5).replace('-','/');
+   return {key,last:offset(0),prior:offset(-1),next:offset(1)};
+  }catch{return null;}
+ }
+ const extraJA={
+  'Create a pet profile':'ペットのプロフィールを作成','No collar step data':'首輪の歩数データがありません','Connect a 4G collar to view location':'位置情報を確認するには4G首輪を接続してください','Pet location unavailable':'ペットの位置情報を取得できません',
+
+  'Public pet profile':'ペットの公開プロフィール','Health data is private':'健康情報は非公開です','Not shared':'非公開','Currently visible only to the owner.':'現在は飼い主だけが閲覧できます。','Back to my pet':'自分のペットに戻る',
+  'Near the healthy range. Monitor changes.':'良好な範囲に近い値です。変化を見守りましょう。',
+  'Health & care reminders':'健康とお世話のリマインダー','Important changes, medication and vaccines appear here.':'重要な変化、投薬、予防接種の予定を確認できます。','Reminder settings':'リマインダー設定','Health changes':'健康状態の変化','In-app reminder list':'アプリ内のリマインダー一覧','Medication schedule':'投薬予定','Vaccines & exams':'予防接種と健康診断','Geofence':'安全エリア',
+  'Settings filter in-app reminders only. High-risk health warnings and event history remain. Push notifications are not connected.':'設定の対象はアプリ内のリマインダーのみです。高リスクの健康警告と履歴は残ります。プッシュ通知は接続されていません。',
+  'Energy and recovery changed':'活力と回復に変化があります','Heart & breathing need a closer look':'心拍と呼吸を確認してください','No reminders right now':'現在、リマインダーはありません',
+  'Recorded change: what to do next':'記録された変化と対応','A rate change alone does not confirm breathing distress or heart disease.':'数値の変化だけでは、呼吸困難や心臓病とは判断できません。',
+  'If breathing is difficult or your pet collapses now, seek emergency veterinary care immediately.':'今、呼吸が苦しそうな場合や倒れた場合は、直ちに救急動物病院を受診してください。',
+  'Labored breathing, blue or gray/pale gums or tongue, collapse or inability to stand require immediate care. Do not wait for another reading.':'呼吸が苦しそう、歯ぐきや舌が青い・灰色・白っぽい、倒れた、立てないなどの場合は、次の測定を待たず、すぐに受診してください。',
+  'Stop activity, keep your pet calm and cool, contact an emergency vet and travel safely. Do not give unprescribed medication.':'運動をやめ、静かで涼しい場所で安静にさせ、救急動物病院に連絡し、安全に移動してください。処方されていない薬は与えないでください。',
+  'If there are no such signs, check whether your pet was recently active or excited. Review readings at rest. Contact your vet if changes persist or your pet seems unwell.':'これらの症状がなければ、直前の運動や興奮の有無を確認し、安静時の記録を見直してください。変化が続いたり、具合が悪そうな場合は獣医師に連絡してください。',
+  'Short-nosed dogs such as pugs and French bulldogs are more prone to airway problems. Habitual noisy breathing does not mean it is safe.':'パグやフレンチ・ブルドッグなどの短頭犬は、気道に問題が起きやすい犬種です。普段から呼吸音が大きくても安全とは限りません。',
+  'Heart & breathing waveform':'心拍と呼吸の波形','Latest 8 seconds · scrolling waveform':'直近8秒間の波形','Full-day waveform & intervals':'1日の波形と変化の区間','Urgent alerts':'緊急のお知らせ'
+ };
+ function alerts43(s){
+  if(Object.hasOwn(extraJA,s))return extraJA[s];
+  return s.replace(/^Some rings show past records · (\d{4}-\d\d-\d\d)$/,'一部のリングは過去の記録を表示しています · $1')
+   .replace(/^Current reminders · (\d+)$/,'リマインダー · $1件')
+   .replace(/^Energy and recovery score (\d+)\/100; review energy and the two-minute HR drop\.$/,'活力と回復は$1/100です。活力と2分間の心拍数の低下幅を確認してください。')
+   .replace(/^Currently (\d+)\/100\. Keep recording everyday routines\.$/,'スコアは$1/100です。日常の記録を続けましょう。')
+   .replace(/^Next dose · (.+)$/,'次の投薬 · $1').replace(/^(\d\d:\d\d) · Due$/,'$1 · 要確認')
+   .replace(/^(Heart rate|Breathing|Breathing rate) marked (elevation|decrease|drop) · (.+)$/,(_,k,m,v)=>(k==='Heart rate'?'心拍数':'呼吸数')+(m==='elevation'?'の大幅な上昇':'の大幅な低下')+' · '+v.replace('breaths/min','回/分'))
+   .replace(/^Alert confirmed ([\d:]+) · (.+?) \| Interval extreme \(minute aggregate\) ([\d:]+) · (.+)$/,'通知時の値 $1 · $2 | 区間の極値（分単位） $3 · $4');
+ }
+ function recordText43(n,e,c){
+  if(!e||!n)return n;
+  if(e.matches('.dp288-event .dp288-value')&&state.lang==='ja'&&/^(Heart rate|Breathing rate)$/.test(n))return n==='Heart rate'?'心拍数':'呼吸数';
+  if(state.lang==='ja'&&e.matches('.mini-live-title')){if(n==='心跳')return '心拍';if(n==='呼吸')return '呼吸';}
+  if(e.matches('.dp288-event .dp288-muted')&&/^\d{4}-\d\d-\d\d \d\d:\d\d$/.test(n)){
+    const f=state.dp1059AlertFocus;
+    if(f?.pet===state.dog&&f.date===state.dp90WaveDate&&f.kind===state.dp90WaveKind&&f.minute===state.dp932WaveMinute){
+     const label=c?text43('預載紀錄','预载记录','Preloaded record','미리 불러온 기록','サンプル記録'):text43('事件紀錄','事件记录','Recorded event','기록된 이벤트','イベント記録');
+     return label+' · '+n+' · '+text43('分鐘彙整','分钟汇总','Minute summary','분 단위 요약','分単位の集計');
+    }
+  }
+  if(!c)return n;
+  if(e.matches('[data-action="deep-day-jump"]'))return e.dataset.days==='-1'?c.prior:c.last;
+  if(e.matches('.summary-day strong,.dp-deep-alert-heading b')&&/^(?:今日總結|今日总结|Daily Summary|오늘 요약|今日のまとめ)$/i.test(n))return text43('當日摘要','当日摘要','Day summary','해당일 요약','当日のまとめ');
+  if(e.matches('.focus-eyebrow'))return text43('當日照顧','当日照顾','Care for this day','해당일 돌봄','当日のお世話');
+  if(e.matches('.dp294-step-copy b'))return text43('當日步數','当日步数','Daily steps','일일 걸음 수','当日の歩数');
+  if(e.matches('.ai-suggestion-sub')){
+   if(/^(?:今天安排的用藥|今天安排的用药|Medication scheduled today|오늘 투약 예정|本日の投薬予定)/.test(n))return text43('當日用藥 · 待確認','当日用药 · 待确认','Scheduled dose · unconfirmed','해당일 투약 · 확인 필요','当日の投薬予定・要確認');
+   if(/^(?:今天需要處理的健康紀錄|今天需要处理的健康记录|Care record to handle today|오늘 처리할 건강 기록|本日確認する健康記録)/.test(n))return text43('待確認的健康紀錄','待确认的健康记录','Care record to review','확인할 건강 기록','確認する健康記録');
+  }
+  if(e.matches('.dp275-urgent h4'))return text43('歷史提醒','历史提醒','Past alerts','지난 알림','過去の通知');
+  if(e.matches('.dp284-followup p'))return n.replace('本日',text43('當日','当日','this day','해당일','当日')).replace('今天','当日').replace('今日は','この日は').replace('오늘','해당일');
+  if(e.matches('.dp-deep-alert-lines p'))return n.replace('首頁應急提醒','首頁歷史提醒').replace('首页应急提醒','首页历史提醒').replace('ホームの重要な通知','ホームの過去の通知').replace('홈 긴급 알림','홈 지난 알림');
+  if(e.matches('.subtitle')&&/8/.test(n)&&/波形|waveform|파형/.test(n))return text43('8 秒波形回放','8 秒波形回放','8-second replay','8초 파형 다시 보기','8秒間の波形再生');
+  if(e.matches('small')&&/^(?:明天|Tomorrow|내일|明日)\s*·\s*\d\d:\d\d$/.test(n))return n.replace(/^\S+/,c.next);
+  return n;
+ }
+ function scope43(el,c){
+  if(!el||el.nodeType!==1)return;
+  const targets='.summary-day,.deep-day-picker-top,.dp941-prevention-heading,.alerts-v44 .alerts-hero>div,.dp275-urgent,.dp140-alert-choice,.dp-deep-alert-heading';
+  const roots=Array.from(el.querySelectorAll(targets));if(el.matches(targets))roots.push(el);
+  for(const e of roots){
+   if(e.matches('.dp140-alert-choice')){
+    const {date,minute,second}=e.dataset,m=Number(minute);
+    if(!/^\d{4}-\d\d-\d\d$/.test(date)||!/^\d{1,4}$/.test(minute)||m>=1440)continue;
+    const pad=x=>String(x).padStart(2,'0'),time=pad(Math.floor(m/60))+':'+pad(m%60)+(/^\d{1,2}$/.test(second)&&Number(second)<60?':'+pad(second):'');
+    const label=e.textContent.trim()+' · '+date+' '+time;
+    if(e.getAttribute('aria-label')!==label)e.setAttribute('aria-label',label);
+    continue;
+   }
+   if(e.matches('.dp275-urgent,.dp-deep-alert-heading'))continue;
+   let note=e.querySelector(':scope > [data-dp43-day]');
+   if(!c){note?.remove();continue;}
+   const summary=e.matches('.summary-day'),picker=e.matches('.deep-day-picker-top');
+   const label=(summary||picker)?text43('預載','预载','Preloaded','예제','見本'):text43('預載紀錄','预载记录','Preloaded records','미리 불러온 기록','サンプル記録')+' · '+c.key;
+   if(!note){note=document.createElement('span');note.dataset.dp43Day='';note.style.cssText='display:inline-block;font-size:12px;font-weight:600;color:inherit;line-height:1.35;margin-inline-start:4px;white-space:normal';e.append(note);}
+   if(note.textContent!==label)note.textContent=label;
+  }
+ }
+ function chromeText(n,e){
+  const row=chromeMap.get(n);
+  if(row)return row[idx()];
+  if(e?.localName==='text'&&Object.hasOwn(mapText,n))return mapText[n][idx()];
+  if(state.lang==='ja'&&e?.matches('.hero-meta,.dp367-breed')){
+   const parts=n.split(' · ');if(Object.hasOwn(breedsJA,parts[0])){parts[0]=breedsJA[parts[0]];return parts.join(' · ');}
+  }
+  if(state.lang==='ja'&&n.length<=700){const s=alerts43(n);if(s!==n)return s;}
+  if(state.lang==='ja'&&n.length<=700&&/[A-Za-z]{2}|[建持看先在維確立優觀若減請上天期查大主處改]/.test(n))return captionJA(n);
+  return n;
+ }
+ function clean(value,kind='text',element=null){
   let v=String(value??'');if(state.lang==='zh')v=v.replace(/\u7167[\u8b77\u62a4\u9867]/g,'照顾');else if(state.lang==='zht')v=v.replace(/\u7167[\u8b77\u62a4\u987e]/g,'照顧');let n=norm(v);if(!n)return v;if(state.lang==='en'&&/^\d+(?:\.\d+)?years?$/.test(n))return n.replace(/(\d)(years?)$/,'$1 $2');
+  const rendered=chromeText(n,element);if(rendered!==n)return (v.match(/^\s*/)?.[0]||'')+rendered+(v.match(/\s*$/)?.[0]||'');
   if(legacy.has(n)){const replacement=legacy.get(n);return state.lang==='ja'?(japanese[replacement]||replacement):replacement;}
   if(state.lang==='ja'&&japanese[n])return japanese[n];
   const suffix=n.match(/\s*[›→]$/)?.[0]||'';const bare=key(n.replace(/\s*[›→]$/,''));
@@ -61,21 +236,46 @@
   return v;
  }
  function apply(el){if(!el||el.nodeType!==1||el.closest(owner))return;
+
+   const calendar=calendar43();scope43(el,calendar);
    const tree=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;
    while(n=tree.nextNode()){
     const parent=n.parentElement;if(!parent||parent.closest(owner+',input'))continue;
-    const value=n.nodeValue;if(!norm(value)||root.DeepPetPresentationPreservesOwnerTextV1089?.(value))continue;let next=clean(value);
+    const value=n.nodeValue;if(!norm(value)||root.DeepPetPresentationPreservesOwnerTextV1089?.(value))continue;let next=clean(value,'text',parent);const display=recordText43(norm(next),parent,calendar);if(display!==norm(next))next=display;
     const tierEl=parent.closest(statusSel);if(tierEl&&tierEl.childElementCount===0){const tiers=['healthy','mild','moderate','high'];const t=tiers.findIndex(x=>tierEl.classList.contains('dp1040-tier-'+x));next=status(next,t);}
     if(next!==value)n.nodeValue=next;
    }
-   for(const e of [el,...el.querySelectorAll('[title],[aria-label],[alt],[placeholder]')]){if(e.closest(owner))continue;for(const k of ['title','aria-label','alt','placeholder']){const old=e.getAttribute(k);if(old!==null&&!root.DeepPetPresentationPreservesOwnerTextV1089?.(old)){const v=clean(old,'attribute');if(v!==old)e.setAttribute(k,v);}}}
+   for(const e of [el,...el.querySelectorAll('[title],[aria-label],[alt],[placeholder]')]){if(e.closest(owner))continue;
+    for(const k of ['title','aria-label','alt','placeholder']){const old=e.getAttribute(k);if(old!==null&&!root.DeepPetPresentationPreservesOwnerTextV1089?.(old)){const v=clean(old,'attribute',e);if(v!==old)e.setAttribute(k,v);}}}
  }
  function run(){for(const el of document.querySelectorAll('#app,#overlay-root,#dp-story-panel,#dp-intro-root'))apply(el);
   const main=document.querySelector('#app .app-main');if(main){for(const e of main.querySelectorAll('.dp269-data-status')){if(e.textContent!==notice())e.textContent=notice();}}
   root.DeepPetBuildVersion=root.DeepPetReleaseVersion;for(const e of document.querySelectorAll('#app .app-build-version'))if(e.textContent!==('DeepPet Version '+root.DeepPetReleaseVersion))e.textContent=('DeepPet Version '+root.DeepPetReleaseVersion);
  }
  if(typeof render==='function'){const prev=render;render=function(...args){const r=prev.apply(this,args);run();return r;};}
- // One coalesced pass, only if markup or text changed. Exact mapping is idempotent.
- let queued=false;const obs=new MutationObserver(()=>{if(!queued){queued=true;requestAnimationFrame(()=>{queued=false;run();});}});for(const el of document.querySelectorAll('#app,#overlay-root,#dp-story-panel,#dp-intro-root'))obs.observe(el,{subtree:true,childList:true,characterData:true});
+ // Limit late changes to inserted fragments and edited captions. Full renders still explicitly call run().
+ const pending=new Set();let queued=false;
+ function queue(node){
+  if(!node||node.nodeType!==1||!node.isConnected)return;
+  pending.add(node);
+  if(queued)return;
+  queued=true;
+  requestAnimationFrame(()=>{
+   queued=false;const batch=new Set(pending);pending.clear();
+   for(const el of batch){
+    if(!el.isConnected)continue;
+    let ancestor=el.parentElement;
+    while(ancestor&&!batch.has(ancestor))ancestor=ancestor.parentElement;
+    if(!ancestor)apply(el);
+   }
+  });
+ }
+ const obs=new MutationObserver(records=>{
+  for(const r of records){
+   if(r.type==='characterData')queue(r.target.parentElement);
+   else for(const n of r.addedNodes)queue(n.nodeType===3?n.parentElement:n);
+  }
+ });
+ for(const el of document.querySelectorAll('#app,#overlay-root,#dp-story-panel,#dp-intro-root'))obs.observe(el,{subtree:true,childList:true,characterData:true});
  root.DeepPetLocale270=Object.freeze({clean,status,notice,run,version:'10.282'});if(!root.__dpBooting)run();
 })(window);

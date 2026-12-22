@@ -1,0 +1,37 @@
+/* R42 shared navigation and report ergonomics. Keep the original pet assets, colours and tab order. */
+#app button:focus-visible,#app input:focus-visible,#dp921-editor :is(button,input,summary,select,textarea):focus-visible,#dp-intro-root button:focus-visible{
+ outline:3px solid #4451b8!important;outline-offset:2px!important;scroll-margin-block:20px 104px
+}
+#app .bottom-nav .nav-button{min-height:48px!important;line-height:1.28!important;min-width:0!important;white-space:normal!important;overflow-wrap:anywhere}
+#app .bottom-nav .nav-button>span:last-child{font-weight:620!important;font-size:clamp(11px,3vw,13px)!important}
+#app .home-page-v30 .dp936-urgent[data-history-only=true]{background:#fff!important;border:1px solid #e2e6f1!important;box-shadow:0 2px 9px #253b6a09!important}
+#app .home-page-v30 .dp936-urgent[data-history-only=true] .dp936-urgent-head b{color:#233854!important;font-weight:720!important;font-size:17px!important}
+#app .home-page-v30 .dp936-urgent .dp1059-alert-copy{font-size:14px!important;font-variant-numeric:tabular-nums;line-height:1.45!important;overflow-wrap:anywhere}
+#app .home-page-v30 .dp936-urgent .dp1059-alert-copy small{color:#664458!important;font-size:12px!important;letter-spacing:.25px!important}
+#app .home-page-v30 button.dp1060-more{display:block!important;width:100%!important;max-width:none!important;min-height:44px!important;line-height:1.35!important;font-weight:620!important;font-size:14px!important}
+#app .dp936-urgent[data-history-only=true] button.dp1060-more{background:#f1f4ff!important;color:#394d9a!important}
+#app .home-page-v30 .dp-r34-all-pets{min-height:40px!important;padding-inline:6px!important;white-space:normal!important}
+#app .deep-day-picker .deep-day-picker-actions{display:grid!important;grid-template-columns:40px minmax(0,1fr) 40px auto auto!important;gap:5px!important;align-items:stretch!important}
+#app .deep-day-picker-actions :is(button,input){width:100%!important;min-height:42px!important;max-width:100%!important;margin:0!important;box-sizing:border-box!important}
+#app .deep-day-picker-actions .deep-date-input{min-width:0!important;padding-inline:4px!important;text-align:center!important}
+#app .deep-day-picker-actions .deep-date-shortcut{min-width:44px!important;padding-inline:6px!important}
+#app .deep-themed .segment .seg-btn,#app .dp916-actions button,#dp921-editor .dp921-sheet :is(button.dp921-full,button.dp916-x,.dp41-intake-roster summary){min-height:44px!important}
+#dp921-editor .dp921-sheet .dp41-intake-roster summary{line-height:1.65;padding:10px 6px!important;border-radius:12px;background:#f0f4ff;color:#263b6c}
+#dp921-editor .dp41-intake-roster [data-dp41-pet]{line-height:1.6}
+#dp921-editor .dp921-sheet [role=status]{overflow-wrap:anywhere;line-height:1.5;color:#334267}
+#dp921-editor .dp379r13-file summary{min-height:40px;overflow-wrap:anywhere}
+#dp921-editor .dp921-sheet{overscroll-behavior:contain;scroll-padding-block:12px 48px}
+#app .dp916-actions button,#app .dp941-care-row,#app .dp-deep-alert-lines{line-height:1.5!important;overflow-wrap:anywhere}
+@media(max-width:479px){
+ html[lang^=en] #app .deep-day-picker .deep-day-picker-actions,html[lang^=ko] #app .deep-day-picker .deep-day-picker-actions{grid-template-columns:44px minmax(0,1fr) minmax(0,1fr) 44px!important}
+ :is(html[lang^=en],html[lang^=ko]) #app .deep-day-picker-actions .deep-date-input{grid-column:2/4}
+ :is(html[lang^=en],html[lang^=ko]) #app .deep-day-picker-actions .deep-date-shortcut{grid-column:span 2}
+}
+@media(max-width:369px){
+ #app .deep-day-picker .deep-day-picker-actions{grid-template-columns:44px minmax(0,1fr) minmax(0,1fr) 44px!important}
+ #app .deep-day-picker-actions .deep-date-input{grid-column:2/4}
+ #app .deep-day-picker-actions .deep-date-shortcut{grid-column:span 2}
+}
+@media(prefers-reduced-motion:reduce){
+ #app *:not(canvas),#dp921-editor *,#dp-intro-root *{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+}

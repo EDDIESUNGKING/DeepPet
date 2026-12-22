@@ -1,6 +1,6 @@
 /* Scoped product walkthrough UI and event navigation. Core detector and scoring are unchanged. */
 (function(root){'use strict';
-const L=(tw,cn,en,ko)=>({zht:tw,zh:cn,en,ko})[state.lang]||en;
+const L=(tw,cn,en,ko,ja)=>({zht:tw,zh:cn,en,ko,ja})[state.lang]||en;
 const finite=Number.isFinite, clock=m=>`${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`;
 const grade=n=>n===null?'N/A':n>=90?L('健康','健康','Healthy','건강'):n>=80?L('輕風險','轻风险','Mild','낮은 위험'):n>=60?L('中風險','中风险','Moderate','중간 위험'):L('高風險','高风险','Risk','높은 위험');
 const firstNumber=el=>{const m=el?.textContent.trim().match(/^([0-9]{1,3})(?:\s|\/|$)/);return m&&+m[1]<=100?+m[1]:null;};
@@ -15,7 +15,7 @@ function exam(){if(state.tab!=='health')return;const a=document.querySelector('#
 function simplify(){const a=document.querySelector('#app .app-main');if(!a)return;
  if(state.tab==='deep'&&state.detail==='dp90-waveform'){a.querySelectorAll('.dp1055-bottom').forEach(e=>e.remove());}
  if(state.tab==='me'&&!state.detail){a.querySelectorAll('.profile-actions [data-action="pet-switch"],.profile-actions [data-action="avatar-change"]').forEach(e=>e.remove());}
- if(state.tab==='health'){a.querySelectorAll('.dp70-feedback-card,.dp70-feedback-history').forEach(e=>e.remove());if(!state.detail){a.querySelectorAll('[data-action="health-detail"][data-page="solo"],[data-action="health-detail"][data-page="notes"]').forEach(e=>e.remove());const recovery=a.querySelector('[data-action="health-detail"][data-page="recovery-care"]'),deworm=a.querySelector('[data-action="health-detail"][data-page="deworming"]');if(recovery&&deworm&&deworm.nextElementSibling!==recovery)deworm.after(recovery);const list=a.querySelector('.dp1063-care-list'),review=list?.querySelector('.dp-health-summary-link'),vet=list?.querySelector('[data-action="vet-brief"]');if(list&&review&&vet&&list.lastElementChild!==vet){list.append(review,vet);}label(vet?.querySelector('b'),L('一鍵生成獸醫就診摘要','一键生成兽医就诊摘要','Generate Vet Visit Summary','수의사 진료 요약 생성'));}}
+ if(state.tab==='health'){a.querySelectorAll('.dp70-feedback-card,.dp70-feedback-history').forEach(e=>e.remove());if(!state.detail){a.querySelectorAll('[data-action="health-detail"][data-page="solo"],[data-action="health-detail"][data-page="notes"]').forEach(e=>e.remove());const recovery=a.querySelector('[data-action="health-detail"][data-page="recovery-care"]'),deworm=a.querySelector('[data-action="health-detail"][data-page="deworming"]');if(recovery&&deworm&&deworm.nextElementSibling!==recovery)deworm.after(recovery);const list=a.querySelector('.dp1063-care-list'),review=list?.querySelector('.dp-health-summary-link'),vet=list?.querySelector('[data-action="vet-brief"]');if(list&&review&&vet&&list.lastElementChild!==vet){list.append(review,vet);}label(vet?.querySelector('b'),L('一鍵生成獸醫就診摘要','一键生成兽医就诊摘要','Generate Vet Visit Summary','수의사 진료 요약 생성','受診用のまとめを作成'));}}
  document.querySelectorAll('#overlay-root [data-action="dp-friend-qr"]').forEach(e=>e.remove());
  // The native emergency and upcoming-care components share a title/time stack.
  for(const e of a.querySelectorAll('.dp-upcoming-action')){e.classList.add('dp275-care-time');}

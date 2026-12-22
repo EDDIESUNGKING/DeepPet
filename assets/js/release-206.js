@@ -43,6 +43,7 @@ const oldGeoMap=geoMapSvg;
 geoMapSvg=function(...args){if(!located())return `<div class="dp204-gps-wait">${L('等待有效 GPS 定位','Waiting for a valid GPS fix','유효한 GPS 위치 대기')}</div>`;return oldGeoMap.apply(this,args);};
 const oldAction=onAction;
 onAction=function(el){const a=el?.dataset?.action;
+ if(typeof dp44DiscoveryAction==='function'&&dp44DiscoveryAction(el))return;
  if(a==='dp90-wave-open'&&[7,30].includes(Number(state.range))&&state.tab==='deep'&&!state.detail){openHistory(el.dataset.kind==='breath'?'breath':'heart');return;}
  if(a==='pair-commit'&&(/^DP-VIRTUAL-/i.test(state.pairSelected||'')||typeof root.DeepPetPairingBridge?.pair!=='function')){state.pairStage=5;state.pairSelected='';renderModal();return;}
  if(['gps-open','set-garden-mode','garden-gps-demo','gps-quick-demo'].includes(a)&&!located()){state.pairType='4g';return oldAction({dataset:{action:'device-find'}});}

@@ -1,0 +1,24 @@
+/* R45 · shared, optional profile measurements. */
+#overlay-root .dp45-profile{margin-top:15px;color:#202b42;text-align:start;letter-spacing:normal}
+#overlay-root .dp45-profile .dp45-basics,#overlay-root .dp45-profile .dp45-sizes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);gap:9px;align-items:end}
+#overlay-root .dp45-profile .dp45-sizes{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:13px}
+#overlay-root .dp45-profile .dp45-sizes>div,#overlay-root .dp45-profile .dp45-basics>div{min-width:0;max-width:100%}
+#overlay-root .dp45-profile .form-label{font-size:13px!important;line-height:1.3;white-space:normal;margin:0 0 5px!important;color:#243655;font-weight:680}
+#overlay-root .dp45-profile .form-label span{font-size:11px;font-weight:530;color:#596e8c}
+#overlay-root .dp45-profile .form-control{font-size:16px!important;min-height:45px!important;min-width:0!important;width:100%!important;padding:8px!important;border:1px solid #c7d2e6;border-radius:11px;background-color:white;color:#152035;box-sizing:border-box}
+#overlay-root .dp45-profile .dp45-basics .form-control{font-size:14px!important}
+#overlay-root .dp45-profile .dp45-basics input[type=date]{min-width:0!important;max-width:100%;padding-inline:4px!important}
+#overlay-root .dp45-profile p{font-size:13px!important;color:#52637c!important;line-height:1.55!important;margin:6px 0 0;text-align:start}
+#overlay-root .dp45-profile .dp45-measurements{background:#f5f7fd;border-radius:17px;margin:14px 0 8px;padding:14px}
+#overlay-root .dp45-measurements h4{font-size:15px;margin:0;line-height:1.45;color:#202f4e}
+#overlay-root .dp45-profile details summary{cursor:pointer;min-height:44px;align-content:center;color:#364dc7;font-size:14px;font-weight:650;line-height:1.4;padding:12px 0 5px}
+#overlay-root .dp45-profile details summary:focus-visible{outline:2px solid #4056df;outline-offset:2px}
+#overlay-root .dp45-profile .form-control:focus-visible{outline:2px solid #4056df;outline-offset:1px}
+#overlay-root .dp45-profile p.dp45-error{color:#a1211d!important}
+#overlay-root .dp45-profile input[aria-invalid=true]{border-color:#b72e29!important;outline-color:#b72e29!important}
+@media(max-width:360px){
+ #overlay-root .dp45-profile .dp45-basics{grid-template-columns:minmax(0,1fr)}
+ #overlay-root .dp45-profile .dp45-measurements{padding:11px}
+ #overlay-root .dp45-profile .dp45-sizes{gap:6px}
+ #overlay-root .dp45-profile .dp45-sizes .form-control{padding-inline:5px!important}
+}

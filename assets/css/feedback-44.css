@@ -1,0 +1,42 @@
+/* Original examination controls keep their event bindings. */
+#dp921-editor .dp921-sheet{--ink44:#162139;--blue44:#4056df;--mist44:#eff2ff}
+#dp921-editor .dp921-sheet .dp44-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;list-style:none;margin:12px 0;padding:0;counter-reset:st44}
+#dp921-editor .dp44-steps li{list-style:none;font-size:12px;font-weight:580;line-height:1.4;letter-spacing:0;display:flex;gap:5px;align-items:center;color:#586681;padding:0;margin:0;min-width:0;overflow-wrap:anywhere;counter-increment:st44}
+#dp921-editor .dp44-steps li::before{content:counter(st44);display:grid;width:21px;height:21px;place-items:center;flex-shrink:0;background:#f0f3f8;color:#51617c;border-radius:50%;font-size:12px;font-variant-numeric:tabular-nums}
+#dp921-editor .dp44-steps li[aria-current]{color:#3148cd;font-weight:750}
+#dp921-editor .dp44-steps li[aria-current]::before{background:var(--blue44);color:white}
+#dp921-editor .dp44-read{border-radius:18px;padding:15px 14px 12px;margin:12px 0;background:linear-gradient(123deg,#f3f6ff,#f1f4ff);border:1px solid #dce3ff}
+#dp921-editor .dp44-read-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#dp921-editor .dp44-read .dp44-read-head [role=status]{font-size:16px!important;color:var(--ink44)!important;font-weight:730;line-height:1.35;margin:0;padding:0;font-variant-numeric:tabular-nums}
+#dp921-editor .dp44-read-page:not(:empty){display:block;color:#4053bd;font-size:13px;margin-top:3px;font-weight:600}
+#dp921-editor .dp44-read-time{display:grid;text-align:end;font-size:11px;color:#4f607e;line-height:1.22;white-space:nowrap}
+#dp921-editor .dp44-read-time b{color:#253bad;font-size:23px;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+#dp921-editor .dp44-read-files{display:flex;gap:4px;margin:13px 0}
+#dp921-editor .dp44-read-files i{display:block;background:#d2daf3;flex:1;border-radius:8px;height:5px}
+#dp921-editor .dp44-read-files i[data-state=done]{background:#158264}
+#dp921-editor .dp44-read-files i[data-state=fail]{background:#c5483c}
+#dp921-editor .dp44-read-files i[data-state=reading]{background:#d4dcfa;overflow:hidden;display:flex;justify-content:center}
+#dp921-editor .dp44-read-files i[data-state=reading]::before{content:"";width:35%;border-radius:inherit;background:#4056df}
+#dp921-editor .dp44-read [data-dp921=import-stop]{min-height:44px;width:100%;background:white!important;color:#3047c0!important;border:1px solid #ccd7fb!important;border-radius:13px!important;box-shadow:none!important;font-weight:670;margin:0!important}
+#dp921-editor .dp44-file-message{color:var(--ink44)!important;padding:11px 13px;margin:10px 0;border-inline-start:3px solid #cb7f11;background:#fff7e6;border-radius:5px 12px 12px 5px;font-size:14px}
+#dp921-editor .dp379r13-file[data-ocr-state=reading]{border-color:#98a7f6;background:#f9faff}
+#dp921-editor .dp379r13-file[data-ocr-state=fail]{border-color:#efbaae}
+#dp921-editor .dp379r13-file[data-ocr-state=done]{border-color:#b8dfd6}
+#dp921-editor .dp379r18-intake .dp379r18-file-count{font-size:13px;color:#51617a;margin:0 0 7px}
+#dp921-editor .dp921-sheet [data-dp921=import-read]{border:none!important;color:#fff!important;background:var(--blue44)!important;font-weight:700;border-radius:14px;min-height:48px}
+#dp921-editor .dp921-sheet .dp379r18-source-icon{background:var(--mist44)!important;color:var(--blue44)!important}
+#dp921-editor .dp921-sheet .dp379r18-source:active,#dp921-editor .dp44-read [data-dp921=import-stop]:active{background:#edf1ff!important}
+#dp921-editor .dp921-sheet #dp921-review-confirm{accent-color:var(--blue44)}
+@media(prefers-reduced-motion:no-preference){
+ #dp921-editor .dp44-read-files i[data-state=reading]::before{animation:dp44-scan 1.2s ease-in-out infinite alternate}
+ #dp921-editor .dp379r18-source-icon{transition:transform .16s ease}
+ #dp921-editor .dp379r18-source:active .dp379r18-source-icon{transform:scale(.92)}
+ #dp921-editor .dp379r18-source-sheet{animation:dp44-arrive .19s cubic-bezier(.18,.85,.31,1)}
+}
+@keyframes dp44-scan{from{transform:translateX(-92%)}to{transform:translateX(92%)}}
+@keyframes dp44-arrive{from{transform:translateY(7px);opacity:.84}to{transform:translateY(0);opacity:1}}
+/* Before OCR the first attachment is a thumbnail. Full-sized previews remain in review. */
+#dp921-editor .dp379r18-intake .dp379r13-file img{max-height:clamp(100px,21vh,215px);margin-block:5px}
+#dp921-editor .dp921-sheet .dp379r13-file summary{color:#364bbf!important}
+#dp921-editor .dp921-sheet .dp379r13-file[data-ocr-state=done] summary{color:#10684f!important}
+#dp921-editor .dp921-sheet .dp379r13-file[data-ocr-state=fail] summary{color:#a73927!important}

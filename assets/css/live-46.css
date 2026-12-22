@@ -1,0 +1,19 @@
+/* Unsaved measurements stay in the editor. The card never takes focus. */
+#overlay-root .dp46-preview{display:block;width:100%;min-width:0}
+:host{display:block;contain:content;font-family:inherit;font-variant-numeric:tabular-nums;text-align:start;color:#112d51}
+.preview,.preview *{box-sizing:border-box;letter-spacing:normal}
+.preview{margin:8px 0 12px;padding:14px 15px;line-height:1.45;font-size:14px;border:1px solid #cddff8;border-radius:17px;overflow-wrap:anywhere;background:linear-gradient(155deg,#f2f8ff,#ffffff 60%)}
+.head,.reading,.weightRange{display:flex;align-items:center;justify-content:space-between;gap:5px 10px;flex-wrap:wrap}
+.head strong{font-size:15px;letter-spacing:-.2px}
+.age,.tip,.breed,.heightRange,.sources{font-size:13px;color:#45617d}
+.weightRange{padding:8px 0}
+.weightRange+.weightRange,.height{border-top:1px solid #dee9f6}
+.range{font-size:clamp(19px,5.2vw,24px);font-weight:750;letter-spacing:-.5px;color:#1556b3;line-height:1.3}
+.range small{font-size:12px;color:#385b8d;font-weight:550;margin-inline-start:6px}
+.sex,.reading{font-size:13px;font-weight:650}
+.breed{margin-top:3px}
+.height{margin-top:10px;padding-top:9px}
+.heightRange{margin-top:2px}
+.flag{font-size:12px;color:#1b557e;background:#e7f3ff;padding:4px 7px;border-radius:9px;max-width:100%}
+.lower,.higher{color:#834915;background:#fff2dc}
+.tip{margin:6px 0 0}.sources{font-size:12px;margin-top:10px}

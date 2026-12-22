@@ -1,7 +1,7 @@
 /* V10.299 — existing V10.292 presentation gallery, full-bleed original photos,
    and a visual theme. No new entry page, no live hardware authentication. */
 (function(root){'use strict';
-const L=(tw,zh,en,ko)=>({zht:tw,zh,en,ko})[state.lang]||en;
+const L=(tw,zh,en,ko,ja)=>({zht:tw,zh,en,ko,ja})[state.lang]||en;
 const q=(s,r=document)=>r?.querySelector(s),qa=(s,r=document)=>Array.from(r?.querySelectorAll(s)||[]);
 const set=(e,v)=>{if(e&&e.textContent!==v)e.textContent=v;};
 const virtual=id=>/^DP-VIRTUAL-4G-\d{3}$/.test(String(id||''));
@@ -20,7 +20,7 @@ function resolveBattery(index,connected,id,isPresentation,verified){
 }
 function currentBattery(){return resolveBattery(Number(state.dog),state.connected===true,state.connectedId,presentation(),root.DeepPetBatterySDK?.current?.());}
 function batterySVG(value,slot){const n=value.percent,w=38*n/100,clip='dp-r8-battery-'+slot;return `<svg viewBox="0 0 44 22" aria-hidden="true"><defs><clipPath id="${clip}"><rect x="0" y="2" width="38" height="18" rx="5"/></clipPath></defs><rect x="0" y="2" width="38" height="18" rx="5" fill="#E1E5E9"/><rect x="0" y="2" width="${w}" height="18" fill="${n<20?'#F87171':n<45?'#FBBF24':'#4ADE80'}" clip-path="url(#${clip})"/><rect x="39.5" y="7" width="3.5" height="8" rx="1.7" fill="#8C969F"/><text x="19" y="14.6" text-anchor="middle" font-family="Arial,sans-serif" font-size="10.5" font-weight="700" fill="#15232B">${n}%</text></svg>`;}
-function batteryLabel(value){return (value.source==='preset'?L('預載電量','预载电量','Preset battery','기본 배터리'):L('電量','电量','Battery','배터리'))+' '+value.percent+'%';}
+function batteryLabel(value){return (value.source==='preset'?L('預載電量','预载电量','Preset battery','기본 배터리','表示用バッテリー残量'):L('電量','电量','Battery','배터리','バッテリー残量'))+' '+value.percent+'%';}
 function writeBattery(node,value,slot){const key=value.source+':'+value.percent+':'+state.lang;node.className=(slot==='home'?'dp1035-battery-top ':'')+'dp367-battery dp379r8-battery';node.dataset.dp367Percent=String(value.percent);node.setAttribute('role','img');node.setAttribute('aria-label',batteryLabel(value));node.title=batteryLabel(value);if(node.dataset.dp379r8Key!==key||!node.querySelector('svg')){node.innerHTML=batterySVG(value,slot);node.dataset.dp379r8Key=key;}}
 function syncBattery(app=q('#app')){if(!app||state.detail||state.dpExternalPublic||root.DeepPetPrivacy375?.restricted?.())return;const value=currentBattery();
  const card=q('.home-hero-poster',app);if(state.tab==='home'&&card){const old=qa('.dp1035-battery-top,.hm-home-battery,.dp379r8-battery',card);let node=old.shift();old.forEach(e=>e.remove());if(value){if(!node){node=document.createElement('span');card.append(node);}writeBattery(node,value,'home');}else node?.remove();}
@@ -51,7 +51,7 @@ function cleanup(app){if(!gallery())return;
  // Exact, stand-alone labels only. Do not remove substantive safety text or user-authored notes.
  for(const el of qa('p,small,span,div,em',app)){if(el.childElementCount)continue;const t=el.textContent.trim();if(!t)continue;if(boiler.test(t)||simpleSource.test(t)||/^HRV\s*(?:上午|下午|早上|夜間|夜间)?\s*有效逐[波搏](?:[數数][據据]|[資资][料料])?[.。]?$/i.test(t)||/^(?:HRV\s*(?:上午|下午|早上|夜間|夜间|AM|PM)?[^。\n]{0,32}(?:有效逐波|有效逐搏|逐波數據|逐波数据|valid beat[- ]to[- ]beat)|Including measurement data|Includes measurement data|Major records?)(?:[。.]?)$/i.test(t)){if(!el.dataset.dp298Suppressed&&!el.closest(protectedText)){el.dataset.dp298Suppressed='1';el.hidden=true;}}}
  // Stop presenting an illustrative animated waveform as a live sensor feed.
- for(const sec of qa('[data-dp204-live="preview"]',app)){set(q('header b',sec),L('心肺波形','心肺波形','Heart & breathing waveform','심폐 파형'));set(q('header small',sec),L('預載波形','预载波形','Preset waveform','기본 파형'));}
+ for(const sec of qa('[data-dp204-live="preview"]',app)){set(q('header b',sec),L('心肺波形','心肺波形','Heart & breathing waveform','심폐 파형','心拍と呼吸の波形'));set(q('header small',sec),L('預載波形','预载波形','Preset waveform','기본 파형','プリセット波形'));}
 }
 
 const lastScore=new Map();
