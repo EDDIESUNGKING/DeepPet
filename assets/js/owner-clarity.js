@@ -53,11 +53,11 @@
     ],
     "recovery": [
       "恢復情況怎麼看？",
-      "看牠停止活動後，心跳和呼吸是否慢慢回到休息時的水平。和「放鬆平穩度」不同，這裡看的是從活動轉為休息的過程。"
+      "看牠停止活動後，心跳和呼吸是否慢慢回到休息時的水平。和「休息時的表現」不同，這裡看的是從活動轉為休息的過程。"
     ],
     "calm": [
       "休息時看哪些紀錄？",
-      "看牠安靜休息的時間夠不夠，也會參考心跳、呼吸和心跳間隔的變化。即使牠趴著沒動，心跳和呼吸仍可能偏快。"
+      "趴著沒動時，牠也可能醒著。安靜休息時間包含這些時段。可以和前幾天比較，看看牠安靜下來後，心跳和呼吸是否和平常一樣。"
     ]
   },
   "zh": {
@@ -75,11 +75,11 @@
     ],
     "recovery": [
       "恢复情况怎么看？",
-      "看它停止活动后，心跳和呼吸是否慢慢回到休息时的水平。和「放松平稳度」不同，这里看的是从活动转为休息的过程。"
+      "看它停止活动后，心跳和呼吸是否慢慢回到休息时的水平。和「休息时的表现」不同，这里看的是从活动转为休息的过程。"
     ],
     "calm": [
       "休息时看哪些记录？",
-      "看它安静休息的时间够不够，也会参考心跳、呼吸和心跳间隔的变化。即使它趴着没动，心跳和呼吸仍可能偏快。"
+      "趴着没动时，它也可能醒着。安静休息时间包含这些时段。可以和前几天比较，看看它安静下来后，心跳和呼吸是否和平常一样。"
     ]
   },
   "en": {
@@ -97,11 +97,11 @@
     ],
     "recovery": [
       "What does recovery mean?",
-      "After activity stops, do heart rate and breathing settle back toward resting levels? Recovery looks at that transition. Resting calm shows how settled your pet is at rest."
+      "After activity stops, do heart rate and breathing settle back toward resting levels? Recovery looks at that transition. Resting patterns shows how settled your pet is at rest."
     ],
     "calm": [
       "What does resting calm show?",
-      "This looks at time spent resting, heart rate, breathing and changes between heartbeats. Even lying still, your pet may be breathing faster than usual."
+      "Quiet rest can include time lying still while awake. Look back at the last few days to see whether heart rate and breathing settle as usual."
     ]
   },
   "ja": {
@@ -119,11 +119,11 @@
     ],
     "recovery": [
       "回復とは？",
-      "運動をやめてから心拍と呼吸が安静時に近づく様子です。「安静時の落ち着き」は落ち着いているときの状態を見ます。"
+      "運動をやめてから心拍と呼吸が安静時に近づく様子です。「休息時の様子」は落ち着いているときの状態を見ます。"
     ],
     "calm": [
       "休んでいるときに何を見る？",
-      "静かに休む時間、心拍、呼吸、拍の間隔の変化を見ます。横になっていても、心拍や呼吸が速いことがあります。"
+      "安静に過ごした時間には、起きたまま横になっている時間も含まれます。ここ数日と比べ、休んでいるときの心拍と呼吸がいつもどおりか見てみましょう。"
     ]
   },
   "ko": {
@@ -141,17 +141,79 @@
     ],
     "recovery": [
       "회복이란 무엇인가요?",
-      "활동을 멈춘 뒤 심박과 호흡이 쉬는 수준으로 돌아가는 과정을 봐요. 휴식 안정도는 편하게 쉴 때의 모습을 봐요."
+      "활동을 멈춘 뒤 심박과 호흡이 쉬는 수준으로 돌아가는 과정을 봐요. 휴식 중 상태는 편하게 쉴 때의 모습을 봐요."
     ],
     "calm": [
       "쉴 때는 무엇을 보나요?",
-      "조용히 쉬는 시간과 심박, 호흡, 박동 간격의 변화를 봐요. 가만히 누워 있어도 심박이나 호흡이 빠를 수 있어요."
+      "조용히 쉬는 시간에는 깨어서 가만히 누워 있는 시간도 포함돼요. 최근 며칠과 비교해 쉬는 동안 심박과 호흡이 평소처럼 가라앉는지 살펴보세요."
     ]
   }
 };
  function explainHRV(){
   if(state.tab==='deep'&&!state.detail)document.querySelectorAll('#app .dp-owner-deep .dp129-hrv-details').forEach(n=>n.remove());
  }
+ // Values come from the active pet's validated reading for this calendar day.
+ // The daily rates describe typical values, not a simultaneous spot check.
+ function restFacts(host,body){
+  const day=host.dataset.date;
+  if(!day||state.emptyPreview||state.dpExternalPublic||Number(state.range)!==1)return;
+  const read=root.DP47?.health?.(state.dog,day,true);
+  if(!Number.isFinite(read?.measures?.quiet)||!read.observations)return;
+  const o=read.observations;
+  const label=(tag,text)=>{const e=document.createElement(tag);e.textContent=text;return e;};
+  const fmt=v=>String(Math.round(v*10)/10);
+  const panel=document.createElement('dl');
+  panel.className='dp54-calm-facts';panel.dataset.userText='true';
+  for(const [v,title,unit] of [
+   [o.bpm,L('當天常見心率','当天常见心率','Typical heart rate','この日の心拍数の目安','이날의 대표 심박수'),L('次/分','次/分','bpm','回/分','회/분')],
+   [o.rate,L('當天常見呼吸頻率','当天常见呼吸频率','Typical breathing rate','この日の呼吸数の目安','이날의 대표 호흡수'),L('次/分','次/分','breaths/min','回/分','회/분')]
+  ]){
+   if(!Number.isFinite(v))continue;
+   const item=document.createElement('div'),value=label('dd',fmt(v)+' ');
+   value.append(label('small',unit));item.append(label('dt',title),value);panel.append(item);
+  }
+  if(panel.childElementCount)body.prepend(panel);
+  const copy=host.closest('[data-dp51-energy="calm"]')?.querySelector('.dp901-card-copy');
+  const quality=read.measures.quiet;
+  copy?.querySelector('.dp-observation-note')?.remove();
+  const nums=document.createElement('div');
+  for(const [key,v] of [['RMSSD',o.rmssd],['SDNN',o.sdnn]]){
+   if(!Number.isFinite(v))continue;
+   const span=label('span',key+' '+fmt(v)+' ms');
+   span.className='dp54-hrv-reading';nums.append(span);
+  }
+  if(nums.childElementCount){
+   const item=document.createElement('div');
+   item.append(label('b',L('心跳間隔的變化（HRV）','心跳间隔的变化（HRV）','Variation between heartbeats (HRV)','心拍の間隔の変化（HRV）','심박 간격의 변화(HRV)')));
+   item.append(nums);body.append(item);
+  }
+
+  // Quiet time is a duration. The score comes from the same record as the sheet.
+  const section=document.createElement('details');
+  section.dataset.meaning48='quiet';section.dataset.tone='energy';section.dataset.userText='true';
+  const name=root.DP47.title('quiet');
+  const head=document.createElement('summary');
+  const left=label('span',name),right=label('span','');
+  left.className='dp55-quiet-label';right.className='dp55-quiet-score';
+  const time=Number.isFinite(o.quiet)?root.DP47.quietCaption(o.quiet):'';
+  if(time)left.append(label('small',time));
+  right.innerHTML=root.DP47.meter(quality);
+  right.append(label('small',root.DP47.grade(quality)));
+  right.style.setProperty('--dp55-grade',root.DP47.color(quality));
+  head.append(left,right);
+  const note=document.createElement('div');note.className='dp48-hints';
+  note.append(label('span',L(
+   '安靜躺著但還醒著，也算休息。除了休息多久，這個分數也會看牠休息時的心跳和呼吸是否接近平常。',
+   '安静趴着但还醒着，也算休息。除了休息多久，这个分数也会看它休息时的心跳和呼吸是否接近平时。',
+   'Lying still while awake counts as rest. The score reflects both time at rest and how close your pet’s heart and breathing rates were to their usual levels while resting.',
+   '起きたまま静かに横になっている時間も休息に含みます。休息時間に加え、休んでいる間の心拍数と呼吸数が普段に近いかどうかも示すスコアです。',
+   '깨어 있어도 가만히 누워 있으면 휴식 시간에 포함돼요. 이 점수에는 휴식 시간과 쉬는 동안의 심박수와 호흡수가 평소와 얼마나 비슷했는지가 함께 반영돼요.'
+  )));
+  section.append(head,note);
+  return section;
+ }
+
+
  function tips(){
   if(state.tab!=='deep'||state.detail||Number(state.deepType)===1)return;
   const page=document.querySelector('#app .dp-owner-deep');if(!page)return;
@@ -174,9 +236,11 @@
     const meaning=document.createElement('span');meaning.textContent=key==='hrv'?x[k]:x[k][1];
     line.append(meaning);body.append(line);
    }
+   const quiet=key==='calm'?restFacts(host,body):null;
    info.append(body);
    const reason=host.querySelector(':scope>.dp215-reason');
    if(!reason)host.append(info);else reason.after(info);
+   if(quiet)info.before(quiet);
   }
  }
  function alignRelatedButton(){
@@ -211,6 +275,7 @@
     for(const name of ['date','minute','second','eventType'])if(old.dataset[name]!==undefined)button.dataset[name]=old.dataset[name];
     const isPrimary=metric===k;
     if(!isPrimary&&old.dataset.peerEventType)button.dataset.eventType=old.dataset.peerEventType;
+    button.dataset.peerEventType=(isPrimary&&old.dataset.peerEventType)||old.dataset.eventType;
     button.dataset.kind=metric;
     button.dataset.value=old.dataset[isPrimary?'value':'peerValue'];
     button.dataset.peer=isPrimary?peer:k;
