@@ -11,7 +11,7 @@ render=function(){const ret=prior.apply(this,arguments);try{
  const card=main.querySelector('[data-dp903-metric="hrv"]');const host=card?.querySelector('.dp903-metric-left')||card||main;
  let note=host.querySelector('[data-dp145-hrv-evidence]');if(!note){note=document.createElement('p');note.dataset.dp145HrvEvidence='';note.className='dp145-hrv-evidence';host.append(note);}note.style.cssText='font-size:11px;line-height:1.45;color:#67758a;margin:5px 0;overflow-wrap:anywhere;';
  const raw=String(e.lastRawPacketAt).slice(11,19),last=String(e.lastObservedAt).slice(11,16),vm=Number(e.validMinutes||0).toFixed(2),ex=Number(e.excludedMinutes||0).toFixed(2),cov=(100*(e.signalConfidence||0)).toFixed(1);
- note.textContent=({en:`Last raw ${raw}; summary ${last}. Candidate NN ${vm} min; excluded ${ex} min; coverage ${cov}%. Waveform estimate; beat identification may affect accuracy.`,zht:`原始波形截至 ${raw}；摘要截至 ${last}。有效候選間隔 ${vm} 分鐘；排除 ${ex} 分鐘；覆蓋 ${cov}%。波形估算，逐搏辨識可能影響準確度。`,zh:`原始波形截至 ${raw}；摘要截至 ${last}。有效候选间隔 ${vm} 分钟；排除 ${ex} 分钟；覆盖 ${cov}%。波形估算，逐搏识别可能影响准确度。`,ko:`마지막 원시 파형 ${raw}, 요약 ${last}. 후보 NN ${vm}분, 제외 ${ex}분, 범위 ${cov}%. 박동 검출에 따라 추정 정확도가 달라질 수 있습니다.`})[state.lang];
+ note.textContent=window.DeepPetSleep49.words(`心跳記錄到 ${raw}。訊號不清楚時，估計可能有誤差。`,`心跳记录到 ${raw}。信号不清楚时，估计可能有误差。`,`Heartbeat data through ${raw}. A weak signal can affect this estimate.`,`心拍の記録は${raw}までです。信号が弱いと推定値に誤差が出ることがあります。`,`심장 박동은 ${raw}까지 기록됐어요. 신호가 약하면 추정치에 오차가 생길 수 있어요.`);
  }}
 
  // Legacy period sleep template uses its own rolling endpoint; enforce the selected date ledger.
@@ -32,7 +32,7 @@ render=function(){const ret=prior.apply(this,arguments);try{
  // Avoid describing the generated day as device-captured data.
  const walk=document.createTreeWalker(host,NodeFilter.SHOW_TEXT);let t;while(t=walk.nextNode()){
   if(t.parentElement?.closest('[data-lafa-source],[data-user-text],.pet-name,.dp-pet-name,.hero-name,.dp54-name,.chat-bubble')||root.DeepPetPresentationPreservesOwnerTextV1089?.(t.nodeValue))continue;
-  const next=t.nodeValue.replace(/實測/g,'波形計算').replace(/实测/g,'波形计算').replace(/\bRecorded\b/g,'Waveform-derived').replace(/\bMeasured\b/g,'Calculated').replace(/\bmeasured\b/g,'calculated').replace(/\bActual measurement\b/gi,'Waveform-derived value').replace(/実測/g,'波形計算').replace(/실측/g,'파형 계산');if(next!==t.nodeValue)t.nodeValue=next;
+  const next=t.nodeValue.replace(/實測/g,'估計').replace(/实测/g,'估计').replace(/\bMeasured\b/g,'Estimated').replace(/\bmeasured\b/g,'estimated').replace(/\bActual measurement\b/gi,'Estimated value').replace(/実測/g,'推定').replace(/실측/g,'추정');if(next!==t.nodeValue)t.nodeValue=next;
  }
  if(!state.detail&&state.deepType===0){const m=root.DeepPetMiloAdaptiveScores.dayScores(day).unified,h=m.hrv;
   const hrv=host.querySelector('[data-dp903-metric="hrv"] .dp903-metric-left > p');if(hrv&&h){const fmt=v=>Number.isFinite(v)?v.toFixed(1):"—";hrv.textContent=`RMSSD ${fmt(h.rmssd)} ms · SDNN ${fmt(h.sdnn)} ms · NNVGR ${fmt(h.nvgr)} bpm · ${Number.isFinite(h.minutes)?h.minutes:"—"} min`;}

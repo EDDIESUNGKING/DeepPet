@@ -1,0 +1,37 @@
+/* Keep the five explanations private to the expandable panels. */
+#app#app .dp-owner-deep .dp222-child:is([data-dp903-metric="hrv"],[data-dp903-metric="stable"],.dp901-metric-card) .dp222-caption{display:none!important}
+#app#app .dp-owner-deep .dp215-guidance details[data-meaning48]{
+ --hint-ink:#963b5e;--hint-bg:#fff2f6;--hint-press:#fce4ed;
+ display:block!important;grid-column:1/-1!important;box-sizing:border-box!important;
+ background:var(--hint-bg)!important;color:var(--hint-ink)!important;
+ width:100%!important;min-width:0!important;max-width:100%!important;
+ border:0!important;border-radius:12px!important;padding:0!important;margin:5px 0!important;
+}
+#app#app .dp-owner-deep .dp215-guidance details[data-tone="energy"][data-meaning48]{--hint-ink:#245d9e;--hint-bg:#eff6ff;--hint-press:#dbeeff}
+#app#app .dp-owner-deep details[data-meaning48] summary{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ gap:8px!important;cursor:pointer!important;border-radius:12px!important;list-style:none!important;
+ color:var(--hint-ink)!important;background:transparent!important;
+ box-sizing:border-box;min-height:44px!important;padding:10px 12px!important;
+ font-size:13px!important;line-height:1.45!important;font-weight:700!important;
+ text-align:start!important;white-space:normal!important;overflow-wrap:anywhere!important
+}
+#app#app .dp-owner-deep details[data-meaning48] summary:focus-visible{outline:2px solid var(--hint-ink);outline-offset:2px}
+#app#app .dp-owner-deep details[data-meaning48] summary:is(:hover,:active){background:var(--hint-press)!important}
+#app#app .dp-owner-deep details[data-meaning48] summary::-webkit-details-marker{display:none!important}
+#app#app .dp-owner-deep details[data-meaning48] summary::marker{content:''!important}
+#app#app .dp-owner-deep details[data-meaning48] summary::before{content:none!important}
+#app#app .dp-owner-deep details[data-meaning48] summary::after{
+ content:''!important;display:block!important;flex:none;position:static!important;
+ width:7px!important;height:7px!important;margin:0 3px 3px!important;
+ border:solid currentColor!important;border-width:0 1.8px 1.8px 0!important;
+ transform:rotate(45deg)!important
+}
+#app#app .dp-owner-deep details[data-meaning48][open] summary::after{transform:rotate(225deg)!important;margin:3px 3px 0!important}
+#app#app .dp-owner-deep details[data-meaning48] .dp48-hints{padding:4px 12px 12px!important;margin:0!important;text-align:start}
+#app#app .dp-owner-deep details[data-meaning48] .dp48-hints>div+div{margin-top:9px}
+#app#app .dp-owner-deep details[data-meaning48] .dp48-hints :is(b,span){
+ color:#33496a!important;display:block!important;font-size:13px!important;line-height:1.6!important;
+ font-weight:450!important;white-space:normal!important;overflow-wrap:anywhere!important;text-align:start!important
+}
+#app#app .dp-owner-deep details[data-meaning48] .dp48-hints b{font-weight:750!important;color:var(--hint-ink)!important}

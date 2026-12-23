@@ -20,7 +20,7 @@ const timeSpan=(a,b)=>{if(!a||!b)return '—';
 const selected=()=>/^\d{4}-\d{2}-\d{2}$/.test(state.deepSelectedDate||'')?state.deepSelectedDate:calc.dates.at(-1);
 function coverageText(v,compact=false){
  const c=v?.coverage;
- if(!c?.start||!c?.end)return L('尚未取得可核實的量測起迄','No verified measurement window','確認できる測定時間がありません','확인된 측정 시간이 없습니다');
+ if(!c?.start||!c?.end)return L('還沒有完整的記錄時間','Recording times unavailable','確認できる測定時間がありません','확인된 측정 시간이 없습니다');
  const seg=c.segments||[],more=seg.length>1;
  // Do not imply uninterrupted wearing across missing intervals.
  const multi=seg.length>=2&&seg.length<=3;
@@ -28,22 +28,20 @@ function coverageText(v,compact=false){
  const s=sameDay?date(seg[0].start.slice(0,10))+' '+seg.map(x=>{
   const a=x.start.slice(11,16),b=x.end.slice(11,16);return a===b?a:a+'–'+b;
  }).join('、'):multi?seg.map(x=>timeSpan(x.start,x.end)).join('；'):timeSpan(c.start,c.end);
- const days=v.fallback&&!compact?L('沿用最近一次合格紀錄 · ','Latest qualified window · ','直近の有効記録 · ','최근 유효 기록 · '):'';
- const suffix=!compact&&finite(c.observedMin)?L(`；有效觀測約 ${Math.round(c.observedMin)} 分鐘${more?'（含中斷）':''}`,`; ${Math.round(c.observedMin)} observed min${more?' (with gaps)':''}`,`；有効約${Math.round(c.observedMin)}分`, `; 유효 관측 약 ${Math.round(c.observedMin)}분`):'';
+ const days=v.fallback&&!compact?L('沿用最近一次紀錄 · ','Latest record · ','直近の有効記録 · ','최근 유효 기록 · '):'';
+ const suffix=!compact&&finite(c.observedMin)?L(`；共記錄約 ${Math.round(c.observedMin)} 分鐘${more?'（含中斷）':''}`,`; ${Math.round(c.observedMin)} observed min${more?' (with gaps)':''}`,`；有効約${Math.round(c.observedMin)}分`, `; 유효 관측 약 ${Math.round(c.observedMin)}분`):'';
  return days+s+suffix;
 }
 function qualityText(v){
- if(v?.level==='missing-reference')return L('已有實測特徵及時間，但未找到適用且已驗證的群體健康評分基準；不可提前使用個體比較。','Measured features exist, but no applicable verified group scoring reference; LAFA personal baseline remains locked.','有効なグループ基準がなく、個体基準は未確立です。','검증된 집단 기준이 없으며 개체 기준은 아직 사용할 수 없습니다.');
- if(!finite(v?.score))return L('尚未通過此項的量測品質條件','Insufficient quality for this metric','この項目の品質条件を未達成','이 항목의 품질 조건 미충족');
- if(Number.isInteger(v.scoredDays))return L(`有分數 ${v.scoredDays}/${v.requiredDays} 日；達觀測門檻 ${v.fullEvidenceDays} 日；部分觀測或估算 ${v.partialEvidenceDays} 日。`,`Scored ${v.scoredDays}/${v.requiredDays} days; ${v.fullEvidenceDays} meet coverage criteria, ${v.partialEvidenceDays} partial or estimated.`,`記録 ${v.scoredDays}/${v.requiredDays} 日・十分な観測 ${v.fullEvidenceDays} 日・部分推定 ${v.partialEvidenceDays} 日`,`점수 ${v.scoredDays}/${v.requiredDays}일 · 충분한 관측 ${v.fullEvidenceDays}일 · 부분 추정 ${v.partialEvidenceDays}일`);
- if(v.level==='group-reference')return L('14 天基準建立前：同體型成年犬安靜狀態群體參考；非獸醫診斷。','Before 14 valid days: matched adult-large-dog quiet-state group reference, not diagnosis.','14日未満：集団基準による参考比較です。','14일 전: 유사 체형 집단 기준 참고값입니다.');
- if(v.level==='blended-reference')return L('14 個先前有效日後：依合格天數調整個體參數，保留群體安全範圍。','After 14 prior valid days: personalize qualified parameters while preserving group safety bounds.','個体30%＋グループ70%の参考値です。','개체 30% + 집단 70% 참고값입니다.');
- if(v.level==='rest-estimate')return L('夜間安靜休息估計，並非 REM／深睡判定','Estimated night rest, not REM/deep sleep','夜間休息の推定（REM／深睡眠ではありません）','야간 휴식 추정값 (REM/깊은 수면 아님)');
- if(v.proxyComposite)return L('這些只是觀測代理，權重完整不代表健康指標已驗證','These are observational proxies, not validated health scores','個体内観測推定であり健康点は未検証','개체 내 관찰 대리점수이며 건강점수는 미검증');
- if(v.level==='proxy'||v.level==='motion-proxy'||v.level==='event-proxy')return L('依現有量測資料推算，僅作趨勢參考','Observational proxy score; not a validated health-risk score','観測代理スコア・検証中','관측 대리 점수 · 추가 검증 필요');
- if((v.level==='partial'||v.notFull)&&!finite(v.weight))return L('部分觀測或估算，僅反映有資料的時段。','Partial or estimated observations; only recorded intervals are represented.','部分観測または推定値です。','일부 관측 또는 추정값입니다.');
- if(v.level==='partial'||v.notFull)return L(`短時部分觀測分 · 已使用 ${(Math.round(100*(v.weight||0)))}% 有效項目權重`,`Partial short-window observation · ${(Math.round(100*(v.weight||0)))}% of available model weights`,`部分推定（使用重み${Math.round(100*(v.weight||0))}%）`,`일부 추정 · ${Math.round(100*(v.weight||0))}% 가중치`);
- return L('依量測資料計算；非獸醫診斷','Short-window observation score, not a veterinary diagnosis','短時間の参考推定であり診断ではありません','단시간 참고 추정값, 수의학 진단 아님');
+ if(v?.level==='missing-reference')return L('已記錄，還需要適合牠的參考資料才能評分。','Readings saved. A suitable reference is needed for a score.','記録はありますが、評価に使える目安がまだありません。','기록은 있지만 점수를 매기려면 알맞은 기준이 필요해요.');
+ if(!finite(v?.score))return L('還需要更多清楚的紀錄才能評分。','More clear readings are needed for a score.','評価にはもう少し鮮明な記録が必要です。','점수를 매기려면 더 선명한 기록이 필요해요.');
+ if(Number.isInteger(v.scoredDays))return L(`${v.requiredDays} 天中有 ${v.scoredDays} 天有分數。其中 ${v.partialEvidenceDays} 天只有部分紀錄或估計值。`,`Scores for ${v.scoredDays} of ${v.requiredDays} days. ${v.partialEvidenceDays} days include estimates or partial records.`,`${v.requiredDays}日中${v.scoredDays}日分のスコアがあります。うち${v.partialEvidenceDays}日分は推定や一部の記録を含みます。`,`${v.requiredDays}일 중 ${v.scoredDays}일에 점수가 있어요. 이 중 ${v.partialEvidenceDays}일은 일부 기록 또는 추정값을 포함해요.`);
+ if(v.level==='group-reference')return L('還在了解牠的日常，先和體型相近的成犬比較。','While learning your pet’s routine, we compare with adult dogs of similar size.','普段の様子を学習する間は、体格の近い成犬と比べます。','평소 상태를 파악할 때까지 체격이 비슷한 성견과 비교해요.');
+ if(v.level==='blended-reference')return L('已把牠平常的狀態納入比較。','The comparison includes your pet’s usual readings.','普段の様子も比較に使っています。','평소 기록도 함께 비교해요.');
+ if(v.level==='rest-estimate')return L('估計休息了多久，無法區分睡眠深淺。','Estimates rest time without distinguishing sleep stages.','休息時間の目安で、眠りの深さはわかりません。','쉬는 시간을 추정하며 잠의 깊이는 구분할 수 없어요.');
+ if(v.proxyComposite||['proxy','motion-proxy','event-proxy'].includes(v.level))return L('估計值，只用來看變化。','An estimate for following changes over time.','変化を見るための推定値です。','변화를 살펴보기 위한 추정값이에요.');
+ if(v.level==='partial'||v.notFull)return L('只反映有紀錄的時段。','Only covers periods with records.','記録できた時間だけの結果です。','기록된 시간만 반영해요.');
+ return L('分數供日常觀察，無法用來診斷疾病。','Use the score to follow changes. It cannot diagnose illness.','日々の変化を見る目安で、病気の診断には使えません。','일상의 변화를 살피는 점수로 질병을 진단할 수는 없어요.');
 }
 function note(node,v,opts={}){
  if(!node)return;
@@ -51,7 +49,7 @@ function note(node,v,opts={}){
  if(opts.main&&typeof state!=='undefined'&&state.tab==='deep'&&!state.detail&&Number(state.deepType)===2)return;
  const p=document.createElement('p');p.className='dp-observation-note'+(opts.main?' dp-observation-main':'');
  const title=opts.periodLocked?L(`本期間尚無分數（${opts.periodLocked.qualifiedDays}/${opts.periodLocked.requiredDays} 日）`,`No scores: ${opts.periodLocked.qualifiedDays}/${opts.periodLocked.requiredDays} days`,`ロック中：${opts.periodLocked.qualifiedDays}/${opts.periodLocked.requiredDays}日`,`잠금: ${opts.periodLocked.qualifiedDays}/${opts.periodLocked.requiredDays}일`):
-  L('量測依據：','Measured: ','測定期間：','측정 시각: ')+coverageText(v,!opts.main);
+  L('記錄時間 ','Recording period: ','記録時間：','기록 시간: ')+coverageText(v,!opts.main);
  p.innerHTML=`<span class="dp-observation-clock" aria-hidden="true">◷</span><span>${esc(title)}${opts.main?`<small> · ${esc(opts.periodLocked?L('目前沒有可計算的期間分數','No scored dates in this period','全ての有効日が必要です','해당 기간 모든 유효일이 필요합니다'):qualityText(v))}</small>`:''}</span>`;
  node.appendChild(p);
 }
@@ -68,21 +66,24 @@ function sleepPaint(rootEl,value){if(!value)return;
  if(bubble&&finite(value.score)&&typeof dpDeepDottedScore==='function'){bubble.outerHTML=dpDeepDottedScore(value.score,'#52a97d');}
  $$('.dp66-status-alert.dp66-risk-na,.dp1098-no-sleep-alert',rootEl).forEach(x=>x.remove());
  const status=$('.dp-owner-status-heading .dp-heart-overall-verdict',rootEl);if(status)status.textContent=finite(value.score)?L('全天睡眠休息','24-hour rest','一日の休息','24시간 휴식'):L('休息資料不足','Insufficient rest data','休息データ不足','휴식 데이터 부족');
- const facts=$$('.dp-owner-sleep-facts > div',rootEl);
- if(facts[0]&&finite(value.quietHours24)){const b=$('b',facts[0]);if(b)b.textContent=value.quietHours24.toFixed(1)+' h';const label=$('span',facts[0]);if(label)label.textContent=L('全天休息時間','Daily rest duration','一日の休息時間','하루 휴식 시간');}
- if(facts[1]&&finite(value.nightInterruptions)){const b=$('b',facts[1]);if(b)b.textContent=String(value.nightInterruptions);const label=$('span',facts[1]);if(label)label.textContent=L('動靜中斷候選','Movement interruption candidates','動きによる中断候補','움직임 중단 추정');}
- const lead=$('.dp1052-sleep-reason',rootEl);if(lead)lead.textContent=L('已取得全天部分心率、呼吸與動靜資料，可估計多段休息；分數是未校準的全天休息觀測指數，不能當作完整睡眠品質或 REM／深睡結果。','Calendar-day heart, breathing and motion are recorded. Quiet rest can be estimated, but the night-rest index uses unvalidated engineering targets; no REM/deep sleep classification.','夜間の心拍・呼吸・動静から休息を推定。','밤 시간의 심박·호흡·움직임으로 휴식을 추정합니다.');
-  const originalNoNight=$$('.dp1098-no-sleep-alert,.dp-owner-status-summary,.dp-owner-status-intro',rootEl);if((value.nightHours||0)>0)for(const node of originalNoNight){if(/只有白天|沒有夜間|no night|daytime only|尚無有效睡眠/i.test(node.textContent||''))node.textContent=L('已有跨夜動靜、心率與呼吸資料；尚缺適用的通用睡眠健康評分基準。','Overnight motion, heart and breathing are recorded; a matched group sleep score reference is pending.','夜間記録がありますが集団基準は未検証です。','야간 기록이 있으나 집단 기준은 아직 미확인입니다.');}
- const diff=$('.dp-owner-sleep-difference',rootEl);
-  if(diff)diff.textContent=L('本次為全天安靜休息估計，尚無可信的睡眠分期對照。','Estimated daily quiet rest; validated sleep-stage comparison unavailable.','夜間安静休息の推定値で、睡眠段階は未検証です。','야간 안정 휴식 추정값이며 수면 단계는 검증되지 않았습니다.');
- const timeline=$('.dp-owner-sleep-timeline',rootEl);
- if(timeline&&value.measuredDate){const model=calc.dayScores(value.measuredDate).unified.rest;let bar='';for(const bin of model.bins){bar+=`<span class="${!bin.valid?'missing':bin.rest?'rest':'move'}" title="${bin.i/2} h"></span>`;}timeline.innerHTML=`<div class="dp-observation-night-track">${bar}</div><div class="dp-observation-night-ends"><span>00:00</span><span>12:00</span><span>24:00</span></div><p>${L('全天觀測；缺測不補值。','Calendar-day observations; gaps unfilled.','一日の観測','하루 관측')}</p>`;
- }
+ const S=window.DeepPetSleep49;
+ const all=value.measuredDate?calc.dayScores(value.measuredDate)?.unified?.rest?.all:null;
+ const mins=all?.observedSeconds>0&&finite(all.restSeconds)?Math.round(all.restSeconds/60):finite(value.quietHours24)?Math.round(value.quietHours24*60):null;
+ const total=$('.dp49-total b',rootEl);if(total)total.textContent=S.duration(mins);
+ const lead=$('.dp1052-sleep-reason',rootEl);if(lead)lead.textContent=S.words('看看牠休息了多久，休息得安不安穩。','看看它休息了多久，休息得安不安稳。','How long and how soundly your pet rested.','休んだ時間と、落ち着いて過ごせたかが分かります。','얼마나 오래 편안히 쉬었는지 살펴보세요.');
+ // Preserve the native chart and its accessible strip. syncTimeline updates both.
+
 }
 function cardio(rootEl,n,d){const main=$('.dp903-overview',rootEl);if(!main)return;
  const v=calc.period(d,n,'cardio');paintCol($('.dp903-overview-head .dp903-score-col',main),v,'#cf6684');note($('.dp903-overview-copy',main),v,{main:true,periodLocked:n>1&&v.level==='locked'?v:null});
- if(n===1){const lastNote=$('.dp903-overview-copy',main);if(lastNote){for(const p of $$('.dp1139-readings-warning,.dp-owner-deep-coverage-warning',lastNote)){p.textContent=L('短時觀測分與完整日級健康分不同；缺測不補值，波形估算保留來源。','Observation score is not a full-day health score; missing values remain missing; waveform estimates retain provenance.','短期観測値は一日全体の健康点とは異なります。','단기 관측점수는 하루 건강점수와 다릅니다.');}}}
- if(n===1){const explain=$('.dp903-overview-copy>p:not(.dp-observation-note)',main);if(explain){const mode=calc.baselineStage(d);explain.textContent=mode.ready?L('滿14個先前有效日後，依合格資料調整個體心率、呼吸與作息參數；未驗證的HRV估算不入分。','After 14 prior valid days, adapt qualified personal vital and routine parameters; unverified HRV estimates are excluded.','14日以上の有効基準で比較します。','14일 유효 기준 후 개별 생리·휴식 매개변수를 조정합니다.'):L('14天個體基準建立中：只用適用的同物種、年齡與體型參考；沒有適用參考的項目只顯示原始量測，不拿兩三天歷史冒充基準。','The 14-day personal baseline is still building; use applicable species, age and size references only. No 2-day self-comparison.','14日未満は集団基準のみ使用します。','14일 전에는 적합한 집단 기준만 사용합니다.');}}
+ if(n===1){
+  const info=$('.dp903-overview-copy',main);
+  for(const p of info?$$('.dp1139-readings-warning,.dp-owner-deep-coverage-warning',info):[])p.textContent=L('此分數只反映有紀錄的時段。','This score only covers recorded periods.','記録できた時間だけのスコアです。','기록된 시간에 대한 점수예요.');
+  const explain=$('.dp903-overview-copy>p:not(.dp-observation-note)',main);
+  if(explain)explain.textContent=calc.baselineStage(d).ready?
+   L('和牠平常的心跳及呼吸比較。','Compared with your pet’s usual heart and breathing rates.','普段の心拍や呼吸と比べます。','평소 심박과 호흡을 기준으로 살펴봐요.'):
+   L('先使用一般參考值，記錄滿 14 天後會自動加入牠平常的狀態。','A general reference is used until 14 days of records are available.','14日分の記録が集まるまでは一般的な目安を使います。','14일간 기록을 모을 때까지 일반 기준을 사용해요.');
+ }
  for(const key of ['heart','breath','hrv','stable']){
   const card=$(`[data-dp903-metric="${key}"]`,main);if(!card)continue;
   const val=calc.period(d,n,key);paintCol($('.dp903-score-col',card),val,'#cf6684');
@@ -96,7 +97,7 @@ function cardio(rootEl,n,d){const main=$('.dp903-overview',rootEl);if(!main)retu
   if(key==='hrv'){
    const research=n===1&&root.DeepPetMiloHrvResearch?.byDate?.[d];
    if(research){
-    text.textContent=L(`原始BCG逐搏研究估計：RMSSD 約 ${research.rmssdMs} ms；5分鐘SDNN指數約 ${research.sdnnIndexMs} ms（合計 ${research.minutes} 分鐘）。逐搏有漏抓疑慮；未經原廠IBI／ECG驗證，僅作健康趨勢估算。`,`BCG research estimate: RMSSD ~${research.rmssdMs} ms, five-minute SDNN index ~${research.sdnnIndexMs} ms (${research.minutes} min). Missed beats possible; not OEM/ECG validated; included only as a wellness estimate.`,`BCG研究推定: RMSSD約${research.rmssdMs} ms、SDNN指標約${research.sdnnIndexMs} ms。心拍誤検出の可能性があり健康診断値ではありません。`,`BCG 연구 추정: RMSSD 약 ${research.rmssdMs}ms, SDNN 지수 약 ${research.sdnnIndexMs}ms. 검증되지 않은 참고값입니다.`);
+    text.textContent=L('心跳可能沒有全部記錄到。這些估計值還沒經過心電圖核對，只用來看變化。','Some beats may be missing. These estimates have not been checked against an ECG. Use them for trends only.','記録できていない拍動があるかもしれません。心電図で確認していないため、変化を見る目安です。','일부 심장 박동이 기록되지 않았을 수 있어요. 심전도와 비교해 확인하지 않아 변화만 참고하세요.');
     const left=$('.dp903-metric-left',card),heading=$('h3',left);
     if(heading){let reading=$('.milo-verified-value[data-lafa-hrv-research]',left);
       if(!reading){reading=document.createElement('span');reading.className='milo-verified-value';reading.setAttribute('data-lafa-hrv-research','');heading.insertAdjacentElement('afterend',reading);}
@@ -106,41 +107,24 @@ function cardio(rootEl,n,d){const main=$('.dp903-overview',rootEl);if(!main)retu
     // existing numerical RESEARCH index with its actual non-contiguous
     // sample duration. Formal HRV health score remains null by design.
     const scoreCol=$('.dp903-score-col',card),valueCell=$('.dp903-no-score',scoreCol);
-    if(valueCell){scoreCol.classList.remove('none');valueCell.textContent=finite(val.researchIndex)?
-     `${val.researchIndex}（研究指數·累計${research.minutes}分鐘）`:`RMSSD ≈ ${research.rmssdMs} ms`;}
+    if(valueCell){scoreCol.classList.remove('none');valueCell.textContent=L('暫無評分','Not yet scored','未評価','점수 없음');}
     const provenance=$('.dp913-provenance-note',card);
-    if(provenance)provenance.textContent=L('BCG研究估算，未經原廠／ECG驗證，屬健康趨勢估算。','BCG research estimate, not OEM/ECG-validated or a health score.','BCG研究推定（未検証）。','BCG 연구 추정치이며 건강 점수가 아닙니다.');
-   } else text.textContent=val.freshness==='stale'?L(`目前HRV已過期；最後合格讀數 ${val.lastRecordedAt?.slice(11,16)||'—'}，不代表現在狀態。`,
-    `Current HRV expired; last verified reading at ${val.lastRecordedAt?.slice(11,16)||'—'}. Do not treat as live.`,
-    'HRVは期限切れです。以前の測定値は現在を示しません。',
-    'HRV 수치가 오래되었습니다. 이전 수치는 현재 상태가 아닙니다.'):
-   val.freshness==='long-window-only'?L('只有最近的30／60分鐘平均趨勢，缺少當前合格的短時逐搏HRV；長時高分不可代表現在。',
-    'Recent 30/60-min trend only; no verified current short-window HRV. Long averages are not live reassurance.',
-    '長時間の傾向のみ。現在の短時間HRVは未確認です。',
-    '장시간 추세만 있으며 현재 단기 HRV는 확인되지 않았습니다.'):
-   finite(val.rmssd)&&finite(val.sdnn)?L(`RMSSD ${Math.round(val.rmssd)} ms，SDNN ${Math.round(val.sdnn)} ms（${val.mode==='historical'?'歷史紀錄':`近期${Math.round(val.coverage?.observedMin||0)}分鐘`}；${val.lastRecordedAt?.slice(11,16)||'—'}）。`,
-    `RMSSD ${Math.round(val.rmssd)} ms, SDNN ${Math.round(val.sdnn)} ms (${val.mode==='historical'?'historical':'recent short window'}; ${val.lastRecordedAt?.slice(11,16)||'—'}).`,
-    `RMSSD ${Math.round(val.rmssd)}ms · SDNN ${Math.round(val.sdnn)}ms（過去測定）`,
-    `RMSSD ${Math.round(val.rmssd)}ms · SDNN ${Math.round(val.sdnn)}ms (과거 측정)`):
-   (val.coverage?.observedMin>0?L('本日已有原始候選波形，但沒有合格的當前逐搏HRV；不以早先的高分代表現在。',
-    'Waveform candidates exist but verified recent NN/IBI is unavailable; do not reuse old high scores.',
-    '波形はありますが現在の検証済みHRVはありません。',
-    '파형은 있으나 현재 검증된 HRV는 없습니다.'):
-    L('所選日期沒有可核實的逐搏HRV；不引用其他日期的舊數值。',
-    'No verified NN/IBI on this date; never borrow older scores.',
-    '選択日に検証済みHRVがありません。',
-    '선택한 날짜의 검증된 HRV가 없습니다.'));
+    if(provenance)provenance.textContent=L(`估計值，已記錄 ${research.minutes} 分鐘`,`Estimated from ${research.minutes} min of records`,`${research.minutes}分間の記録から推定`,`${research.minutes}분 기록으로 추정`);
+   } else text.textContent=val.freshness==='stale'?L(`上次記錄時間 ${val.lastRecordedAt?.slice(11,16)||'—'}。目前沒有新讀數。`,`Last reading at ${val.lastRecordedAt?.slice(11,16)||'—'}. No new readings yet.`,'新しい記録はまだありません。','아직 새 기록이 없어요.'):
+   val.freshness==='long-window-only'?L('只能看出大致變化，目前無法判斷 HRV。','Only a broad trend is available. Current HRV is unknown.','全体の変化のみで、現在のHRVはわかりません。','전반적인 변화만 보여 현재 HRV는 알 수 없어요.'):
+   finite(val.rmssd)&&finite(val.sdnn)?`RMSSD ${Math.round(val.rmssd)} ms · SDNN ${Math.round(val.sdnn)} ms · ${val.lastRecordedAt?.slice(11,16)||'—'}`:
+    L('目前沒有足夠的心跳紀錄可查看 HRV。','More heartbeat readings are needed for HRV.','HRVを表示するには心拍の記録が足りません。','HRV를 확인하려면 심장 박동 기록이 더 필요해요.');
   }
   else if(key==='stable')text.textContent=val.coverage?.observedMin>0?
-   L('目前只有心率趨勢平穩度代理分，並非由逐搏間隔確認的心搏節奏穩定度。','Rate-trend steadiness proxy only, not verified beat-to-beat rhythm.','心拍数推移の参考値で、拍動間隔の評価ではありません。','심박수 추세 대리 점수로 박동 간격 검증은 아닙니다.'):
-   L('所選日期沒有可用的心率趨勢，尚不能判定心搏節奏穩定度。','No heart-rate trend recorded on this date; beat-to-beat rhythm is unavailable.','選択日に心拍傾向がありません。','선택 날짜에 심박 추세 기록이 없습니다.');
+   L('只能看出心跳快慢的變化，還無法確認節奏是否規律。','We can see changes in heart rate, but cannot confirm how regular the beats are.','心拍数の変化はわかりますが、リズムが規則的かは確認できません。','심박수 변화는 확인되지만 리듬이 규칙적인지는 알 수 없어요.'):
+   L('這一天還沒有足夠的心跳紀錄。','There are too few heartbeat readings for this day.','この日の心拍の記録が足りません。','이날의 심박 기록이 부족해요.');
   else if(finite(val.score)){const v2=calc.dayScores(val.measuredDate).vitals;
    const measured=key==='heart'?v2.hrMedian:v2.rrMedian;
    const formatted=finite(measured)?String(Math.round(measured*10)/10):'—';
    const headline=$('.milo-verified-value',card);
    if(headline)headline.textContent=formatted+(key==='heart'?' bpm':L(' 次／分',' /min',' 回／分',' 회/분'));
-   const basis=calc.baselineStage(d).ready?L('依14天基準與適用群體參考比較。','Compared with established 14-day baseline and applicable group reference.','14日個体基準と集団参照','14일 개체 및 집단 기준 비교'):L('未滿14天，只與適用群體參考比較。','Before 14 days: applicable group reference only.','14日未満：集団基準のみ','14일 전: 집단 기준만 비교');
-   text.textContent=key==='heart'?L(`本段心率中位數 ${formatted} bpm。${basis}`,`Window HR median ${formatted} bpm. ${basis}`,`本区間の心拍中央値 ${formatted} bpm`, `현재 심박 중앙값 ${formatted} bpm`):L(`本段呼吸中位數 ${formatted} 次／分。${basis}`,`Window RR median ${formatted}/min. ${basis}`,`本区間の呼吸中央値 ${formatted}/分`,`현재 호흡 중앙값 ${formatted}/분`);
+   text.textContent=key==='heart'?L(`這段時間心跳通常為每分鐘 ${formatted} 下。`,`Typical heart rate was ${formatted} bpm.`,`心拍はおよそ毎分${formatted}回でした。`,`심박수는 보통 분당 ${formatted}회였어요.`):
+    L(`這段時間通常每分鐘呼吸 ${formatted} 次。`,`Breathing was typically ${formatted} breaths per minute.`,`呼吸はおよそ毎分${formatted}回でした。`,`호흡수는 보통 분당 ${formatted}회였어요.`);
   }
  }
 }
@@ -150,54 +134,28 @@ function sleep(rootEl,n,d){const main=$('.dp-owner-sleep,.dp905-sleep-summary,.d
  const title=$('.dp-owner-status-heading,.dp905-sleep-head,.dp-sleep-period-score-head,.dp905-sleep-summary-head',main)||main;
  const dest=title.closest('.dp-owner-status-inner')?title.querySelector('div:first-child')||title:title;
  note(dest,v,{main:true,periodLocked:n>1&&v.level==='locked'?v:null});
- for(const detail of $$('.dp-owner-sleep-facts>div,.dp-owner-sleep-timeline,.dp-owner-sleep-legend',main))note(detail,v,{periodLocked:n>1&&v.level==='locked'?v:null});
+ for(const detail of $$('.dp-owner-sleep-facts>div',main))note(detail,v,{periodLocked:n>1&&v.level==='locked'?v:null});
 }
 function energy(rootEl,n,d){const main=$('.dp901-health-score',rootEl);if(!main)return;
  const v=calc.period(d,n,'activityRecovery');paintCol($('.dp901-overall-head .dp901-score-col',main),v,'#4387dc');
  note($('.dp901-overall-copy',main),v,{main:true,periodLocked:n>1&&v.level==='locked'?v:null});
  if(n===1){const msg=$('.dp901-overall-desc',main);if(msg){
-  const linked=calc.dayScores(v.measuredDate||d).linkAudit?.steps||[];
-  const energyLink=linked.find(z=>z.metric==='energy');
-  const fmt=x=>finite(x)?String(x):'N/A';
-  msg.textContent=energyLink?L(`精力 ${fmt(energyLink.score)}：動靜 ${fmt(energyLink.inputs.motion)}、心肺 ${fmt(energyLink.inputs.cardio)}、睡眠 ${fmt(energyLink.inputs.sleep)}，按45/25/30權重計算；缺測項不補值。`,`Energy ${fmt(energyLink.score)}: motion ${fmt(energyLink.inputs.motion)}, cardio ${fmt(energyLink.inputs.cardio)}, rest ${fmt(energyLink.inputs.sleep)}; 45/25/30 weights, missing inputs excluded.`,`精力は活動・心肺・休息から計算（45/25/30）。欠測は補完しません。`,`활동·심폐·휴식 기반(45/25/30), 결측값은 보충하지 않습니다.`):L('資料不足。','Insufficient evidence.','データ不足。','데이터 부족.');
+  msg.textContent=L('看看牠活動時的精神、活動後恢復得如何，以及休息時能不能放鬆。','See how active your pet is, how well they recover and how easily they relax.','活動中の元気さや運動後の回復、休んでいるときの落ち着きを見ます。','활동할 때의 활력과 운동 뒤 회복, 쉴 때의 편안함을 살펴봐요.');
  }}
  const keys=['energy','recovery','calm'];$$('.dp901-metric-card',main).slice(0,3).forEach((card,i)=>{
   const x=calc.period(d,n,keys[i]);paintCol($('.dp901-score-col',card),x,'#4387dc');note($('.dp901-card-copy',card)||card,x,{periodLocked:n>1&&x.level==='locked'?x:null});
   const p=$('.dp901-metric-desc',card);if(!p)return;
-  if(keys[i]==='recovery'&&finite(x.score)){
+  const k=keys[i];
+  if(k==='recovery'){
    const e=x.primary;
-   p.textContent=e?L(`當日最高符合活動轉換條件的心率：${e.start.slice(11,16)} ${e.from} bpm → ${e.end.slice(11,16)} ${e.to} bpm，兩分鐘下降 ${e.drop} bpm。呼吸 ${e.fromRR} → ${e.toRR} 次/分。`,`Highest eligible activity-transition HR: ${e.start.slice(11,16)} ${e.from} → ${e.end.slice(11,16)} ${e.to} bpm; two-minute fall ${e.drop} bpm. Breathing ${e.fromRR} → ${e.toRR}/min.`,`当日の適格な最高心拍 ${e.from} → ${e.to} bpm、2分間の低下 ${e.drop} bpm。`,`당일 적격 최고 심박 ${e.from} → ${e.to} bpm, 2분 감소 ${e.drop} bpm.`):L('期間內有效日的恢復分數平均；缺測日期不補值。','Average recovery score across recorded days; missing days excluded.','有効日の回復スコア平均。','유효일 회복 점수 평균.');
+   p.textContent=finite(x.score)&&e?L(`活動後心跳從每分鐘 ${e.from} 下變為 ${e.to} 下（兩分鐘後）。`,`Heart rate changed from ${e.from} to ${e.to} bpm after two minutes of rest.`,`運動後の心拍数は2分間で毎分${e.from}回から${e.to}回になりました。`,`운동 후 2분 동안 심박수가 분당 ${e.from}회에서 ${e.to}회로 바뀌었어요.`):
+    L('還需要更多活動後休息時的紀錄，才能看出恢復情況。','More records of rest after activity are needed to assess recovery.','回復を見るには運動後の休息の記録が足りません。','회복을 살펴보려면 운동 뒤 휴식 기록이 더 필요해요.');
    const oldLabel=$('.dp911-recovery-label',card);
-   if(oldLabel)oldLabel.textContent=e?L(`當日選定事件 ${e.start.slice(11,16)}–${e.end.slice(11,16)}；${e.evidence==='oem-120s-summary-endpoints'?'原廠兩分鐘摘要端點估算':'分鐘波形擷取端點估算'}。`,`Selected event ${e.start.slice(11,16)}–${e.end.slice(11,16)}; ${e.evidence==='oem-120s-summary-endpoints'?'OEM summary':'waveform-derived minute'} endpoints.`,`選定イベント ${e.start.slice(11,16)}–${e.end.slice(11,16)}。`,`선택 이벤트 ${e.start.slice(11,16)}–${e.end.slice(11,16)}.`):'';
-  }
-  else if(keys[i]==='energy'&&finite(x.score))p.textContent=x.dependencyAdjustment>0?
-   L(`動靜觀測原始指數 ${x.rawObservationScore}；因當日夜間休息觀測不足，聯動調整 ${x.dependencyAdjustment} 分。此為產品觀測規則，非疾病判定。`,
-     `Motion index ${x.rawObservationScore}; reduced ${x.dependencyAdjustment} due to same-date low night-rest observation. Nonclinical heuristic.`,
-     `動静推定 ${x.rawObservationScore}。同日の夜間休息による参考調整。`,
-     `원시 움직임 지수 ${x.rawObservationScore}; 같은 날 밤 휴식에 따라 참고 조정.`):
-   L('首日起依相同心率、呼吸與體動規則計算；第15個有效日起逐項加入個體基準。',
-     'Day-one activity observation uses group-stage engineering references; personal baseline starts after 14 prior valid days. Not a veterinary fitness score.',
-     '初日から活動観測値を計算できます。個体基準は15日目以降。',
-     '첫날부터 활동 관측 가능; 개인 기준은 15번째 유효일부터.');
-  else if(keys[i]==='calm'&&finite(x.score))p.textContent=L('未滿14天以同體型犬群體參考比較安靜心率與呼吸；可使用當日HRV估算。','Before 14 days, quiet heart/breathing use matched group references; estimated HRV included in wellness estimate.','安静時心拍・呼吸・割合の推定です。','조용한 심박·호흡·움직임 비율 기반 추정입니다.');
-  else if(keys[i]==='recovery'&&!finite(x.score)){
-    const observedFall=finite(x.maxDropBpm);
-    p.textContent=observedFall?
-      L(`本日最大兩分鐘心率下降 ${x.maxDropBpm} bpm；已有量測，但未取得可計分的合格恢復候選。首次合格量測即可使用通用初始模型，不需等待14天。`,
-        `Today's greatest two-minute decrease was ${x.maxDropBpm} bpm, but no qualified recovery score. A 14-day personal baseline is not required.`,
-        `2分間の心拍低下は記録済みですが、採点可能な回復イベントはありません。`,
-        `2분간 심박 감소는 기록됐으나 유효한 회복 점수는 없습니다.`):
-      L('所選日期沒有相隔兩分鐘且品質合格的心率回落事件；不引用其他日期，也不產生恢復分數。',
-        'No qualified two-minute HR fall on the selected date. Other days are not substituted and no recovery score is issued.',
-        '選択日に有効な2分間心拍低下イベントはありません。',
-        '선택 날짜에 유효한 2분 심박 감소 기록이 없습니다.');
-    const oldLabel=$('.dp911-recovery-label',card);
-    if(oldLabel)oldLabel.textContent=observedFall?
-      L(`記錄日期：${date(x.measuredDate||d)}；最大下降 ${x.maxDropBpm} bpm，觀測分需檢查事件品質。`,
-        `Recorded ${date(x.measuredDate||d)}; maximum decrease ${x.maxDropBpm} bpm, event quality still under review.`,
-        `記録済み、イベントの品質を確認中。`,`기록됨; 이벤트 품질 확인 중.`):'';
-  }
-  else if(keys[i]==='energy'&&!finite(x.score))p.textContent=L('已有動靜紀錄，但缺少可核對的群體精力參考，不能以兩天個體平均替代。','Motion recorded; no verified group energy reference, so the 2-day personal average is not a scoring norm.','検証済みの集団基準がありません。','검증된 집단 기준이 없습니다.');
+   if(oldLabel)oldLabel.textContent=e?.start&&e?.end?e.start.slice(11,16)+'–'+e.end.slice(11,16):'';
+  }else if(k==='energy')p.textContent=finite(x.score)?
+   L('看牠活動時有沒有精神，也會參考睡眠、心跳和呼吸。','Energy reflects activity, sleep, heart rate and breathing.','活動中の元気さを睡眠、心拍、呼吸とあわせて見ます。','활동할 때의 활력을 수면, 심박수, 호흡과 함께 살펴봐요.'):
+   L('還需要更多紀錄，才能了解牠的精力。','More records are needed to assess energy.','活力を見るには記録が足りません。','활력을 확인하려면 기록이 더 필요해요.');
+  else p.textContent=L('看牠休息時心跳和呼吸是否平穩。','See how steady heart rate and breathing are at rest.','休息中の心拍と呼吸が穏やかかを見ます。','쉴 때 심박과 호흡이 안정적인지 확인해요.');
 
  });
 }

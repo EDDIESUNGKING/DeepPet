@@ -66,7 +66,7 @@
   sleep:()=>L('睡眠休息','sleep and rest','수면·휴식','睡眠・休息'),
   energy:()=>L('精力與活動','energy and activity','활력·활동','活力・活動'),
   recovery:()=>L('活動後恢復','post-activity recovery','활동 후 회복','活動後の回復'),
-  calm:()=>L('放鬆與平穩度','rest and steadiness','휴식·안정도','落ち着きと安定性'),
+  calm:()=>L('放鬆平穩度','rest and steadiness','휴식·안정도','落ち着きと安定性'),
   cardio:()=>L('心肺綜合狀態','cardio-respiratory condition','심폐 종합 상태','心肺の総合状態'),
   activityRecovery:()=>L('精力與恢復綜合狀態','energy and recovery condition','활력·회복 종합 상태','活力・回復の総合状態'),
   rhythm:()=>L('身體節奏','body rhythm','신체 리듬','身体リズム')};
@@ -149,7 +149,7 @@
      `The two-minute fall is about ${absPct(f.recoveryDrop,ref.recovery)}% smaller than earlier comparable episodes, giving recovery ${s.recovery}/100. It should not be blamed alone for an extremely low overall result if other components are much worse.`,
      `2분 심박 감소폭이 과거 유사 기록보다 약 ${absPct(f.recoveryDrop,ref.recovery)}% 작아 회복 점수는 ${s.recovery}/100입니다. 다른 항목이 더 낮다면 전체 저점의 유일한 원인으로 설명하지 않습니다.`,
      `2分間の心拍低下が過去より約${absPct(f.recoveryDrop,ref.recovery)}%小さく、回復は${s.recovery}/100です。他の項目がさらに低い場合、これだけを原因としません。`)],
-   calm:()=>[L(`安靜時心率 ${one(f.quietHeartRate)} bpm（參考 ${one(ref.heart)}）、呼吸 ${one(f.quietBreathRate)} 次/分（參考 ${one(ref.breath)}）；HRV ${s.hrv}/100、心率 ${s.heart}/100、呼吸 ${s.breath}/100、睡眠 ${s.sleep}/100 同時拉低放鬆與平穩度至 ${s.calm}/100。`,
+   calm:()=>[L(`安靜時心率 ${one(f.quietHeartRate)} bpm（參考 ${one(ref.heart)}）、呼吸 ${one(f.quietBreathRate)} 次/分（參考 ${one(ref.breath)}）；HRV ${s.hrv}/100、心率 ${s.heart}/100、呼吸 ${s.breath}/100、睡眠 ${s.sleep}/100 同時拉低放鬆平穩度至 ${s.calm}/100。`,
      `At rest: heart ${one(f.quietHeartRate)} bpm (reference ${one(ref.heart)}), breathing ${one(f.quietBreathRate)}/min (reference ${one(ref.breath)}). HRV ${s.hrv}, heart ${s.heart}, breathing ${s.breath} and sleep ${s.sleep} combine to produce a calm score of ${s.calm}/100.`,
      `안정 시 심박 ${one(f.quietHeartRate)}(기준 ${one(ref.heart)}), 호흡 ${one(f.quietBreathRate)}(기준 ${one(ref.breath)}). HRV ${s.hrv}, 심박 ${s.heart}, 호흡 ${s.breath}, 휴식 ${s.sleep}이 함께 낮아 휴식 안정도가 ${s.calm}/100입니다.`,
      `安静時心拍${one(f.quietHeartRate)}（基準${one(ref.heart)}）、呼吸${one(f.quietBreathRate)}（基準${one(ref.breath)}）。HRV${s.hrv}、心拍${s.heart}、呼吸${s.breath}、睡眠${s.sleep}が重なり安定度${s.calm}/100です。`)],
@@ -165,7 +165,7 @@
     `活力${s.energy}、回復${s.recovery}、安定性${s.calm}点。活力と安定性の低下が重なり総合${s.activityRecovery}/100です。`),
     ...quantified('energy',row).slice(0,1),...quantified('recovery',row).slice(0,1),
     ...quantified('calm',row).slice(0,1)],
-   rhythm:()=>[L(`心搏穩定度 ${s.stable}/100、放鬆與平穩度 ${s.calm}/100，同時低分才使身體節奏只有 ${s.rhythm}/100。這是研究型趨勢指標，不能代替心電圖或獸醫診察。`,
+   rhythm:()=>[L(`心搏穩定度 ${s.stable}/100、放鬆平穩度 ${s.calm}/100，同時低分才使身體節奏只有 ${s.rhythm}/100。這是研究型趨勢指標，不能代替心電圖或獸醫診察。`,
     `Stability ${s.stable}/100 and calm ${s.calm}/100 are both low, producing body rhythm ${s.rhythm}/100. This research trend does not replace an ECG or veterinary assessment.`,
     `박동 안정도 ${s.stable}점, 휴식 안정도 ${s.calm}점이 모두 낮아 신체 리듬 ${s.rhythm}/100입니다. 심전도 진단은 아닙니다.`,
     `拍動の安定性${s.stable}点、落ち着き${s.calm}点がともに低いため身体リズム${s.rhythm}/100です。心電図診断ではありません。`)]

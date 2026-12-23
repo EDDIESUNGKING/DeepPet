@@ -61,7 +61,7 @@ onAction=function(el){const a=el?.dataset?.action;
 // The native date/back controls use capture handlers. Route our calendar before those handlers.
 root.addEventListener('click',function(e){const b=e.target.closest?.('[data-action="dp204-wave-date"],[data-action="dp204-wellness-open"],[data-action="dp204-wellness-factor"],[data-action="dp204-pair"],[data-action="dp204-disconnect"]');const back=calendarState()&&e.target.closest?.('[data-dp932="wave-back"],[data-action="dp905-detail-back"],[data-action="dp90-wave-back"]');if(!b&&!back)return;e.preventDefault();e.stopImmediatePropagation();if(back){onAction({dataset:{action:'dp905-detail-back'}});return;}onAction(b);},true);
 // On Me, preserve the existing canonical 30-day model and restore explicit drill-down.
-function wellness(app){if(state.tab!=='me')return;
+function wellness(app){if(state.tab!=='me'||app.querySelector('[data-dp48-model]'))return;
  if(!state.detail){const card=$('.dp928-model-card',app);if(!card)return;
   if(card.matches('button')&&!card.classList.contains('dp935-model-empty'))card.dataset.action='dp204-wellness-open';
   else if(!card.matches('button')&&!$('.dp204-wellness-entry',app)){const btn=document.createElement('button');btn.type='button';btn.className='cta full dp204-wellness-entry';btn.dataset.action='dp204-wellness-open';btn.textContent=L('查看詳情 ›','View Details ›','상세 보기 ›');card.after(btn);}

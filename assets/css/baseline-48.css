@@ -1,0 +1,7 @@
+#app#app .dp48-baseline-auto,#overlay-root .dp48-baseline-auto{display:block!important;margin-top:6px;font-size:13px!important;line-height:1.55!important;color:#324b66!important;font-weight:500!important;white-space:normal!important;overflow-wrap:anywhere;text-align:left}
+#app#app .dp-owner-baseline-me .grow>.dp48-days-label{font-size:13px!important;font-weight:700!important;margin-top:5px;line-height:1.45!important}
+#app#app .dp-owner-baseline-me .dp48-baseline-auto{font-size:12.5px!important}
+#app#app .dp-baseline-standalone .baseline-phase-status .dp48-baseline-auto{margin:0;font-size:14px!important;line-height:1.65!important}
+#app#app .dp-baseline-standalone :is(.dp48-baseline-rule,.dp48-baseline-dates){font-size:13px;line-height:1.6;margin:10px 0;color:#455e75}
+#app#app .dp-baseline-standalone :is(.baseline-days-large,.quality-spec-pill){flex-shrink:0}
+#app#app .dp-baseline-standalone :is(.baseline-stage-head h3,.dp-independent-head>b,.quality-audit-item){white-space:normal!important;text-overflow:initial;overflow-wrap:anywhere}

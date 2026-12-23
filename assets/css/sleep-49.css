@@ -1,0 +1,34 @@
+/* One rest total, one legend and one shared time readout. */
+#app .dp-owner-sleep .dp-owner-sleep-facts.dp49-total {
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+}
+#app .dp-owner-sleep .dp49-total>div {
+  display:flex!important;align-items:center!important;flex-wrap:wrap;
+  gap:6px 12px;justify-content:space-between;min-width:0;width:100%;
+}
+#app .dp49-total>div>.dp-observation-note {flex-basis:100%;margin:0!important}
+#app .dp49-total>div>b {margin:0!important;font-variant-numeric:tabular-nums}
+#app .dp49-legend {display:flex!important;flex-wrap:wrap;gap:6px 13px;align-items:center}
+#app .dp49-legend strong {flex-basis:100%}
+#app .dp-owner-sleep .dp49-legend .dp49-gap[hidden] {display:none!important}
+#app .dp49-legend .dp49-gap i.missing,
+#app .dp-owner-sleep-timeline .sleep-date-timeline button.missing {
+  background:repeating-linear-gradient(135deg,#fff 0px,#fff 3px,#d0d8e1 3px,#d0d8e1 4px)!important;
+  box-shadow:inset 0 0 0 1px #d3dce4;
+}
+#app .dp-owner-sleep-wave svg[data-sleep49] path:first-of-type {stroke-linecap:butt;stroke-linejoin:miter}
+#app :is(.dp-owner-sleep-timeline,.dp-night-record,.dp908-synced-sleep):has(.sleep-slot-reading) .dp-owner-sleep-wave .dp-chart-readout {display:none!important}
+#app .dp-owner-sleep-timeline .sleep-slot-reading {height:auto!important;min-height:24px;line-height:1.5!important;white-space:normal!important;text-align:center;font-variant-numeric:tabular-nums}
+#app .dp-owner-sleep-timeline .sleep-date-timeline button:focus-visible {outline:2px solid #146746;outline-offset:2px;z-index:2}
+#app .dp49-empty {line-height:1.6;color:#526477}
+#app .dp-owner-sleep-timeline .dp-sleep-slot-widget.dp49-strip,
+#app .dp-owner-night-timeline .dp-sleep-slot-widget.dp49-strip {
+  padding-left:var(--dp49-offset)!important;padding-right:1.142857%!important;
+}
+#app .dp-sleep-slot-widget.dp49-strip {border-inline:1px solid transparent!important;}
+#app .dp905-sleep-day .dp49-total,#app .dp905-sleep-day .dp905-day-stats {grid-template-columns:minmax(0,1fr)!important}
+#app .dp905-sleep-day .dp49-total>div {display:flex!important;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 8px}
+#app .dp905-sleep-day .dp49-total>div>b {margin:0!important}
+#app .dp905-page:has(.dp1068-detail-score) .dp905-sleep-day>.dp905-sleep-head {display:none!important}
+/* The day score header already carries this status. Keep all actual alerts. */
+#app .dp905-page:has(.dp905-sleep-day) .dp1068-detail-score:has(h2[data-dp46-grade]) .dp215-risk-label {display:none!important}

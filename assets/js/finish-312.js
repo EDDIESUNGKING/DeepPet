@@ -38,7 +38,7 @@ function provenance(app,main){
    let next=t;for(const [from,to] of replacements){if(from.includes(t)){next=L(...to);break;}}
    // Exact warning suffix on archived event, retain its date and actual values.
    if(el.matches('.dp288-event .dp288-muted'))next=next.replace(/\s*·\s*(?:Demo or unconfirmed-source event, not a live medical alert\.|展示／來源未確認的事件，不是即時醫療警報。|演示／来源未确认的事件，不是实时医疗警报。|데모 또는 출처 미확인 이벤트로 실시간 의료 경보가 아닙니다\.|[^·]*(?:非(?:即[時时]|[實实][時时])警[報报]|非[實实][測测]事件|실시간.*아님)[^·]*)$/i,'');
-   const hide=sourceOnly.test(next),marked=el.classList.contains('dp313-source-only');
+   const hide=!el.hasAttribute('data-dp43-day')&&sourceOnly.test(next),marked=el.classList.contains('dp313-source-only');
    if(next===t&&hide===marked)continue;
    if(el.closest(protectedSelector)||el.closest('button,a,[role=button]'))continue;
    if(next!==t)el.textContent=next;

@@ -7,7 +7,7 @@
  const txt=(c,tw,en,ko,ja)=>c.translate(tw,en,ko,ja);
  const number=x=>Math.round(x*10)/10;
  const subs=['heart','breath','hrv','stable','sleep','energy','recovery','calm'];
- const names={heart:['心跳','heart rate','심박','心拍'],breath:['呼吸','breathing','호흡','呼吸'],hrv:['心跳間隔變化（HRV）','heart-rate variation (HRV)','심박 간격 변화(HRV)','心拍間隔の変化（HRV）'],stable:['心搏節奏穩定度','heartbeat stability','심박 안정도','心拍の安定度'],sleep:['睡眠休息','rest and sleep','수면과 휴식','睡眠と休息'],energy:['精力與活動','energy and movement','활력과 활동','元気と活動'],recovery:['活動後恢復','recovery after activity','활동 후 회복','活動後の回復'],calm:['放鬆與平穩度','calm and rest','안정과 휴식','落ち着きと安静']};
+ const names={heart:['心跳','heart rate','심박','心拍'],breath:['呼吸','breathing','호흡','呼吸'],hrv:['心跳間隔變化（HRV）','heart-rate variation (HRV)','심박 간격 변화(HRV)','心拍間隔の変化（HRV）'],stable:['心搏節奏穩定度','heartbeat stability','심박 안정도','心拍の安定度'],sleep:['睡眠休息','rest and sleep','수면과 휴식','睡眠と休息'],energy:['精力與活動','energy and movement','활력과 활동','元気と活動'],recovery:['活動後恢復','recovery after activity','활동 후 회복','活動後の回復'],calm:['放鬆平穩度','calm and rest','안정과 휴식','落ち着きと安静']};
  const direct={cardio:['heart','breath','hrv','stable'],activityRecovery:['energy','recovery','calm'],rhythm:['stable','hrv'],calm:['calm','heart','breath','hrv'],energy:['energy','sleep'],heart:['heart'],breath:['breath'],hrv:['hrv'],stable:['stable'],sleep:['sleep'],recovery:['recovery']};
  const formatChange=(c,field,unit,labels)=>{
   const value=c.features?.[field],base=c.references?.[field];

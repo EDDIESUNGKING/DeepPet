@@ -11,7 +11,7 @@
   cardio:['心肺綜合狀態','Cardio-respiratory status','심폐 상태','心肺の状態'],heart:['心跳','Heart rate','심박','心拍'],breath:['呼吸','Breathing','호흡','呼吸'],
   hrv:['HRV','HRV','HRV','HRV'],stable:['心搏節奏穩定度','Heart Rhythm Stability','심박 안정도','拍動の安定度'],sleep:['睡眠休息','Sleep and rest','수면·휴식','睡眠と休息'],
   activityRecovery:['精力與恢復','Energy and recovery','활력·회복','活力と回復'],energy:['精力','Energy','활력','活力'],recovery:['活動後恢復','Post-activity recovery','활동 후 회복','活動後の回復'],
-  calm:['放鬆與平穩度','Calmness','안정도','落ち着き']
+  calm:['放鬆平穩度','Calmness','안정도','落ち着き']
  };
  const comp={cardio:['breath','heart','hrv','stable'],activityRecovery:['energy','calm','recovery']};
  const name=k=>lang(...(meta[k]||[k,k,k,k]));
@@ -99,8 +99,8 @@
   if(comp[key]&&parts.length){
    roles.push('components');
    const order=parts.slice(0,t>=3?4:t===2?3:2);
-   lines.push(lang(`關鍵分項：${order.map(k=>name(k)+s[k]+'分').join('、')}。`,`Key scores: ${order.map(k=>name(k)+' '+s[k]).join('; ')}.`,
-    `주요 점수: ${order.map(k=>name(k)+' '+s[k]).join(', ')}.`,`主な下位点：${order.map(k=>name(k)+s[k]+'点').join('、')}。`));
+   lines.push(lang(`各項分數：${order.map(k=>name(k)+' '+s[k]+' 分').join('、')}。`,`Key scores: ${order.map(k=>name(k)+' '+s[k]).join('; ')}.`,
+    `주요 점수: ${order.map(k=>name(k)+' '+s[k]).join(', ')}.`,`主な項目：${order.map(k=>name(k)+s[k]+'点').join('、')}。`));
   }
   // The reason is *measured* first. Show only the most informative 1–2
   // inputs; avoid repeating an entire eight-metric ledger on every card.

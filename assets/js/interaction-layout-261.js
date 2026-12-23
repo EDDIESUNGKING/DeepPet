@@ -13,11 +13,8 @@ function select(scope,index,fromTimeline=true){if(!scope||syncing)return;const s
  buttons.forEach((b,i)=>{const selected=i===slot;if(b.classList.contains("selected-slot")!==selected)b.classList.toggle("selected-slot",selected);const value=String(selected);if(b.getAttribute("aria-pressed")!==value)b.setAttribute("aria-pressed",value);});
  const widget=current.closest('.dp-sleep-slot-widget')||scope,track=q(widget,'.dp-sleep-scrub-track'),reading=q(widget,'.sleep-slot-reading');if(track)track.style.setProperty('--sleep-scrub',`${(slot+.5)/buttons.length*100}%`);
  // Use the rendered per-slot evidence, not a different pet's or date's model.
- const lang=state.lang,labels={zht:['安靜休息','活動／非休息','無資料'],zh:['安静休息','活动／非休息','无数据'],en:['Quiet rest','Movement / not quiet rest','No data'],ko:['안정 휴식','움직임 / 휴식 아님','기록 없음']}[lang]||['Quiet rest','Movement / not quiet rest','No data'];
- const missing=current.classList.contains('missing')||current.classList.contains('na'),mode=missing?2:current.classList.contains('sleep')?0:1;
- const clock=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');
- const date=current.dataset.lafaDay||data?.dates?.[slotToIndex(slot,points,buttons.length)]||'';
- const text=current.hasAttribute('data-lafa-slot')&&current.title?current.title:`${date?date+' · ':''}${clock(Math.round(slot*1440/buttons.length))}–${clock(Math.round((slot+1)*1440/buttons.length))} · ${labels[mode]}`;
+ const missing=current.classList.contains('missing')||current.classList.contains('na');
+ const text=window.DeepPetSleep49.slot(slot,missing?'missing':current.classList.contains('sleep')?'sleep':'awake');
  if(reading)reading.textContent=text;
  if(fromTimeline&&chart&&data?.kind==='sleepPhase'&&points){inspectPoint(chart,slotToIndex(slot,points,buttons.length));if(current.hasAttribute('data-lafa-slot')){const label=q(chart,'.dp-chart-current');if(label)label.textContent=text;}}
  }finally{syncing=false;}}
