@@ -62,24 +62,40 @@ html:lang(ja) #app#app#app [data-d44=home] .pet-pill>span:last-child{max-width:8
 #app#app#app .bottom-nav .nav-button .nav-glyph{display:flex!important;width:48px!important;height:30px!important;margin:0 auto!important;align-items:center!important;justify-content:center!important;border-radius:17px!important}
 #app#app#app .bottom-nav .nav-button .nav-glyph svg{width:22px!important;height:22px!important}
 #app#app#app .bottom-nav .nav-button.active .nav-glyph{background:#ebeeff!important}
-#app#app#app [data-d44=deep]{--deep44:#bd254c;--shade44:#fff1f4}
-#app#app#app [data-d44=deep].deep-theme-sleep{--deep44:#6541c6;--shade44:#f4f0ff}
-#app#app#app [data-d44=deep].deep-theme-energy{--deep44:#08657c;--shade44:#e5f8fb}
-#app#app#app [data-d44=deep] .tabs{padding:0!important;border:none!important;box-shadow:none!important;background:transparent!important;gap:8px!important}
-#app#app#app [data-d44=deep] .tabs .tab{min-height:66px!important;border:1px solid var(--hair44)!important;box-shadow:none!important;border-radius:17px!important;color:#4a5970!important;background:#fff!important}
-#app#app#app [data-d44=deep] .tabs .tab.active{background:var(--shade44)!important;color:var(--deep44)!important;border-color:var(--deep44)!important}
-#app#app#app [data-d44=deep] .tab-icon svg{height:22px!important;width:22px!important;stroke-width:1.95}
-#app#app#app [data-d44=deep] .segment{padding:4px!important;gap:3px!important;box-shadow:none!important;background:#f0f3f9!important;border-radius:16px!important}
-#app#app#app [data-d44=deep] .segment .seg-btn{position:relative!important;isolation:isolate;border-radius:13px!important;min-height:44px!important;background:transparent!important;box-shadow:none!important;border:0!important;color:#465777!important}
-#app#app#app [data-d44=deep] .segment .seg-btn.active{color:var(--key44)!important;background:#fff!important;box-shadow:0 2px 8px #182b5a16!important;font-weight:800!important}
-#app#app#app [data-d44=deep] .seg-btn .dp44-slide{display:block;position:absolute;inset:0;background:white;border-radius:13px;z-index:-1;pointer-events:none}
-#app#app#app [data-d44=deep] .deep-day-picker{border:none!important;background:white!important;padding:4px 0!important;box-shadow:none!important}
-#app#app#app [data-d44=deep] .deep-day-picker-actions :is(button,input){border-radius:12px!important;border:1px solid #dce3ef!important;min-height:42px!important;color:var(--ink44)!important;background:#fff!important}
-#app#app#app [data-d44=deep] .deep-day-picker-actions .chosen{background:var(--key44)!important;color:#fff!important;border-color:transparent!important}
-#app#app#app [data-d44=deep] .dp-deep-alert-reasons{background:var(--shade44)!important;border:none!important;box-shadow:none!important;border-radius:19px!important}
-#app#app#app [data-d44=deep] .dp-deep-alert-reasons :is(p,li){color:#344156!important;line-height:1.6!important}
-#app#app#app [data-d44=deep] .dp903-overview{border:0!important;box-shadow:none!important;padding-inline:0!important}
-#app#app#app [data-d44=deep] :is(.dp903-overview-head,.dp305-sleep-head,.dp901-overall-head){background:#fff!important;border:1px solid var(--hair44)!important;border-radius:21px!important;box-shadow:var(--shadow44)!important}
+#app#app#app .deep-themed{--deep44:#bd254c;--shade44:#fff1f4}
+/* The view owner in the original template is "activity"; the renderer for
+   charts calls it "energy". Both map to the same controls and summary. */
+#app#app#app .deep-themed:is(.deep-theme-sleep,[data-dp222-theme=sleep]) {
+  --deep44:#19764f;
+  --shade44:#eaf8f0;
+  --rule44:#cdebd9;
+}
+#app#app#app .deep-themed:is(.deep-theme-activity,.deep-theme-energy,[data-dp222-theme=energy]) {
+  --deep44:#245faf;
+  --shade44:#edf4ff;
+  --rule44:#d4e5ff;
+}
+#app#app#app .deep-themed:is(.deep-theme-sleep,.deep-theme-activity,.deep-theme-energy,[data-dp222-theme=sleep],[data-dp222-theme=energy]) {
+  --key44:var(--deep44);
+  --dp222-accent:var(--deep44);
+  --dp222-tint:var(--shade44);
+  --dp222-border:var(--rule44);
+}
+#app#app#app .deep-themed .tabs{padding:0!important;border:none!important;box-shadow:none!important;background:transparent!important;gap:8px!important}
+#app#app#app .deep-themed .tabs .tab{min-height:66px!important;border:1px solid var(--hair44)!important;box-shadow:none!important;border-radius:17px!important;color:#4a5970!important;background:#fff!important}
+#app#app#app .deep-themed .tabs .tab.active{background:var(--shade44)!important;color:var(--deep44)!important;border-color:var(--deep44)!important}
+#app#app#app .deep-themed .tab-icon svg{height:22px!important;width:22px!important;stroke-width:1.95}
+#app#app#app .deep-themed .segment{padding:4px!important;gap:3px!important;box-shadow:none!important;background:#f0f3f9!important;border-radius:16px!important}
+#app#app#app .deep-themed .segment .seg-btn{position:relative!important;isolation:isolate;border-radius:13px!important;min-height:44px!important;background:transparent!important;box-shadow:none!important;border:0!important;color:#465777!important}
+#app#app#app .deep-themed .segment .seg-btn.active{color:var(--key44)!important;background:#fff!important;box-shadow:0 2px 8px #182b5a16!important;font-weight:800!important}
+#app#app#app .deep-themed .seg-btn .dp44-slide{display:block;position:absolute;inset:0;background:white;border-radius:13px;z-index:-1;pointer-events:none}
+#app#app#app .deep-themed .deep-day-picker{border:none!important;background:white!important;padding:4px 0!important;box-shadow:none!important}
+#app#app#app .deep-themed .deep-day-picker-actions :is(button,input){border-radius:12px!important;border:1px solid #dce3ef!important;min-height:42px!important;color:var(--ink44)!important;background:#fff!important}
+#app#app#app .deep-themed .deep-day-picker-actions .chosen{background:var(--key44)!important;color:#fff!important;border-color:transparent!important}
+#app#app#app .deep-themed .dp-deep-alert-reasons{background:var(--shade44)!important;border:none!important;box-shadow:none!important;border-radius:19px!important}
+#app#app#app .deep-themed .dp-deep-alert-reasons :is(p,li){color:#344156!important;line-height:1.6!important}
+#app#app#app .deep-themed .dp903-overview{border:0!important;box-shadow:none!important;padding-inline:0!important}
+#app#app#app .deep-themed :is(.dp903-overview-head,.dp305-sleep-head,.dp901-overall-head){background:#fff!important;border:1px solid var(--hair44)!important;border-radius:21px!important;box-shadow:var(--shadow44)!important}
 #app#app#app [data-d44=health] .dp941-prevention-heading{display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;gap:3px 10px!important;align-items:center!important}
 #app#app#app [data-d44=health] .dp941-prevention-heading [data-dp43-day]{grid-column:2!important;color:var(--sub44)!important;margin:0!important}
 #app#app#app [data-d44=health] .dp941-prevention-heading h2{font-size:clamp(19px,5.65vw,24px)!important;text-wrap:balance}
@@ -120,12 +136,12 @@ html:lang(ja) #app#app#app [data-d44=home] .pet-pill>span:last-child{max-width:8
 #app#app#app#app [data-d44=me] .device-center :is(.primary,.pair-btn,.device-pair){color:white!important;background:var(--key44)!important;box-shadow:none!important}
 #app#app#app#app [data-d44=me] .dp928-model-card::after,#app#app#app#app [data-d44=me] .dp928-model-card::before{content:none!important}
 #app#app#app#app [data-d44=me] .dp928-age-shimmer em{color:#4056df!important}
-#app#app#app#app [data-d44=deep] .stat-inner b{color:var(--ink44)!important}
+#app#app#app#app .deep-themed .stat-inner b{color:var(--ink44)!important}
 /* Legible neutral labels and original semantic hues on a white surface. */
 #app#app#app#app [data-d44=home] .dp-owner-gps-card small{color:#355e68!important}
-#app#app#app#app [data-d44=deep] :is(.dp-owner-sleep-facts>div>b,.dp-owner-sleep-legend span,.sleep-slot-reading){color:#236247!important}
-#app#app#app#app [data-d44=deep] .dp-owner-sleep .dp282-chart text{fill:#355e54!important}
-#app#app#app#app [data-d44=deep] :is(.dp71-night-link p,.dp905-weekdays span,.dp905-calendar-legend span,.dp901-meta-chip,.dp-chart-resolution){color:#526078!important}
+#app#app#app#app .deep-themed :is(.dp-owner-sleep-facts>div>b,.dp-owner-sleep-legend span,.sleep-slot-reading){color:#236247!important}
+#app#app#app#app .deep-themed .dp-owner-sleep .dp282-chart text{fill:#355e54!important}
+#app#app#app#app .deep-themed :is(.dp71-night-link p,.dp905-weekdays span,.dp905-calendar-legend span,.dp901-meta-chip,.dp-chart-resolution){color:#526078!important}
 #app#app#app#app [data-d44=me] .device-center-actions .cta{color:white!important;background:var(--key44)!important;text-shadow:none!important;box-shadow:none!important;border-radius:14px!important}
 #app#app#app#app [data-d44=me] :is(.dp928-wellness-metric small,.dp928-age-metric small,.dp367-breed,.dp367-age-weight,.dp932-age-status,.dp932-model-status,.dp-profile-id,.dp-owner-baseline-me small,.dp928-model-title small,.dp928-actual){color:#52617c!important}
 #app#app#app#app [data-d44=health] :is(.dp1071-exam-status.healthy,.dp1096-exam-score.healthy,.dp1096-exam-score.healthy strong){color:#147850!important}
@@ -183,3 +199,168 @@ html:lang(ja) #app#app#app [data-d44=home] .pet-pill>span:last-child{max-width:8
 #app#app .app-main :is(.dp905-calendar-legend,.dp908-four-legend) i.medium{color:#E68714!important}
 #app#app .app-main :is(.dp905-calendar-legend,.dp908-four-legend) i.high{color:#FF0000!important}
 #app#app .app-main :is(.dp905-calendar-legend,.dp908-four-legend) i.none{color:#8590a3!important}
+
+/* R46 Fix5. One date line plus one score line, including narrow phones. */
+#app .app-main .dp905-calendar-grid .dp905-cal-day.dp908-solid-day {
+  min-height: 55px;
+  gap: 4px;
+  padding-inline: 0;
+  font-variant-numeric: tabular-nums;
+}
+#app .app-main .dp905-calendar-grid .dp908-solid-day > small {
+  white-space: nowrap;
+  line-height: 1.2;
+  font-size: clamp(9px, 2.55vw, 11px);
+  letter-spacing: 0;
+  font-weight: 600;
+}
+#app .app-main .dp905-calendar-grid .dp908-solid-day > .dp908-day-mark {
+  white-space: nowrap;
+  font-size: clamp(14px, 4vw, 17px);
+  line-height: 1.15;
+  letter-spacing: 0;
+}
+
+/* Keep the two device actions separate from each other and from other dialogs. */
+#overlay-root .modal-sheet .dp46-device-actions { display:grid; gap:16px; grid-template-columns:minmax(0,1fr); }
+#overlay-root .modal-sheet .dp46-device-actions > button,
+#overlay-root .modal-sheet .dp46-repair > button,
+#overlay-root .modal-sheet .pair-start-search,
+#overlay-root .modal-sheet .dp-pair-no-results-actions > button {
+ min-height:46px; margin:0; font-size:14px; line-height:1.35; overflow-wrap:anywhere; white-space:normal;
+}
+#overlay-root .modal-sheet .dp46-device-actions > button[data-action="dp204-disconnect"] {
+ border:1px solid #d8d5ee; color:#514b79; background:#fff; box-shadow:none;
+}
+#overlay-root .modal-sheet .dp46-device-actions > button[data-action="dp204-disconnect"]:active { background:#f5f4fb; }
+#overlay-root .modal-sheet .dp46-repair { margin-top:16px; }
+#overlay-root .modal-sheet .dp46-repair p { margin:8px 0 0; }
+#overlay-root .modal-sheet .device-modal-summary .pair-picked > div { min-width:0; overflow-wrap:anywhere; }
+#overlay-root .modal-sheet .device-modal-summary .pair-picked small { font-size:13px; color:#545979; }
+#overlay-root .modal-sheet .device-modal-summary .pair-picked img { width:37%; height:108px; max-width:138px; }
+#overlay-root .modal-sheet .device-modal-summary .pair-picked { gap:10px; padding:12px; }
+#app .device-center .dp-device-identity > strong,
+#overlay-root .modal-sheet .device-modal-summary .pair-picked b { text-wrap:balance; }
+@media (max-width:380px) {
+ #app .device-center .dp-device-open { width:68px!important; height:65px!important; flex-basis:68px!important; }
+ #app .device-center .device-center-top .pill { white-space:nowrap; padding-inline:6px!important; gap:3px!important; }
+ #overlay-root .modal-sheet .device-modal-summary .pair-picked img { width:32%; height:92px; }
+}
+
+/* Fix 6: center the icon and title against the whole exam score and grade.
+   Only flatten non-semantic wrappers so a translated note can use its own row. */
+#app .dp1075-health-page .dp1075-exam > .dp916-between {
+  display: grid !important;
+  grid-template-columns: 42px minmax(0,1fr) max-content !important;
+  align-items: center !important;
+  gap: 6px clamp(8px,2.6vw,10px) !important;
+}
+#app .dp1075-health-page .dp1075-exam .dp1071-exam-copy,
+#app .dp1075-health-page .dp1075-exam .dp1071-exam-heading,
+#app .dp1075-health-page .dp1075-exam .dp1071-exam-heading > div {
+  display: contents !important;
+}
+#app .dp1075-health-page .dp1075-exam .dp1071-exam-heading > .dp914-report-illustration {
+  grid-area: 1 / 1;
+}
+#app .dp1075-health-page .dp1075-exam .dp1071-exam-heading h3 {
+  grid-area: 1 / 2;
+  min-width: 0;
+  margin: 0 !important;
+  overflow-wrap: anywhere;
+}
+#app .dp1075-health-page .dp1075-exam .dp1071-exam-score-col {
+  grid-area: 1 / 3;
+}
+#app .dp1075-health-page .dp1075-exam .dp1071-exam-heading p {
+  grid-area: 2 / 1 / 3 / -1;
+}
+
+
+/* R46 Fix 6. Only the actual status receives the grade color. Keep the
+   numeral, its unit, the calendar values, and the pet strip independent. */
+/* The older visual-44 locks use four IDs. Scope this override to tagged labels. */
+:is(body,#app#app#app#app#app) [data-dp46-grade] {
+  color:var(--dp46-grade) !important;
+  -webkit-text-fill-color:var(--dp46-grade) !important;
+  opacity:1 !important;
+}
+:is(body,#app#app#app#app#app) :is(
+  .dp-uniform-dotted .stat-inner > b,.dp-uniform-dotted .score-core > strong,
+  .dp-status-score .dp-dot-meter-center > strong,.dp1096-exam-score-value strong,
+  .dp1058-exam-dots[data-dp1058-score],.dp920-levels > span > b,.hm270 .hm-number,#dp-health-score
+) {color:#000 !important;-webkit-text-fill-color:#000 !important;text-shadow:none !important;}
+#app#app#app#app#app :is(.dp1096-exam-score-value,.dp1058-exam-dots) small {color:#536279 !important;-webkit-text-fill-color:#536279 !important;}
+#dp-story-panel.dp54-full #dp54-stage#dp54-stage.hm270 .hm-status {
+  background:#fff !important;
+  border:1px solid #e1e7ef !important;
+}
+#dp-story-panel.dp54-full #dp54-stage#dp54-stage.hm270 .hm-status :is(span,svg) {
+  color:var(--dp46-grade,var(--accent)) !important;
+  -webkit-text-fill-color:var(--dp46-grade,var(--accent)) !important;
+  stroke:currentColor !important;
+  filter:none !important;
+  text-shadow:none !important;
+}
+
+/* Fix 6: keep the event time/value grid paired below the old 385px breakpoint.
+   Preserve exact timestamps. Let the translated badge wrap to its own line. */
+#app .dp932-wave-page .dp932-wave-events {
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:stretch;
+}
+#app .dp932-wave-page .dp932-wave-events .dp932-event-chip {
+  min-width:0;
+  min-height:48px;
+  font-variant-numeric:tabular-nums;
+}
+@media (max-width:385px) {
+  #app .dp932-wave-page .dp932-wave-events .dp932-event-chip {
+    padding-inline:clamp(5px,2vw,8px);
+  }
+  #app .dp932-wave-page .dp932-wave-events .dp932-event-chip :is(small,b) {
+    max-width:100%;
+    overflow-wrap:anywhere;
+  }
+}
+
+
+/* Shared selected state. No selectors here paint a risk label or a score. */
+#app#app#app .deep-themed:is(.deep-theme-sleep,.deep-theme-activity,.deep-theme-energy,[data-dp222-theme=sleep],[data-dp222-theme=energy])
+  :is(.tab.active .tab-icon,.dp-deep-alert-heading,.deep-day-picker-top span,.dp215-guidance h4,.dp284-track-button,.dp303-trend-copy,.dp303-care-chevron,.dp222-icon) {
+  color:var(--deep44) !important;
+}
+#app#app#app .deep-themed .dp284-track-button:not(.dp303-trend-card) {
+  color:var(--deep44) !important;
+  border-color:var(--rule44,var(--hair44)) !important;
+}
+#app#app#app .deep-themed:is(.deep-theme-sleep,.deep-theme-activity,.deep-theme-energy) :is(.seg-btn,.tab,.dp284-track-button,.deep-day-picker-actions button):focus-visible {
+  outline-color:var(--deep44) !important;
+}
+/* On a summary shortcut, keep the brief target cue within the card edge. */
+@media(prefers-reduced-motion:no-preference) {
+  #app .dp-owner-deep:is(.deep-theme-sleep,.deep-theme-activity,.deep-theme-energy) [data-dp46-anchor] {
+    animation-name:dp47-inset-cue;
+  }
+}
+@keyframes dp47-inset-cue {
+  0%,40% { outline:2px solid var(--deep44);outline-offset:-2px }
+  100% { outline:2px solid transparent;outline-offset:-2px }
+}
+#app:has(> .app-main > .dp-owner-deep.deep-theme-sleep) > #dp-route-head {--dp47-link:#19764f;--dp47-pressed:#eaf8f0}
+#app:has(> .app-main > .dp-owner-deep:is(.deep-theme-activity,.deep-theme-energy)) > #dp-route-head {--dp47-link:#245faf;--dp47-pressed:#edf4ff}
+#app#app > #dp-route-head #dp-route-back {color:var(--dp47-link,#5345ae)}
+#app#app > #dp-route-head #dp-route-back:active {background:var(--dp47-pressed,#efedfb)}
+#app#app > #dp-route-head #dp-route-back:focus-visible {outline-color:var(--dp47-link,#5946b5)}
+
+
+/* R46 Fix 7. Match the cardiopulmonary overview's single-card layout.
+   Keep the score card and individual sections, flatten only their outer shell. */
+#app#app#app .deep-themed .card:is(.dp-owner-sleep,.dp905-sleep-summary,.dp901-health-score.dp902-flow) {
+  border:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  background:transparent !important;
+  padding:0 !important;
+  overflow:visible !important;
+}

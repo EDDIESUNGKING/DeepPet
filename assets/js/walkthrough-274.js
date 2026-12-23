@@ -16,7 +16,10 @@ const real=dpUsesRealMeasurements;dpUsesRealMeasurements=function(i=state.dog){r
 const L=(a,b,c,d)=>({zht:a,zh:b,en:c,ko:d})[state.lang]||c;
 // Keep a synthetic 4G pairing in the walkthrough state only. The radio authentication map is never populated.
 const demoDevice='DP-VIRTUAL-4G-000';
-function ownerDevice(){if(!isBuiltIn(0)||Number(state.dog)!==0)return;state.devicesByPet??={};state.devicesByPet[0]={connected:true,deviceType:'4g',connectedName:'DeepPet 4G + GPS',connectedId:demoDevice,gpsEnabled:true,geofenceEnabled:true,dpPresentationOnly:true};Object.assign(state,{connected:true,deviceType:'4g',connectedName:'DeepPet 4G + GPS',connectedId:demoDevice,gpsEnabled:true,geofenceEnabled:true,gpsDeviceOwner:0});state.geoFencesByPet??={};state.geoFencesByPet[0]??=DEFAULT_GEO_FENCE.map(x=>[...x]);state.geoPositionsByPet??={};state.geoPositionsByPet[0]??={point:[179,124],time:Date.parse(asOf+'T09:30:00'),sample:'inside',source:'walkthrough'};}
+function ownerDevice(){if(!isBuiltIn(0)||Number(state.dog)!==0)return;state.devicesByPet??={};
+ const saved=state.devicesByPet[0];
+ if(saved?.dp298OptOut===true||saved?.connectedId||state.connectedId)return;
+ state.devicesByPet[0]={connected:true,deviceType:'4g',connectedName:'DeepPet 4G + GPS',connectedId:demoDevice,gpsEnabled:true,geofenceEnabled:true,dpPresentationOnly:true};Object.assign(state,{connected:true,deviceType:'4g',connectedName:'DeepPet 4G + GPS',connectedId:demoDevice,gpsEnabled:true,geofenceEnabled:true,gpsDeviceOwner:0});state.geoFencesByPet??={};state.geoFencesByPet[0]??=DEFAULT_GEO_FENCE.map(x=>[...x]);state.geoPositionsByPet??={};state.geoPositionsByPet[0]??={point:[179,124],time:Date.parse(asOf+'T09:30:00'),sample:'inside',source:'walkthrough'};}
 const remember=dpRememberDevice,loadDevice=dpLoadDevice;
 dpRememberDevice=function(){if(state.connectedId===demoDevice){dpLiveConnectedIds.delete(String(state.dog));return;}return remember.apply(this,arguments);};
 dpLoadDevice=function(i){loadDevice.apply(this,arguments);if(Number(i)===0&&!state.emptyPreview)ownerDevice();};

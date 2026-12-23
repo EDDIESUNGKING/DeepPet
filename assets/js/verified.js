@@ -1946,7 +1946,7 @@ const JA_PHRASES={
 "今天需要處理":"今日確認する項目",
 "今日最值得知道":"今日の重要なポイント",
 "今天沒有需要處理的健康事項。":"今日確認する健康管理項目はありません。",
-"今天尚無代辦事項":"今日の予定はありません。",
+"目前沒有需要關注的事項":"現在、確認が必要な項目はありません。",
 "今日未讀留言":"今日の未読メッセージ",
 "用藥待確認":"投薬状況を確認",
 "即將接種疫苗":"予防接種の予定",
@@ -2397,7 +2397,7 @@ if(/^DP-VIRTUAL-|^DP-(?:BT|4G)(?:-|$)/i.test(String(state.connectedId||''))){sta
 state.dp1042GallerySeeded=true;state.dp204DeviceMigration=true;
 function dpRememberDevice(){if(!dp335CanWrite())return;state.devicesByPet??={};const key=String(state.dog),id=state.connectedId||'';if(/^DP-VIRTUAL-/i.test(id))return;
  if(state.connected===true&&id&&!/^DP-VIRTUAL-/i.test(id))dpLiveConnectedIds.set(key,id);else dpLiveConnectedIds.delete(key);
- state.devicesByPet[key]={connected:!!state.connected,deviceType:state.deviceType||null,connectedName:state.connectedName||'',connectedId:id,gpsEnabled:!!state.gpsEnabled,geofenceEnabled:!!state.geofenceEnabled,
+ state.devicesByPet[key]={...(!id&&!state.connected&&state.devicesByPet[key]?.dp298OptOut===true?{dp298OptOut:true}:{}),connected:!!state.connected,deviceType:state.deviceType||null,connectedName:state.connectedName||'',connectedId:id,gpsEnabled:!!state.gpsEnabled,geofenceEnabled:!!state.geofenceEnabled,
   dpPresentationOnly:/^DP-VIRTUAL-(BT|4G)-\d{3}$/.test(id)};}
 function dpLoadDevice(index){const key=String(index),d=state.devicesByPet?.[key];
  state.connected=!!(d?.connected&&d.connectedId&&dpLiveConnectedIds.get(key)===d.connectedId);
@@ -4752,13 +4752,13 @@ function dpDottedSvg(value,color='#ae93e5'){
 }
 function dpDeepDottedScore(value,color,cls='stat-bubble'){
  const n=dpScoreValue(value),valid=n!==null,statusColor=valid?scoreScheme(n).color:'#aab0bc';
- return `<div class="${cls} dp-uniform-dotted dp-status-score" data-score="${valid?Math.round(n):''}" role="img" aria-label="${valid?Math.round(n)+'/100':'—'}" style="--dp-dots:${statusColor};--sc:${statusColor}">${dpDottedSvg(valid?n:0,statusColor)}<div class="stat-inner"><b>${valid?Math.round(n):'N/A'}</b>${valid?'<small>/100</small>':''}</div></div>`;
+ return `<div class="${cls} dp-uniform-dotted dp-status-score" data-score="${valid?Math.round(n):''}"${valid&&n!==Math.round(n)?' data-dp46-raw="'+n+'"':''} role="img" aria-label="${valid?Math.round(n)+'/100':'—'}" style="--dp-dots:${statusColor};--sc:${statusColor}">${dpDottedSvg(valid?n:0,statusColor)}<div class="stat-inner"><b>${valid?Math.round(n):'N/A'}</b>${valid?'<small>/100</small>':''}</div></div>`;
 }
 function dpDotScore(n,type='health'){
  const value=dpScoreValue(n);
  const count=54,fill=Math.round((value??0)/100*count),color=value===null?'#aab0bc':scoreScheme(value).color;
  const dots=Array.from({length:count},(_,i)=>{const angle=(i/count)*Math.PI*2-Math.PI/2,cx=57+48*Math.cos(angle),cy=57+48*Math.sin(angle);return `<circle cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" r="2.25" fill="${color}" opacity="${i<fill?'1':'.19'}"/>`}).join('');
- return `<span class="dp-dotted-meter dp-status-score ${type==='health'?'health':'rhythm'}" style="--score-color:${color}" data-score="${value===null?'':Math.round(value)}" role="img" aria-label="${value===null?'—':value+' / 100'}"><svg viewBox="0 0 114 114" aria-hidden="true">${dots}</svg><span class="dp-dot-meter-center"><strong>${value===null?'N/A':Math.round(value)}</strong>${value===null?'':'<small>/100</small>'}</span></span>`;
+ return `<span class="dp-dotted-meter dp-status-score ${type==='health'?'health':'rhythm'}" style="--score-color:${color}" data-score="${value===null?'':Math.round(value)}"${value!==null&&value!==Math.round(value)?' data-dp46-raw="'+value+'"':''} role="img" aria-label="${value===null?'—':value+' / 100'}"><svg viewBox="0 0 114 114" aria-hidden="true">${dots}</svg><span class="dp-dot-meter-center"><strong>${value===null?'N/A':Math.round(value)}</strong>${value===null?'':'<small>/100</small>'}</span></span>`;
 }
 function scoreRing(raw,large=false){const n=dpScoreValue(raw),valid=n!==null,s=valid?scoreScheme(n):{color:'#aab0bc'};return `<div data-score="${valid?n:''}" class="score-visual dp-uniform-dotted ${large?'score-large':''}" style="--sc:${s.color};--val:${valid?n:0}" role="img" aria-label="${valid?n+'/100':'—'}">${dpDottedSvg(valid?n:0,s.color)}<div class="score-core"><strong>${valid?n:'N/A'}</strong>${valid?'<small>/100</small>':''}</div></div>`}
 function restingPanel(){return sleepSummaryCard()}
@@ -5099,14 +5099,14 @@ function dpAllTodayAttentionItems(){
 }
 function dpTodayMorePage(){
  const all=dpAllTodayAttentionItems();
- return `<div class="app-pad dp-today-more-page"><div class="dp-independent-head"><button type="button" data-action="today-more-back" aria-label="${label3('返回首頁','Back to Home','홈으로 돌아가기')}">←</button><b>${dp42Words('代辦事項','代办事项','To-do list','やることリスト','할 일')}</b></div><p class="dp-today-all-context">${label3(`今天共有 ${all.length} 項值得留意與處理的內容。點選任何一項，可直接查看相應的健康或 Deep 頁面。`,`There are ${all.length} things to review today. Select an item to open its Health or Deep details.`,`오늘 확인할 항목이 ${all.length}건 있습니다. 항목을 선택하면 해당 건강 또는 Deep 페이지로 이동합니다.`)}</p><div class="dp-today-list">${all.map(dpTodayActionCard).join('')}</div><div class="footer-space"></div></div>`;
+ return `<div class="app-pad dp-today-more-page"><div class="dp-independent-head"><button type="button" data-action="today-more-back" aria-label="${label3('返回首頁','Back to Home','홈으로 돌아가기')}">←</button><b>${dp42Words('今日關注','今日关注','Today’s focus','今日のポイント','오늘의 체크포인트')}</b></div><p class="dp-today-all-context">${label3(`今天共有 ${all.length} 項值得留意與處理的內容。點選任何一項，可直接查看相應的健康或 Deep 頁面。`,`There are ${all.length} things to review today. Select an item to open its Health or Deep details.`,`오늘 확인할 항목이 ${all.length}건 있습니다. 항목을 선택하면 해당 건강 또는 Deep 페이지로 이동합니다.`)}</p><div class="dp-today-list">${all.map(dpTodayActionCard).join('')}</div><div class="footer-space"></div></div>`;
 }
 function focusCard(){
  const all=dpAllTodayAttentionItems();
- const title=dp42Words('代辦事項','代办事项','To-do list','やることリスト','할 일');
+ const title=dp42Words('今日關注','今日关注','Today’s focus','今日のポイント','오늘의 체크포인트');
  // Every identity, including a measured pet with zero tasks, uses the same
  // brown/spark/0-count card. A zero task count is not proof of good health.
- if(!all.length)return `<section class="focus-feature focus-watch dp-today-focus dp1001-empty-todos"><div class="row spread"><span class="focus-eyebrow">${vicon('spark',17)} ${title}</span><span class="focus-count">0 ${label3('項','items','건')}</span></div><p>${label3('今天尚無代辦事項','No to-dos for today','오늘 할 일이 없습니다')}</p></section>`;
+ if(!all.length)return `<section class="focus-feature focus-watch dp-today-focus dp1001-empty-todos"><div class="row spread"><span class="focus-eyebrow">${vicon('spark',17)} ${title}</span><span class="focus-count">0 ${label3('項','items','건')}</span></div><p>${dp42Words('目前沒有需要關注的事項','目前没有需要关注的事项','Nothing needs attention right now','現在、確認が必要な項目はありません','지금은 확인할 항목이 없습니다')}</p></section>`;
  const critical=x=>x?.priority<=2||(x?.type==='deep'&&Number.isFinite(x.score)&&x.score<60);
  const selected=all.filter((x,i)=>i<5||critical(x));const shown=selected.length;
  return `<section class="focus-feature focus-watch dp-today-focus"><div class="row spread"><span class="focus-eyebrow">${vicon('spark',17)} ${title}</span><span class="focus-count">${all.length} ${label3('項',all.length===1?'item':'items','건')}</span></div><div class="dp-today-list">${selected.map(dpTodayActionCard).join('')}</div>${all.length>shown?`<button type="button" class="dp-today-more-button" data-action="today-more-open">${label3('查看全部','View all','모두 보기')} ${vicon('chev',17)}</button>`:''}</section>`;
@@ -6652,7 +6652,7 @@ function dp66VitalCard(row,kind){
  heart?label3('當天心跳與平常模式有明顯差異，建議確認休息及佩戴情況','Heart-rate pattern differs from usual on this day; check rest and collar fit','오늘 심박 패턴이 평소와 달라 휴식과 착용 상태를 확인하세요'):
  label3('當天呼吸與平常模式有差異，請觀察是否出現持續喘促','Breathing differs from usual on this day; watch for persistent difficulty','오늘 호흡 패턴이 평소와 달라 지속적인 호흡 곤란 여부를 확인하세요');
  const time=peak?`<span class="dp66-detected">${label3('示例變化時間','Review Time','확인 시간')} <b>${peak.time}</b></span>`:'';
- return `<div class="dp66-vital dp66-risk-${Math.max(0,grade)}"><div class="dp66-vital-top"><b>${title}</b><span class="dp66-risk-label">${grade<0?label3('資料不足','No data','데이터 부족'):dp66GradeName(grade)}</span></div><strong>${val}</strong><p>${desc}</p>${time}<button type="button" class="dp66-live-link" data-action="deep-live" data-kind="${kind}">${vicon('activity',16)} ${label3('查看即時波形','View live waveform','실시간 파형 보기')}</button></div>`;
+ return `<div class="dp66-vital dp66-risk-${grade<0?'none':grade}"><div class="dp66-vital-top"><b>${title}</b><span class="dp66-risk-label">${grade<0?label3('資料不足','No data','데이터 부족'):dp66GradeName(grade)}</span></div><strong>${val}</strong><p>${desc}</p>${time}<button type="button" class="dp66-live-link" data-action="deep-live" data-kind="${kind}">${vicon('activity',16)} ${label3('查看即時波形','View live waveform','실시간 파형 보기')}</button></div>`;
 }
 function dp66SleepAlert(row,score){
  const st=dpNightSleepStats(row.idx),old=row.idx>0?dpNightSleepStats(row.idx-1):null;
@@ -6663,7 +6663,7 @@ function dp66SleepAlert(row,score){
  label3('昨夜休息較平常有變化，請留意今天的精神和食慾','Rest changed overnight; watch energy and appetite today','어젯밤 휴식에 변화가 있어 오늘 활력과 식욕을 살펴보세요');
  return `<div class="dp66-status-alert dp66-risk-${actual}"><b>${dp66GradeName(actual)}</b><span>${summary}</span></div>`;
 }
-function dp66EnergyAlert(label,score,expl){const grade=dp66Grade(score);return `<p class="dp66-inline-risk dp66-risk-${Math.max(0,grade)}"><b>${grade<0?label3('資料不足','Insufficient Data','데이터 부족'):dp66GradeName(grade)}</b><span>${expl}</span></p>`;}
+function dp66EnergyAlert(label,score,expl){const grade=dp66Grade(score);return `<p class="dp66-inline-risk dp66-risk-${grade<0?'none':grade}"><b>${grade<0?label3('資料不足','Insufficient Data','데이터 부족'):dp66GradeName(grade)}</b><span>${expl}</span></p>`;}
 function dp66PeriodRhythm(rows,cp){
  const all=rhythmData().values,values=rows.map(r=>all[r.idx]).filter(Boolean).map(v=>dpOwnerQualityValue(rhythmPositiveValue('stable',v)));
  const avg=values.length?Math.round(values.reduce((a,b)=>a+b,0)/values.length):null;
@@ -7018,15 +7018,15 @@ function noteDetail(){const today=iso(localDate()),list=notesForDog(),editing=li
 }
 function tr(zh,en,ko){return label3(zh,en,ko)}
 function devName(){
- if(!state.connected)return tr('尚未配對項圈','No collar paired','연결된 목걸이 없음');
+ if(!state.connected)return dp42Words('4G 項圈','4G 项圈','4G collar','4G 首輪','4G 목걸이');
  const name=DP_DEVICE(state.deviceType).name;
- const raw=String(state.connectedId||''),match=raw.match(/(?:-|_)(\d{1,2})$/),suffix=match?match[1].padStart(2,'0'):'01';
- return `${name} · ${suffix}`;
+ const raw=String(state.connectedId||''),match=raw.match(/(?:-|_)(\d{1,3})$/),suffix=match?match[1].replace(/^0(?=\d\d$)/,'').padStart(2,'0'):'';
+ return suffix?`${name} · ${suffix}`:name;
 }
 function dpDevicePhoto(){
  // Never imply that an unpaired owner already owns the Bluetooth model.
  if(!state.connected||!Object.hasOwn(DP_DEVICE_CATALOG,state.deviceType))
-  return `<span class="dp-device-unpaired-art" role="img" aria-label="${tr('尚未配對項圈','No paired collar','연결된 목걸이 없음')}">${vicon('device',30)}</span>`;
+  return `<span class="dp-device-unpaired-art" role="img" aria-label="${dp46DeviceStatus()}">${vicon('device',30)}</span>`;
  const product=DP_DEVICE_CATALOG[state.deviceType];
  return `<img src="${esc(product.image)}" alt="${esc(product.name)}"/>`;
 }
@@ -7121,7 +7121,18 @@ function dpDeviceSignalAssistant(){
  return `<section class="dp-signal-assistant"><div class="dp-signal-head"><div><h3>${label3('佩戴與信號品質','Collar fit & signal quality','착용·신호 품질')}</h3><p>${dpDeviceSignalText()}</p></div><span class="dp-signal-status ${refit?'dp105-refit':''}">${refit?label3('請重新佩戴','Re-fit collar','다시 착용'):label3('待驗證','Pending','확인 필요')}</span></div><p class="dp-signal-explain">${explanation}</p></section>`;
 }
 
-function deviceCenter(){return `<section class="card device-center"><div class="device-center-top"><button type="button" class="dp-device-open" data-action="device-detail" aria-label="${tr('查看設備資料','Device information','기기 정보')}">${dpDevicePhoto()}</button><button type="button" class="grow dp-device-identity" data-action="device-detail"><b>${state.connected?((state.connected===true&&/^DP-VIRTUAL-/i.test(String(state.connectedId||'')))?({"zht":"虛擬項圈","zh":"虚拟项圈","en":"Virtual collar","ja":"仮想の首輪","ko":"가상 목걸이"}[state.lang]||"Virtual collar"):tr('目前已配對的項圈','Paired collar','현재 페어링된 목걸이')):tr('我的設備','My device','내 기기')}</b><strong>${devName()}</strong><small>${state.connected?`${state.deviceType==='4g'?'4G LTE':'4G LTE'} · ${((state.connected===true&&/^DP-VIRTUAL-/i.test(String(state.connectedId||'')))?({"zht":"虛擬配對","zh":"虚拟配对","en":"Virtual pairing","ja":"仮想ペアリング","ko":"가상 페어링"}[state.lang]||"Virtual pairing"):tr('已配對','Paired','연결됨'))}`:tr('搜尋附近項圈並完成配對','Search nearby and pair a collar','주변 목걸이를 찾아 연결하세요')}</small></button><span class="pill ${state.connected?'ok':'purple'}">${state.connected?((state.connected===true&&/^DP-VIRTUAL-/i.test(String(state.connectedId||'')))?({"zht":"虛擬配對","zh":"虚拟配对","en":"Virtual pairing","ja":"仮想ペアリング","ko":"가상 페어링"}[state.lang]||"Virtual pairing"):tr('已配對','Paired','연결됨')):tr('未連線','Not paired','연결 안 됨')}</span></div><div class="device-center-actions">${button(tr('配對項圈','Pair collar','목걸이 연결'),'device-find','cta full')}</div></section>`;}
+function dp46DeviceStatus(){
+ if(state.connected===true&&state.connectedId)return dp42Words('已配對','已配对','Paired','ペアリング済み','페어링됨');
+ if(state.connectedId)return dp42Words('未連線','未连接','Offline','オフライン','오프라인');
+ return dp42Words('未配對','未配对','Not paired','未ペアリング','페어링 안 됨');
+}
+function dp46PairLabel(){return dp42Words('配對項圈','配对项圈','Pair collar','首輪をペアリング','목걸이 페어링');}
+function dp46DeviceHint(){
+ return state.connectedId&&!state.connected
+ ?dp42Words('等待項圈重新連線','等待项圈重新连接','Waiting for the collar to reconnect','首輪の再接続を待っています','목걸이 재연결 대기 중')
+ :dp42Words('請開啟項圈並啟用 eSIM','请开启项圈并启用 eSIM','Turn on the collar and activate its eSIM','首輪の電源を入れ、eSIM を有効にしてください','목걸이 전원을 켜고 eSIM을 활성화하세요');
+}
+function deviceCenter(){return `<section class="card device-center"><div class="device-center-top"><button type="button" class="dp-device-open" data-action="device-detail" aria-label="${dp42Words('查看設備資料','查看设备资料','Device information','デバイス情報','기기 정보')}">${dpDevicePhoto()}</button><button type="button" class="grow dp-device-identity" data-action="device-detail"><strong>${devName()}</strong><small>${state.connected?(state.deviceType==='4g'?'4G LTE':'Bluetooth'):dp46DeviceHint()}</small></button><span class="pill ${state.connected?'ok':'purple'}">${dp46DeviceStatus()}</span></div><div class="device-center-actions">${button(dp46PairLabel(),'device-find','cta full')}</div></section>`;}
 function wizardTitle(){return state.pairType==='4g'?'4G + GPS':state.pairType==='bt'?'Bluetooth':tr('選擇搜尋方式','Choose a connection type','연결 방식 선택')}
 let dpVerifiedScan=[],dpScanRequest=0,dpPairCommitRequest=0;
 function dpPairSearchResults(){
@@ -7132,13 +7143,13 @@ function dpPairSearchResults(){
  return [];
 }
 function wizardView(){let stage=state.pairStage||0,t=state.pairType;
- if(stage===5)return `<div class="wizard-head dp-no4g"><span class="radar-circle">${vicon('device',32)}</span><h3>${tr('沒有找到可配對的4G項圈','No eligible 4G collar found','연결 가능한 4G 목걸이가 없어요')}</h3><p>${tr('如果已購買，請確認項圈已開機、eSIM啟用與裝置序號；也可以重新搜尋。尚未購買則可前往DeepPet商城。','If you already own one, check power, eSIM activation and device ID, then retry. If you do not own one, browse the DeepPet store.','이미 구매했다면 전원·eSIM·기기 ID를 확인하고 다시 시도하세요. 아직 없다면 스토어를 방문하세요.')}</p></div><div class="dp-pair-no-results-actions"><button class="cta secondary full" data-action="pair-retry">${tr('重新搜尋4G項圈','Retry 4G pairing','4G 다시 검색')}</button><button class="cta full" data-action="pair-buy-4g">${tr('前往商城查看4G項圈','View 4G collar in store','스토어에서 4G 보기')}</button></div>`;
+ if(stage===5)return `<div class="wizard-head dp-no4g"><span class="radar-circle">${vicon('device',32)}</span><h3>${tr('沒有找到可配對的4G項圈','No eligible 4G collar found','연결 가능한 4G 목걸이가 없어요')}</h3><p>${tr('如果已購買，請確認項圈已開機、eSIM啟用與裝置序號；也可以重新搜尋。尚未購買則可前往DeepPet商城。','If you already own one, check power, eSIM activation and device ID, then retry. If you do not own one, browse the DeepPet store.','이미 구매했다면 전원·eSIM·기기 ID를 확인하고 다시 시도하세요. 아직 없다면 스토어를 방문하세요.')}</p></div><div class="dp-pair-no-results-actions"><button class="cta secondary full" data-action="pair-retry">${dp42Words('重試配對','重试配对','Retry pairing','もう一度試す','다시 시도')}</button><button class="cta full" data-action="pair-buy-4g">${dp42Words('前往商城查看 4G 項圈','前往商城查看 4G 项圈','View 4G collar in store','ストアで 4G 首輪を見る','스토어에서 4G 목걸이 보기')}</button></div>`;
 
- if(stage===0)return `<div class="wizard-head"><img class="dp204-pair-photo" src="${COLLARS.g4}" alt="DeepPet 4G + GPS"/><h3>DeepPet 4G + GPS</h3><p>${tr('請確認項圈已開機、eSIM 已啟用。使用設備 ID 及雲端驗證完成配對。','Power on the collar and activate eSIM. Pair through device ID and cloud verification.','목걸이 전원과 eSIM을 확인하고 기기 ID 및 클라우드 인증으로 연결하세요.')}</p></div><button class="cta full pair-start-search" data-action="pair-scan">${tr('開始配對','Start pairing','연결 시작')}</button>`;
+ if(stage===0)return `<div class="wizard-head"><img class="dp204-pair-photo" src="${COLLARS.g4}" alt="DeepPet 4G + GPS"/><h3>DeepPet 4G + GPS</h3><p>${dp42Words('開啟項圈並啟用 eSIM，透過雲端驗證設備 ID。','开启项圈并启用 eSIM，通过云端验证设备 ID。','Turn on the collar and activate its eSIM to verify the device ID online.','首輪の電源を入れて eSIM を有効にし、クラウドでデバイス ID を確認します。','목걸이 전원을 켜고 eSIM을 활성화한 후 클라우드에서 기기 ID를 확인하세요.')}</p></div><button class="cta full pair-start-search" data-action="pair-scan">${dp42Words('開始配對','开始配对','Start pairing','ペアリング開始','페어링 시작')}</button>`;
  if(stage===1){const results=dpPairSearchResults(),missing=results.length===0;
  return `<div class="wizard-head"><div class="pair-type-label">${wizardTitle()}</div><div class="radar-circle ${window.__dpPairScanVisualBusy?'radar-moving':''}">${vicon('device',32)}</div><h3>${window.__dpPairScanVisualBusy?(t==='bt'?tr('正在搜尋附近藍牙項圈','Searching nearby Bluetooth collars…','주변 블루투스 검색 중'):tr('正在查詢 4G 設備身分','Checking 4G device identity…','4G 기기 ID 확인 중')):missing?tr('尚未找到可配對項圈','No eligible collar found','연결 가능한 목걸이 없음'):tr('已找到可配對項圈','Available collars found','연결 가능한 목걸이 발견')}</h3><p>${t==='bt'?tr('請開啟手機藍牙、打開項圈電源並靠近裝置。','Turn on Bluetooth and power on your nearby collar.','블루투스와 목걸이 전원을 켜 주세요.'):tr('4G 項圈以 eSIM／設備 ID 和雲端身份驗證查詢；不是只靠附近 4G 訊號掃描。','4G enrollment uses device ID/eSIM and cloud verification, not proximity scanning over cellular.','4G는 기기 ID/eSIM과 클라우드 인증을 사용합니다.')}</p></div><div class="scan-result-title">${tr('搜尋結果','Devices found','검색 결과')} <span>${results.length}</span></div><div class="found-devices">${results.length?results.map((d,i)=>`<button class="found-device" data-action="pair-pick-device" data-id="${esc(d.id)}"><span class="signal-icon">${vicon('device',20)}</span><div class="grow"><b>${esc(d.name)}</b><small>${esc(d.id)} · ${esc(d.signal||'')}</small></div>${vicon('chev',18)}</button>`).join(''):`<div class="dp-pair-zero-results"><p>${tr('目前沒有找到可以綁定的項圈。請確認已購買的項圈已啟動並輸入正確設備資訊。','No eligible collar found. Check that the device is active and linked to your pet profile.','연결 가능한 목걸이가 없습니다. 기기 활성화와 계정을 확인하세요.')}</p>${t==='4g'?button(tr('找不到4G項圈？','No 4G collar found?','4G 목걸이를 찾지 못했나요?'),'pair-none-found','cta secondary full'):''}</div>`}</div>${button(tr('返回配對','Back to pairing','연결 화면으로'),'pair-back-types','cta secondary full')}`;}
- if(stage===2)return `<div class="wizard-head"><span class="radar-circle">${vicon('shield',32)}</span><h3>${tr('確認要配對的項圈','Confirm the collar','연결할 목걸이 확인')}</h3><p>${t==='bt'?tr('使用藍牙與指定項圈建立連線。','Establish a Bluetooth connection to this collar.','이 목걸이와 블루투스로 연결합니다.'):tr('使用 4G 裝置 ID 與雲端服務完成綁定。','Bind this 4G device ID through cloud authorization.','4G 기기 ID를 클라우드로 인증해 연결합니다.')}</p></div><div class="pair-picked"><img src="${t==='4g'?COLLARS.g4:COLLARS.bt}"/><div><b>${t==='4g'?'DeepPet 4G + GPS':'DeepPet Bluetooth'}</b><small>${state.pairSelected}</small></div></div><div class="row gap8">${button(tr('開始配對','Pair now','연결 시작'),'pair-commit','cta full')}${button(tr('返回','Back','뒤로'),'pair-back-results','cta secondary')}</div>`;
- return `<div class="wizard-head"><div class="radar-circle radar-moving">${vicon('activity',32)}</div><h3>${tr('正在驗證並配對…','Verifying and pairing…','인증 및 연결 중…')}</h3><p>${state.pairSelected}</p><div class="pair-progress"><i></i></div></div>`;
+ if(stage===2)return `<div class="wizard-head"><span class="radar-circle">${vicon('shield',32)}</span><h3>${tr('確認要配對的項圈','Confirm the collar','연결할 목걸이 확인')}</h3><p>${t==='bt'?tr('使用藍牙與指定項圈建立連線。','Establish a Bluetooth connection to this collar.','이 목걸이와 블루투스로 연결합니다.'):tr('使用 4G 裝置 ID 與雲端服務完成綁定。','Bind this 4G device ID through cloud authorization.','4G 기기 ID를 클라우드로 인증해 연결합니다.')}</p></div><div class="pair-picked"><img src="${t==='4g'?COLLARS.g4:COLLARS.bt}"/><div><b>${t==='4g'?'DeepPet 4G + GPS':'DeepPet Bluetooth'}</b><small>${esc(state.pairSelected)}</small></div></div><div class="row gap8">${button(tr('開始配對','Pair now','연결 시작'),'pair-commit','cta full')}${button(tr('返回','Back','뒤로'),'pair-back-results','cta secondary')}</div>`;
+ return `<div class="wizard-head"><div class="radar-circle radar-moving">${vicon('activity',32)}</div><h3>${tr('正在驗證並配對…','Verifying and pairing…','인증 및 연결 중…')}</h3><p>${esc(state.pairSelected)}</p><div class="pair-progress"><i></i></div></div>`;
 }
 
 // V7.8: messages and unread state are isolated by the currently selected pet.
@@ -7578,8 +7589,8 @@ if(m==='vax-delete')return f(label3('刪除疫苗紀錄','Delete vaccination','�
   <div class="fence-toolbar"><button type="button" data-action="fence-redraw">${geoLocale('重新描繪','Redraw','다시 그리기')}</button>${state.fenceEditMode?`<button type="button" data-action="fence-cancel">${geoLocale('取消修改','Cancel edit','편집 취소')}</button>`:''}</div>
  <div class="fence-confirm"><p>${state.fenceEditMode?geoLocale('完成手繪後點「儲存並完成」，會立即套用新圍欄、儲存全部設定並返回首頁。','When done drawing, Save & finish applies the new safe zone, saves everything and returns Home.','그리기를 마친 뒤 저장하고 완료하면 울타리가 적용되고 홈으로 돌아갑니다.'):state.geofenceEnabled?geoLocale('目前圍欄已啟用。想調整範圍請點重新描繪。','Geofence is enabled. Tap Redraw to change its shape.','전자 울타리가 켜져 있습니다. 변경하려면 다시 그리세요.'):geoLocale('電子圍欄已關閉，仍可使用 GPS 查看寵物位置。','Geofence is off. GPS positioning still works.','전자 울타리가 꺼져 있어도 GPS 위치 확인이 가능합니다.')}</p>${state.fenceEditMode?`<button type="button" class="cta full" data-action="save-fence-shape" ${state.fenceDraft?.length>=3?'':'disabled'}>${geoLocale('儲存並完成','Save & finish','저장하고 완료')}</button>`:`<button class="cta full dp-save-geofence-settings" data-action="save-geofence-settings">${geoLocale('儲存並完成','Save & finish','저장하고 완료')}</button>`}</div>`:`<p class="gps-prereq">${label3('先開啟 GPS，才能畫出或啟用電子圍欄。','Turn on GPS before drawing or enabling a geofence.','GPS를 켜야 지오펜스를 설정할 수 있습니다.')}</p>`}</section>
  </div>`);
- if(m==='pair-wizard')return f(tr('尋找並配對項圈','Find & pair a collar','목걸이 검색 및 연결'),wizardView());
-if(m==='device-detail')return f(t('myDevice'),`<div class="device-modal-summary"><div class="pair-picked">${dpDevicePhoto()}<div><b>${devName()}</b><small>${state.connected?((state.connected===true&&/^DP-VIRTUAL-/i.test(String(state.connectedId||'')))?({"zht":"虛擬配對","zh":"虚拟配对","en":"Virtual pairing","ja":"仮想ペアリング","ko":"가상 페어링"}[state.lang]||"Virtual pairing"):tr('目前已配對','Currently paired','현재 연결됨')):tr('尚未配對','Not paired','연결되지 않음')}</small></div></div><p class="notices">${state.connected&&state.deviceType==='4g'?((state.connected===true&&/^DP-VIRTUAL-/i.test(String(state.connectedId||'')))?({"zht":"尚未連接實體項圈。GPS 位置與圍欄狀態均為預載資料。","zh":"尚未连接实体项圈。GPS 位置与围栏状态均为预载数据。","en":"No physical collar is connected. GPS locations and geofence status use preloaded data.","ja":"実際の首輪は接続されていません。GPS 位置と安全エリアの状態には、あらかじめ用意したデータを使用しています。","ko":"실제 목걸이가 연결되지 않았습니다. GPS 위치와 지오펜스 상태는 미리 저장된 데이터입니다."}[state.lang]||"No physical collar is connected. GPS locations and geofence status use preloaded data."):tr('已配對 4G 項圈；可在我的頁面獨立控制 GPS 與電子圍欄。','4G collar paired; GPS and geofence can be controlled separately from Me.','4G 목걸이가 연결되었으며 GPS와 지오펜스를 별도로 설정할 수 있습니다.')):tr('裝置版本只能在完成配對後改變。','Device type changes only after pairing completes.','연결 완료 후에만 기기 종류가 변경됩니다.')}</p></div>${button(tr('配對項圈','Pair collar','목걸이 연결'),'device-find','cta full')}`);
+ if(m==='pair-wizard')return f(dp46PairLabel(),wizardView());
+if(m==='device-detail')return f(t('myDevice'),`<div class="device-modal-summary"><div class="pair-picked">${dpDevicePhoto()}<div><b>${devName()}</b><small>${dp46DeviceStatus()}</small></div></div><p class="notices">${state.connected&&state.deviceType==='4g'?((state.connected===true&&/^DP-VIRTUAL-/i.test(String(state.connectedId||'')))?({"zht":"尚未連接實體項圈。GPS 位置與圍欄狀態均為預載資料。","zh":"尚未连接实体项圈。GPS 位置与围栏状态均为预载数据。","en":"No physical collar is connected. GPS locations and geofence status use preloaded data.","ja":"実際の首輪は接続されていません。GPS 位置と安全エリアの状態には、あらかじめ用意したデータを使用しています。","ko":"실제 목걸이가 연결되지 않았습니다. GPS 위치와 지오펜스 상태는 미리 저장된 데이터입니다."}[state.lang]||"No physical collar is connected. GPS locations and geofence status use preloaded data."):dp42Words('可在「我的」管理 GPS 與電子圍欄。','可在“我的”管理 GPS 与电子围栏。','Manage GPS and geofencing in Me.','マイページで GPS とジオフェンスを管理できます。','내 정보에서 GPS와 지오펜스를 관리하세요.')):dp46DeviceHint()}</p></div><div class="dp46-device-actions">${button(dp46PairLabel(),'device-find','cta full')}</div>`);
 if(m==='shop')return f(tr('DeepPet 商城','DeepPet Store','DeepPet 스토어'),shopView());
 if(m==='language-detail')return f(t('language'),`<p class="notices">${tr('選擇介面語言。所有主頁、健康記錄、設備與商城的標籤將切換。','Select a language for the Home, Deep, Health, devices and Store screens.','홈, 심층, 건강, 기기 및 상점의 언어를 변경합니다.')}</p><div class="language-option-list">${[['zht',label3('繁體中文','Traditional Chinese','중국어 번체')],['zh',label3('簡體中文','Simplified Chinese','중국어 간체')],['en',label3('英文','English','영어')],['ko','한국어（Korean）'],['ja','日本語']].map(([id,name])=>`<button class="language-option ${state.lang===id?'active':''}" data-action="pick-language" data-lang="${id}"><span class="language-radio"></span><span>${name}</span>${state.lang===id?'<span class="lang-check">✓</span>':''}</button>`).join('')}</div><p class="notices">${tr('切換後會保留目前寵物與健康資料。','Your current pet and data will be preserved.','선택한 반려동물과 데이터는 유지됩니다.')}</p>`);
 if(m==='shop-checkout')return f(tr('訂購預覽','Order Summary','주문 미리보기'),shopCheckout());
@@ -10733,12 +10744,12 @@ function calendar(rows,metric,unmeasured=false){
  const dated=[7,30].includes(n)?Array.from({length:n},(_,i)=>{const date=window.DeepPetUnifiedDeep.dateAdd(end,i-n+1);return byDate.get(date)||{date,idx:-1};}):rows;
  const list=dated.map(row=>({row,score:unmeasured?null:dayScore(row,metric)}));
  const flagged=unmeasured?null:['heart','breath'].includes(metric)?list.filter(x=>!!dp911EventFor(x.row.date,metric)).length:list.filter(x=>x.score!==null&&x.score<90).length;
- const wd=state.lang==='ko'?['월','화','수','목','금','토','일']:['zh','zht'].includes(state.lang)?['一','二','三','四','五','六','日']:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+ const wd=state.lang==='ja'?['月','火','水','木','金','土','日']:state.lang==='ko'?['월','화','수','목','금','토','일']:['zh','zht'].includes(state.lang)?['一','二','三','四','五','六','日']:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
  const first=list[0]?.row.date,weekday=first?((new Date(first+'T12:00:00').getDay()+6)%7):0;
  const blank=Array.from({length:weekday},()=>'<span class="dp905-cal-empty" aria-hidden="true"></span>').join('');
  const cells=list.map(({row,score})=>{
   const grade=unmeasured?'none':dayGrade(row,metric),mark=score===null?'—':String(Math.round(score)),flag=!unmeasured&&typeof dp911EventFor==='function'&&['heart','breath'].includes(metric)?dp911EventFor(row.date,metric):null;
-  return `<button class="dp905-cal-day dp908-solid-day ${grade}" data-action="dp905-date-open" data-kind="${metric}" data-date="${row.date}" data-score="${score===null?'':score}" title="${row.date} ${ratingText(score)}${score===null?'':` ${score}/100`}" aria-label="${row.date} ${ratingText(score)} ${score===null?'':score+'/100'}"><small>${row.date.slice(5,7)}/${row.date.slice(8)}</small><strong>${row.date.slice(8)}</strong><span class="dp908-day-mark" aria-hidden="true">${mark}</span>${flag?`<span class="dp911-calendar-flag" aria-label="${T('需回看變化','需回看变化','Flagged change','주의 변화','確認する変化')}">!</span>`:''}</button>`;
+  return `<button class="dp905-cal-day dp908-solid-day ${grade}" data-action="dp905-date-open" data-kind="${metric}" data-date="${row.date}" data-score="${score===null?'':score}" title="${row.date} ${ratingText(score)}${score===null?'':` ${score}/100`}" aria-label="${row.date} ${ratingText(score)} ${score===null?'':score+'/100'}"><small>${row.date.slice(5,7)}/${row.date.slice(8)}</small><span class="dp908-day-mark" aria-hidden="true">${mark}</span>${flag?`<span class="dp911-calendar-flag" aria-label="${T('需回看變化','需回看变化','Flagged change','주의 변화','確認する変化')}">!</span>`:''}</button>`;
  }).join('');
  const legend=[['normal',T('健康','健康','Healthy','건강','健康')],['light',T('低風險','低风险','Mild','낮은 위험','低リスク')],['medium',T('中風險','中风险','Moderate','중간 위험','中リスク')],['high',T('高風險','高风险','Risk','높은 위험','高リスク')]].map(([k,label])=>`<span><i class="${k}"></i>${label}</span>`).join('');
  return `<section class="card dp905-calendar-panel dp908-calendar-panel"><div class="dp905-cal-head"><h3>${T('逐日查看','逐日查看','Daily review','일별 확인','日別確認')}</h3><small>${unmeasured?'N/A':flagged+' '+T('天需要回看','天需要回看','days flagged','일 주의','日間に確認')}</small></div><p class="dp905-cal-help">${T('整格顏色對應健康等級；點擊日期進入當日詳情。','整格颜色代表健康等级，点击日期查看当天详情。','Each date uses its full grade color. Select any day to open detailed readings.','각 날짜의 색상은 상태를 표시합니다.','色は健康状態を表し、日付を選択できます。')}</p><div class="dp905-calendar"><div class="dp905-weekdays">${wd.map(w=>`<span>${w}</span>`).join('')}</div><div class="dp905-calendar-grid">${blank}${cells}</div></div><div class="dp905-calendar-legend dp908-four-legend">${legend}</div><p class="dp905-sim-note">${unmeasured?T('尚無有效紀錄，日期可點選，詳細資料會顯示為空白。','暂无有效记录，可选择日期查看空白详情。','No valid readings; dates open an empty detail view.','유효한 기록이 없어 상세 정보가 비어 있습니다.','有効記録がなく詳細は空欄です。'):modalWarning()}</p></section>`;
@@ -11222,7 +11233,7 @@ function decorateHome(root){
  const heading=root.querySelector('.dp905-milo-heading b,.dp66-urgent-header strong');
  if(heading)heading.textContent=L('應急提醒','应急提醒','Urgent alerts','긴급 알림','緊急のお知らせ');
  root.querySelectorAll('.dp-today-focus .focus-eyebrow,.dp-today-more-page .dp-independent-head b').forEach(el=>{
-  el.textContent=dp42Words('代辦事項','代办事项','To-do list','やることリスト','할 일');
+  el.textContent=dp42Words('今日關注','今日关注','Today’s focus','今日のポイント','오늘의 체크포인트');
  });
  root.classList.toggle('dp909-full-tasks',state.detail==='today-all');
  for(const [selector,value] of [
@@ -11281,7 +11292,7 @@ function updateAfterRender(){
  prune(root);decorateDeep(root);decorateHome(root);decorateHealth(root);cleanRepetitiveNotices(root);
  // From a dedicated To-do list, keep a direct route back from child sections.
  if(state.dp909FromTodo&&(state.tab==='deep'||state.tab==='health')&&state.detail!=='today-all'&&!root.querySelector('.dp909-back-tasks')){
-  const main=root.querySelector('.app-main');if(main)main.insertAdjacentHTML('afterbegin',`<button data-action="dp909-back-to-list" class="dp909-back-tasks">← ${L('返回代辦事項','返回代办事项','Back to to-do items','할 일로 돌아가기','対応事項に戻る')}</button>`);
+  const main=root.querySelector('.app-main');if(main)main.insertAdjacentHTML('afterbegin',`<button data-action="dp909-back-to-list" class="dp909-back-tasks">← ${dp42Words('返回今日關注','返回今日关注','Back to today’s focus','今日のポイントに戻る','오늘의 체크포인트로 돌아가기')}</button>`);
  }
 }
 const priorRender=render;
@@ -13570,7 +13581,7 @@ function insightView(){
  // without implying that an absent daily sensor score was calculated.
  const todayKey=today(),fusionProbe=window.DeepPetReportFusion?.fuse?.({date:todayKey,scores:{}},window.dp914ReportRecords?.(state.dog)||[],todayKey,{...currentDog(),petId:String(state.dog)});
  const fusionWeight=fusionProbe?.reportEvidence?.weight;
- const head=`<section class="dp916-detail dp920-detail"><button data-dp916="back" class="dp916-back">‹ 返回健康管理</button><div class="dp916-between"><div><span class="dp916-eyebrow">${escV(pets.name||'')} · ${pets.species==='cat'?'貓':'犬'}</span><h2>體檢分析｜完整檢驗指標</h2><p>實際檢測日期：<b>${escV(d.date||'—')}</b>　${maxDays===null?'':`距今 ${maxDays} 天`}</p></div><div class="dp916-large-score ${graded(d.score)}">${d.score??'—'}<small>/100</small></div></div><p class="dp920-profile">檢測時背景：${Number(age).toFixed(1)} 歲 · ${escV(weight)} kg　｜參考區間必須符合犬／貓、年齡、體型及檢驗方法。</p><div class="dp920-levels">${['健康','低風險','中風險','高風險'].map((name,i)=>`<span class="${['healthy','mild','moderate','risk'][i]}"><b>${counts[i]}</b>${name}</span>`).join('')}</div><p class="dp916-muted">檢驗結果 ${ready.length} 項可評估；${rows.length-ready.length} 項待核對 · 以今天為基準的潛在報告參考權重 ${typeof fusionWeight==='number'?(fusionWeight*100).toFixed(1)+'%':'—'}。僅依實際檢測日期計算時效；沒有有效項圈分數的日期不會因此產生健康分數。</p>`;
+ const head=`<section class="dp916-detail dp920-detail"><button data-dp916="back" class="dp916-back">‹ 返回健康管理</button><div class="dp916-between"><div><span class="dp916-eyebrow">${escV(pets.name||'')} · ${pets.species==='cat'?'貓':'犬'}</span><h2>體檢分析｜完整檢驗指標</h2><p>實際檢測日期：<b>${escV(d.date||'—')}</b>　${maxDays===null?'':`距今 ${maxDays} 天`}</p></div><div class="dp916-large-score ${graded(d.score)}">${d.score??'—'}<small>/100</small></div></div><p class="dp920-profile">檢測時背景：${Number(age).toFixed(1)} 歲 · ${escV(weight)} kg　｜參考區間必須符合犬／貓、年齡、體型及檢驗方法。</p><div class="dp920-levels">${['健康','輕風險','中風險','高風險'].map((name,i)=>`<span class="${['healthy','mild','moderate','risk'][i]}"><b>${counts[i]}</b>${name}</span>`).join('')}</div><p class="dp916-muted">檢驗結果 ${ready.length} 項可評估；${rows.length-ready.length} 項待核對 · 以今天為基準的潛在報告參考權重 ${typeof fusionWeight==='number'?(fusionWeight*100).toFixed(1)+'%':'—'}。僅依實際檢測日期計算時效；沒有有效項圈分數的日期不會因此產生健康分數。</p>`;
  const domains=`<h3>依檢驗類別展開所有指標</h3>${d.domains.map(g=>`<details class="dp920-domain" open><summary><strong>${escV(g.label)}</strong><span>${g.count} 項有效指標 · ${g.score??'—'}/100</span></summary>${rows.filter(x=>x.family===g.key).map(show).join('')||'<p class="dp916-muted">此類別沒有檢驗資料</p>'}</details>`).join('')}`;
  const foot=`${d.pendingLatest?`<p class="dp918-pending-notice">較新的 ${escV(d.pendingLatest)} 檢測報告尚不足以評分，未取代上一份有效報告。</p>`:''}<p class="dp916-muted">所有指標可展開查看檢測值、單位、上下限、偏離幅度與分數。此為工程候選分級，不可直接用於疾病診斷；範例犬科參考區間不適用於所有品種／年齡／檢驗機構。</p><div class="dp916-actions"><button class="dp916-primary" data-dp916="wizard">新增體檢資料</button><button class="dp916-secondary" data-dp916="records">歷史報告與編輯</button></div></section>`;
  return head+domains+foot;
@@ -14172,7 +14183,7 @@ function detailPage(){const g=getGroups().find(g=>g.key===selectedReport);if(!g)
   x.score<80?loc('【中風險｜需要追蹤】偏離值得重視，請結合症狀、其他檢驗值和獸醫建議追蹤。','MODERATE RISK: Review the deviation alongside symptoms, related tests and veterinary follow-up.','중위험: 증상·관련 검사값과 함께 확인하고 추적하세요.','中リスク：症状や他の検査と併せて経過を確認してください。'):
   loc('【低風險｜留意變化】偏離較輕，記錄並在下次檢查時一併核對。','LOW RISK: A milder deviation; retain it for comparison at the next examination.','저위험: 경미한 차이를 기록해 다음 검사에서 비교하세요.','低リスク：軽い逸脱です。次回検査で比較してください。');
  const priority=top.length?`<section class="dp921-priority"><h3>${loc('優先查看的異常指標','Findings to review first','우선 확인할 이상 지표','優先して確認する項目')}</h3>${top.map(x=>{const ref=x.reference||{};return `<p><b>${escapeHTML(labelTest(x.name))} · ${grade(x.score)} ${Math.round(x.score)}/100：</b>${loc('測得','Measured','측정','測定')} ${escapeHTML(x.value)} ${escapeHTML(x.unit)}，${loc('本次適用範圍','applicable range','적용 참고 범위','適用範囲')} ${escapeHTML(ref.low)}–${escapeHTML(ref.high)} ${escapeHTML(ref.unit||x.unit)}；${ref.ok&&Number.isFinite(ref.value)?ref.value<ref.low?loc('低於下限','below the lower limit','하한보다 낮음','下限未満'):ref.value>ref.high?loc('高於上限','above the upper limit','상한보다 높음','上限超過'):loc('原報告標註需核對','verify the report flag','원본 표시 확인','原本の判定を確認'):loc('參考範圍需核對','verify reference range','기준 범위 확인','基準範囲を確認')}。${labAdvice(x)}</p>`}).join('')}</section>`:'';
- return `<div class="app-pad care-record-page dp921-page"><button class="dp916-back" data-dp921="list">‹ ${loc('返回體檢報告列表','Back to reports','검사 보고서 목록','検診結果一覧へ')}</button><div class="dp921-details-head"><div><p class="dp916-eyebrow">${escapeHTML(pet.name)} · ${pet.species==='cat'?loc('貓','Cat','고양이','猫'):loc('犬','Dog','개','犬')}</p><h2>${loc('體檢分析 · 檢測報告','Examination report','검진 보고서','検診報告')}</h2><p><b>${loc('檢測日期','Test date','검사일','検査日')}：</b>${escapeHTML(g.date)}${g.rows[0]?.examTime?' · '+escapeHTML(g.rows[0].examTime):''} · ${d} ${loc('天前','days ago','일 전','日前')}</p><p><b>${loc('檢測機構','Clinic','검사 기관','検査施設')}：</b>${escapeHTML(g.clinic==='DeepPet · 內建參考檢驗'&&g.source==='sample'&&g.id?.startsWith('demo-v921-')?loc('DeepPet · 內建參考檢驗','DeepPet · Built-in reference exam','DeepPet · 내장 참고 검진','DeepPet · 参考検査'):g.clinic)}</p><p><b>${loc('數據','Tests','검사 항목','検査項目')}：</b>${g.rows.length} ${loc('項檢驗','tests','개 검사','項目')}</p></div><span class="dp921-score dp921-big ${graded(view.score)}">${finite(view.score)?Math.round(view.score):'—'}<small>${grade(view.score)}</small></span></div>${finite(view.score)&&view.score<80?`<section class="dp283-lab-summary"><b>${loc('主要低分原因','Why this report scored low','낮은 점수의 주요 원인','低得点の主な理由')}</b><p>${(a.domains||[]).filter(z=>finite(z.score)&&z.score<90).sort((x,y)=>x.score-y.score).map(z=>`${cats.find(c=>c[0]===z.key)?.[1]||z.key} ${Math.round(z.score)}/100`).join(' · ')}</p><p>${loc('以下為偏離參考區間最明顯的檢驗項目，請優先核對。','The tests with the largest deviations are listed below for review.','아래에 기준에서 크게 벗어난 항목을 표시합니다.','基準から大きく外れた項目を以下に表示します。')}</p>${g.source==='sample'?`<p>${loc('參考紀錄，非實際檢驗報告。','Reference record, not an actual lab report.','참고 기록이며 실제 검사 보고서가 아닙니다.','内蔵のデモ検査で、実際の検査報告ではありません。')}</p>`:''}</section>`:''}${view.provisional?`<p class="dp918-pending-notice">${pendingExamCopy()}</p>`:''}${a?.reason==='report_profile_conflict'?`<p class="dp918-pending-notice">${loc('同一份報告的檢測當日年齡或體重不一致，請核對後才計分。','The examination has conflicting age or weight snapshots. Review before scoring.','검사 당시 나이 또는 체중이 서로 달라 확인 전에는 점수를 산정하지 않습니다.','検査時の年齢または体重に矛盾があります。確認まで採点しません。')}</p>`:''}<div class="dp920-levels">${stats.map((n,i)=>`<span class="${['healthy','mild','moderate','risk'][i]}"><b>${n}</b>${[loc('健康','Healthy','건강','健康'),loc('低風險','Mild','낮은 위험','低リスク'),loc('中風險','Moderate','중간 위험','中リスク'),loc('高風險','Risk','높은 위험','高リスク')][i]}</span>`).join('')}</div><p class="dp920-profile">${loc('判讀背景：檢測當日的年齡與體重須與報告一致；參考區間須符合物種、年齡、體重、檢驗方法和來源。','Interpretation requires test-day age and weight and appropriate species-, method- and source-matched ranges.','검사일의 나이와 체중, 종·검사 방법·출처에 맞는 참고 범위를 확인해야 합니다.','検査当日の年齢・体重と、種・方法・出典に適合する基準範囲が必要です。')} ${Number.isFinite(a?.profile?.ageYears)?a.profile.ageYears.toFixed(1):'—'} ${loc('歲','yr','세','歳')} · ${escapeHTML(a?.profile?.weightKg??pet.weight??'—')} kg。</p>${priority}${chunks||`<p class="dp916-muted">${loc('此報告尚無可顯示的檢驗數值。','No verifiable results available in this report.','표시할 수 있는 검사값이 없습니다.','表示できる検査値がありません。')}</p>`}${comparison}<div class="dp921-actions"><button data-dp921="edit-report" data-id="${escapeHTML(g.key)}" class="dp916-primary">${loc('編輯這份報告','Edit report','보고서 편집','報告書を編集')}</button><button data-dp921="delete-report" data-id="${escapeHTML(g.key)}" class="dp916-secondary">${loc('刪除報告','Delete report','보고서 삭제','報告書を削除')}</button></div><p class="dp916-muted">${loc('體檢分級只供健康監測，不能代替獸醫診斷。','These categories support monitoring and are not a veterinary diagnosis.','분류는 모니터링용이며 수의사 진단이 아닙니다.','分類は経過観察用であり獣医師の診断ではありません。')}</p></div>`;}
+ return `<div class="app-pad care-record-page dp921-page"><button class="dp916-back" data-dp921="list">‹ ${loc('返回體檢報告列表','Back to reports','검사 보고서 목록','検診結果一覧へ')}</button><div class="dp921-details-head"><div><p class="dp916-eyebrow">${escapeHTML(pet.name)} · ${pet.species==='cat'?loc('貓','Cat','고양이','猫'):loc('犬','Dog','개','犬')}</p><h2>${loc('體檢分析 · 檢測報告','Examination report','검진 보고서','検診報告')}</h2><p><b>${loc('檢測日期','Test date','검사일','検査日')}：</b>${escapeHTML(g.date)}${g.rows[0]?.examTime?' · '+escapeHTML(g.rows[0].examTime):''} · ${d} ${loc('天前','days ago','일 전','日前')}</p><p><b>${loc('檢測機構','Clinic','검사 기관','検査施設')}：</b>${escapeHTML(g.clinic==='DeepPet · 內建參考檢驗'&&g.source==='sample'&&g.id?.startsWith('demo-v921-')?loc('DeepPet · 內建參考檢驗','DeepPet · Built-in reference exam','DeepPet · 내장 참고 검진','DeepPet · 参考検査'):g.clinic)}</p><p><b>${loc('數據','Tests','검사 항목','検査項目')}：</b>${g.rows.length} ${loc('項檢驗','tests','개 검사','項目')}</p></div><span class="dp921-score dp921-big ${graded(view.score)}">${finite(view.score)?Math.round(view.score):'—'}<small>${grade(view.score)}</small></span></div>${finite(view.score)&&view.score<80?`<section class="dp283-lab-summary"><b>${loc('主要低分原因','Why this report scored low','낮은 점수의 주요 원인','低得点の主な理由')}</b><p>${(a.domains||[]).filter(z=>finite(z.score)&&z.score<90).sort((x,y)=>x.score-y.score).map(z=>`${cats.find(c=>c[0]===z.key)?.[1]||z.key} ${Math.round(z.score)}/100`).join(' · ')}</p><p>${loc('以下為偏離參考區間最明顯的檢驗項目，請優先核對。','The tests with the largest deviations are listed below for review.','아래에 기준에서 크게 벗어난 항목을 표시합니다.','基準から大きく外れた項目を以下に表示します。')}</p>${g.source==='sample'?`<p>${loc('參考紀錄，非實際檢驗報告。','Reference record, not an actual lab report.','참고 기록이며 실제 검사 보고서가 아닙니다.','内蔵のデモ検査で、実際の検査報告ではありません。')}</p>`:''}</section>`:''}${view.provisional?`<p class="dp918-pending-notice">${pendingExamCopy()}</p>`:''}${a?.reason==='report_profile_conflict'?`<p class="dp918-pending-notice">${loc('同一份報告的檢測當日年齡或體重不一致，請核對後才計分。','The examination has conflicting age or weight snapshots. Review before scoring.','검사 당시 나이 또는 체중이 서로 달라 확인 전에는 점수를 산정하지 않습니다.','検査時の年齢または体重に矛盾があります。確認まで採点しません。')}</p>`:''}<div class="dp920-levels">${stats.map((n,i)=>`<span class="${['healthy','mild','moderate','risk'][i]}"><b>${n}</b>${[loc('健康','Healthy','건강','健康'),loc('輕風險','Mild','낮은 위험','軽度リスク'),loc('中風險','Moderate','중간 위험','中リスク'),loc('高風險','Risk','높은 위험','高リスク')][i]}</span>`).join('')}</div><p class="dp920-profile">${loc('判讀背景：檢測當日的年齡與體重須與報告一致；參考區間須符合物種、年齡、體重、檢驗方法和來源。','Interpretation requires test-day age and weight and appropriate species-, method- and source-matched ranges.','검사일의 나이와 체중, 종·검사 방법·출처에 맞는 참고 범위를 확인해야 합니다.','検査当日の年齢・体重と、種・方法・出典に適合する基準範囲が必要です。')} ${Number.isFinite(a?.profile?.ageYears)?a.profile.ageYears.toFixed(1):'—'} ${loc('歲','yr','세','歳')} · ${escapeHTML(a?.profile?.weightKg??pet.weight??'—')} kg。</p>${priority}${chunks||`<p class="dp916-muted">${loc('此報告尚無可顯示的檢驗數值。','No verifiable results available in this report.','표시할 수 있는 검사값이 없습니다.','表示できる検査値がありません。')}</p>`}${comparison}<div class="dp921-actions"><button data-dp921="edit-report" data-id="${escapeHTML(g.key)}" class="dp916-primary">${loc('編輯這份報告','Edit report','보고서 편집','報告書を編集')}</button><button data-dp921="delete-report" data-id="${escapeHTML(g.key)}" class="dp916-secondary">${loc('刪除報告','Delete report','보고서 삭제','報告書を削除')}</button></div><p class="dp916-muted">${loc('體檢分級只供健康監測，不能代替獸醫診斷。','These categories support monitoring and are not a veterinary diagnosis.','분류는 모니터링용이며 수의사 진단이 아닙니다.','分類は経過観察用であり獣医師の診断ではありません。')}</p></div>`;}
 // Let owners reopen the actual IndexedDB attachment from the existing report
 // details page. A PDF/image saved with a numeric report must not be stranded.
 function dpExamDateSummary(meta){if(!meta)return '';const labels={ja:["採取日","検査日","受領日","発行日"],zht:['採樣日期','檢測日期','收件日期','報告日期'],zh:['采样日期','检测日期','收件日期','报告日期'],en:['Collection','Test','Received','Issued'],ko:['채혈일','검사일','접수일','발급일']}[state.lang]||['Collection','Test','Received','Issued'];return ['collection','exam','receipt','report'].map((k,i)=>{const r=meta[k];return r?.date?`<div><strong>${labels[i]}</strong> · ${escapeHTML([r.date,r.time,r.timezone].filter(Boolean).join(' '))}</div>`:'';}).join('');}
@@ -15917,8 +15928,8 @@ function action(k,el){if(k==='profile'){if(phase()===0){toast(tr('請先看完 6
   }
   render(true);return;
  }
- if(k==='choose-event'){state.dp932WaveMinute=Number(el.dataset.minute);render(false);return;}
- if(k==='wave-date'){state.dp90WaveDate=el.dataset.date;state.dp932WaveMinute=null;render(false);return;}
+ if(k==='choose-event'){state.dp1059AlertFocus=null;state.dp932WaveMinute=Number(el.dataset.minute);render(false);return;}
+ if(k==='wave-date'){state.dp1059AlertFocus=null;state.dp90WaveDate=el.dataset.date;state.dp932WaveMinute=null;render(false);return;}
  if(k==='alert-more'){state.dp932AllAlerts=!state.dp932AllAlerts;render(false);return;}
  if(k==='energy-minute'){state.dp932EnergyMinute=Number(el.dataset.minute);render(false);return;}
  if(k==='energy-day'){state.range=1;state.deepSelectedDate=el.dataset.date;state.dp1007DayManuallyChosen=true;state.dp932EnergyMinute=null;render(true);return;}
@@ -17728,7 +17739,7 @@ return {version:'9.95',strictDate,ownerValid,realQuality,kindOf,admitted,scoreCh
    title.insertAdjacentHTML('beforeend',todayDelta(change));
   }
  }
- const todayTodoLabel=()=>dp42Words('代辦事項','代办事项','To-do list','やることリスト','할 일');
+ const todayTodoLabel=()=>dp42Words('今日關注','今日关注','Today’s focus','今日のポイント','오늘의 체크포인트');
  function restoreTodayTodo(main){
   const focus=main.querySelector('.dp-today-focus .focus-eyebrow');
   if(focus){const label=todayTodoLabel();
@@ -17858,7 +17869,7 @@ return {version:'9.95',strictDate,ownerValid,realQuality,kindOf,admitted,scoreCh
 (function(root){'use strict';
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const label=(zh,en,ko,ja)=>state.lang==='en'?en:state.lang==='ko'?ko:state.lang==='ja'?ja:state.lang==='zh'&&typeof toSimplified==='function'?toSimplified(zh):zh;
- const todayTitle=()=>dp42Words('代辦事項','代办事项','To-do list','やることリスト','할 일');
+ const todayTitle=()=>dp42Words('今日關注','今日关注','Today’s focus','今日のポイント','오늘의 체크포인트');
  const nameOf=d=>typeof dp58FreshDisplayName==='function'?dp58FreshDisplayName(d):String(d.name||'New Pet');
  const breedOf=d=>typeof breedText==='function'?breedText(d):d.breed?.en||'';
  const profileOnly=()=>!selectedBlank()&&(dp58FreshPet()||isFreePet());
@@ -17873,7 +17884,7 @@ return {version:'9.95',strictDate,ownerValid,realQuality,kindOf,admitted,scoreCh
   const content=empty?
    // Exactly the same focus-watch header, spark icon and color inherited by
    // the measured pet's active Today To-dos. Only its list is empty.
-   `<section class="focus-feature focus-watch dp-today-focus dp1001-empty-todos"><div class="row spread"><span class="focus-eyebrow">${vicon('spark',17)} ${todayTitle()}</span><span class="focus-count">0 ${label('項','items','건','件')}</span></div><p>${label('今天尚無代辦事項','No to-dos for today','오늘 할 일이 없습니다','本日の予定はありません')}</p></section>`:
+   `<section class="focus-feature focus-watch dp-today-focus dp1001-empty-todos"><div class="row spread"><span class="focus-eyebrow">${vicon('spark',17)} ${todayTitle()}</span><span class="focus-count">0 ${label('項','items','건','件')}</span></div><p>${dp42Words('目前沒有需要關注的事項','目前没有需要关注的事项','Nothing needs attention right now','現在、確認が必要な項目はありません','지금은 확인할 항목이 없습니다')}</p></section>`:
    typeof focusCard==='function'?focusCard():'';
   if(!content)return;
   const anchor=main.querySelector('.dp936-urgent,.summary-card,.dp-combined-summary');
@@ -25117,7 +25128,7 @@ return Object.freeze({version:'10.44',create,waveformPresent});
   const valid=Number.isFinite(report?.score)&&report.score>=0&&report.score<=100;
   const score=valid?Math.round(report.score):null;
   const grade=score===null?'none':score>=90?'healthy':score>=80?'mild':score>=60?'moderate':'risk';
-  const status=score===null?noData():score>=90?L('健康','Healthy','健康','건강'):score>=80?L('低風險','Mild','低リスク','낮은 위험'):score>=60?L('中風險','Moderate','中リスク','중간 위험'):L('高風險','Risk','高リスク','높은 위험');
+  const status=score===null?noData():score>=90?L('健康','Healthy','健康','건강'):score>=80?L('輕風險','Mild','軽度リスク','낮은 위험'):score>=60?L('中風險','Moderate','中リスク','중간 위험'):L('高風險','Risk','高リスク','높은 위험');
   const sampleReport=report?.items?.some(x=>x.sample===true||x.demoTemplate===true||['sample','showcase'].includes(x.source)||String(x.referenceSource||'').includes('template'));
   const description=score!==null?(sampleReport?L('來源：系統生成檢驗紀錄。','Source: generated exam records.','このスコアは見本の検査結果です。実際の検査ではありません。','출처: 생성 검진 기록.'):L('依已儲存的檢驗資料分析，仍需獸醫判讀。','Analysis from saved results; veterinary interpretation is still needed.','登録済みの検査結果です。獣医師の判断が必要です。','저장된 검사 결과를 분석했으며 수의사의 판단이 필요합니다.')):
    noProfile()?L('建立寵物檔案後，可加入體檢報告。','Add a pet to start examination records.','ペット登録後に検診記録を追加できます。','반려동물 등록 후 검사 기록을 추가하세요.'):
@@ -25323,6 +25334,46 @@ return Object.freeze({version:'10.44',create,waveformPresent});
  function eventKey(f){
   return f?[f.pet,f.kind,f.date,f.minute,f.second??'',f.type].join('|'):'';
  }
+ // The grid contains selected highs/lows, usually minute averages. A source
+ // event can have a different value within that minute, or no matching row.
+ // Show its own time/value in order. Never re-label a nearby peak as an alert.
+ function markAlertTime(page,f,stamp,value,zoom){
+  const grid=page.querySelector('.dp932-wave-section .dp932-wave-events');
+  if(!grid)return;
+  const key=eventKey(f),prior=grid.querySelector('[data-dp46-time-hit]');
+  if(prior?.dataset.dp46TimeHit===key&&prior.dataset.value===String(value))return;
+  prior?.dispatchEvent(new Event('dp46-clear-time'));
+  if(!['heart','breath'].includes(f.kind)||!Number.isFinite(value)||value<=0||
+     f.minute<0||f.minute>=1440||(f.second!=null&&(!Number.isInteger(f.second)||f.second<0||f.second>59)))return;
+  const time=stamp.slice(11);
+  const entries=Array.from(grid.querySelectorAll('button.dp932-event-chip'));
+  if(!entries.length)return; // Preserve the existing no-record state.
+  const pad=n=>String(n).padStart(2,'0');
+  function at(b){
+   const point=b.dataset.lafaPoint;
+   if(point)return point.startsWith(f.date+'T')?point.slice(11,19):'';
+   const minute=Number(b.dataset.minute);
+   return Number.isInteger(minute)&&minute>=0&&minute<1440?
+    pad(Math.floor(minute/60))+':'+pad(minute%60):'';
+  }
+  if(entries.some(b=>!at(b)))return;
+  const same=entries.find(b=>at(b)===time&&parseFloat(b.querySelector('b')?.textContent)===Number(value.toFixed(1)));
+  const next=entries.find(b=>at(b)>time);
+  const hit=document.createElement('button');
+  hit.type='button';hit.className='dp932-event-chip selected';
+  hit.setAttribute('aria-current','true');
+  Object.assign(hit.dataset,{dp46TimeHit:key,kind:f.kind,date:f.date,minute:String(f.minute),value:String(value)});
+  if(Number.isInteger(f.second))hit.dataset.second=String(f.second);
+  const title=document.createElement('span'),number=document.createElement('b'),label=document.createElement('small');
+  title.textContent=(f.type==='high'?'↑ ':f.type==='low'?'↓ ':'')+time;
+  number.textContent=value.toFixed(1)+' '+(f.kind==='heart'?'bpm':dp42Words('次／分','次／分','/min','回／分','회/분'));
+  label.textContent=dp42Words('本次提醒','本次提醒','This alert','この通知','이 알림');
+  hit.append(title,label,number);
+  hit.addEventListener('click',()=>zoom.scrollIntoView({behavior:'instant',block:'center'}));
+  hit.addEventListener('dp46-clear-time',()=>{if(same)hit.replaceWith(same);else hit.remove();},{once:true});
+  for(const b of entries)b.classList.remove('selected');
+  if(same)same.replaceWith(hit);else grid.insertBefore(hit,next||null);
+ }
  function eventLayout(m){
   if(state.tab!=='deep'||state.detail!=='dp90-waveform')return;
   const page=m.querySelector('.dp932-wave-page,.dp904-wave-page,.app-pad');if(!page)return;
@@ -25355,6 +25406,7 @@ return Object.freeze({version:'10.44',create,waveformPresent});
   const zoomPlot=zoom.querySelector('svg.dp932-chart');
   if(zoomPlot?.dataset.dp46Start!==undefined)copy(note,L('虛線標記事件時間','Dashed line marks the event time','破線はイベント時刻','점선은 이벤트 시각'));
   copy(page.querySelector('.dp21-vital-readout'),stamp+' · '+reading);
+  markAlertTime(page,f,stamp,value,zoom);
   for(const svg of page.querySelectorAll('.dp932-wave-section svg.dp932-chart')){
    const a=Number(svg.dataset.dp46Start),b=Number(svg.dataset.dp46End);
    if(!Number.isFinite(a)||!Number.isFinite(b)||b<=a)continue;
@@ -25424,7 +25476,10 @@ return Object.freeze({version:'10.44',create,waveformPresent});
   const direct=b.closest('#app .bottom-nav button[data-action="nav"]')?.dataset.page;
   const anchor=b.matches('[data-action="summary-category"],[data-action="today-open"][data-page="deep"]')?b.dataset.index:
     b.matches('[data-action="dp90-rhythm-nav"]')?b.dataset.key:null;
-  const a={event:e,direct,anchor,alert:b.matches('[data-action="dp1059-alert-open"],[data-action="dp1059-alert-peer"]'),day:b.hasAttribute('data-dp21-date'),filter:b.matches('[data-dp21-energy-range],[data-dp936="energy-range"]'),
+  // The header tabs change the selected analysis in place. Other deep links
+  // may reuse deep-category and must still open their own child visit.
+  const categoryTab=b.matches('.tabs > [data-action="deep-category"],[data-dp931="deep-tab"]');
+  const a={event:e,direct,anchor,categoryTab,alert:b.matches('[data-action="dp1059-alert-open"],[data-action="dp1059-alert-peer"]'),day:b.hasAttribute('data-dp21-date'),filter:b.matches('[data-dp21-energy-range],[data-dp936="energy-range"]'),
    exit:b.matches('[data-action="shop-back"],[data-action="shop-finish"],[data-action="shop-close"],[data-action="shop-payment-back"],[data-dp921="delete-report"]')};
   intent=a;
   if(direct)resetFlags();
@@ -25443,7 +25498,7 @@ return Object.freeze({version:'10.44',create,waveformPresent});
   const openedDay=gesture?.day&&next.tab==='deep'&&was.range!==1&&next.range===1;
   const openedEvent=gesture?.alert&&next.detail==='dp90-waveform'&&eventKey(current.alert)!==eventKey(state.dp1059AlertFocus);
   const moved=openedEvent||next.tab!==was.tab||(!gesture?.filter&&next.detail!==was.detail)||
-   (next.tab==='deep'&&!next.detail&&next.deepType!==was.deepType)||openedDay;
+   (next.tab==='deep'&&!next.detail&&next.deepType!==was.deepType&&!gesture?.categoryTab)||openedDay;
   if(direct||moved){
    const from=current, useSlot=modalSlot;
    modalSlot=false;

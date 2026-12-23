@@ -12,9 +12,9 @@ function calendarShell(kind,range,end){
  const anchor=/^\d{4}-\d{2}-\d{2}$/.test(end||'')&&Number.isFinite(Date.parse(end+'T12:00:00Z'))?end:iso(localDate());
  const dates=Array.from({length:range},(_,i)=>new Date(Date.parse(anchor+'T12:00:00Z')-(range-1-i)*86400000).toISOString().slice(0,10));
  const blank='<span class="dp905-cal-empty" aria-hidden="true"></span>'.repeat((new Date(dates[0]+'T12:00:00Z').getUTCDay()+6)%7);
- const cells=dates.map(d=>`<button class="dp905-cal-day dp908-solid-day none" data-action="dp905-date-open" data-kind="${kind}" data-date="${d}" data-score="" title="${d}" aria-label="${d}"><small>${d.slice(5,7)}/${d.slice(8)}</small><strong>${d.slice(8)}</strong><span class="dp908-day-mark" aria-hidden="true">—</span></button>`).join('');
+ const cells=dates.map(d=>`<button class="dp905-cal-day dp908-solid-day none" data-action="dp905-date-open" data-kind="${kind}" data-date="${d}" data-score="" title="${d}" aria-label="${d}"><small>${d.slice(5,7)}/${d.slice(8)}</small><span class="dp908-day-mark" aria-hidden="true">—</span></button>`).join('');
  const legend=[['normal',L('健康','Healthy','健康','건강')],['light',L('低風險','Mild','低リスク','낮은 위험')],['medium',L('中風險','Moderate','中リスク','중간 위험')],['high',L('高風險','Risk','高リスク','높은 위험')]].map(([k,v])=>`<span><i class="${k}"></i>${v}</span>`).join('');
- return `<section class="card dp905-calendar-panel dp908-calendar-panel"><div class="dp905-cal-head"><h3>${L('逐日查看','Daily review','日別確認','일별 확인')}</h3><small>N/A</small></div><p class="dp905-cal-help"></p><div class="dp905-calendar"><div class="dp905-weekdays">${(state.lang==='ko'?['월','화','수','목','금','토','일']:['zh','zht'].includes(state.lang)?['一','二','三','四','五','六','日']:['Mon','Tue','Wed','Thu','Fri','Sat','Sun']).map(w=>`<span>${w}</span>`).join('')}</div><div class="dp905-calendar-grid">${blank}${cells}</div></div><div class="dp905-calendar-legend dp908-four-legend">${legend}</div><p class="dp905-sim-note"></p></section>`;
+ return `<section class="card dp905-calendar-panel dp908-calendar-panel"><div class="dp905-cal-head"><h3>${L('逐日查看','Daily review','日別確認','일별 확인')}</h3><small>N/A</small></div><p class="dp905-cal-help"></p><div class="dp905-calendar"><div class="dp905-weekdays">${(state.lang==='ja'?['月','火','水','木','金','土','日']:state.lang==='ko'?['월','화','수','목','금','토','일']:['zh','zht'].includes(state.lang)?['一','二','三','四','五','六','日']:['Mon','Tue','Wed','Thu','Fri','Sat','Sun']).map(w=>`<span>${w}</span>`).join('')}</div><div class="dp905-calendar-grid">${blank}${cells}</div></div><div class="dp905-calendar-legend dp908-four-legend">${legend}</div><p class="dp905-sim-note"></p></section>`;
 }
 root.DeepPetLafaCalendarShell=calendarShell;
 const color=v=>v>=90?'normal':v>=80?'light':v>=60?'medium':'high';
@@ -32,7 +32,7 @@ function calendar(page){const cells=$$('[data-action="dp905-date-open"][data-dat
  const anchor=typeof deepChosenDate==='function'?deepChosenDate():state.deepSelectedDate;
  if([7,30].includes(Number(state.range))&&/^\d{4}-\d{2}-\d{2}$/.test(anchor||'')){
   const end=new Date(anchor+'T12:00:00Z').getTime();
-  cells.forEach((el,i)=>{const day=new Date(end-(cells.length-1-i)*86400000).toISOString().slice(0,10);el.dataset.date=day;const num=$(':scope>strong',el);if(num)num.textContent=day.slice(8);});
+  cells.forEach((el,i)=>{const day=new Date(end-(cells.length-1-i)*86400000).toISOString().slice(0,10);el.dataset.date=day;});
   const grid=cells[0].parentElement;$$('.dp905-cal-empty',grid).forEach(el=>el.remove());
   const first=new Date(cells[0].dataset.date+'T12:00:00Z');const blanks=(first.getUTCDay()+6)%7;
   for(let i=0;i<blanks;i++){const el=document.createElement('span');el.className='dp905-cal-empty';el.setAttribute('aria-hidden','true');grid.prepend(el);}
@@ -44,8 +44,8 @@ function calendar(page){const cells=$$('[data-action="dp905-date-open"][data-dat
   el.dataset.score=finite(s)?String(s):'';
   const dayName=day.slice(5).replace('-','/'),sm=$(':scope>small',el),mark=$('.dp908-day-mark',el);
   if(sm)sm.textContent=dayName;
-  if(mark)mark.textContent=finite(s)?(s>=90?'✓':'•'):(raw?'•':'—');
-  const badge=finite(s)?s+'/100':(raw?L('有波形資料，分數待核對','Waveform evidence, score not qualified','波形あり、スコア未確定','파형 있음, 점수 미확정'):L('無資料','No data','データなし','데이터 없음'));
+  if(mark)mark.textContent=finite(s)?String(Math.round(s)):'—';
+  const badge=finite(s)?Math.round(s)+'/100':(raw?L('有波形資料，分數待核對','Waveform evidence, score not qualified','波形あり、スコア未確定','파형 있음, 점수 미확정'):L('無資料','No data','データなし','데이터 없음'));
   if(raw&&!finite(s))el.classList.add('dp-lafa-measured-no-score');else el.classList.remove('dp-lafa-measured-no-score');
   el.title=day+' · '+badge;el.setAttribute('aria-label',day+' · '+badge);
   if(['cardio','activityRecovery'].includes(kind)&&typeof deepDateBounds==='function'){const bounds=deepDateBounds();el.disabled=day<bounds.min||day>bounds.max;if(el.disabled)el.title+=' · '+L('超出可選日期','Outside selectable dates','選択可能範囲外','선택 가능 날짜 밖');}

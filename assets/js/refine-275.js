@@ -2,7 +2,7 @@
 (function(root){'use strict';
 const L=(tw,cn,en,ko,ja)=>({zht:tw,zh:cn,en,ko,ja})[state.lang]||en;
 const finite=Number.isFinite, clock=m=>`${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`;
-const grade=n=>n===null?'N/A':n>=90?L('健康','健康','Healthy','건강'):n>=80?L('輕風險','轻风险','Mild','낮은 위험'):n>=60?L('中風險','中风险','Moderate','중간 위험'):L('高風險','高风险','Risk','높은 위험');
+const grade=n=>n===null?'N/A':n>=90?L('健康','健康','Healthy','건강','良好'):n>=80?L('輕風險','轻风险','Mild','낮은 위험','軽度リスク'):n>=60?L('中風險','中风险','Moderate','중간 위험','中程度のリスク'):L('高風險','高风险','Risk','높은 위험','高リスク');
 const firstNumber=el=>{const m=el?.textContent.trim().match(/^([0-9]{1,3})(?:\s|\/|$)/);return m&&+m[1]<=100?+m[1]:null;};
 function label(el,s){if(el&&el.textContent!==s)el.textContent=s;}
 function exam(){if(state.tab!=='health')return;const a=document.querySelector('#app .app-main');if(!a)return;

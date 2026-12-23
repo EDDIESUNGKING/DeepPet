@@ -94,14 +94,22 @@ const avatarDots=Array.from({length:avatarCount},(_,i)=>{
 function drawPetRing(el,n,date){
  const key=n===null?'':String(n),day=n===null?'':date;
  const scheme=scoreScheme(n),color=n===null?'#aab0bc':scheme.color;
+ const solid=state.tab==='home'&&!state.detail&&el.matches('.pet-top-strip .pet-pill[data-action="select-pet"]');
+ const mode=solid?'solid':'dots';
  let svg=el.querySelector(':scope > svg.dp46-pet-ring');
+ if(svg&&svg.dataset.mode!==mode){svg.remove();svg=null;}
  if(svg&&svg.dataset.score===key&&svg.dataset.date===day&&svg.dataset.tone===scheme.tone)return;
  const ns='http://www.w3.org/2000/svg';
  if(!svg){
   svg=document.createElementNS(ns,'svg');
   svg.setAttribute('class','dp46-pet-ring');svg.setAttribute('viewBox','0 0 55 55');
   svg.setAttribute('width','55');svg.setAttribute('height','55');svg.setAttribute('aria-hidden','true');
-  for(const [x,y] of avatarDots){
+  svg.dataset.mode=mode;
+  if(solid){
+   const rim=document.createElementNS(ns,'circle');
+   rim.setAttribute('cx','27.5');rim.setAttribute('cy','27.5');rim.setAttribute('r','25.65');
+   rim.setAttribute('stroke-width','3.2');rim.setAttribute('fill','none');svg.append(rim);
+  }else for(const [x,y] of avatarDots){
    const c=document.createElementNS(ns,'circle');
    c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r','1.55');svg.append(c);
   }
@@ -109,7 +117,12 @@ function drawPetRing(el,n,date){
  }
  svg.dataset.score=key;svg.dataset.date=day;svg.dataset.tone=scheme.tone;
  const lit=n===null||n===0?0:n===100?avatarCount:Math.min(avatarCount-1,Math.max(1,Math.round(n/100*avatarCount)));
- for(let a=0;a<avatarCount;a++){
+ if(solid){
+  const rim=svg.firstElementChild;
+  rim.style.setProperty('stroke',color,'important');
+  rim.style.setProperty('fill','none','important');
+  rim.style.setProperty('stroke-dasharray','none','important');
+ }else for(let a=0;a<avatarCount;a++){
   const dot=svg.children[a];
   dot.setAttribute('fill',color);dot.setAttribute('opacity',a<lit?'1':n===null?'.45':'.20');
  }
@@ -179,6 +192,40 @@ let renderDepth317=0;
 const prev=render;render=function(...args){if(root.__dp299Switching)return;if(!root.__dpBooting)preset();renderDepth317++;try{const ret=prev.apply(this,args);sync();return ret;}finally{renderDepth317--;}};
 const prevModal=renderModal;renderModal=function(...args){const ret=prevModal.apply(this,args);if(renderDepth317===0)sync();return ret;};
 // Never pass a virtual identifier to a real transport or keep it across a real owner transition.
-const previousAction=onAction;onAction=function(target){const a=target?.dataset?.action;if(presentation()&&a==='dp204-disconnect'){const key=String(state.dog);state.connected=false;state.connectedId='';state.gpsEnabled=false;state.geofenceEnabled=false;state.devicesByPet[key]={connected:false,connectedId:'',deviceType:null,gpsEnabled:false,geofenceEnabled:false,dp298OptOut:true};state.modal='';render(true);return;}return previousAction.apply(this,arguments);};
+// The local action is only available for a previously removed built-in collar.
+// It never calls a pairing bridge, issues a physical binding or creates samples.
+function canRestore(){
+ const row=state.devicesByPet?.[String(state.dog)];
+ return dp335CanWrite()&&gallery()&&state.dog===0&&!state.connected&&!state.connectedId&&!row?.connectedId&&
+   row?.dp298OptOut===true&&!root.DeepPetPairingBridge&&!dpLiveConnectedIds.has(String(state.dog));
+}
+const beforePairWizard=wizardView;
+wizardView=function(...args){
+ const html=beforePairWizard.apply(this,args);
+ if(state.pairStage!==0||!canRestore())return html;
+ const name=esc(String(currentDog().name||'DeepPet'));
+ const label=dp42Words('重新配對 '+name+' 的項圈','重新配对 '+name+' 的项圈','Pair '+name+'’s collar again',name+' の首輪を再ペアリング',name+' 목걸이 다시 페어링');
+ const info=dp42Words('原項圈僅顯示已儲存的資料，無即時訊號。','原项圈仅显示已保存的数据，无实时信号。','The previous collar shows saved data only, without a live signal.','以前の首輪では保存済みのデータのみ表示します。リアルタイムの信号はありません。','이전 목걸이는 실시간 신호 없이 저장된 데이터만 표시합니다.');
+ return html+`<div class="dp46-repair"><button type="button" class="cta secondary full" data-action="dp46-pair-again" aria-describedby="dp46-repair-note">${label}</button><p class="notices" id="dp46-repair-note">${info}</p></div>`;
+};
+const previousAction=onAction;
+onAction=function(target){
+ const a=target?.dataset?.action,key=String(state.dog);
+ if(a==='dp46-pair-again'){
+  if(state.modal!=='pair-wizard'||state.pairStage!==0||!canRestore())return;
+  delete state.devicesByPet[key].dp298OptOut;
+  state.pairReturnContext=null;state.pairSelected='';
+  state.modal='device-detail';render(false);return;
+ }
+ if(a==='dp204-disconnect'&&presentation()){
+  if(state.modal!=='device-detail'||!dp335CanWrite()||!useVirtual()||state.devicesByPet?.[key]?.connectedId)return;
+  state.connected=false;state.connectedId='';state.connectedName='';state.deviceType=null;
+  state.gpsEnabled=false;state.geofenceEnabled=false;state.dp1041VirtualPair=null;
+  if(state.gpsDeviceOwner===state.dog)state.gpsDeviceOwner=null;
+  state.devicesByPet[key]={connected:false,connectedId:'',connectedName:'',deviceType:null,gpsEnabled:false,geofenceEnabled:false,dp298OptOut:true};
+  state.modal='';render(false);return;
+ }
+ return previousAction.apply(this,arguments);
+};
 sync();
 })(window);

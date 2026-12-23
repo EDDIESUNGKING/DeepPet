@@ -77,7 +77,13 @@ function bindVitalInspection(ctx){const {page,chart,zoomSvg,valid,key,day,unit,l
  const focusRead=$('.dp932-zoom-stats',page);
  function cursor(svg,r,m,start,end){svg.querySelectorAll('.dp21-vital-cursor').forEach(n=>n.remove());if(m<start||m>end)return;const x=37+313*(m-start)/Math.max(1,end-start),y=r?20+(high-r[key])/Math.max(.01,high-low)*126:0;const g=document.createElementNS(ns,'g');g.setAttribute('class','dp21-vital-cursor');g.setAttribute('pointer-events','none');g.innerHTML=`<line x1="${x}" x2="${x}" y1="20" y2="146" stroke="#6651a5" stroke-width="1.6" stroke-dasharray="3 3"/>${r?`<circle cx="${x}" cy="${y}" r="8" fill="none" stroke="#6651a5" stroke-width="2.2"/><circle cx="${x}" cy="${y}" r="2.5" fill="#6651a5"/>`:''}`;svg.append(g);}
  function show(r,m,recenter=false,initial=false){const t=r?mins(r.time):m;if(recenter){const na=Math.max(0,Math.min(1380,t-30)),nb=na+60;if(na!==a||nb!==b){a=na;b=nb;trace(zoomSvg,valid.filter(r=>{const m=mins(r.time);return m>=a&&m<=b;}),key,low,high,a,b,color,true,events);}}
-  if(!initial){page.querySelectorAll('[data-dp167-alert-minute],[data-dp46-cursor]').forEach(n=>n.remove());if(ctx.generic){state.dp932WaveMinute=r?Math.floor(mins(r.time)):null;}else{state.dp932WaveMinute=null;picked=r?{time:r.time,type:'manual'}:null;}}
+  if(!initial){
+   if(state.dp1059AlertFocus){
+    state.dp1059AlertFocus=null;
+    page.querySelector('[data-dp46-time-hit]')?.dispatchEvent(new Event('dp46-clear-time'));
+    page.querySelectorAll('.dp301-event-selected').forEach(n=>n.classList.remove('dp301-event-selected'));
+   }
+   page.querySelectorAll('[data-dp167-alert-minute],[data-dp46-cursor]').forEach(n=>n.remove());if(ctx.generic){state.dp932WaveMinute=r?Math.floor(mins(r.time)):null;}else{state.dp932WaveMinute=null;picked=r?{time:r.time,type:'manual'}:null;}}
   cursor(chart,r,t,0,1440);cursor(zoomSvg,r,t,a,b);const when=r?r.time.replace('T',' '):fmt(t),value=r?displayReading(r[key])+' '+unit:'—';fullRead.textContent=when+' · '+value;
   if(focusRead&&!initial){$('span',focusRead).textContent=when;$('strong',focusRead).textContent=value;$('small',focusRead).textContent=r?L('選定觀測點','Selected observation','選択測定点','선택 측정점'):L('此時段缺測','No reading at this time','測定なし','해당 시각 기록 없음');}
   if(!initial)page.querySelectorAll('[data-lafa-point]').forEach(n=>n.classList.toggle('selected',!!r&&n.dataset.lafaPoint===r.time));
@@ -85,9 +91,41 @@ function bindVitalInspection(ctx){const {page,chart,zoomSvg,valid,key,day,unit,l
  function bind(svg,full){svg.style.touchAction='pan-y';svg.setAttribute('tabindex','0');let drag=null,raf=0,last=null,startX=null,exactTap=null,selectedMinute=selected?mins(selected.row.time):720;
   function select(clientX,exactTime=null){const rect=svg.getBoundingClientRect();let px;try{const p=svg.createSVGPoint();p.x=clientX;p.y=rect.top;px=p.matrixTransform(svg.getScreenCTM().inverse()).x;}catch{px=(clientX-rect.left)*360/Math.max(1,rect.width);}const start=full?0:a,end=full?1440:b;const minute=Math.max(start,Math.min(end-1/60,start+(px-37)/313*(end-start)));const r=exactTime?valid.find(v=>v.time===exactTime)||null:nearestVital(valid,minute);selectedMinute=r?mins(r.time):minute;show(r,minute,full);}
   function move(x){last=x;if(!raf)raf=requestAnimationFrame(()=>{raf=0;if(svg.isConnected)select(last);});}
-  svg.addEventListener('pointerdown',e=>{if(e.button!==0)return;e.stopPropagation();drag=e.pointerId;startX=e.clientX;exactTap=e.target?.dataset?.dp21Observed||null;try{svg.setPointerCapture(drag);}catch{}select(e.clientX,e.target?.dataset?.dp21Observed||null);});
-  svg.addEventListener('pointermove',e=>{if(drag!==e.pointerId&&e.pointerType!=='mouse')return;e.stopPropagation();move(e.clientX);});
-  const end=e=>{if(drag!==e.pointerId)return;if(raf){cancelAnimationFrame(raf);raf=0;}if(e.type==='pointerup')select(e.clientX,Math.abs(e.clientX-startX)<3?exactTap:null);drag=null;try{if(svg.hasPointerCapture(e.pointerId))svg.releasePointerCapture(e.pointerId);}catch{}e.stopPropagation();};svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
+  // A vertical swipe starting over the plot is scrolling toward the event
+  // list. Wait for an actual tap or horizontal inspection before clearing it.
+  let startY=0,axis='';
+  const focused=()=>ctx.alertActive&&state.dp1059AlertFocus;
+  function classify(e){
+   if(axis)return;
+   const x=Math.abs(e.clientX-startX),y=Math.abs(e.clientY-startY);
+   if(Math.max(x,y)>=8)axis=x>y?'inspect':'scroll';
+  }
+  svg.addEventListener('pointerdown',e=>{
+   if(e.button!==0||e.isPrimary===false)return;
+   e.stopPropagation();drag=e.pointerId;startX=e.clientX;startY=e.clientY;
+   axis=focused()?'':'inspect';
+   exactTap=e.target?.dataset?.dp21Observed||null;
+   try{svg.setPointerCapture(drag);}catch{}
+   if(axis)select(e.clientX,exactTap);
+  });
+  svg.addEventListener('pointermove',e=>{
+   if(drag!==e.pointerId){
+    if(e.pointerType!=='mouse'||focused())return;
+   }else{
+    classify(e);
+    if(axis!=='inspect')return;
+   }
+   e.stopPropagation();move(e.clientX);
+  });
+  const end=e=>{
+   if(drag!==e.pointerId)return;
+   if(raf){cancelAnimationFrame(raf);raf=0;}
+   classify(e);
+   if(e.type==='pointerup'&&axis!=='scroll')select(e.clientX,!axis||Math.abs(e.clientX-startX)<3?exactTap:null);
+   drag=null;try{if(svg.hasPointerCapture(e.pointerId))svg.releasePointerCapture(e.pointerId);}catch{}
+   e.stopPropagation();
+  };
+  svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
   svg.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();const step=full?1:1/60,minute=Math.max(full?0:a,Math.min(full?1439.99:b-1/60,selectedMinute+(e.key==='ArrowRight'?step:-step)));const r=nearestVital(valid,minute);selectedMinute=r?mins(r.time):minute;show(r,minute,full);});
  }
  bind(chart,true);bind(zoomSvg,false);if(ctx.alertActive){fullRead.textContent=$('span',focusRead)?.textContent+' · '+$('strong',focusRead)?.textContent;}else if(selected)show(selected.row,mins(selected.row.time),false,true);else fullRead.textContent=L('無有效資料','No valid data','データなし','유효 기록 없음');
@@ -264,7 +302,7 @@ root.addEventListener('click',ev=>{if(!lafa()||state.tab!=='deep')return;
   else{state.deepType=0;state.dp90WaveKind=kind==='breath'?'breath':'heart';state.dp90WaveDate=day;state.dp905WaveMode='day';state.detail='dp90-waveform';}
   render(true);return;
  }
- const chip=ev.target?.closest?.('.dp932-wave-page[data-lafa-canonical] [data-lafa-point]');if(chip){ev.preventDefault();ev.stopImmediatePropagation();picked={time:chip.dataset.lafaPoint,type:chip.dataset.lafaKind};state.dp932WaveMinute=null;render(false);return;}
+ const chip=ev.target?.closest?.('.dp932-wave-page[data-lafa-canonical] [data-lafa-point]');if(chip){ev.preventDefault();ev.stopImmediatePropagation();picked={time:chip.dataset.lafaPoint,type:chip.dataset.lafaKind};state.dp932WaveMinute=null;state.dp1059AlertFocus=null;render(false);return;}
 const energy=ev.target?.closest?.('[data-lafa-energy]');if(energy){ev.preventDefault();ev.stopImmediatePropagation();pickedEnergy=energy.dataset.lafaEnergy;render(false);return;}
 const sleep=ev.target?.closest?.('[data-lafa-slot]');if(sleep){ev.preventDefault();ev.stopImmediatePropagation();showSlot(sleep);}},true);
 function showSlot(el){const container=el.closest('.dp-owner-sleep-timeline');if(!container||!lafa())return;lafaSelectSlot(container,Number(el.dataset.lafaSlot),true);}
