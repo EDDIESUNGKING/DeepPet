@@ -1,26 +1,80 @@
-/* Distinct native buttons for the daily score and the full model. */
+/* R50. Shared typography and targets for both metrics, with separate destinations. */
 #app#app#app#app [data-dp48-model]{cursor:default;transform:none!important}
 #app#app#app#app [data-dp48-model] .dp928-model-foot{padding-top:4px!important;margin-top:9px!important}
 #app#app#app#app .dp48-report-link{display:flex!important;align-items:center;gap:4px;justify-content:center;width:100%!important;padding:9px 6px!important;min-height:42px!important;border:none!important;border-radius:12px!important;background:none!important;color:#334bbb!important;font-size:14px!important;font-weight:700!important;line-height:1.3!important;cursor:pointer;box-shadow:none!important}
-#app#app#app#app button[data-dp48-score]{color:#172947!important;font:inherit;display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start;min-width:0!important;width:100%;cursor:pointer;text-align:center;white-space:normal;box-sizing:border-box;margin:0;padding:11px 5px!important;border:0!important;border-radius:17px!important;background:#f4f7fc!important;box-shadow:none!important;transition:background-color .15s}
-#app#app#app#app [data-dp48-score] .dp48-score-head{display:flex;gap:4px;align-items:center;align-self:stretch;justify-content:center;font-size:clamp(12px,3.6vw,15px);font-weight:750;line-height:1.35;min-width:0}
-#app#app#app#app [data-dp48-score] .dp48-score-name{color:#172947!important;overflow-wrap:anywhere;letter-spacing:-.015em}
-#app#app#app#app [data-dp48-score] .dp48-heart{color:#4056db;display:none}
-#app#app#app#app [data-dp48-score] .dp48-go{display:flex;align-items:center;color:#4056db;flex-shrink:0}
-#app#app#app#app [data-dp48-score] time{display:block!important;margin-top:4px;font-size:11px!important;line-height:1.4;font-weight:550;color:#52617c;font-variant-numeric:tabular-nums}
+#app#app#app#app#app :is(button[data-dp48-score],.dp928-age-metric){
+ --dp50-heading:clamp(14px,4.22vw,17px);--dp50-stamp:11px;
+ color:#172947!important;font:inherit;display:flex!important;flex-direction:column!important;
+ align-items:center!important;justify-content:flex-start!important;gap:0!important;
+ min-width:0!important;width:100%!important;text-align:center!important;white-space:normal;
+ box-sizing:border-box;margin:0!important;padding:11px 5px!important;border:0!important;
+ border-radius:17px!important;background:#f4f7fc!important;box-shadow:none!important;
+ transition:background-color .15s;position:relative
+}
+#app#app#app#app#app :is(.dp48-score-head,.dp50-age-head){
+ display:flex!important;align-items:center;align-self:stretch;justify-content:center;
+ line-height:1.3!important;min-width:0;position:relative
+}
+#app#app#app#app#app :is(.dp48-score-name,.dp50-age-name){
+ font-size:var(--dp50-heading)!important;line-height:1.3!important;font-weight:800!important;
+ color:#000!important;-webkit-text-fill-color:#000!important;letter-spacing:-.02em!important;
+ margin:0!important;white-space:normal!important;text-wrap:balance;overflow-wrap:anywhere
+}
+#app#app#app#app#app :is(.dp48-heart,.dp50-age-icon){color:#4056db;display:none}
+#app#app#app#app#app :is([data-dp48-score] time,.dp928-age-metric .dp50-age-period){
+ display:block!important;margin:4px 0 0!important;padding:0!important;font-size:var(--dp50-stamp)!important;
+ line-height:1.4!important;font-weight:550!important;color:#52617c!important;font-variant-numeric:tabular-nums
+}
 #app#app#app#app [data-dp48-score] .dp48-observed{display:none}
 #app#app#app#app [data-dp48-score] .dp928-ring{display:grid;place-items:center;min-width:0!important;height:auto!important;aspect-ratio:auto!important;margin:11px auto 3px!important}
 #app#app#app#app [data-dp48-score] .dp-dot-meter-center strong{color:black!important;-webkit-text-fill-color:black!important}
 #app#app#app#app#app button[data-dp48-score] .dp932-model-status{font-size:13px!important;color:var(--dp46-grade)!important;-webkit-text-fill-color:var(--dp46-grade)!important}
+#app#app#app#app#app .dp928-age-shimmer{
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ gap:7px!important;min-height:0!important;width:100%!important;height:128px!important;flex:none!important;
+ margin:11px auto 3px!important;padding:0!important;background:transparent!important;box-shadow:none!important
+}
+#app#app#app#app#app .dp928-age-shimmer>div{order:0!important;white-space:nowrap;line-height:1.2!important}
+#app#app#app#app#app .dp928-age-shimmer .dp928-age-comparison{order:1!important;margin:0!important}
+#app#app#app#app#app .dp928-age-shimmer :is(strong,em){
+ color:#000!important;-webkit-text-fill-color:#000!important;font-weight:800!important;background:none!important;
+ text-shadow:none!important;font-style:normal!important;line-height:1.2!important
+}
+#app#app#app#app#app .dp928-age-shimmer strong{font-size:clamp(30px,9.5vw,40px)!important}
+#app#app#app#app#app .dp928-age-metric :is(.dp928-actual,.dp932-age-status){line-height:1.45!important;font-size:12px!important;margin:3px 0 0!important}
+/* The same two-line heading and icon box are used in the full model. */
 #app#app#app#app .dp215-model-score{padding:0!important;display:block!important;margin-top:12px!important;background:#fff!important;overflow:hidden!important}
-#app#app#app#app .dp215-model-score button[data-dp48-score]{background:#fff!important;padding:16px!important;gap:0;border-radius:20px!important}
-#app#app#app#app .dp215-model-score .dp48-score-head{justify-content:flex-start;gap:10px;font-size:19px!important;line-height:1.25!important;text-align:left}
-#app#app#app#app .dp215-model-score .dp48-heart{display:grid;place-items:center;width:37px;height:37px;flex:none;border-radius:12px;background:#edf0ff}
-#app#app#app#app .dp215-model-score .dp48-go{margin-left:auto}
-#app#app#app#app .dp215-model-score .dp48-go svg{width:20px;height:20px}
-#app#app#app#app .dp215-model-score [data-dp48-score] time{align-self:flex-start;margin-left:47px;margin-top:-6px;font-size:12px!important}
-#app#app#app#app .dp215-model-score .dp48-score-name{margin-top:-11px}
+#app#app#app#app#app .dp215-model-age{gap:0!important;padding:16px!important;background:#fff!important;outline:none}
+#app#app#app#app#app :is(.dp215-model-score button[data-dp48-score],.dp215-model-age .dp928-age-metric){
+ --dp50-heading:20px;--dp50-stamp:12px;background:#fff!important;padding:16px!important;
+ border-radius:20px!important;min-height:0!important;overflow:visible!important
+}
+#app#app#app#app#app .dp215-model-age div.dp928-age-metric{padding:0!important}
+#app#app#app#app#app :is(.dp215-model-score .dp48-score-head,.dp215-model-age .dp50-age-head){
+ justify-content:flex-start!important;padding-left:47px!important;text-align:left!important
+}
+#app#app#app#app#app :is(.dp215-model-score .dp48-heart,.dp215-model-age .dp50-age-icon){
+ display:grid;place-items:center;position:absolute;top:3px;left:0;width:37px;height:37px;flex:none;
+ border-radius:12px;background:#edf0ff
+}
+#app#app#app#app#app .dp215-model-age .dp50-age-icon{background:#f1eeff;color:#674cd2}
+#app#app#app#app#app :is(.dp215-model-score [data-dp48-score] time,.dp215-model-age .dp50-age-period){
+ align-self:flex-start!important;margin:2px 0 0 47px!important
+}
 #app#app#app#app .dp215-model-score [data-dp48-score] .dp48-observed:not(:empty){display:block;order:5;font-size:12px;line-height:1.35;color:#536582;font-weight:500;margin-top:6px}
 #app#app#app#app#app .dp215-model-score [data-dp48-score] .dp932-model-status{font-size:16px!important}
-#app#app#app#app#app :is(.dp48-report-link,button[data-dp48-score]):is(:hover,:focus-visible,:active){background:#e9eeff!important}
-#app#app#app#app#app :is(.dp48-report-link,button[data-dp48-score]):focus-visible{outline:2px solid #4056db;outline-offset:-3px}
+#app#app#app#app#app .dp215-model-age .dp928-age-shimmer{height:auto!important;margin:20px auto 7px!important}
+#app#app#app#app#app .dp215-model-age .dp928-age-shimmer strong{font-size:40px!important}
+#app#app#app#app#app .dp215-model-age .dp928-age-metric :is(.dp928-actual,.dp932-age-status){font-size:14px!important}
+#app#app#app#app#app .dp215-model-age .dp928-age-metric + div{border-top:1px solid #e7ebf3!important;padding-top:13px!important;margin-top:15px!important}
+#app#app#app#app#app .dp215-model-age .dp283-age-reasons{margin-top:8px!important;padding:0!important}
+#app#app#app#app#app .dp215-model-age .dp283-age-reasons p{margin:0!important}
+#app#app#app#app#app :is(.dp48-report-link,button[data-dp48-score],button[data-dp50-age]){cursor:pointer;touch-action:manipulation}
+#app#app#app#app#app :is(.dp48-report-link,button[data-dp48-score],button[data-dp50-age]):is(:hover,:focus-visible,:active){background:#e9eeff!important}
+#app#app#app#app#app :is(.dp48-report-link,button[data-dp48-score],button[data-dp50-age]):focus-visible{outline:2px solid #4056db;outline-offset:-3px}
+
+#app#app#app#app#app .dp928-age-shimmer:before{content:none!important}
+#app#app#app#app#app .dp928-age-shimmer em{font-size:12px!important}
+#app#app#app#app#app .dp215-model-age .dp928-age-shimmer em{font-size:14px!important}
+#app#app#app#app#app .dp215-model-age .dp928-age-metric+div h4{margin:0 0 5px!important}
+#app#app#app#app#app .dp215-model-age p{font-size:14px!important;line-height:1.55!important}

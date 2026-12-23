@@ -9,4 +9,4 @@
 #app .dp131-observation{font-size:13px;line-height:1.43;margin:0}
 @media(max-width:359px){#app .dp131-linked>p{font-size:12.4px!important;line-height:1.32!important;letter-spacing:-.1px}}
 
-#app .dp903-metric-card>.dp131-linked,#app .dp903-overview-head>.dp131-linked,#app .dp905-sleep-head>.dp131-linked{grid-column:1/-1!important;width:100%!important;min-width:0!important;margin-top:2px!important}
+#app .dp903-metric-card>.dp131-linked,#app .dp905-sleep-head>.dp131-linked{grid-column:1/-1!important;width:100%!important;min-width:0!important;margin-top:2px!important}

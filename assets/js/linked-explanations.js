@@ -801,34 +801,30 @@ function update(){
  if(!state.detail){
   const main=document.querySelector('#app .dp-owner-deep');if(!main)return;
   const type=Number(state.deepType)||0;
-  const keys=type===0?['cardio','heart','breath','hrv','stable']:type===1?['sleep']:['activityRecovery','energy','recovery','calm'];
+  if(type!==1&&days!==1)return;
   const els=[...main.querySelectorAll('.dp116-evidence-copy')];
   els.forEach((el,i)=>{
    // V10.139 layout fix: explanation belongs UNDER the title in the left
    // column; the ring stays in a fixed, independent right column. Never
    // append long text as a third full-width grid item after the score.
    const tile=el.closest('.dp903-metric-card');
-   const overview=el.closest('.dp903-overview-head');
+   const energy=el.closest('[data-dp51-energy]');
    const sleepHead=el.closest('.dp905-sleep-head');
    if(tile){
     const left=tile.querySelector(':scope > .dp903-metric-left');
     if(left){const secondary=left.querySelector(':scope > .dp129-hrv-details');
      if(secondary)left.insertBefore(el,secondary);else left.append(el);}
-   }else if(overview){
-    overview.querySelector(':scope > .dp903-overview-copy')?.append(el);
    }else if(sleepHead){
     sleepHead.querySelector(':scope > .dp1054-sleep-copy')?.append(el);
    }
-   if(keys[i])mount(el,desc(keys[i],days),{nav:i===0});
+   const key=tile?.dataset.dp903Metric||energy?.dataset.dp51Energy||(type===1?'sleep':null);
+   if(key)mount(el,desc(key,days),{nav:type===1});
   });
   // If legacy rendering left N/A while the SAME selected date has a scored
   // record, project only that score into its corresponding ring. No inferred score.
   if((type===0||type===2)&&typeof dpDeepDottedScore==='function'&&typeof scoreScheme==='function'){
-   const hosts=type===0?
-    [[main.querySelector('.dp903-overview-head .dp903-score-col'),'cardio'],
-     ...[...main.querySelectorAll('.dp903-metric-card[data-dp903-metric]')].map(tile=>[tile.querySelector('.dp903-score-col'),tile.dataset.dp903Metric])]:
-    [[main.querySelector('.dp901-overall-head .dp901-score-col'),'activityRecovery'],
-     ...[...main.querySelectorAll('.dp901-metric-card')].map((tile,i)=>[tile.querySelector('.dp901-score-col'),['energy','recovery','calm'][i]])];
+   const hosts=[...main.querySelectorAll('[data-dp903-metric],[data-dp51-energy]')].map(tile=>[
+    tile.querySelector('.dp903-score-col,.dp901-score-col'),tile.dataset.dp903Metric||tile.dataset.dp51Energy]);
    for(const [host,key] of hosts){if(!host||!key||!labels[key])continue;
     const missing=host.querySelector('.dp903-no-score,.dp90-unavailable,.dp-status-score[data-score=""]');
     if(!missing)continue;
@@ -870,10 +866,11 @@ function update(){
      `최근 ${days}일 중 수면 점수 유효일 ${d.rows.length}일. 야간 휴식 시간과 중단 평균은 상세 기록 확인 후 표시합니다.`);
    }
   }
+  if(type!==1)return;
   // A legacy empty-preview pass may leave a false N/A quality banner on
   // a scored period. Only update when valid current-pet readings exist.
   if(days>1){
-   const d=desc(keys[0],days),q=main.querySelector('.dp-range-quality');
+   const d=desc('sleep',days),q=main.querySelector('.dp-range-quality');
    if(q && valid(d.score) && d.rows?.length){
     q.textContent=L(`最近${days}天 · ${d.rows.length}個有效記錄日`,
      `最近${days}天 · ${d.rows.length}个有效记录日`,
@@ -886,9 +883,9 @@ function update(){
   // emergency paragraph on all tabs. Preserve the original placement.
   const boxes=[...main.querySelectorAll('.dp-deep-alert-reasons')];boxes.slice(1).forEach(x=>x.remove());
   if(boxes.length){
-   const data=desc(keys[0],days),panel=boxes[0].querySelector('.dp-deep-alert-lines');
+   const data=desc('sleep',days),panel=boxes[0].querySelector('.dp-deep-alert-lines');
    if(panel){panel.replaceChildren();const p=document.createElement('p');p.className='dp131-observation';p.textContent=data.lines.slice(1).filter(Boolean).slice(0,2).join(' ');panel.append(p);
-    const b=document.createElement('button');b.type='button';b.className='dp127-details-link';b.dataset.dp127Open=keys[0];b.textContent=L('查看簡明詳情 ›','查看简明详情 ›','Read concise details ›','短い説明を見る ›','간단한 설명 보기 ›');panel.append(b);}
+    const b=document.createElement('button');b.type='button';b.className='dp127-details-link';b.dataset.dp127Open='sleep';b.textContent=L('查看簡明詳情 ›','查看简明详情 ›','Read concise details ›','短い説明を見る ›','간단한 설명 보기 ›');panel.append(b);}
   }
   return;
  }

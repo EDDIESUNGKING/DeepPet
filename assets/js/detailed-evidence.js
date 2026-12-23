@@ -67,7 +67,7 @@
   energy:()=>L('精力與活動','energy and activity','활력·활동','活力・活動'),
   recovery:()=>L('活動後恢復','post-activity recovery','활동 후 회복','活動後の回復'),
   calm:()=>L('放鬆平穩度','rest and steadiness','휴식·안정도','落ち着きと安定性'),
-  cardio:()=>L('心肺綜合狀態','cardio-respiratory condition','심폐 종합 상태','心肺の総合状態'),
+  cardio:()=>L('心肺狀態','heart and breathing','심폐 상태','心肺の総合状態'),
   activityRecovery:()=>L('精力與恢復綜合狀態','energy and recovery condition','활력·회복 종합 상태','活力・回復の総合状態'),
   rhythm:()=>L('身體節奏','body rhythm','신체 리듬','身体リズム')};
  const tier=s=>!finite(s)?-1:s<20?4:s<60?3:s<80?2:s<90?1:0;
@@ -615,15 +615,12 @@
   // ignore valid demo days just because old builds forgot to ship references.
   if(!rows.length||!(evidence(latest(rows))||latest(rows)?.source==='20hz-waveform'))return;
   const shown=k=>days===1?latest(rows).scores?.[k]:average(rows,k);
-  if(kind===0){showLines(rootEl.querySelector('.dp903-overview-copy>p'),explanation('cardio',rows,days),shown('cardio'),false,periodRisk(rows,'cardio',days));
+  if(kind===0){
    ['heart','breath','hrv','stable'].forEach(k=>showLines(rootEl.querySelector(`[data-dp903-metric="${k}"] .dp903-metric-left>p`),explanation(k,rows,days),shown(k),false,periodRisk(rows,k,days)));
   }else if(kind===1)showLines(rootEl.querySelector('.dp1052-sleep-reason'),explanation('sleep',rows,days),shown('sleep'),false,periodRisk(rows,'sleep',days));
   else if(kind===2){const card=rootEl.querySelector('.dp901-health-score');if(!card)return;
-   const top=days===1?card.querySelector('.dp901-overall-desc'):card.querySelector('.dp901-period-notes');
-   // Period notes used to have THREE older paragraphs. Replace the full
-   // block so no contradictory leftover one-liners survive underneath.
-   showLines(top,explanation('activityRecovery',rows,days),shown('activityRecovery'),days>1,periodRisk(rows,'activityRecovery',days));
-   const cards=card.querySelectorAll('.dp901-metric-card');['energy','recovery','calm'].forEach((k,i)=>showLines(cards[i]?.querySelector('.dp901-metric-desc'),explanation(k,rows,days),shown(k),false,periodRisk(rows,k,days)));}
+
+   card.querySelectorAll('[data-dp51-energy]').forEach(x=>{const k=x.dataset.dp51Energy;showLines(x.querySelector('.dp901-metric-desc'),explanation(k,rows,days),shown(k),false,periodRisk(rows,k,days));});}
  }
  // Earlier screen wrappers (10.68 / 10.111 / 10.121) still replace the
  // detailed waveform, sleep and energy-page reasons with one generic sentence.

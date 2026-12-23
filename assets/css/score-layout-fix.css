@@ -1,5 +1,5 @@
 /* DeepPet V10.139 — left copy + fixed score rail, 1/7/30 day. */
-#app .dp-owner-deep .dp903-overview-head,
+
 #app .dp-owner-deep .dp903-metric-card{
  display:grid!important;
  grid-template-columns:minmax(0,1fr) 108px!important;
@@ -9,7 +9,7 @@
  height:auto!important;min-height:0!important;
  overflow:visible!important;
 }
-#app .dp-owner-deep .dp903-overview-head>.dp903-overview-copy,
+
 #app .dp-owner-deep .dp903-metric-card>.dp903-metric-left{
  grid-column:1!important;grid-row:1!important;
  min-width:0!important;min-height:0!important;
@@ -18,7 +18,7 @@
  display:flex!important;flex-direction:column!important;
  align-items:stretch!important;justify-content:flex-start!important;
 }
-#app .dp-owner-deep .dp903-overview-head>.dp903-score-col,
+
 #app .dp-owner-deep .dp903-metric-card>.dp903-score-col{
  grid-column:2!important;grid-row:1!important;
  justify-self:center!important;align-self:start!important;
@@ -39,7 +39,7 @@
  order:10!important;
  position:relative!important;
 }
-#app .dp-owner-deep .dp903-overview-copy>.dp131-linked,
+
 #app .dp-owner-deep .dp903-metric-left>.dp131-linked,
 #app .dp-owner-deep .dp1054-sleep-copy>.dp131-linked{
  width:100%!important;min-width:0!important;max-width:100%!important;
@@ -49,7 +49,7 @@
  display:flex!important;flex-direction:column!important;
  align-items:stretch!important;gap:6px!important;
 }
-#app .dp-owner-deep .dp903-overview-copy>.dp131-linked>p,
+
 #app .dp-owner-deep .dp903-metric-left>.dp131-linked>p,
 #app .dp-owner-deep .dp1054-sleep-copy>.dp131-linked>p{
  display:block!important;white-space:normal!important;
@@ -61,7 +61,7 @@
 #app .dp-owner-deep .dp131-linked .dp131-lead{
  font-weight:670!important;
 }
-#app .dp-owner-deep .dp903-overview-copy .dp131-linked-button,
+
 #app .dp-owner-deep .dp903-metric-left .dp131-linked-button,
 #app .dp-owner-deep .dp1054-sleep-copy .dp131-linked-button{
  max-width:100%!important;
@@ -92,11 +92,11 @@
  flex:0 0 96px!important;margin:0 auto!important;
 }
 @media(max-width:359px){
- #app .dp-owner-deep .dp903-overview-head,
+ 
  #app .dp-owner-deep .dp903-metric-card{
   grid-template-columns:minmax(0,1fr) 99px!important;column-gap:7px!important;
  }
- #app .dp-owner-deep .dp903-overview-head>.dp903-score-col,
+ 
  #app .dp-owner-deep .dp903-metric-card>.dp903-score-col{
   width:99px!important;min-width:99px!important;max-width:99px!important;
  }
@@ -113,8 +113,7 @@
 #app .dp-owner-deep .dp903-metric-left .dp116-evidence-copy.dp127-compact.dp131-linked > p,
 #app .dp-owner-deep .dp1052-sleep-flow .dp116-evidence-copy.dp127-compact.dp131-linked > p,
 #app .dp-owner-deep .dp901-health-score .dp116-evidence-copy.dp127-compact.dp131-linked > p,
-#app .dp-owner-deep .dp901-card-copy .dp116-evidence-copy.dp127-compact.dp131-linked > p,
-#app .dp-owner-deep .dp901-overall-copy .dp116-evidence-copy.dp127-compact.dp131-linked > p {
+#app .dp-owner-deep .dp901-card-copy .dp116-evidence-copy.dp127-compact.dp131-linked > p{
  font-size:var(--dp139-explanation-font,12.5px)!important;
  line-height:var(--dp139-explanation-line,1.52)!important;
  margin:0!important;

@@ -95,7 +95,7 @@ html:lang(ja) #app#app#app [data-d44=home] .pet-pill>span:last-child{max-width:8
 #app#app#app .deep-themed .dp-deep-alert-reasons{background:var(--shade44)!important;border:none!important;box-shadow:none!important;border-radius:19px!important}
 #app#app#app .deep-themed .dp-deep-alert-reasons :is(p,li){color:#344156!important;line-height:1.6!important}
 #app#app#app .deep-themed .dp903-overview{border:0!important;box-shadow:none!important;padding-inline:0!important}
-#app#app#app .deep-themed :is(.dp903-overview-head,.dp305-sleep-head,.dp901-overall-head){background:#fff!important;border:1px solid var(--hair44)!important;border-radius:21px!important;box-shadow:var(--shadow44)!important}
+#app#app#app .deep-themed :is(.dp305-sleep-head){background:#fff!important;border:1px solid var(--hair44)!important;border-radius:21px!important;box-shadow:var(--shadow44)!important}
 #app#app#app [data-d44=health] .dp941-prevention-heading{display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;gap:3px 10px!important;align-items:center!important}
 #app#app#app [data-d44=health] .dp941-prevention-heading [data-dp43-day]{grid-column:2!important;color:var(--sub44)!important;margin:0!important}
 #app#app#app [data-d44=health] .dp941-prevention-heading h2{font-size:clamp(19px,5.65vw,24px)!important;text-wrap:balance}

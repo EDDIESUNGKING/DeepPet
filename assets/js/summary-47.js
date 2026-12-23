@@ -10,13 +10,17 @@ const slot=n=>!valid(n)?4:n>=90?0:n>=80?1:n>=60?2:3;
 const color=n=>['#24a56c','#2f6fe4','#e68714','#ff0000','#78869b'][slot(n)];
 const grade=n=>L(['健康','輕風險','中風險','高風險','資料不足'],['健康','轻风险','中风险','高风险','数据不足'],['Healthy','Mild','Moderate','High','No score'],['良好','軽度リスク','中リスク','高リスク','データ不足'],['건강','낮은 위험','중간 위험','높은 위험','자료 부족'])[slot(n)];
 const title=k=>({
- health:L('健康評分','健康评分','Health Score','健康スコア','건강 점수'),
+ health:L('健康狀態','健康状态','Health Status','健康状態','건강 상태'),
  sleep:L('睡眠狀態','睡眠状态','Sleep','睡眠状態','수면 상태'),
  steps:L('步數','步数','Steps','歩数','걸음 수'),
- cardio:L('心肺狀態','心肺状态','Heart & breathing','心肺状態','심폐 상태'),
- activityRecovery:L('精力與恢復','精力与恢复','Energy & recovery','活力と回復','활력과 회복'),
- calm:L('放鬆平穩度','放松平稳度','Calm & steadiness','リラックスと安定度','이완과 안정도'),
- stable:L('心搏節奏穩定度','心搏节奏稳定度','Beat regularity','心拍リズムの安定度','심박 리듬 안정도')
+ heart:L('心跳狀況','心跳状况','Heart rate','心拍','심박수'),
+ breath:L('呼吸狀況','呼吸状况','Breathing','呼吸','호흡'),
+ energy:L('精力情況','精力情况','Energy','活力','활력'),
+ recovery:L('恢復情況','恢复情况','Recovery','回復','회복'),
+ calm:L('放鬆平穩度','放松平稳度','Resting calm','安静時の落ち着き','휴식 안정도'),
+ beats:L('心跳變化與節奏','心跳变化与节奏','Heart rate & rhythm','心拍の変化とリズム','심박 변화와 리듬'),
+ stable:L('心搏節奏穩定度','心搏节奏稳定度','Beat regularity','心拍リズムの安定度','심박 리듬 안정도'),
+ hrv:'HRV'
 })[k];
 const html=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const dots=Array.from({length:48},(_,i)=>{const a=i*Math.PI/24;return '<circle cx="'+(50+46.5*Math.sin(a)).toFixed(2)+'" cy="'+(50-46.5*Math.cos(a)).toFixed(2)+'" r="2.33"/>';});
@@ -29,9 +33,9 @@ function meter(value){
  rings.set(n,s);return s
 }
 const empty=()=>({score:null,date:null,parts:{}});
-function today(){
+function today(withReadings=false){
  if(state.dpExternalPublic||state.emptyPreview||typeof api.health!=='function')return empty();
- const m=api.health();
+ const m=api.health(undefined,undefined,withReadings);
  return m&&m.parts?m:empty()
 }
 function stepInfo(){
@@ -40,7 +44,7 @@ function stepInfo(){
 }
 function tile(k,n,action,detail=false,meta='',label=''){
  const text=label||grade(n);
- return '<button type="button" class="r47-tile" data-r47="'+k+'" '+action+' style="--r47-ink:'+color(n)+'"><span class="r47-name">'+title(k)+'</span>'+meter(n)+'<span class="r47-status">'+html(text)+'</span>'+meta+'</button>';
+ return '<button type="button" class="r47-tile" data-r47="'+k+'" '+action+' style="--r47-ink:'+color(n)+'"><span class="r47-name">'+title(k)+(k==='calm'?chevron:'')+'</span>'+meter(n)+'<span class="r47-status">'+html(text)+'</span>'+meta+'</button>';
 }
 const shortSteps=n=>n.toLocaleString(({zht:'zh-TW',zh:'zh-CN',ja:'ja-JP',en:'en-US',ko:'ko-KR'})[lang()]||'en-US')+L(' 步',' 步',' steps',' 歩','걸음');
 const fit=d=>d.label||fitDefault(d);
@@ -66,33 +70,144 @@ function syncHome(){
   if(a)e.querySelector('[data-r47="'+a+'"]')?.focus({preventScroll:true})
  }
 }
-function advanced(m,k){
- const hint=k==='calm'
-  ? L('休息時心跳和呼吸平穩嗎？','休息时心跳和呼吸平稳吗？','Are heart rate and breathing steady at rest?','休んでいるとき、心拍と呼吸は穏やかですか？','쉴 때 심박과 호흡이 안정적인가요?')
-  : L('心跳的節奏和平常一樣規律嗎？','心跳的节奏和平常一样规律吗？','Is the heartbeat as regular as usual?','心拍のリズムは普段どおりですか？','심장 박동이 평소처럼 규칙적인가요?');
- return tile(k,m.parts[k],'data-action="dp90-rhythm-nav" data-key="'+k+'"',true,'<span class="r48-question">'+html(hint)+'</span>')
+// Both disclosures live inside the original score dialog. Each actual
+// destination has its own button, including the two routes into the HRV card.
+const groups={calm:['hrv','heart','breath','quiet'],beats:['hrv','stable']};
+const route=(k,i)=>'data-action="summary-category" data-index="'+i+'" data-dp51-target="'+k+'"';
+const disclosure=(k,i)=>'id="dp53-'+k+'" data-action="dp53-expand" data-index="'+i+'" aria-controls="dp53-'+k+'-rows" aria-expanded="false"';
+const chevron='<svg aria-hidden="true" class="dp53-arrow" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="m7.5 5 5 5-5 5"/></svg>';
+const icons={
+ heart:'M20 6c-2-2-5-2-8 1C9 4 6 4 4 6c-4 4 0 9 8 15 8-6 12-11 8-15ZM4 12h5l2-3 2 6 2-3h5',
+ breath:'M3 8h10a3 3 0 1 0-3-3M2 12h17a2.5 2.5 0 1 0-2.5-2.5M4 16h10a3 3 0 1 1-3 3',
+ hrv:'M2 12h4l3-8 4 16 3-10 2 2h4',
+ stable:'M2 12h3l2-6 3 12 2-6h2l2-6 3 12 2-6h1',
+ quiet:'M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14ZM17 3v6m-3-3h6'
+};
+function readingText(k,o){
+ const fmt=n=>String(Math.round(n*10)/10);
+ const minutes=n=>n+L(' 分鐘',' 分钟',' min',' 分','분');
+ const time=n=>minutes(fmt(n));
+ const unit=L(' 次/分',' 次/分',k==='heart'?' bpm':' breaths/min',' 回/分','회/분');
+ const typical=L('通常約 ','通常约 ','Usually ','ふだんは約 ','평소 약 ');
+ switch(k){
+ case 'heart':return o.bpm!=null?typical+fmt(o.bpm)+unit:'';
+ case 'breath':return o.rate!=null?typical+fmt(o.rate)+unit:'';
+ case 'quiet':return o.quiet!=null?time(o.quiet):'';
+ case 'hrv':return [o.rmssd!=null?'RMSSD '+fmt(o.rmssd)+' ms':'',o.sdnn!=null?'SDNN '+fmt(o.sdnn)+' ms':''].filter(Boolean).join(' · ');
+ case 'stable':
+  if(o.duration!=null&&o.beats!=null)return L(
+   time(o.duration)+'內記錄 '+o.beats+' 次心跳',time(o.duration)+'内记录 '+o.beats+' 次心跳',
+   o.beats+' beats in '+time(o.duration),time(o.duration)+'間で '+o.beats+' 拍',time(o.duration)+' 동안 심박 '+o.beats+'회');
+  return [o.duration!=null?time(o.duration):'',o.beats!=null?o.beats+L(' 次心跳',' 次心跳',' beats',' 拍','회 박동'):''].filter(Boolean).join(' · ');
+ }
+ return '';
 }
-function explanation(){
- const desc=L('先看心肺、睡眠、精力與恢復，再看休息時能不能放鬆、心跳是否規律。有一項特別低，也會拉低總分。步數另外評分。','先看心肺、睡眠、精力与恢复，再看休息时能不能放松、心跳是否规律。有一项特别低，也会拉低总分。步数另外评分。','The score mainly reflects heart and breathing, sleep, and energy and recovery. It also takes into account how relaxed your pet is at rest and how regularly their heart beats. A particularly low result can pull down the total. Steps have a separate score.','心肺、睡眠、活力と回復を中心に、休息時の落ち着きや心拍の規則性も見ます。特に低い項目は総合スコアに影響します。歩数は別に評価します。','심폐, 수면, 활력과 회복을 중심으로 쉬는 동안 얼마나 편안한지, 심장이 규칙적으로 뛰는지도 살펴봐요. 유난히 낮은 항목은 전체 점수에 영향을 줘요. 걸음 수는 따로 평가해요.');
- return '<details class="r47-how"><summary>'+L('哪些因素影響健康評分？','哪些因素影响健康评分？','What affects the health score?','健康スコアに影響する要素','건강 점수에 영향을 주는 요인')+'</summary><p>'+desc+'</p></details>'
+function panel(group,m){
+ const rows=groups[group].map(k=>{
+  const dest=k==='quiet'?'calm':k,known=valid(m.measures?.[dest]);
+  const link=known?route(dest,dest==='calm'?2:0):'disabled';
+  const name=k==='quiet'?L('安靜休息時間','安静休息时间','Quiet rest','安静に過ごした時間','조용히 쉰 시간'):title(k);
+  const info=known?(readingText(k,m.observations||{})||L('查看紀錄','查看记录','View record','記録を見る','기록 보기')):grade(null);
+  const text=k==='hrv'?html(info).split(' · ').map(x=>'<span class="dp53-measure">'+x+'</span>').join(' · '):html(info);
+  return '<button type="button" class="dp53-row" data-r47="'+group+'-'+k+'" '+link+'>'+
+   '<svg aria-hidden="true" class="dp53-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="'+icons[k]+'"/></svg>'+
+   '<span class="dp53-copy"><span class="dp53-metric">'+html(name)+'</span><span class="dp53-value">'+text+'</span></span>'+(known?chevron:'')+'</button>';
+ }).join('');
+ return '<div class="dp53-panel" role="group" aria-labelledby="dp53-'+group+'" id="dp53-'+group+'-rows" hidden>'+rows+'</div>';
 }
+function setGroup(content,key){
+ if(!content)return;
+ for(const k of Object.keys(groups)){
+  const active=k===key;
+  content.querySelector('#dp53-'+k)?.setAttribute('aria-expanded',String(active));
+  const box=content.querySelector('#dp53-'+k+'-rows');
+  if(box)box.hidden=!active;
+ }
+ content.dataset.expanded53=Object.hasOwn(groups,key)?key:'';
+}
+function toggleGroup(button){
+ const c=button.closest('#overlay-root .r47-content'),key=button.dataset.r47;
+ if(!c||!Object.hasOwn(groups,key))return;
+ const sheet=c.closest('.modal-sheet'),opening=c.dataset.expanded53!==key;
+ setGroup(c,opening?key:'');
+ if(!sheet||!opening)return;
+ // Keep the choice and the resulting rows in view. Do not move the page beneath.
+ const list=c.querySelector('#dp53-'+key+'-rows'), bounds=sheet.getBoundingClientRect();
+ const delta=list.getBoundingClientRect().bottom-bounds.bottom+18;
+ const head=sheet.querySelector('.modal-head')?.offsetHeight||0;
+ const room=c.querySelector('.r47-more').getBoundingClientRect().top-bounds.top-head-16;
+ if(delta>0){
+  const total=c.querySelector('.r47-total').getBoundingClientRect();
+  const headEnd=bounds.top+head+15;
+  const needed=total.top-delta<headEnd?Math.max(delta,total.bottom-headEnd+6):delta;
+  sheet.scrollTop+=Math.min(needed,Math.max(room,delta-list.offsetHeight+64,0));
+ }
+}
+function sheetState(sheet){
+ const c=sheet?.querySelector('.r47-content');
+ if(!c)return null;
+ return {expanded:c.dataset.expanded53||'',open:!!c.querySelector('.r47-how[open]'),
+  key:c.contains(document.activeElement)?document.activeElement.dataset.r47:null,
+  y:sheet.scrollTop,day:c.dataset.day53,pet:c.dataset.pet53};
+}
+function restoreSheet(sheet,saved){
+ const c=sheet?.querySelector('.r47-content');
+ if(!c||!saved||saved.pet!==c.dataset.pet53||saved.day!==c.dataset.day53)return;
+ setGroup(c,saved.expanded);
+ const details=c.querySelector('.r47-how');if(details)details.open=saved.open;
+ const row=Array.from(c.querySelectorAll('button[data-r47]')).find(b=>b.dataset.r47===saved.key);
+ const trigger=c.querySelector('button[aria-expanded="true"]');
+ (row&&!row.disabled?row:trigger)?.focus({preventScroll:true});
+ sheet.scrollTop=saved.y;
+}
+
 function summaryHTML(){
- const m=today(),ks=['cardio','sleep','activityRecovery','calm','stable'];
- const weak=ks.filter(k=>valid(m.parts[k])).sort((a,b)=>m.parts[a]-m.parts[b])[0];
- const focus=valid(m.score)?(m.parts[weak]<80?L('優先關注','优先关注','Check first','優先して確認','먼저 확인')+' · '+title(weak)+' '+m.parts[weak]:''):L('五項紀錄齊全後，就會顯示健康評分。','五项记录齐全后，就会显示健康评分。','A score will appear once all five measures are available.','5 項目がそろうと健康スコアを表示します。','다섯 항목이 모두 기록되면 건강 점수가 표시돼요.');
- return '<div class="summary-detail-v44"><div class="r47-content" data-l48="'+lang()+'">'+
+ const m=today(true),values=m.measures||{};
+ const main=api.primaryKeys;
+ const primaryFocus=main.filter(k=>valid(values[k])&&values[k]<80).sort((a,b)=>values[a]-values[b])[0];
+ const extraFocus=['calm','hrv','stable'].filter(k=>valid(values[k])&&values[k]<80).sort((a,b)=>values[a]-values[b])[0];
+ const first=primaryFocus||extraFocus;
+ const note=first?L('優先關注','优先关注','Check first','まず確認','먼저 확인')+' · '+title(first)+' '+values[first]:
+  valid(m.score)?'':L('紀錄足夠後會自動顯示分數。','记录足够后会自动显示分数。','The score appears when enough readings are available.','記録が集まると自動で表示します。','기록이 충분히 쌓이면 점수가 표시돼요.');
+ const action={heart:0,breath:0,sleep:1,energy:2,recovery:2};
+ const rests=L('休息時，心跳和呼吸安穩嗎？','休息时，心跳和呼吸平稳吗？','Are heart rate and breathing steady at rest?','休んでいるときの心拍と呼吸は穏やか？','쉴 때 심박과 호흡이 안정적인가요?');
+ const beats=L('心跳間隔的變化平順嗎？','心跳间隔的变化平顺吗？','How smoothly does the rhythm change?','拍と拍の間隔はなめらかに変わる？','심장 박동 간격이 부드럽게 변하나요?');
+ const hint=x=>'<span class="r48-question">'+html(x)+'</span>';
+ const restCard=tile('calm',values.calm,disclosure('calm',2),true,hint(rests));
+ // Two readings on one button. There is no third, derived score or extra weight.
+ const pair=['hrv','stable'].map(k=>'<span class="dp51-subreading" style="--r47-ink:'+color(values[k])+'"><span class="dp51-key">'+(k==='hrv'?'HRV':L('節奏','节奏','Rhythm','リズム','리듬'))+'</span>'+meter(values[k])+'<span class="r47-status">'+grade(values[k])+'</span></span>').join('');
+ const beatCard='<button type="button" class="r47-tile" data-r47="beats" '+disclosure('beats',0)+'><span class="r47-name">'+title('beats')+chevron+'</span><span class="dp51-pair">'+pair+'</span>'+hint(beats)+'</button>';
+ const why=L('哪些因素影響健康狀態？','哪些因素影响健康状态？','What affects this score?','健康状態は何で決まる？','건강 상태는 어떻게 정해지나요?');
+ const desc=L(
+ '一起看看心跳、呼吸、睡眠、精力和恢復。想知道牠休息時的情況，可以展開上方兩張卡片查看當天的紀錄。',
+ '一起看看心跳、呼吸、睡眠、精力和恢复。想知道它休息时的情况，可以展开上方两张卡片查看当天的记录。',
+ 'Check heart rate, breathing, sleep, energy and recovery. Open either card above to see the day’s readings.',
+ '心拍、呼吸、睡眠、活力、回復を見ます。上のカードを開くと、その日の記録を確認できます。',
+ '심박, 호흡, 수면, 활력, 회복을 함께 살펴봐요. 위 카드를 열면 그날의 기록을 볼 수 있어요.');
+ const missing=(m.missing||[]).map(k=>title(k)).join(L('、','、',', ','、',', '));
+ const waiting=missing&&!valid(m.score)?L(
+  '還缺少足夠的'+missing+'紀錄。五項都齊全後才會顯示總分。',
+  '还缺少足够的'+missing+'记录。五项都齐全后才会显示总分。',
+  'More data needed for '+missing+'. The total appears when all five readings are available.',
+  missing+'の記録が不足しています。5項目がそろうと総合点が表示されます。',
+  missing+' 기록이 부족해요. 다섯 항목이 모두 모이면 총점이 표시돼요.'):'';
+ const limit=m.capped?L('有一項分數偏低，今天的總分最高為 '+m.limit+' 分。','有一项分数偏低，今天的总分最高为 '+m.limit+' 分。','A low reading limits today’s total to '+m.limit+'.','低い項目があるため、本日の総合点の上限は'+m.limit+'点です。','낮은 항목이 있어 오늘의 총점은 최대 '+m.limit+'점이에요.'):'';
+
+ return '<div class="summary-detail-v44"><div class="r47-content" data-pet53="'+html(state.dog)+'" data-day53="'+html(m.date)+'" data-l48="'+lang()+'">'+
  '<div class="r47-total" style="--r47-ink:'+color(m.score)+'">'+meter(m.score)+
- '<div class="r48-description"><b class="r47-status">'+grade(m.score)+'</b><time>'+html(m.date||'')+'</time>'+(focus?'<p class="r47-focus">'+html(focus)+'</p>':'')+'</div></div>'+
+ '<div class="r48-description"><b class="r47-status">'+grade(m.score)+'</b><time>'+html(m.date||'')+'</time>'+(note?'<p class="r47-focus"'+(first?' style="color:'+color(values[first])+'"':'')+'>'+html(note)+'</p>':'')+'</div></div>'+
  '<h3 class="r48-primary">'+L('主要指標','主要指标','Key indicators','主な指標','주요 지표')+'</h3>'+
- '<div class="r47-grid r47-sub" data-l47="'+lang()+'">'+ks.slice(0,3).map((k,i)=>tile(k,m.parts[k],'data-action="summary-category" data-index="'+i+'"',true)).join('')+'</div>'+
+ '<div class="r47-grid r47-sub" data-l47="'+lang()+'">'+main.map(k=>tile(k,values[k],route(k,action[k]),true)).join('')+'</div>'+
  '<h3>'+L('進一步了解','进一步了解','A closer look','詳しく見る','자세히 보기')+'</h3>'+
- '<div class="r47-grid r47-more" data-l47="'+lang()+'">'+advanced(m,'calm')+advanced(m,'stable')+'</div>'+explanation()+'</div></div>';
+ '<div class="r47-grid r47-more" data-l47="'+lang()+'">'+restCard+beatCard+'</div>'+panel('calm',m)+panel('beats',m)+
+ '<details class="r47-how"><summary>'+why+'</summary><p>'+desc+'</p>'+((waiting||limit)?'<p>'+html(waiting||limit)+'</p>':'')+'</details></div></div>';
 }
+
 function openHealth(){
  if(state.dpExternalPublic||state.modal||root.DeepPetPrivacy375?.restricted?.())return;
- if((state.tab==='home'&&!state.detail)||(state.tab==='me'&&(!state.detail||state.detail==='age-detail')))openModal('show-summary')
+ if((state.tab==='home'&&!state.detail)||(state.tab==='me'&&(!state.detail||state.detail==='age-detail'||state.detail==='dp931-wellness-empty')))openModal('show-summary')
 }
-Object.assign(api,{meter,color,grade,title,grid,syncHome,summaryHTML,openHealth});
+Object.assign(api,{meter,color,grade,title,grid,syncHome,summaryHTML,openHealth,readingText,sheetState,restoreSheet,toggleGroup});
 let scheduled=false;
 function refresh(){
  scheduled=false;

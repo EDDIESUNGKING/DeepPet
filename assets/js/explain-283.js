@@ -94,7 +94,27 @@ function leaf(r,k){const m=model(r),d=m.details||{},s=m.scores||r.scores||{},rt=
  return [];
 }
 const children={cardio:['heart','breath','hrv','stable'],activityRecovery:['energy','recovery','calm'],energy:['motion','cardio','sleep'],calm:['hrv','heart','breath','rest']};
-function explain(r,k,n,days,rows){if(!r||!F(n))return null;let out=[];if(days>1&&rows.some(x=>F(score(x,k))&&score(x,k)<80)){const low=rows.filter(x=>F(score(x,k))&&score(x,k)<80).length;out.push(plain49(
+function explain(r,k,n,days,rows){if(!r||!F(n))return null;let out=[];
+ if(+days===1&&k==='energy'){
+  const activity=leaf(r,'motion');
+  return activity.length?activity:[plain49(
+   '看看牠願不願意起身走動，活動時有沒有精神。','看看它愿不愿意起身走动，活动时有没有精神。',
+   'Notice whether your pet wants to get up and move around.',
+   '自分から立ち上がって動こうとするか、元気があるかを見てみましょう。',
+   '스스로 일어나 움직이려는지, 활동할 때 기운이 있는지 살펴보세요.')];
+ }
+ if(+days===1&&k==='calm'){
+  const weak=['heart','breath','hrv','rest'].filter(x=>F(score(r,x))&&score(r,x)<80).sort((a,b)=>score(r,a)-score(r,b));
+  if(weak.length){
+   const findings=leaf(r,weak[0]);
+   if(findings.length)return findings.slice(0,1);
+  }
+  return [plain49('看看牠安靜下來後，心跳和呼吸是否平穩。','看看它安静下来后，心跳和呼吸是否平稳。',
+   'See how steady your pet’s heart rate and breathing are at rest.',
+   '休んでいるときの心拍と呼吸が穏やかかを見てみましょう。',
+   '쉬는 동안 심박과 호흡이 안정적인지 살펴보세요.')];
+ }
+ if(days>1&&rows.some(x=>F(score(x,k))&&score(x,k)<80)){const low=rows.filter(x=>F(score(x,k))&&score(x,k)<80).length;out.push(plain49(
   `有分數的 ${rows.length} 天中，${low} 天低於 80 分。以下是分數最低那天的情況（${r.date}，${score(r,k)} 分）。`,
   `有分数的 ${rows.length} 天中，${low} 天低于 80 分。以下是分数最低那天的情况（${r.date}，${score(r,k)} 分）。`,
   `Scores were below 80 on ${low} of ${rows.length} days with a score. Here’s what happened on the lowest day, ${r.date} (${score(r,k)}/100).`,

@@ -1,4 +1,4 @@
-/* R47 — one calendar-day Health Score in Me, with a separate rolling AI age.
+/* R47 — one calendar-day Health Status in Me, with a separate rolling AI age.
  * The age model and its historical evidence are never overwritten. */
 (function(root){
 'use strict';
@@ -7,17 +7,17 @@ const L=(tw,cn,en,ja,ko)=>({zht:tw,zh:cn,en,ja,ko})[state.lang]||en;
 const text=(e,v)=>{if(e&&e.textContent!==v)e.textContent=v;};
 const attr=(e,k,v)=>{if(e&&e.getAttribute(k)!==v)e.setAttribute(k,v);};
 const finite=Number.isFinite;
-const label=()=>L('健康評分','健康评分','Health Score','健康スコア','건강 점수');
+const label=()=>L('健康狀態','健康状态','Health Status','健康状態','건강 상태');
 const unknown=()=>L('資料不足','数据不足','Not enough data','データ不足','데이터 부족');
-const ageLabel=()=>L('AI 推算健康年齡','AI 推算健康年龄','AI health age','AI推定健康年齢','AI 추정 건강 나이');
+const ageLabel=()=>L('AI 推算健康年齡','AI 推算健康年龄','AI Health Age','AI推定健康年齢','AI 추정 건강 나이');
 const dayLabel=()=>L('當日','当日','Daily','当日','당일');
 const periodLabel=()=>L('近 30 天','近 30 天','Last 30 days','直近30日','최근 30일');
 const ageSource=()=>L(
- '依實際年齡和近 30 天的有效紀錄推估。近期變化與連續偏低的紀錄都會影響推算結果。',
- '根据实际年龄和近 30 天的有效记录推算。近期变化和连续偏低的记录都会影响推算结果。',
- 'Estimated from actual age and valid records over the last 30 days. Recent changes and repeated low readings affect this estimate.',
- '実年齢と直近30日の有効な記録から推定します。最近の変化や低い値の連続も反映します。',
- '실제 나이와 최근 30일의 유효한 기록으로 추정합니다. 최근 변화와 연속해서 낮게 나온 수치도 반영합니다.');
+ '從牠的實際年齡出發，參考近 30 天的心跳、呼吸、休息和活動。連續幾天的表現比平常差，推算的年齡就可能變大。',
+ '从它的实际年龄出发，参考近 30 天的心跳、呼吸、休息和活动。连续几天的表现比平常差，推算的年龄就可能变大。',
+ 'We start with your pet’s actual age and look at heart rate, breathing, rest and activity over the last 30 days. Several days of lower scores can raise the estimate.',
+ '実年齢をもとに、直近30日間の心拍・呼吸・休息・活動の様子を見ます。低いスコアが数日続くと、推定年齢が上がることがあります。',
+ '실제 나이를 기준으로 최근 30일간 심박수, 호흡, 휴식과 활동을 살펴봐요. 낮은 점수가 며칠 이어지면 추정 나이가 올라갈 수 있어요.');
 // The daily aggregate has no capture timestamp. Show its calendar date
 // and actual recording duration, never a fabricated update time.
 function duration(result){
@@ -77,24 +77,32 @@ function details(page){
  const sources=score.querySelector('h4')?.parentElement;
  if(sources&&sources!==score)sources.remove();
  score.querySelector('.dp928-model-foot')?.remove();
- text(age.querySelector('h4'),L('健康年齡推算依據','健康年龄推算依据','How health age is estimated','健康年齢の推定方法','건강 나이 추정 기준'));
- text(age.querySelector('h4 + p'),ageSource());
+ const hasEstimate=/\d/.test(age.querySelector('.dp928-age-shimmer strong')?.textContent||'');
+ const missingAge=!hasEstimate&&!Number.isFinite(currentDog()?.age);
+ const waitTitle=missingAge?L('請先填寫年齡','请先填写年龄','Add your pet’s age','実年齢を入力してください','실제 나이를 입력해 주세요'):
+   L('什麼時候看得到？','什么时候看得到？','When will I see a result?','いつ表示される？','언제 볼 수 있나요?');
+ const waitText=missingAge?
+   L('到「編輯資料」填寫寵物的實際年齡。項圈收集到足夠的紀錄後，就會自動顯示推算結果。','到「编辑资料」填写宠物的实际年龄。项圈收集到足够的记录后，就会自动显示推算结果。','Enter your pet’s age in Edit profile. The estimate will appear once the collar has enough readings.','プロフィール編集で実年齢を入力してください。首輪の記録が十分に集まると、自動で表示されます。','프로필 수정에서 실제 나이를 입력해 주세요. 목걸이 기록이 충분히 쌓이면 자동으로 표시돼요.'):
+   L('配對項圈後，讓牠照常佩戴。近 30 天有至少 15 天的紀錄，其中近 7 天至少有 3 天，就能自動推算。','配对项圈后，让它照常佩戴。近 30 天有至少 15 天的记录，其中近 7 天至少有 3 天，就能自动推算。','Pair the collar and let your pet wear it as usual. The estimate needs at least 15 days of readings in the last 30 days, including 3 in the past week.','首輪をペアリングし、普段どおりに着けてください。直近7日間のうち3日以上を含め、直近30日間に15日以上の記録が集まると自動で表示されます。','목걸이를 연결하고 평소처럼 착용해 주세요. 최근 7일 중 3일 이상을 포함해 지난 30일 중 15일 이상의 기록이 쌓이면 자동으로 표시돼요.');
+ text(age.querySelector('h4'),!hasEstimate?waitTitle:L('這個歲數怎麼來的？','这个岁数是怎么来的？','What affects this estimate?','推定年齢はどう決まる？','추정 나이는 어떻게 정하나요?'));
+ text(age.querySelector('h4 + p'),hasEstimate?ageSource():waitText);
  // A late legacy explanation builds an unrelated 30-day score. Keep a
  // brief age-specific caveat and the actual observation count in its place.
  const note=age.querySelector('.dp283-age-reasons');
- if(note&&note.dataset.dp47Lang!==state.lang){
+ if(note)note.hidden=!hasEstimate;
+ if(note&&hasEstimate&&note.dataset.dp47Lang!==state.lang){
    const m=root.DeepPetAudit925?.model?.();
-   const caution=L('健康年齡僅供觀察趨勢，無法預測壽命。','健康年龄仅供观察趋势，无法预测寿命。','Health age is a trend estimate and cannot predict lifespan.','健康年齢は傾向の目安で、寿命を予測するものではありません。','건강 나이는 추세를 참고하는 값으로 수명을 예측할 수 없습니다.');
-   const days=finite(m?.days)?String(m.days)+'/30':'';
-   const observed=L('有效紀錄','有效记录','Days recorded','有効な日数','유효 일수');
-   const p=document.createElement('p');p.textContent=(days?observed+' '+days+' · ':'')+caution;
+   const caution=L('這個數字能幫你看出健康變化，不能預測壽命。','这个数字能帮你看出健康变化，不能预测寿命。','Use this estimate to follow changes in health. It cannot tell you how long your pet will live.','健康の変化を見るための目安です。実年齢や寿命を示すものではありません。','건강 변화를 살펴보는 참고값이에요. 실제 나이나 수명을 뜻하지 않아요.');
+   const d=m?.days;
+   const observed=finite(d)&&d>0?L(`這次參考了 ${d} 天的紀錄。`,`这次参考了 ${d} 天的记录。`,`Based on ${d} ${d===1?"day":"days"} of records. `,`${d}日分の記録を使いました。`,`${d}일간의 기록을 참고했어요. `):'';
+   const p=document.createElement('p');p.textContent=observed+caution;
    note.dataset.dp47Lang=state.lang;
    note.replaceChildren(p);
  }
- text(panels[0]?.querySelector('h3'),L('近 30 天健康評分趨勢','近 30 天健康评分趋势','Health Score over 30 days','直近30日の健康スコア','최근 30일 건강 점수 추세'));
- text(panels[0]?.querySelector('p'),L('每一點都是當天的健康評分。','每一点都是当天的健康评分。','Each point shows that day’s Health Score.','各点はその日の健康スコアです。','각 점은 해당 날짜의 건강 점수입니다.'));
+ text(panels[0]?.querySelector('h3'),L('近 30 天健康狀態趨勢','近 30 天健康状态趋势','Health Status over 30 days','直近30日の健康状態','최근 30일 건강 상태 추세'));
+ text(panels[0]?.querySelector('p'),L('每個點代表當天的分數。','每个点代表当天的分数。','Each point shows the score for one day.','各点はその日の点数を表します。','점 하나가 하루의 점수를 나타내요.'));
  text(panels[1]?.querySelector('h3'),L('AI 健康年齡趨勢','AI 健康年龄趋势','AI health age trend','AI健康年齢の推移','AI 건강 나이 추세'));
- text(panels[1]?.querySelector('p'),L('每一點反映截至該日的近 30 天趨勢。','每一点反映截至该日的近 30 天趋势。','Each estimate uses the 30 days ending on that date.','各点はその日までの30日間の記録による推定です。','각 점은 해당 날짜까지 30일간의 기록으로 추정한 값입니다.'));
+ text(panels[1]?.querySelector('p'),L('每個點代表當天的推算年齡，會參考往前 30 天的紀錄。','每个点代表当天的推算年龄，会参考往前 30 天的记录。','Each point shows the estimated age based on the 30 days ending on that date.','各点は、その日を含む過去30日間の記録から推定した年齢です。','각 점은 해당 날짜를 포함한 최근 30일간의 기록으로 추정한 나이예요.'));
  text(panels[2]?.querySelector('h3'),L('相關紀錄','相关记录','Related records','関連する記録','관련 기록'));
  panels[2]?.querySelector('p')?.remove();
 }
@@ -134,7 +142,7 @@ api.modelRefresh=function(){
  const age=main.querySelector('.dp928-age-metric');
  if(age){
    attr(age,'data-time-scope','30-calendar-days');
-   text(age.querySelector(':scope > small'),ageLabel());scope(age,periodLabel());
+   text(age.querySelector('.dp50-age-name')||age.querySelector(':scope > small'),ageLabel());scope(age,periodLabel());
    const diff=age.querySelector('.dp928-age-comparison');
    if(diff&&/^(N\/A|±\s*(?:N\/A|—))$/.test(diff.textContent.trim()))diff.remove();
  }

@@ -44,9 +44,9 @@
 #overlay-root#overlay-root .r47-content .r47-more{grid-template-columns:repeat(2,minmax(0,1fr))}
 #overlay-root#overlay-root .r47-more .r47-tile{padding-inline:7px!important}
 #overlay-root#overlay-root .r48-question{font-size:12px!important;font-weight:500!important;line-height:1.45!important;text-align:center;display:block;text-wrap:balance;color:#465976!important;margin:0 4px;overflow-wrap:anywhere}
-#overlay-root#overlay-root .r47-content button[data-index="0"],#overlay-root#overlay-root .r47-content button[data-key=stable]{--hover-bg:#ffe3ed;--hover-ink:#aa2356;--hover-edge:#ed93b5}
+#overlay-root#overlay-root .r47-content button[data-index="0"]{--hover-bg:#ffe3ed;--hover-ink:#aa2356;--hover-edge:#ed93b5}
 #overlay-root#overlay-root .r47-content button[data-index="1"]{--hover-bg:#d7f6e9;--hover-ink:#076a46;--hover-edge:#71c5a3}
-#overlay-root#overlay-root .r47-content button[data-index="2"],#overlay-root#overlay-root .r47-content button[data-key=calm]{--hover-bg:#deedff;--hover-ink:#174fb7;--hover-edge:#87b8fa}
+#overlay-root#overlay-root .r47-content button[data-index="2"]{--hover-bg:#deedff;--hover-ink:#174fb7;--hover-edge:#87b8fa}
 #overlay-root#overlay-root .r47-content button.r47-tile:is(:hover,:focus-visible,:active){background-color:var(--hover-bg)!important;box-shadow:inset 0 0 0 1.5px var(--hover-edge)!important}
 #overlay-root#overlay-root .r47-content button.r47-tile:is(:hover,:focus-visible,:active) .r47-name{color:var(--hover-ink)!important;-webkit-text-fill-color:var(--hover-ink)!important}
 #overlay-root#overlay-root .r47-content button.r47-tile:focus-visible{outline:2px solid var(--hover-ink);outline-offset:1px}
@@ -55,9 +55,102 @@
 #overlay-root#overlay-root .r47-how summary{padding:12px 0;cursor:pointer;font-weight:700}
 #overlay-root#overlay-root .r47-how div>span{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
 #overlay-root#overlay-root .r47-how p{color:#4a5b78;margin:8px 0 0;padding-bottom:12px;line-height:1.65;font-size:13px}
-:is(#app,#overlay-root) .r47-grid[data-l47=en] .r47-name,#overlay-root .r47-sub[data-l47=ko] .r47-name,#overlay-root .r47-sub[data-l47=ja] .r47-name{min-height:2.6em}
+#app .r47-grid[data-l47=en] .r47-name{min-height:2.6em}
+@media(max-width:365px){#app .r47-grid[data-l47=en] .r47-name{font-size:12px!important}}
+/* Five direct destinations. The two last items share one row. */
+#overlay-root#overlay-root .r47-content .r47-sub{grid-template-columns:repeat(6,minmax(0,1fr))}
+#overlay-root#overlay-root .r47-sub .r47-tile{grid-column:span 2}
+#overlay-root#overlay-root .r47-sub .r47-tile:nth-child(n+4){grid-column:span 3}
+#overlay-root#overlay-root .r47-content .r47-grid{gap:7px}
+#overlay-root#overlay-root .r47-content .r47-grid .r47-tile{padding:8px 3px!important;gap:4px}
+#overlay-root#overlay-root .r47-content .r47-grid .r47-meter{width:clamp(51px,15.5vw,68px)}
+#overlay-root#overlay-root .r47-content .r47-grid .r47-center strong{font-size:clamp(17px,5.25vw,22px)!important}
+#overlay-root#overlay-root .r47-content .r47-grid .r47-center small{font-size:8px!important}
+#overlay-root#overlay-root .r47-content .r47-grid .r47-meter[data-value="100"] strong{font-size:clamp(14px,4.6vw,19px)!important}
+#overlay-root#overlay-root .r47-content .r47-name{font-size:clamp(12px,3.5vw,14px)!important;min-height:1.33em}
+#overlay-root#overlay-root .r47-content .r47-grid .r47-status{font-size:clamp(11px,3.1vw,12px)!important}
+#overlay-root#overlay-root .r47-content .r47-more .r47-tile{padding:9px 4px!important;gap:6px}
+#overlay-root#overlay-root .r47-content .r47-more [data-r47=calm]>.r47-meter{width:clamp(59px,18vw,77px);margin-top:auto}
+#overlay-root#overlay-root .r47-content .r48-question{margin-top:auto;line-height:1.35!important;font-size:clamp(11px,2.95vw,12px)!important}
+#overlay-root#overlay-root .dp51-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:4px;width:100%;margin:auto 0}
+#overlay-root#overlay-root .dp51-subreading{display:grid;justify-items:center;align-content:start;gap:3px;min-width:0}
+#overlay-root#overlay-root .r47-content .dp51-subreading .r47-meter{width:clamp(44px,13.2vw,58px)}
+#overlay-root#overlay-root .dp51-key{color:#475e7c;font-size:11px;line-height:1.28;font-weight:700}
+#overlay-root#overlay-root .r47-content .dp51-pair .r47-center strong{font-size:clamp(15px,4.4vw,19px)!important}
+#overlay-root#overlay-root .r47-content .dp51-pair .r47-meter[data-value="100"] strong{font-size:clamp(13px,3.9vw,16px)!important}
+#overlay-root#overlay-root .r47-content .dp51-pair .r47-center small{font-size:7px!important}
+#overlay-root#overlay-root .r47-content .dp51-pair .r47-status{font-size:clamp(10px,2.8vw,12px)!important;word-break:normal}
+#overlay-root#overlay-root .r47-total{margin-bottom:9px}
+#overlay-root#overlay-root .r47-content h3{margin:10px 0 6px!important}
+#overlay-root#overlay-root .r47-content .r47-how{margin-top:9px}
+#overlay-root#overlay-root .r47-content .r47-how summary{padding-block:10px}
 @media(max-width:365px){
- #overlay-root#overlay-root .r47-content .r47-name{min-height:2.6em;font-size:11px!important}
- #app .r47-grid[data-l47=en] .r47-name{font-size:12px!important}
- #overlay-root#overlay-root .r47-content .r47-grid .r47-center strong{font-size:18px!important}
+ #overlay-root#overlay-root .r47-content[data-l48=en] .r47-more .r47-name{min-height:2.6em}
+ #overlay-root#overlay-root .r47-content .r47-grid{gap:5px}
+ #overlay-root#overlay-root .r47-content .r47-grid .r47-tile{padding-inline:2px!important}
 }
+@media(max-height:740px){
+ #overlay-root#overlay-root .r47-total .r47-meter{width:93px}
+ #overlay-root#overlay-root .r47-total .r47-center strong{font-size:37px!important}
+ #overlay-root#overlay-root .r47-content .r47-sub .r47-tile{padding-block:6px!important}
+}
+
+
+/* Expand inside the health dialog, with the original header always reachable. */
+#overlay-root#overlay-root .modal-sheet:has(.r47-content) {overflow-anchor:none}
+#overlay-root#overlay-root .modal-sheet:has(.r47-content) .modal-head {
+ position:sticky!important;top:-1px!important;isolation:isolate;z-index:8;background:white;
+ box-shadow:0 -22px 0 5px white,0 3px 0 white
+}
+#overlay-root#overlay-root .r47-content .r47-more button[aria-expanded=true]{
+ background:var(--hover-bg)!important;box-shadow:inset 0 0 0 1.5px var(--hover-edge)!important
+}
+#overlay-root#overlay-root .r47-content .r47-more button[aria-expanded=true] .r47-name {
+ color:var(--hover-ink)!important;-webkit-text-fill-color:var(--hover-ink)!important
+}
+#overlay-root#overlay-root .r47-content .r47-more .r47-name{display:flex;justify-content:center;align-items:center;gap:3px}
+#overlay-root#overlay-root .r47-more .dp53-arrow{
+ color:#586986!important;width:14px!important;height:14px!important;flex:none;transform:rotate(90deg)
+}
+#overlay-root#overlay-root .r47-more [aria-expanded=true] .dp53-arrow{transform:rotate(-90deg)}
+#overlay-root#overlay-root .dp53-panel[hidden]{display:none!important}
+#overlay-root#overlay-root .dp53-panel{
+ --row-ink:#245faf;--row-bg:#eff6ff;margin-top:9px;padding:0 5px;
+ border-radius:15px;border:1px solid #e3eafa;background:#fff
+}
+#overlay-root#overlay-root #dp53-beats-rows{--row-ink:#b43363;--row-bg:#fff1f5;border-color:#f4e2eb}
+#overlay-root#overlay-root .dp53-panel .dp53-row{
+ display:grid!important;grid-template-columns:32px minmax(0,1fr) 16px;align-items:center;
+ border:0!important;background:white!important;border-radius:10px!important;text-align:left!important;
+ color:#162846!important;min-height:56px;padding:10px 7px!important;gap:10px!important;
+ width:100%!important;max-width:none;min-width:0;height:auto!important;white-space:normal;
+ font-family:inherit;line-height:1.35;cursor:pointer;box-shadow:none!important;margin:3px 0
+}
+#overlay-root#overlay-root .dp53-panel .dp53-row+.dp53-row{position:relative}
+#overlay-root#overlay-root .dp53-panel .dp53-row+.dp53-row::before{
+ content:"";position:absolute;top:-2px;left:49px;right:8px;border-top:1px solid #ebeff5
+}
+#overlay-root#overlay-root .dp53-row .dp53-copy{display:grid;gap:3px;overflow-wrap:anywhere;min-width:0}
+#overlay-root#overlay-root .dp53-row .dp53-metric{font-size:14px!important;color:#152745!important;font-weight:750!important}
+#overlay-root#overlay-root .dp53-row .dp53-value{
+ color:#50617b!important;font-size:12px!important;line-height:1.4!important;font-weight:500!important;font-variant-numeric:tabular-nums;text-wrap:pretty
+}
+#overlay-root#overlay-root .dp53-row .dp53-icon{
+ color:var(--row-ink);background:var(--row-bg);width:32px;height:32px;padding:6px;border-radius:10px;box-sizing:border-box
+}
+#overlay-root#overlay-root .dp53-row .dp53-arrow{color:#7988a4}
+#overlay-root#overlay-root .dp53-row:disabled{cursor:default}
+#overlay-root#overlay-root .dp53-panel .dp53-row:enabled:is(:active,:hover,:focus-visible){background:var(--row-bg)!important}
+#overlay-root#overlay-root .dp53-panel .dp53-row:enabled:is(:active,:hover,:focus-visible) .dp53-metric{color:var(--row-ink)!important}
+#overlay-root#overlay-root .dp53-panel .dp53-row:focus-visible{outline:2px solid var(--row-ink);outline-offset:-1px}
+#app#app .dp-owner-deep [data-dp46-anchor]:focus-visible{outline-offset:-2px!important}
+@media(max-width:365px){
+ #overlay-root#overlay-root .dp53-panel .dp53-row{padding:9px 4px!important;gap:6px!important}
+ #overlay-root#overlay-root .dp53-row .dp53-value{font-size:11.5px!important}
+ #overlay-root#overlay-root .r47-content .r47-more .r47-name{font-size:12px!important;gap:1px}
+}
+#app#app#app .dp903-metric-left .dp53-reading{
+ display:block!important;color:#52637e!important;font-size:12px!important;line-height:1.45!important;
+ font-weight:500!important;grid-column:2/-1;white-space:normal;font-variant-numeric:tabular-nums
+}
+#overlay-root#overlay-root .dp53-row .dp53-measure{display:inline-block;overflow-wrap:anywhere;max-width:100%}

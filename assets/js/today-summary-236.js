@@ -39,8 +39,6 @@
   const delta=Math.round((b.current-b.baseline)*10)/10,change=delta>0?'+'+fmt(delta):fmt(delta);
   return W(`${label}：這天 ${fmt(b.current)} 分，前 14 天平均 ${fmt(b.baseline)} 分（${change} 分）。`,`${label}：这天 ${fmt(b.current)} 分，前 14 天平均 ${fmt(b.baseline)} 分（${change} 分）。`,`${label}: ${fmt(b.current)} on this day, compared with ${fmt(b.baseline)} over the previous 14 days (${change}).`,`${label}：この日は${fmt(b.current)}点、過去14日間の平均は${fmt(b.baseline)}点（${change}点）です。`,`${label}: 이날 ${fmt(b.current)}점, 이전 14일 평균 ${fmt(b.baseline)}점(${change}점)이에요.`);
  }
- function renderHistoricalBaseline(){const page=document.querySelector('#app .dp-owner-deep');if(!page)return;page.querySelectorAll('.dp27-history-baseline').forEach(x=>x.remove());if(state.tab!=='deep'||state.detail||Number(state.range)!==1||Number(state.deepType)!==2||state.emptyPreview||state.dog===31||root.DeepPetGalleryPreparation?.status())return;const d=deepChosenDate(),today=iso(localDate());if(!d||d>=today)return;const {m,source,history}=population(root.DeepPetSignalScoring?.getDaily(state.dog)||[],d);if(source!=='real'||!m)return;const picker=page.querySelector('.deep-day-picker');if(!picker)return;const box=document.createElement('section');box.className='dp-deep-alert-reasons dp27-history-baseline';box.dataset.date=d;const title=document.createElement('b');title.textContent=state.lang==='ja'?'14日間の個体基準':L('14天個體基準','14天个体基准','14-day personal baseline','14일 개체 기준');box.append(title);for(const k of ['energy','recovery']){const p=document.createElement('p');p.textContent=baselineLine(m,history,k);box.append(p);}picker.after(box);}
-
  function summarize(all,key,today){const g=root.DeepPetGuidance216,{m,source,out,history}=findings(all,today),eligible=g.scope(all,key,1,today),score=eligible.stat.score,result={score,risk:g.tier(score),lines:[],source};const relevant=out.filter(x=>x.targets.includes(key));if(relevant.length&&result.risk!=='high')result.risk='medium';
  const children=domains[key]||[key],qualified=m?children.filter(k=>m.evidence?.complete?.[k]===true&&finite(m.scores?.[k])&&m.scores[k]>=0&&m.scores[k]<=100):[];
  const low=qualified.filter(k=>m.scores[k]<80).sort((a,b)=>m.scores[a]-m.scores[b]);
@@ -57,6 +55,7 @@
  function appendContextReasons(reason,selected){if(!selected.length)return;let list=reason.querySelector(':scope > ul');if(!list){list=document.createElement('ul');const existing=reason.querySelector(':scope > p');if(existing){const li=document.createElement('li');li.textContent=existing.textContent;list.append(li);existing.replaceWith(list);}else reason.append(list);}for(const f of selected){const li=document.createElement('li');li.className='dp237-context-reason';li.textContent=f.text;list.append(li);}}
  function renderExistingReasons(){const app=document.querySelector('#app');if(!app)return;app.querySelectorAll('.dp237-context-reason').forEach(x=>x.remove());if(state.tab!=='deep'||state.emptyPreview||state.dog===31||root.DeepPetGalleryPreparation?.status())return;const today=iso(localDate());const guides=[...app.querySelectorAll('[data-dp215-metric][data-range="1"]')].filter(x=>x.dataset.date===today);if(!guides.length)return;const {out}=findings(root.DeepPetSignalScoring?.getDaily(state.dog)||[],today);for(const guide of guides){const k=guide.dataset.dp215Metric;if(!['heart','breath','sleep','recovery','energy','calm','hrv','stable','cardio','activityRecovery'].includes(k))continue;const reason=guide.querySelector('.dp215-reason');if(!reason)continue;appendContextReasons(reason,out.filter(x=>x.targets.includes(k)));}}
  function renderSummary(){
+  if(Number(state.deepType)!==1)return;
   const page=document.querySelector('#app .dp-owner-deep');if(!page)return;
   page.querySelectorAll('.dp236-today-summary').forEach(x=>x.remove());
   const today=iso(localDate()),key=keys[Number(state.deepType)];
@@ -67,7 +66,7 @@
   if(pending)d={score:null,risk:'unknown',lines:[L('正在載入今日紀錄。','正在加载今日记录。','Loading today’s records.','오늘 기록을 불러오는 중입니다.')]};
   else if(state.emptyPreview||state.dog===31||typeof selectedBlank==='function'&&selectedBlank()||typeof isFreePet==='function'&&isFreePet())d=summarize([],key,today);
   else d=summarize(root.DeepPetSignalScoring?.getDaily(state.dog)||[],key,today);
-  if(key==='cardio'&&!pending&&!state.emptyPreview&&state.dog!==31){try{const acute=root.DeepPetHealthRouting239?.acuteSummary(today,root.DeepPetSignalScoring?.getDaily(state.dog)||[]);if(acute){d.risk="high";d.lines=[acute,...d.lines.filter(x=>!['今天的有效紀錄表現良好，未發現明顯異常。','今天的有效记录表现良好，未发现明显异常。','Today’s valid records look good; no marked changes detected.','오늘 유효 기록은 양호하며 뚜렷한 이상 변화가 없습니다.','今天未發現明顯異常。','今天未发现明显异常。','No marked changes detected today.','오늘 뚜렷한 이상 변화가 확인되지 않았습니다.'].includes(x))];}}catch(e){console.error('DeepPet event summary',e);}}
+
   const box=document.createElement('section');box.className='dp-deep-alert-reasons dp236-today-summary';box.dataset.date=today;box.dataset.metric=key;box.dataset.risk=d.risk;box.dataset.score=finite(d.score)?String(d.score):'';
   const header=document.createElement('div');header.className='dp-deep-alert-heading';const title=document.createElement('b');title.textContent=L('今日總結','今日总结','Daily Summary','오늘 요약');header.append(title);box.setAttribute('aria-label',title.textContent);
   box.append(header);
@@ -81,6 +80,6 @@
   if(d.source==='synthetic'){const note=document.createElement('small');note.className='dp236-source';note.textContent=L('非實測紀錄','非实测记录','Non-measured record','실측이 아닌 기록');box.append(note);}
   picker.after(box);
  }
- const previous=render;render=function(...args){const r=previous.apply(this,args);try{renderSummary();renderHistoricalBaseline();renderExistingReasons();}catch(e){console.error('DeepPet today summary',e);}return r;};
+ const previous=render;render=function(...args){const r=previous.apply(this,args);try{renderSummary();renderExistingReasons();}catch(e){console.error('DeepPet today summary',e);}return r;};
  root.DeepPetTodaySummary237=Object.freeze({summarize,findings,renderSummary,renderExistingReasons,appendContextReasons,personalBaseline14});
 })(window);

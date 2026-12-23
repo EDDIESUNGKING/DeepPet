@@ -54,38 +54,7 @@ function cleanup(app){if(!gallery())return;
  for(const sec of qa('[data-dp204-live="preview"]',app)){set(q('header b',sec),L('心肺波形','心肺波形','Heart & breathing waveform','심폐 파형','心拍と呼吸の波形'));set(q('header small',sec),L('預載波形','预载波形','Preset waveform','기본 파형','プリセット波形'));}
 }
 
-const lastScore=new Map();
-function ringRevision(i){
- const bridge=root.DeepPetSignalBridge;
- const rev=bridge?.getRevision?.(i)??bridge?.revisionByPet?.[i]??bridge?.revision??0;
- return JSON.stringify([state.baselineDaysByPet?.[i]??null,dpScoreProfileOverrides(i),rev,state.dpDemoDailySnapshots?.[i]||{}]);
-}
-function ringEntry(i,p,d,built){
- const id=dpPetId(i),revision=ringRevision(i),saved=lastScore.get(i);
- const valid=saved&&saved.id===id&&saved.revision===revision&&saved.date===d;
- if(valid&&i===p)return saved;
- if(i===0||!built){
-  // A profile in the real roster must not fall through to a demonstration score.
-  // Never recompute a different pet's entire waveform history just to draw its avatar.
-  if(valid)return saved;
-  if(i===0&&root.DeepPetLafaBackground258?.pendingRead?.()===true)return null;
-  const pet=allPets()[i];
-  if(!pet||pet.dpFreshDemo&&pet.freeCare)return null;
-  if(i===0&&d!==iso(localDate()))return null;
-  const n=i===0?
-   dpScoreValue(score(pet)):
-   dpScoreValue(root.DeepPetUnifiedDeep?.period?.((root.DeepPetSignalScoring?.getDaily?.(i)||[]).filter(row=>row?.date===d),1,'physiol',d)?.score);
-  const row={score:n,id,date:d,revision};
-  lastScore.set(i,row);return row;
- }
- const cached=root.DeepPetLazyData?.cachedRing?.(i,d);
- if(cached?.date===d)return cached;
- if(valid)return saved;
- // Use only same-day, unchanged bundled results, prior to lazy loading a preset.
- const changed=state.baselineDaysByPet?.[i]!=null||Object.keys(dpScoreProfileOverrides(i)).length>0||Object.keys(state.dpDemoDailySnapshots?.[i]||{}).length>0;
- const archived=!changed&&root.DP267AvatarArchive?.[i];
- return archived?.date===d?archived:null;
-}
+// The daily reducer owns both the current and unselected scores.
 const avatarCount=36;
 const avatarDots=Array.from({length:avatarCount},(_,i)=>{
  const a=2*Math.PI*i/avatarCount-Math.PI/2;
@@ -145,21 +114,13 @@ function rings(app=q('#app'),refresh=false){
  const p=Number(state.dog),d=iso(localDate());
  const allowed=i=>!state.dpExternalPublic&&!state.emptyPreview&&Number.isInteger(i)&&(root.DeepPetPrivacy375?.canShowRing?.(i)??(typeof dp273IsOwner==='function'&&dp273IsOwner(i)));
  const pending=!!app.querySelector('.dp-gallery-loading,.dp258-pending,.dp-summary-updating');
- if(allowed(p)&&!pending&&!state.detail&&['home','deep','health','me'].includes(state.tab)){
-  try{
-   const id=dpPetId(p),revision=ringRevision(p),cached=lastScore.get(p);
-   if(refresh||!cached||cached.id!==id||cached.date!==d||cached.revision!==revision){
-    const n=dpScoreValue(dpTodayUnifiedScores()?.physiol);lastScore.set(p,{score:n,date:d,id,revision});
-   }
-  }catch{lastScore.delete(p);}
- }
  const items=strip?qa('.pet-pill[data-action="select-pet"][data-index]',strip):[];
  if(sheet)items.push(...qa('#overlay-root .pet-switch-item[data-action="select-pet"][data-index]'));
  const rows=new Map(),historical=new Set();
  for(const el of items){
   const i=Number(el.dataset.index);if(!el.querySelector('img'))continue;
   el.querySelector('.dp274-score-badge')?.remove();
-  if(!allowed(i)){lastScore.delete(i);clearPetRing(el);continue;}
+  if(!allowed(i)||(i===p&&pending)){clearPetRing(el);continue;}
   if(!rows.has(i)){
    const pet=dogs[i],over=state.petOverrides?.[i];
    const built=root.DeepPetShowroomMode===true&&root.DeepPetWalkthrough274?.isBuiltIn?.(i)===true&&pet&&
@@ -167,7 +128,7 @@ function rings(app=q('#app'),refresh=false){
    // Each preset uses its own dated model. Selecting a new owner profile
    // changes localDate(), but must not silently change all its neighbors.
    const day=i===p?d:built?(root.DeepPetWalkthrough274?.asOf||d):iso(new Date());
-   try{rows.set(i,root.DP47?.ringEntry ? root.DP47.ringEntry(i,day,!!built) : ringEntry(i,p,day,built));}catch{rows.set(i,null);}
+   try{rows.set(i,root.DP47?.ringEntry?.(i,day)??null);}catch{rows.set(i,null);}
   }
   const row=rows.get(i),n=dpScoreValue(row?.score);
   drawPetRing(el,n,row?.date||d);

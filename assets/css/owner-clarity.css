@@ -39,8 +39,7 @@
 #app .dp-owner-deep .dp140-hrv-term span{min-width:0!important;flex:1!important;}
 /* Purple related-period sentence: strong on 7/30-day views in all 3 Deep tabs. */
 #app .dp-owner-deep .dp131-linked-button.dp141-period-bold,
-#app .dp-owner-deep .dp131-linked .dp131-linked-button.dp141-period-bold,
-#app .dp-owner-deep .dp903-overview-copy .dp131-linked-button.dp141-period-bold{
+#app .dp-owner-deep .dp131-linked .dp131-linked-button.dp141-period-bold{
  font-weight:750!important;color:#6154b1!important;
 }
 #app .dp1059-alert-item.dp140-dual-alert{display:block;cursor:default;max-width:100%;}
@@ -56,7 +55,6 @@
 #app .dp-owner-deep .dp903-metric-left .dp116-evidence-copy.dp127-compact.dp131-linked > p[data-dp131-role="action"],
 #app .dp-owner-deep .dp1052-sleep-flow .dp116-evidence-copy.dp127-compact.dp131-linked > p[data-dp131-role="action"],
 #app .dp-owner-deep .dp901-health-score .dp116-evidence-copy.dp127-compact.dp131-linked > p[data-dp131-role="action"],
-#app .dp-owner-deep .dp901-card-copy .dp116-evidence-copy.dp127-compact.dp131-linked > p[data-dp131-role="action"],
-#app .dp-owner-deep .dp901-overall-copy .dp116-evidence-copy.dp127-compact.dp131-linked > p[data-dp131-role="action"]{
+#app .dp-owner-deep .dp901-card-copy .dp116-evidence-copy.dp127-compact.dp131-linked > p[data-dp131-role="action"]{
  margin-top:10px!important;
 }

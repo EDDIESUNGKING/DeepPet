@@ -26,7 +26,7 @@
 #app .dp1070-health-page .dp1063-care-list .dp303-care-row .dp294-meter{width:100%!important;margin:2px 0 0!important}
 #app .dp1070-health-page .dp1063-care-list .dp303-care-row .dp294-meter-title{display:flex!important;align-items:baseline;justify-content:space-between!important;gap:5px!important;line-height:1.35!important}
 #app .dp1070-health-page .dp1063-care-list .dp303-care-row .dp294-meter-title>span{flex:1 1 auto;min-width:0}#app .dp1070-health-page .dp1063-care-list .dp303-care-row .dp294-meter-title>b{flex:0 0 auto}
-#app .dp1070-health-page .dp1063-care-list>.dp1072-food.dp303-care-row{background:#fff9eb!important;border:0!important;border-radius:12px!important;box-shadow:none!important;padding-left:var(--dp303-care-inset-left,12px)!important;padding-right:var(--dp303-care-inset-right,12px)!important}
+#app .dp1070-health-page .dp1063-care-list>.dp1072-food.dp303-care-row{background:#fff9eb!important;border:0!important;border-radius:12px!important;box-shadow:none!important;padding-inline:var(--dp51-inset,14px)!important}
 #app .dp1070-health-page .dp1063-care-list .dp303-care-row>svg:last-child{width:19px!important;flex:0 0 19px!important}
 #app .dp1059-alert-symbol{color:#a72f54!important}#app .dp936-more{color:#9d3457!important}#app .dp-owner-gps-status.active{color:#17613f!important}
 
@@ -58,7 +58,7 @@
 #app .dp-owner-deep .dp-owner-sleep .dp1048-sleep-day-head.dp1052-sleep-flow.dp305-sleep-head,#app .dp-owner-deep .dp1048-sleep-period-head.dp1052-sleep-flow.dp305-sleep-head,#app .dp-owner-deep .dp305-sleep-head,#app .dp-owner-deep .dp217-primary.dp222-main-head:has(.dp305-overview-copy){align-items:center!important;}
 #app .dp-owner-deep .dp305-sleep-head>div:first-child,#app .dp-owner-deep .dp305-sleep-head>.dp1054-sleep-copy,#app .dp-owner-deep .dp305-sleep-head>.dp1054-sleep-meter,#app .dp-owner-deep .dp217-primary.dp222-main-head>.dp305-overview-copy{align-self:center!important;justify-content:center!important;margin-block:0!important;}
 #app .dp-owner-deep .dp305-overview-copy:before,#app .dp-owner-deep .dp305-overview-copy:after{border:0!important;}
-#app .dp-owner-deep .dp305-overview-copy :is(.dp222-caption,.dp217-energy-caption,.dp901-period-notes,.dp901-overall-desc){border:0!important;padding-block:0!important;margin-block:4px 0!important;}
+#app .dp-owner-deep .dp305-overview-copy :is(.dp222-caption,.dp217-energy-caption){border:0!important;padding-block:0!important;margin-block:4px 0!important;}
 
 #app .dp-owner-deep .dp305-energy-head{align-items:center!important;grid-template-rows:auto!important;}
 #app .dp-owner-deep .dp305-energy-head>.dp305-overview-copy{align-self:center!important;justify-content:center!important;min-height:0!important;height:auto!important;}
@@ -80,3 +80,10 @@
 /* Internal partner overview: the whole card remains a button with a header chevron.
    Avoid a second navigation label in its footer; leave owner/report detail untouched. */
 body.dp313-internal #app button.dp928-model-card[data-action="dp925-wellness-open"]:has(.dp928-model-arrow) .dp928-model-foot{display:none!important;}
+
+/* Five equal rows. The menu still groups the actions for routing, but no card surrounds them. */
+#app .dp1075-health-page>.dp1063-care-list{--dp51-inset:14px;--dp51-gap:12px}
+@media(max-width:350px){#app .dp1075-health-page>.dp1063-care-list{--dp51-inset:10px;--dp51-gap:9px}}
+#app#app .dp1075-health-page>.dp1063-care-list>.dp51-care-rows{display:contents!important}
+#app#app .dp1075-health-page>.dp1063-care-list :is(.dp1072-food,.dp51-care-rows>.health-item){box-sizing:border-box!important;width:100%!important;gap:var(--dp51-gap)!important;padding:12px var(--dp51-inset)!important;margin:0!important}
+#app#app .dp1075-health-page>.dp1063-care-list :is(.dp1072-food-icon,.dp51-care-rows>.health-item>.thumb){width:42px!important;height:42px!important;flex:0 0 42px!important}

@@ -87,19 +87,14 @@ function validContext(){
    $$('.app-main .dp901-metric-card').forEach((card,i)=>{if(!rawAt(day,names[i])){
     $$(':scope>p',card).forEach(e=>{if(!e.classList.contains('dp-observation-note'))e.textContent='';});
    }});
-   if(!rawAt(day,'activityRecovery'))$$('.app-main .dp901-health-score>p').forEach(el=>el.textContent='');
   }
   if(state.deepType===1&&!rawAt(day,'sleep')){
    $$('.app-main p').filter(el=>/只有白天|白天心率|daytime heart|night .*missing|this time only/.test(el.textContent||'')).forEach(el=>el.textContent='');
   }
-  if(state.deepType===0&&!rawAt(day,'cardio')){
-   $$('.app-main .dp903-overview-copy>p:not(.dp-observation-note)').forEach(el=>el.textContent='');
-  }
-  const metric=state.deepType===0?'cardio':state.deepType===1?'sleep':'activityRecovery';
-  if(!realAt(day,metric)){
+  if(state.deepType===1&&!realAt(day,'sleep')){
    // Do not show a fixture's health conclusion without same-day evidence.
    const page=$('.app-main');
-   $$('.dp903-overview-copy>p:not(.dp-observation-note), .dp901-overall-copy>p:not(.dp-observation-note), .dp-owner-status-summary',page).forEach(el=>{if(!el.closest('.dp-observation-note'))el.textContent='';});
+   $$('.dp-owner-status-summary',page).forEach(el=>{if(!el.closest('.dp-observation-note'))el.textContent='';});
   }
  }
  ensurePeriodCalendar();

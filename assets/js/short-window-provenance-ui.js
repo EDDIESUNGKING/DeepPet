@@ -46,10 +46,28 @@ function qualityText(v){
 function note(node,v,opts={}){
  if(!node)return;
  const before=node.querySelector(':scope > .dp-observation-note');if(before)before.remove();
- if(opts.main&&typeof state!=='undefined'&&state.tab==='deep'&&!state.detail&&Number(state.deepType)===2)return;
+ let sameDay=false,extent=false;
+ if(typeof state!=='undefined'&&state.tab==='deep'&&!state.detail&&[0,2].includes(Number(state.deepType))){
+  if(opts.main)return;
+  const c=v?.coverage;
+  if(state.range===1&&c?.start&&c.end&&!v.fallback&&c.start.slice(0,10)===selected()&&c.end.slice(0,10)===selected()){
+   sameDay=true;
+   extent=c.start.slice(11,16)==='00:00'&&c.end.slice(11,16)==='23:59';
+   if(extent&&c.observedMin>=1439&&(c.segments?.length||1)===1)return;
+  }
+ }
  const p=document.createElement('p');p.className='dp-observation-note'+(opts.main?' dp-observation-main':'');
- const title=opts.periodLocked?L(`本期間尚無分數（${opts.periodLocked.qualifiedDays}/${opts.periodLocked.requiredDays} 日）`,`No scores: ${opts.periodLocked.qualifiedDays}/${opts.periodLocked.requiredDays} days`,`ロック中：${opts.periodLocked.qualifiedDays}/${opts.periodLocked.requiredDays}日`,`잠금: ${opts.periodLocked.qualifiedDays}/${opts.periodLocked.requiredDays}일`):
+ let title=opts.periodLocked?L(`本期間尚無分數（${opts.periodLocked.qualifiedDays}/${opts.periodLocked.requiredDays} 日）`,`No scores: ${opts.periodLocked.qualifiedDays}/${opts.periodLocked.requiredDays} days`,`ロック中：${opts.periodLocked.qualifiedDays}/${opts.periodLocked.requiredDays}日`,`잠금: ${opts.periodLocked.qualifiedDays}/${opts.periodLocked.requiredDays}일`):
   L('記錄時間 ','Recording period: ','記録時間：','기록 시간: ')+coverageText(v,!opts.main);
+ if(sameDay&&!opts.periodLocked){
+  const c=v.coverage;
+  title=title.replaceAll(date(selected())+' ','');
+  if((extent||c.segments?.length>3)&&finite(c.observedMin)&&c.observedMin>0){
+   const mins=Math.max(1,Math.round(c.observedMin));
+   if(mins>=1439)return;
+   title=L(`有紀錄的時段合計 ${mins} 分鐘`,`${mins} minutes recorded`,`記録は合計${mins}分です`,`총 ${mins}분 기록`);
+  }
+ }
  p.innerHTML=`<span class="dp-observation-clock" aria-hidden="true">◷</span><span>${esc(title)}${opts.main?`<small> · ${esc(opts.periodLocked?L('目前沒有可計算的期間分數','No scored dates in this period','全ての有効日が必要です','해당 기간 모든 유효일이 필요합니다'):qualityText(v))}</small>`:''}</span>`;
  node.appendChild(p);
 }
@@ -75,15 +93,6 @@ function sleepPaint(rootEl,value){if(!value)return;
 
 }
 function cardio(rootEl,n,d){const main=$('.dp903-overview',rootEl);if(!main)return;
- const v=calc.period(d,n,'cardio');paintCol($('.dp903-overview-head .dp903-score-col',main),v,'#cf6684');note($('.dp903-overview-copy',main),v,{main:true,periodLocked:n>1&&v.level==='locked'?v:null});
- if(n===1){
-  const info=$('.dp903-overview-copy',main);
-  for(const p of info?$$('.dp1139-readings-warning,.dp-owner-deep-coverage-warning',info):[])p.textContent=L('此分數只反映有紀錄的時段。','This score only covers recorded periods.','記録できた時間だけのスコアです。','기록된 시간에 대한 점수예요.');
-  const explain=$('.dp903-overview-copy>p:not(.dp-observation-note)',main);
-  if(explain)explain.textContent=calc.baselineStage(d).ready?
-   L('和牠平常的心跳及呼吸比較。','Compared with your pet’s usual heart and breathing rates.','普段の心拍や呼吸と比べます。','평소 심박과 호흡을 기준으로 살펴봐요.'):
-   L('先使用一般參考值，記錄滿 14 天後會自動加入牠平常的狀態。','A general reference is used until 14 days of records are available.','14日分の記録が集まるまでは一般的な目安を使います。','14일간 기록을 모을 때까지 일반 기준을 사용해요.');
- }
  for(const key of ['heart','breath','hrv','stable']){
   const card=$(`[data-dp903-metric="${key}"]`,main);if(!card)continue;
   const val=calc.period(d,n,key);paintCol($('.dp903-score-col',card),val,'#cf6684');
@@ -137,13 +146,8 @@ function sleep(rootEl,n,d){const main=$('.dp-owner-sleep,.dp905-sleep-summary,.d
  for(const detail of $$('.dp-owner-sleep-facts>div',main))note(detail,v,{periodLocked:n>1&&v.level==='locked'?v:null});
 }
 function energy(rootEl,n,d){const main=$('.dp901-health-score',rootEl);if(!main)return;
- const v=calc.period(d,n,'activityRecovery');paintCol($('.dp901-overall-head .dp901-score-col',main),v,'#4387dc');
- note($('.dp901-overall-copy',main),v,{main:true,periodLocked:n>1&&v.level==='locked'?v:null});
- if(n===1){const msg=$('.dp901-overall-desc',main);if(msg){
-  msg.textContent=L('看看牠活動時的精神、活動後恢復得如何，以及休息時能不能放鬆。','See how active your pet is, how well they recover and how easily they relax.','活動中の元気さや運動後の回復、休んでいるときの落ち着きを見ます。','활동할 때의 활력과 운동 뒤 회복, 쉴 때의 편안함을 살펴봐요.');
- }}
  const keys=['energy','recovery','calm'];$$('.dp901-metric-card',main).slice(0,3).forEach((card,i)=>{
-  const x=calc.period(d,n,keys[i]);paintCol($('.dp901-score-col',card),x,'#4387dc');note($('.dp901-card-copy',card)||card,x,{periodLocked:n>1&&x.level==='locked'?x:null});
+  const x=calc.period(d,n,keys[i]);paintCol($('.dp901-score-col',card),x,'#4387dc');if(x.coverage?.observedMin>0&&x.coverage.observedMin<1440)note($('.dp901-card-copy',card)||card,x,{periodLocked:n>1&&x.level==='locked'?x:null});
   const p=$('.dp901-metric-desc',card);if(!p)return;
   const k=keys[i];
   if(k==='recovery'){
@@ -159,73 +163,10 @@ function energy(rootEl,n,d){const main=$('.dp901-health-score',rootEl);if(!main)
 
  });
 }
-function otherPetsProvenance(rootEl,n,d){
- // Existing gallery scores remain entirely unchanged. These date-indexed
- // fixture records do NOT contain a verified wall-clock sampling time.
- const r=n===1?`${date(d)}`:`${date(new Date(Date.parse(d+'T12:00:00Z')-(n-1)*86400000).toISOString().slice(0,10))} – ${date(d)}`;
- const text=L(`資料日期：${r}；來源尚無精確測量時分。`,`Record dates: ${r}; exact observation times not provided.`,`記録日：${r}（時分は未記録）`,`기록 날짜: ${r}; 정확한 시각은 미기록`);
- const targetList=$$('.dp903-overview-copy,.dp903-metric-left,.dp901-overall-copy,.dp901-card-copy,.dp-owner-status-heading,.dp-owner-sleep-facts > div,.dp905-sleep-head,.dp905-calendar-panel',rootEl);
- for(const t of targetList){const p=document.createElement('p');p.className='dp-observation-note';p.textContent=text;t.append(p);}
-}
-
-function historicalDetail(){
- return; // native fixed detail template handled by lafa-canonical-detail.js
- if(!isMilo()||state.detail!=='dp90-waveform')return;
- const day=String(state.dp90WaveDate||selected()),kind=state.dp90WaveKind==='breath'?'breath':'heart';
- if(day==='2026-11-22'){
-   const shell=$('.app-main .dp90-wave-page');if(!shell)return;
-   const kind=state.dp90WaveKind==='breath'?'breath':'heart';
-   const current=calc.lastRelevant(day,kind);
-   const stats=$$('.milo-verified-summary > div',shell);
-   if(stats[0]&&finite(current.score)){const val=$('strong',stats[0]);if(val)val.textContent=L(`短時觀測分 ${current.score}/100`,`Observed score ${current.score}/100`,`観測 ${current.score}/100`,`관측 ${current.score}/100`);}
-   // The detailed value must use the same observation window as its card and score.
-   if(stats[1]){const vitals=calc.dayScores(day).vitals;
-    const val=kind==='heart'?vitals.hrMedian:vitals.rrMedian;
-    const text=$('strong',stats[1]),label=$('small',stats[1]);
-    if(finite(val)&&text)text.textContent=String(Math.round(val*10)/10)+(kind==='heart'?' bpm':L(' 次／分',' /min',' 回／分',' 회/분'));
-    if(label)label.textContent=L('本段中位數','Window median','本区間中央値','현재 구간 중앙값');
-   }
-   if(stats[2]&&current.coverage){const val=$('strong',stats[2]);if(val)val.textContent=coverageText(current);}
-   const conclusion=$('.milo-verified-conclusion>p',shell);
-   if(conclusion&&finite(current.score))conclusion.textContent+=L(' 本頁觀測分依上述最近合格時段計算，不能當作完整全天評分。',' Score uses the latest qualified window, not a full-day assessment.','短時間の観測点です。','최근 유효 구간을 사용한 점수입니다.');
-   return;
- } // retain native 20Hz detailed plots
- const rootPage=$('.app-main .dp90-wave-page');if(!rootPage)return;
- const raw=(root.DeepPetMiloHistory545?.samples||[]).filter(x=>x[0].slice(0,10)===day);
- const valid=raw.filter(x=>x[1]>0&&x[2]>0);if(!valid.length)return;
- const key=kind==='heart'?1:2,unit=kind==='heart'?'bpm':L('次／分','/min','回／分','회/분');
- const sort=v=>v.slice().sort((a,b)=>a-b),vals=sort(valid.map(x=>x[key]));
- const med=vals.length%2?vals[vals.length>>1]:(vals[(vals.length>>1)-1]+vals[vals.length>>1])/2;
- const min=vals[0],max=vals.at(-1),v=calc.dayScores(day)[kind];
- const relevant=v.coverage?.start&&v.coverage?.end?valid.filter(x=>x[0]>=v.coverage.start&&x[0]<=v.coverage.end):valid;
- const recentVals=relevant.map(x=>x[key]).sort((a,b)=>a-b),recentMedian=recentVals.length%2?recentVals[recentVals.length>>1]:(recentVals[(recentVals.length>>1)-1]+recentVals[recentVals.length>>1])/2;
- const recentMin=recentVals[0],recentMax=recentVals.at(-1);
- const c=calc.observed(valid.map(x=>({ts:x[0].slice(0,16),hr:x[1],rr:x[2],source:'historical',seconds:120})));
- const t=coverageText({coverage:v.coverage||c}),wholeTime=coverageText({coverage:c});
- const status=finite(v.score)?L(`短時觀測分 ${v.score}/100`,`Observed ${v.score}/100`,`観測 ${v.score}/100`,`관측 ${v.score}/100`):L('測量資料有限','Limited observation','観測情報が限定的','관측 자료 제한');
- const W=350,H=165,left=40,top=14,bottom=31,plotW=W-left-9,plotH=H-top-bottom;
- const first=Date.parse(valid[0][0]+':00'),last=Date.parse(valid.at(-1)[0]+':00');
- const scaleX=t=>left+(Date.parse(t+':00')-first)/Math.max(1,last-first)*plotW;
- const scaleY=x=>top+(1-(x-min+3)/Math.max(1,max-min+6))*plotH;
- let d='',prev=null;
- for(const row of valid){const x=scaleX(row[0].slice(0,16)),y=scaleY(row[key]);
-  const dt=prev?Date.parse(row[0]+':00')-Date.parse(prev[0]+':00'):0;
-  d+=(prev&&dt<=180000?'L':'M')+x.toFixed(2)+','+y.toFixed(2)+' ';prev=row;}
- // Candidate relative changes are observations, not validated emergency alarms.
- const events=[];for(let i=1;i<valid.length;i++){const prev=valid[i-1],cur=valid[i];
-  if(Date.parse(cur[0]+':00')-Date.parse(prev[0]+':00')!==120000)continue;
-  const delta=cur[key]-prev[key],limit=kind==='heart'?12:4;
-  if(Math.abs(delta)>=limit)events.push({time:cur[0].slice(11,16),delta});
- }
- const title=kind==='heart'?L('心跳狀況','Heart rate','心拍','심박'):L('呼吸狀況','Breathing','呼吸','호흡');
- const chart=`<svg viewBox="0 0 ${W} ${H}" class="dp904-trend-svg" role="img" aria-label="${esc(title+' '+t)}"><line x1="${left}" y1="${H-bottom}" x2="${W-6}" y2="${H-bottom}" stroke="#cbd7e0"/><text x="${left-3}" y="${top+8}" text-anchor="end" font-size="10" fill="#66768b">${max}</text><text x="${left-3}" y="${H-bottom}" text-anchor="end" font-size="10" fill="#66768b">${min}</text><path d="${d}" stroke="${kind==='heart'?'#bb5477':'#487fb8'}" fill="none" stroke-width="2"/><text x="${left}" y="${H-8}" font-size="10" fill="#66768b">${valid[0][0].slice(11,16)}</text><text x="${W-7}" text-anchor="end" y="${H-8}" font-size="10" fill="#66768b">${valid.at(-1)[0].slice(11,16)}</text></svg>`;
- rootPage.querySelectorAll('section.card').forEach(x=>x.remove());
- rootPage.insertAdjacentHTML('beforeend',`<section class="card dp904-wave-card"><div class="dp904-wave-title"><span class="dp904-step">01</span><h3>${esc(title)}</h3></div><div class="milo-verified-summary"><div><small>${L('狀況','Status','状態','상태')}</small><strong>${esc(status)}</strong></div><div><small>${L('本段中位數','Median','中央値','중앙값')}</small><strong>${recentMedian} ${unit}（${recentMin}–${recentMax}）</strong></div><div><small>${L('量測時段','Measurement window','観測期間','측정 구간')}</small><strong>${esc(t)}</strong></div></div><div class="milo-verified-conclusion"><b>${L('結論','Conclusion','結論','결론')}</b><p>${L('已從歷史量測直接計算短時分數與趨勢；這是每2分鐘一次的紀錄，並非連續20Hz原始波形，也不是疾病診斷。','Computed from two-minute historical samples, not a continuous 20 Hz raw waveform or clinical diagnosis.','2分間隔の履歴から算出。20Hz原波形ではありません。','2분 간격 기록에서 계산했으며 연속 20Hz 원시 파형은 아닙니다.')}</p></div></section><section class="card dp904-wave-card"><div class="dp904-wave-title"><span class="dp904-step">02</span><h3>${L('兩分鐘紀錄趨勢','Two-minute recorded trend','2分間隔の記録','2분 간격 추세')}</h3></div>${chart}<p class="dp904-small-note">${L('全段趨勢：','Full trend: ','全体の記録：','전체 기록: ')}${esc(wholeTime)}</p></section><section class="card dp904-wave-card"><div class="dp904-wave-title"><span class="dp904-step">03</span><h3>${L('值得回看的時間點','Changes worth reviewing','確認する変化','확인할 변화')}</h3></div>${events.length?events.slice(0,10).map(x=>`<div class="dp904-event-choice"><b>${esc(x.time)}</b><span>${x.delta>0?'+':''}${x.delta} ${unit}</span></div>`).join(''):L('未找到超出本段相對變化門檻的相鄰時間點。','No adjacent samples met the review threshold.','明確な変化はありません。','뚜렷한 변화 없음')}<p class="dp904-small-note">${L('僅作波動回看，不是醫療或一級提醒。','Relative review markers only, not clinical alerts.','診断や緊急通知ではありません。','진단 또는 응급 알림이 아닙니다.')}</p></section>`);
-}
 
 const old=render;
 render=function(reset=false){old(reset);try{decorate();}catch(err){console.error('DeepPet short-window provenance',err);}};
-function decorate(){if(state.tab!=='deep')return;if(state.detail){historicalDetail();return;}
+function decorate(){if(state.tab!=='deep'||state.detail)return;
  const rootEl=$('.app-main .dp-owner-deep');if(!rootEl)return;
  // Fix an existing V10.139 text-only calendar defect: 10/30 was rendered as 1N/A.
  // Use the button's actual date attribute. Do not alter any score, data or layout.
@@ -239,6 +180,7 @@ function decorate(){if(state.tab!=='deep')return;if(state.detail){historicalDeta
  if(!/^\d{4}-\d{2}-\d{2}$/.test(d||''))return;
  // No extra cards, dates or annotations are added to any other pet.
  if(!isMilo())return;
+ if(n>1&&[0,2].includes(Number(state.deepType)))return;
  if(n>1){const lock=calc.period(d,n,'cardio');const quality=$('.dp-range-quality',rootEl);
   if(quality&&lock.level==='locked')quality.textContent=L(`本期間 ${lock.qualifiedDays}/${n} 日有分數；目前資料不足。`,`Scored days ${lock.qualifiedDays}/${n}; insufficient data.`,`有効日 ${lock.qualifiedDays}/${n} · 期間点は全日後`,`유효일 ${lock.qualifiedDays}/${n} · 모두 채워야 기간 점수 해제`);
  }

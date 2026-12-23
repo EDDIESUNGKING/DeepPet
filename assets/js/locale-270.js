@@ -123,7 +123,7 @@
   'Health & care reminders':'健康とお世話のリマインダー','Important changes, medication and vaccines appear here.':'重要な変化、投薬、予防接種の予定を確認できます。','Reminder settings':'リマインダー設定','Health changes':'健康状態の変化','In-app reminder list':'アプリ内のリマインダー一覧','Medication schedule':'投薬予定','Vaccines & exams':'予防接種と健康診断','Geofence':'安全エリア',
   'Settings filter in-app reminders only. High-risk health warnings and event history remain. Push notifications are not connected.':'設定の対象はアプリ内のリマインダーのみです。高リスクの健康警告と履歴は残ります。プッシュ通知は接続されていません。',
   'Energy and recovery changed':'活力と回復に変化があります','Heart & breathing need a closer look':'心拍と呼吸を確認してください','No reminders right now':'現在、リマインダーはありません',
-  'Recorded change: what to do next':'記録された変化と対応','A rate change alone does not confirm breathing distress or heart disease.':'数値の変化だけでは、呼吸困難や心臓病とは判断できません。',
+  'A rate change alone does not confirm breathing distress or heart disease.':'数値の変化だけでは、呼吸困難や心臓病とは判断できません。',
   'If breathing is difficult or your pet collapses now, seek emergency veterinary care immediately.':'今、呼吸が苦しそうな場合や倒れた場合は、直ちに救急動物病院を受診してください。',
   'Labored breathing, blue or gray/pale gums or tongue, collapse or inability to stand require immediate care. Do not wait for another reading.':'呼吸が苦しそう、歯ぐきや舌が青い・灰色・白っぽい、倒れた、立てないなどの場合は、次の測定を待たず、すぐに受診してください。',
   'Stop activity, keep your pet calm and cool, contact an emergency vet and travel safely. Do not give unprescribed medication.':'運動をやめ、静かで涼しい場所で安静にさせ、救急動物病院に連絡し、安全に移動してください。処方されていない薬は与えないでください。',

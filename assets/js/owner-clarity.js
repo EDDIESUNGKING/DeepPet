@@ -38,57 +38,117 @@
  }
  // Short explanations use the selected language without translating app data.
  const glossary={
- zht:{
-  title:'HRV、RMSSD 和 SDNN 代表什麼？',
-  hrv:'心跳會隨呼吸自然地快一點、慢一點。HRV 可以幫你看牠休息時放鬆和恢復的情況。在牠平常的安靜範圍內，偏高通常表示比較放鬆。',
-  rmssd:'看牠這一小段時間放鬆得如何。同樣在安靜休息時，數值在牠平常範圍內偏高，通常表示身體比較能放鬆下來。',
-  sdnn:'看整段紀錄裡，心跳快慢的變化有多大。數值較高代表變化較大，例如牠從玩耍轉為休息時，這個數字也可能升高。',
-  stable:['心搏節奏穩定度是什麼？','看牠安靜時的心跳是否和平常一樣有規律。分數偏低時，代表這段時間的節奏變化比較明顯。可以回想牠當時是否剛活動過或受到驚嚇。'],
-  energy:['精力情況是什麼？','看牠平常活動時有沒有精神。例如散步時還會不會像往常一樣四處探索，還是很快就想停下來休息。'],
-  recovery:['恢復情況是什麼？','看牠停下來後，心跳和呼吸能不能慢慢回到平常休息的狀態。分數偏低時，牠可能需要更久才能緩過來。'],
-  calm:['放鬆平穩度是什麼？','看牠休息時心跳和呼吸能不能安穩下來。即使牠趴著沒動，若心跳或呼吸仍忽快忽慢，身體可能還沒完全放鬆。']
- },
- zh:{
-  title:'HRV、RMSSD 和 SDNN 代表什么？',
-  hrv:'心跳会随着呼吸自然地快一点、慢一点。HRV 可以帮你看它休息时放松和恢复的情况。在它平时的安静范围内，偏高通常表示比较放松。',
-  rmssd:'看它这一小段时间放松得怎么样。同样在安静休息时，数值在它平时范围内偏高，通常表示身体比较能放松下来。',
-  sdnn:'看整段记录里，心跳快慢的变化有多大。数值较高代表变化较大，例如它从玩耍转为休息时，这个数字也可能升高。',
-  stable:['心搏节奏稳定度是什么？','看它安静时的心跳是否和平时一样有规律。分数偏低时，代表这段时间的节奏变化比较明显。可以回想它当时是否刚活动过或受到惊吓。'],
-  energy:['精力情况是什么？','看它平时活动时有没有精神。比如散步时还会不会像往常一样四处探索，还是很快就想停下来休息。'],
-  recovery:['恢复情况是什么？','看它停下来后，心跳和呼吸能不能慢慢回到平时休息的状态。分数偏低时，它可能需要更久才能缓过来。'],
-  calm:['放松平稳度是什么？','看它休息时心跳和呼吸能不能安稳下来。即使它趴着没动，如果心跳或呼吸仍忽快忽慢，身体可能还没完全放松。']
- },
- en:{
-  title:'What do HRV, RMSSD and SDNN mean?',
-  hrv:'The heart naturally speeds up and slows down with each breath. HRV offers a clue to relaxation and recovery. At rest, a value toward the high end of your pet’s usual range often means they feel more relaxed.',
-  rmssd:'How relaxed is your pet during a short rest? Under similar quiet conditions, a value toward the higher end of their usual range often suggests deeper relaxation.',
-  sdnn:'How much did the heartbeat vary over the whole recording? A higher number means more variation. Even going from play to rest can raise it.',
-  stable:['What does beat regularity mean?','Is your pet’s heartbeat as regular as usual at rest? A lower score means the rhythm varied more. Think about whether your pet had just been active or startled.'],
-  energy:['What does energy mean?','Does your pet show their usual spark when active? For example, do they explore as usual on a walk or want to stop for a break sooner?'],
-  recovery:['What does recovery mean?','How easily do your pet’s heartbeat and breathing settle back to their usual resting pace after activity? A lower score may mean they need a longer break.'],
-  calm:['What does calm and steadiness mean?','Do your pet’s heartbeat and breathing settle during rest? Your pet may lie still while their heart or breathing keeps changing pace. They may still be winding down.']
- },
- ja:{
-  title:'HRV・RMSSD・SDNNで何がわかる？',
-  hrv:'心拍は呼吸に合わせて自然に速くなったり遅くなったりします。HRVは休息中のリラックスや回復の目安です。安静時のいつもの範囲で高めなら、よりリラックスしていることが多いです。',
-  rmssd:'短い休息の間にどれくらいリラックスできたかを見る目安です。同じように静かに休んでいるとき、いつもの範囲で高めなら、体の緊張がほぐれていることが多いです。',
-  sdnn:'記録全体で心拍の速さがどれくらい変わったかを示します。高いほど変化が大きく、遊びから休息に移るだけでも上がることがあります。',
-  stable:['心拍リズムの安定度とは？','休んでいるときの鼓動がいつもと同じように規則的かを見ます。低いときはリズムの変化が大きめです。直前に動いたり驚いたりしなかったか思い返してみましょう。'],
-  energy:['活力とは？','いつものように元気に動けているかを見ます。散歩中に周りを探検したがるか、早めに立ち止まって休みたがるかが一例です。'],
-  recovery:['回復とは？','運動をやめた後、心拍と呼吸が普段の安静時のペースに戻っていく様子を見ます。低いときは、落ち着くまでに少し長く休む必要があるかもしれません。'],
-  calm:['リラックスと安定度とは？','休息中に心拍や呼吸が落ち着いているかを見ます。横になっていても心拍や呼吸の速さがよく変わるなら、まだ緊張が残っているかもしれません。']
- },
- ko:{
-  title:'HRV, RMSSD, SDNN은 무엇을 뜻하나요?',
-  hrv:'심장은 숨을 쉴 때마다 자연스럽게 조금 빨라졌다 느려져요. HRV는 쉬는 동안 얼마나 편안하게 회복하는지 보여 주는 단서예요. 가만히 쉴 때 평소 범위에서 높은 편이면 대체로 더 편안한 상태예요.',
-  rmssd:'잠깐 쉬는 동안 몸이 얼마나 편안해졌는지 살펴봐요. 비슷하게 조용한 환경에서 평소 범위 중 높은 편이면 대체로 긴장이 더 풀린 상태예요.',
-  sdnn:'기록 전체에서 심장 박동 속도가 얼마나 달라졌는지 보여 줘요. 높을수록 변화가 크고, 놀다가 쉬기만 해도 수치가 올라갈 수 있어요.',
-  stable:['심박 리듬 안정도란 무엇인가요?','쉬고 있을 때 심장이 평소처럼 규칙적으로 뛰는지 살펴봐요. 점수가 낮으면 리듬의 변화가 큰 편이에요. 직전에 뛰어놀거나 놀란 일이 있었는지 떠올려 보세요.'],
-  energy:['활력은 무엇을 뜻하나요?','평소처럼 기운차게 움직이는지 살펴봐요. 예를 들어 산책할 때 평소처럼 여기저기 둘러보는지, 일찍 멈춰 쉬려고 하는지 볼 수 있어요.'],
-  recovery:['회복은 무엇을 뜻하나요?','활동을 멈춘 뒤 심장 박동과 호흡이 평소 쉴 때의 속도로 돌아오는지 살펴봐요. 점수가 낮으면 진정될 때까지 더 오래 쉬어야 할 수 있어요.'],
-  calm:['이완과 안정도란 무엇인가요?','쉬는 동안 심장 박동과 호흡이 차분해지는지 살펴봐요. 가만히 누워 있어도 박동이나 호흡이 빨라졌다 느려지기를 반복하면 긴장이 아직 남아 있을 수 있어요.']
- }
- };
+  "zht": {
+    "title": "心跳間隔有什麼變化？",
+    "hrv": "每兩下心跳之間隔多久，會有些微變化。HRV 看的是這些變化有多大。安靜休息時，心跳也會隨呼吸稍微加快、放慢。",
+    "rmssd": "看前後兩次心跳間隔差多少。數字越大，兩次間隔的差別越明顯。",
+    "sdnn": "看整段紀錄裡，心跳間隔的長短相差多少。數字越大，這段時間的變化越大。",
+    "stable": [
+      "和 HRV 有什麼不同？",
+      "HRV 看變化有多大，這裡看變化是否平順。間隔慢慢變長、再慢慢變短，節奏仍可平穩。若常突然變長或變短，分數就會降低。單靠這個分數無法判斷心律不整。"
+    ],
+    "energy": [
+      "精力情況怎麼看？",
+      "看牠今天動得多不多、活動是否集中在短時間，也會參考睡眠和心肺表現。可以留意牠散步時會不會比平常更早想休息。"
+    ],
+    "recovery": [
+      "恢復情況怎麼看？",
+      "看牠停止活動後，心跳和呼吸是否慢慢回到休息時的水平。和「放鬆平穩度」不同，這裡看的是從活動轉為休息的過程。"
+    ],
+    "calm": [
+      "休息時看哪些紀錄？",
+      "看牠安靜休息的時間夠不夠，也會參考心跳、呼吸和心跳間隔的變化。即使牠趴著沒動，心跳和呼吸仍可能偏快。"
+    ]
+  },
+  "zh": {
+    "title": "心跳间隔有什么变化？",
+    "hrv": "每两下心跳之间隔多久，会有细微变化。HRV 看的是这些变化有多大。安静休息时，心跳也会随呼吸稍微加快、放慢。",
+    "rmssd": "看前后两次心跳间隔差多少。数字越大，两次间隔的差别越明显。",
+    "sdnn": "看整段记录里，心跳间隔的长短相差多少。数字越大，这段时间的变化越大。",
+    "stable": [
+      "和 HRV 有什么不同？",
+      "HRV 看变化有多大，这里看变化是否平顺。间隔慢慢变长、再慢慢变短，节奏仍可平稳。如果经常突然变长或变短，分数就会降低。单靠这个分数无法判断心律失常。"
+    ],
+    "energy": [
+      "精力情况怎么看？",
+      "看它今天动得多不多、活动是否集中在短时间，也会参考睡眠和心肺表现。可以留意它散步时会不会比平常更早想休息。"
+    ],
+    "recovery": [
+      "恢复情况怎么看？",
+      "看它停止活动后，心跳和呼吸是否慢慢回到休息时的水平。和「放松平稳度」不同，这里看的是从活动转为休息的过程。"
+    ],
+    "calm": [
+      "休息时看哪些记录？",
+      "看它安静休息的时间够不够，也会参考心跳、呼吸和心跳间隔的变化。即使它趴着没动，心跳和呼吸仍可能偏快。"
+    ]
+  },
+  "en": {
+    "title": "What changes between heartbeats?",
+    "hrv": "The time between heartbeats varies. HRV shows how much it varies. Even at rest, a dog’s heart can speed up a little on each breath in and slow on each breath out.",
+    "rmssd": "How different are two gaps in a row? A higher number means bigger changes from one gap to the next.",
+    "sdnn": "How much do the gaps vary over the whole recording? A higher number means more variation across that period.",
+    "stable": [
+      "How is this different from HRV?",
+      "HRV measures the size of the changes. This score looks at how smooth they are. Gaps can gradually grow and shrink while the rhythm stays steady. Frequent abrupt changes lower the score. It cannot diagnose a heart rhythm disorder."
+    ],
+    "energy": [
+      "What affects energy?",
+      "The score looks at how active your pet is, how activity is spread through the day, sleep, heart rate and breathing. Does your pet tire sooner on a walk?"
+    ],
+    "recovery": [
+      "What does recovery mean?",
+      "After activity stops, do heart rate and breathing settle back toward resting levels? Recovery looks at that transition. Resting calm shows how settled your pet is at rest."
+    ],
+    "calm": [
+      "What does resting calm show?",
+      "This looks at time spent resting, heart rate, breathing and changes between heartbeats. Even lying still, your pet may be breathing faster than usual."
+    ]
+  },
+  "ja": {
+    "title": "拍と拍の間隔はどう変わる？",
+    "hrv": "心臓が打つ間隔は少しずつ変わります。HRVはその変化の大きさです。犬は休んでいても、呼吸に合わせて心拍が少し速くなったり遅くなったりします。",
+    "rmssd": "隣り合う拍の間隔の差を見ます。数値が大きいほど、次の拍までの間隔が大きく変わっています。",
+    "sdnn": "記録全体での拍の間隔のばらつきです。数値が大きいほど、長い間隔と短い間隔の差が目立ちます。",
+    "stable": [
+      "HRVとは何が違う？",
+      "HRVは変化の大きさ、ここでは変化のなめらかさを見ます。間隔が徐々に伸び縮みしてもリズムは安定します。急な変化が多いほど点数が下がります。この値だけで不整脈は判断できません。"
+    ],
+    "energy": [
+      "活力はどう見る？",
+      "活動量やその時間帯、睡眠、心拍、呼吸を見ます。散歩中にいつもより早く休みたがることはありませんか？"
+    ],
+    "recovery": [
+      "回復とは？",
+      "運動をやめてから心拍と呼吸が安静時に近づく様子です。「安静時の落ち着き」は落ち着いているときの状態を見ます。"
+    ],
+    "calm": [
+      "休んでいるときに何を見る？",
+      "静かに休む時間、心拍、呼吸、拍の間隔の変化を見ます。横になっていても、心拍や呼吸が速いことがあります。"
+    ]
+  },
+  "ko": {
+    "title": "심장 박동 사이의 간격은 어떻게 달라지나요?",
+    "hrv": "심장이 뛰는 간격은 조금씩 달라져요. HRV는 그 변화의 크기를 보여 줘요. 반려견은 쉴 때도 숨을 들이쉬고 내쉴 때 심박수가 조금씩 달라질 수 있어요.",
+    "rmssd": "연속된 두 박동 간격의 차이를 봐요. 수치가 클수록 바로 앞 간격과의 차이가 커요.",
+    "sdnn": "기록 전체에서 심장이 뛰는 간격이 얼마나 다양했는지 봐요. 수치가 클수록 간격의 차이가 커요.",
+    "stable": [
+      "HRV와 어떻게 다른가요?",
+      "HRV는 변화의 크기를, 여기서는 얼마나 부드럽게 변하는지 봐요. 간격이 서서히 변해도 리듬은 안정적일 수 있어요. 갑작스러운 변화가 잦으면 점수가 내려가요. 이 점수만으로 부정맥을 판단할 수 없어요."
+    ],
+    "energy": [
+      "활력은 어떻게 알 수 있나요?",
+      "하루 활동량과 활동 시간대, 수면, 심박, 호흡을 살펴봐요. 산책할 때 평소보다 일찍 쉬고 싶어 하는지도 봐 주세요."
+    ],
+    "recovery": [
+      "회복이란 무엇인가요?",
+      "활동을 멈춘 뒤 심박과 호흡이 쉬는 수준으로 돌아가는 과정을 봐요. 휴식 안정도는 편하게 쉴 때의 모습을 봐요."
+    ],
+    "calm": [
+      "쉴 때는 무엇을 보나요?",
+      "조용히 쉬는 시간과 심박, 호흡, 박동 간격의 변화를 봐요. 가만히 누워 있어도 심박이나 호흡이 빠를 수 있어요."
+    ]
+  }
+};
  function explainHRV(){
   if(state.tab==='deep'&&!state.detail)document.querySelectorAll('#app .dp-owner-deep .dp129-hrv-details').forEach(n=>n.remove());
  }
@@ -97,9 +157,9 @@
   const page=document.querySelector('#app .dp-owner-deep');if(!page)return;
   const x=glossary[state.lang]||glossary.en;
   const keys=Number(state.deepType)===0?['hrv','stable']:['energy','recovery','calm'];
-  const period=Number(state.range)>1;
+  if(Number(state.range)>1)return;
   for(const key of keys){
-   const host=period?page.querySelector('.dp215-guidance.dp222-summary-body'):page.querySelector('.dp215-guidance[data-dp215-metric="'+key+'"]');
+   const host=page.querySelector('.dp215-guidance[data-dp215-metric="'+key+'"]');
    if(!host||host.querySelector('[data-meaning48="'+key+'"]'))continue;
    const info=document.createElement('details');
    info.dataset.meaning48=key;info.dataset.userText='true';
@@ -116,7 +176,7 @@
    }
    info.append(body);
    const reason=host.querySelector(':scope>.dp215-reason');
-   if(period||!reason)host.append(info);else reason.after(info);
+   if(!reason)host.append(info);else reason.after(info);
   }
  }
  function alignRelatedButton(){

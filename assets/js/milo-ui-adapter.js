@@ -27,12 +27,12 @@
  function mainDeep(){
   const main=$('.app-main .dp-owner-deep');if(!main||state.detail)return;
   const n=Number(state.range)||1,selected=selectedDay();
+  if(n!==1&&state.deepType!==1)return;
   const rows=n===1?engine.dayRows(selected):engine.inRange(selected,n),stats=engine.describe(rows);
   const dpQuality=$('.dp-range-quality',main);
   if(dpQuality)dpQuality.textContent=stats.pairedValid?T(`本期間有 ${new Set(rows.filter(r=>r.quality==='valid').map(r=>r.localDate)).size} 天量測記錄；尚不能將短時間記錄當成全天分數。`,`Recorded observations are available; short sessions do not establish full-day scores.`,`短時間記録を1日分のスコアとして扱いません。`,`단시간 기록을 하루 전체 점수로 사용하지 않습니다.`):T('本期間尚無可用的實測資料。','No usable recorded readings in this period.','この期間に測定記録はありません。','해당 기간에 실측 자료가 없습니다.');
   if(state.deepType===0){
-   const head=$('.dp903-overview-copy > p',main);
-   if(head)head.textContent=stats.pairedValid?T('已取得實測心率與呼吸；完整心肺分數仍需已驗證基準及其他指標。','Heart and breathing measured; the full score needs verified reference and additional inputs.','心拍・呼吸は測定済み。他の指標と基準が必要です。','심박과 호흡 실측 완료, 종합 점수는 추가 근거가 필요합니다.'):T('目前沒有可計分的實測資料。','No scorable measured data for this period.','採点可能な記録がありません。','점수 산정에 필요한 자료가 없습니다.');
+
    for(const kind of ['heart','breath']){
     const card=$(`[data-dp903-metric="${kind}"]`,main);if(!card)continue;
     const p=$('.dp903-metric-left > p',card);
@@ -52,9 +52,6 @@
   }else if(state.deepType===1){
    const p=$('.dp1052-sleep-reason, .dp1054-sleep-copy > p, .dp-owner-sleep .dp-owner-status-heading p',main);
    if(p)p.textContent=T('這次只有白天心率與呼吸；沒有夜間連續動靜與睡眠紀錄，不能推算睡眠分數。','Only daytime rates were recorded; no verified overnight movement or sleep data.','夜間の動静・睡眠データがないため睡眠スコアを計算できません。','야간 동작 및 수면 데이터가 없어 수면 점수를 계산할 수 없습니다.');
-  }else if(state.deepType===2){
-   const p=$('.dp901-overall-desc',main);
-   if(p)p.textContent=T('本次缺少經驗證的動靜與活動停止時間，無法評估精力、兩分鐘恢復及放鬆狀態。','Verified motion and post-exercise start times were not captured; energy and recovery remain unavailable.','活動量・運動終了時刻の検証データがありません。','검증된 활동량과 운동 종료 시점이 없습니다.');
   }
   const date=$('#deepDayDate',main);if(date){const bounds=deepDateBounds();date.min=bounds.min;date.max=bounds.max;if(n===1)date.value=selectedDay();}
  }

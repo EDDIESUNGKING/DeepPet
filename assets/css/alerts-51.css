@@ -1,0 +1,16 @@
+/* The two columns always compare the same metric, unit and animal. */
+#app .dp288-event .dp51-title{display:block;font-size:17px;font-weight:800;color:#232837;line-height:1.32;text-wrap:balance}
+#app .dp288-event .dp51-when{display:block;font-size:12px;line-height:1.45;color:#59657a;margin:5px 0 10px}
+#app .dp288-event .dp51-values{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;font-variant-numeric:tabular-nums}
+#app .dp288-event .dp51-values>div{display:flex;flex-direction:column;gap:3px;min-width:0;border-radius:12px;background:#f4f6fb;padding:9px;color:#526078;line-height:1.35}
+#app .dp288-event .dp51-values>div strong{color:#141e33;font-size:clamp(14px,3.9vw,17px);font-weight:750}
+#app .dp288-event:not(.dp51-neutral) .dp51-values>div:last-child{background:#fff2eb;color:#98451a}
+#app .dp288-event .dp51-change{font-size:14px;color:#28364d;font-weight:700;margin:9px 0 2px;line-height:1.4;font-variant-numeric:tabular-nums}
+#app .dp288-event .dp51-note{color:#526078;display:block;line-height:1.45;font-size:12px;margin:5px 0 0}
+#app .dp288-event .dp51-peer{margin-top:8px;font-size:13px;padding:6px 0;color:#41526d}
+#app .dp288-event:not(.dp51-neutral){border-color:#f6d9cc}
+#app .dp288-event.dp51-neutral{border-color:#e3e8f4}
+#app .dp288-event .dp288-emergency{line-height:1.5;font-size:13px}
+
+
+#app .dp288-event .dp51-unit{font-size:12px;font-weight:600;white-space:nowrap}

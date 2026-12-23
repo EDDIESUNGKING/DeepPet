@@ -1,0 +1,11 @@
+/* A single date control and independent day cards. */
+#app#app#app#app .deep-themed .dp51-day .deep-day-picker-actions{display:grid!important;grid-template-columns:44px minmax(0,1fr) 44px!important;gap:8px!important}
+#app#app#app#app .deep-themed .dp51-day .deep-day-picker-actions :is(input,button){width:100%!important;min-width:0!important;min-height:44px!important;margin:0!important;box-sizing:border-box}
+#app#app#app#app .deep-themed .dp51-day .deep-day-arrow{display:grid!important;place-items:center!important;padding:0!important}
+#app#app#app#app .deep-themed .dp51-day input.deep-date-input{font-size:15px!important;font-weight:700!important;text-align:center!important;color:#15243b!important}
+#app#app#app#app .dp-owner-deep .dp51-group,
+#app#app#app#app .dp-owner-deep .dp51-group>.dp903-metric-list{padding:0!important;border:none!important;background:none!important;box-shadow:none!important;margin:0!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+#app#app#app#app .dp-owner-deep .dp51-group .dp222-child{margin:0!important;min-width:0;box-sizing:border-box}
+#app#app#app#app .dp-owner-deep .dp51-group .dp215-guidance:empty{display:none}
+#app#app#app#app .dp-owner-deep:is(.deep-theme-heart,.deep-theme-activity)>.dp21-period-calendar{margin-top:14px!important}
+

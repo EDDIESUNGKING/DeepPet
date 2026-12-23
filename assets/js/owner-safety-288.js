@@ -2,44 +2,201 @@
 (function(root){'use strict';
 const F=Number.isFinite, esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const words={
-zht:{start:'開始照顧自己的寵物',startText:'建立寵物檔案，連接項圈或先免費記錄健康資料。',create:'建立我的寵物',baseline:'個體健康基準',group:'目前採用群體參考',learning:'正在累積有效量測',ready:'個體基準已開始套用',pending:'已累積14個有效日，下一個有效量測日開始套用校正',limited:'已滿14個有效日，但部分資料仍不足以校正',explain:'依犬貓種類、品種資料、年齡及體型建立初始參考；有效資料累積後，再依個體狀態調整。',safety:'個體基準不會取消極端數值警戒，也不能排除疾病。',days:'有效日',heart:'心率',breath:'呼吸頻率',emergency:'如果現在出現呼吸困難或昏厥，請立即送往急診獸醫。',red:'呼吸費力、牙齦或舌頭發藍／灰白、倒下或無法站立，都需要立即就醫。不要等待下一次量測。',action:'停止活動，保持安靜及涼爽，盡快聯絡急診獸醫並安全送醫；不要自行給藥。',observe:'如果沒有上述症狀，確認寵物是否剛活動或興奮；在安靜狀態查看變化。持續偏離平常或精神不佳，請聯絡獸醫。',short:'短吻犬（如巴哥、法鬥）較容易有氣道問題。平時呼吸聲較大不等於安全。',event:'異常事件：下一步怎麼做',historical:'此為已記錄事件，不代表目前仍在發生；請先確認寵物現在的狀態。',sample:'展示／來源未確認的事件，不是即時醫療警報。',rate:'頻率變化不等於已確認呼吸困難或心臟疾病。',low:'偏低',high:'偏高',setup:'先完成基本資料',visit:'前往健康管理'},
-zh:{start:'开始照顾自己的宠物',startText:'建立宠物档案，连接项圈或先免费记录健康资料。',create:'建立我的宠物',baseline:'个体健康基准',group:'目前采用群体参考',learning:'正在累积有效测量',ready:'个体基准已开始应用',pending:'已累积14个有效日，下一个有效测量日开始应用校正',limited:'已满14个有效日，但部分数据仍不足以校正',explain:'根据犬猫种类、品种资料、年龄及体型建立初始参考；有效数据累积后，再按个体状态调整。',safety:'个体基准不会取消极端数值警戒，也不能排除疾病。',days:'有效日',heart:'心率',breath:'呼吸频率',emergency:'如果现在出现呼吸困难或昏厥，请立即送往急诊兽医。',red:'呼吸费力、牙龈或舌头发蓝／灰白、倒下或无法站立，都需要立即就医。不要等待下一次测量。',action:'停止活动，保持安静及凉爽，尽快联系急诊兽医并安全送医；不要自行给药。',observe:'如果没有上述症状，确认宠物是否刚活动或兴奋；在安静状态查看变化。持续偏离平常或精神不佳，请联系兽医。',short:'短吻犬（如巴哥、法斗）较容易有气道问题。平时呼吸声较大不等于安全。',event:'异常事件：下一步怎么做',historical:'这是已记录事件，不代表目前仍在发生；请先确认宠物现在的状态。',sample:'演示／来源未确认的事件，不是实时医疗警报。',rate:'频率变化不等于已确认呼吸困难或心脏疾病。',low:'偏低',high:'偏高',setup:'先完善基本资料',visit:'前往健康管理'},
-en:{start:'Start caring for your own pet',startText:'Create a pet profile, pair a collar, or start free health records.',create:'Add my pet',baseline:'Personal health baseline',group:'Using group reference',learning:'Collecting valid readings',ready:'Personal reference in use',pending:'14 valid days collected; calibration can apply from the next eligible measurement day',limited:'14 valid days reached; some channels still need eligible data',explain:'Initial references use species, breed information, age and size; eligible readings then personalize the reference.',safety:'Personalization does not remove extreme-value safety checks or rule out disease.',days:'valid days',heart:'Heart rate',breath:'Breathing rate',emergency:'If breathing is difficult or your pet collapses now, seek emergency veterinary care immediately.',red:'Labored breathing, blue or gray/pale gums or tongue, collapse or inability to stand require immediate care. Do not wait for another reading.',action:'Stop activity, keep your pet calm and cool, contact an emergency vet and travel safely. Do not give unprescribed medication.',observe:'If there are no such signs, check whether your pet was recently active or excited. Review readings at rest. Contact your vet if changes persist or your pet seems unwell.',short:'Short-nosed dogs such as pugs and French bulldogs are more prone to airway problems. Habitual noisy breathing does not mean it is safe.',event:'Recorded change: what to do next',historical:'This is a recorded event, not proof it is still happening. Check your pet’s current condition.',sample:'Demo or unconfirmed-source event, not a live medical alert.',rate:'A rate change alone does not confirm breathing distress or heart disease.',low:'Low',high:'High',setup:'Complete your pet profile first',visit:'Open health management'},
-ko:{start:'내 반려동물 돌봄 시작',startText:'반려동물 프로필을 만들고 목걸이를 연결하거나 무료 건강 기록부터 시작하세요.',create:'내 반려동물 추가',baseline:'개별 건강 기준',group:'집단 참고값 적용 중',learning:'유효 측정 수집 중',ready:'개별 기준 적용 중',pending:'유효 14일 수집, 다음 유효 측정일부터 보정 적용 가능',limited:'유효 14일 달성, 일부 항목은 보정 자료 부족',explain:'종류, 품종 정보, 나이, 체격으로 초기 참고값을 설정한 후 적합한 측정값으로 조정합니다.',safety:'개별 기준은 극단값 경고를 해제하거나 질병을 배제하지 않습니다.',days:'유효 일수',heart:'심박수',breath:'호흡수',emergency:'지금 호흡 곤란이나 실신이 있으면 즉시 응급 동물병원으로 가세요.',red:'힘든 호흡, 파랗거나 회색·창백한 잇몸 또는 혀, 쓰러짐이나 기립 불능은 즉시 진료가 필요합니다. 다음 측정을 기다리지 마세요.',action:'활동을 멈추고 안정되고 시원한 환경을 유지하며 응급 동물병원에 연락해 안전하게 이동하세요. 임의로 약을 투여하지 마세요.',observe:'이러한 증상이 없다면 최근 운동이나 흥분 여부를 확인하고 안정 시 측정값을 비교하세요. 변화가 지속되거나 상태가 나쁘면 수의사에게 문의하세요.',short:'퍼그와 프렌치 불도그 같은 단두종은 기도 문제가 더 흔합니다. 평소 호흡 소음이 있다고 안전한 것은 아닙니다.',event:'기록된 변화: 다음 행동',historical:'기록된 이벤트이며 현재도 지속됨을 뜻하지 않습니다. 지금 상태를 확인하세요.',sample:'데모 또는 출처 미확인 이벤트로 실시간 의료 경보가 아닙니다.',rate:'심박수나 호흡수 변화만으로 호흡 곤란 또는 심장 질환을 확정할 수 없습니다.',low:'낮음',high:'높음',setup:'반려동물 프로필 먼저 작성',visit:'건강 관리 열기'}};
+zht:{start:'開始照顧自己的寵物',startText:'建立寵物檔案，連接項圈或先免費記錄健康資料。',create:'建立我的寵物',baseline:'個體健康基準',group:'目前採用群體參考',learning:'正在累積有效量測',ready:'個體基準已開始套用',pending:'已累積14個有效日，下一個有效量測日開始套用校正',limited:'已滿14個有效日，但部分資料仍不足以校正',explain:'依犬貓種類、品種資料、年齡及體型建立初始參考；有效資料累積後，再依個體狀態調整。',safety:'個體基準不會取消極端數值警戒，也不能排除疾病。',days:'有效日',heart:'心率',breath:'呼吸頻率',emergency:'如果現在出現呼吸困難或昏厥，請立即送往急診獸醫。',red:'呼吸費力、牙齦或舌頭發藍／灰白、倒下或無法站立，都需要立即就醫。不要等待下一次量測。',action:'停止活動，保持安靜及涼爽，盡快聯絡急診獸醫並安全送醫；不要自行給藥。',observe:'如果沒有上述症狀，確認寵物是否剛活動或興奮；在安靜狀態查看變化。持續偏離平常或精神不佳，請聯絡獸醫。',short:'短吻犬（如巴哥、法鬥）較容易有氣道問題。平時呼吸聲較大不等於安全。',historical:'此為已記錄事件，不代表目前仍在發生；請先確認寵物現在的狀態。',sample:'展示／來源未確認的事件，不是即時醫療警報。',rate:'頻率變化不等於已確認呼吸困難或心臟疾病。',low:'偏低',high:'偏高',setup:'先完成基本資料',visit:'前往健康管理'},
+zh:{start:'开始照顾自己的宠物',startText:'建立宠物档案，连接项圈或先免费记录健康资料。',create:'建立我的宠物',baseline:'个体健康基准',group:'目前采用群体参考',learning:'正在累积有效测量',ready:'个体基准已开始应用',pending:'已累积14个有效日，下一个有效测量日开始应用校正',limited:'已满14个有效日，但部分数据仍不足以校正',explain:'根据犬猫种类、品种资料、年龄及体型建立初始参考；有效数据累积后，再按个体状态调整。',safety:'个体基准不会取消极端数值警戒，也不能排除疾病。',days:'有效日',heart:'心率',breath:'呼吸频率',emergency:'如果现在出现呼吸困难或昏厥，请立即送往急诊兽医。',red:'呼吸费力、牙龈或舌头发蓝／灰白、倒下或无法站立，都需要立即就医。不要等待下一次测量。',action:'停止活动，保持安静及凉爽，尽快联系急诊兽医并安全送医；不要自行给药。',observe:'如果没有上述症状，确认宠物是否刚活动或兴奋；在安静状态查看变化。持续偏离平常或精神不佳，请联系兽医。',short:'短吻犬（如巴哥、法斗）较容易有气道问题。平时呼吸声较大不等于安全。',historical:'这是已记录事件，不代表目前仍在发生；请先确认宠物现在的状态。',sample:'演示／来源未确认的事件，不是实时医疗警报。',rate:'频率变化不等于已确认呼吸困难或心脏疾病。',low:'偏低',high:'偏高',setup:'先完善基本资料',visit:'前往健康管理'},
+en:{start:'Start caring for your own pet',startText:'Create a pet profile, pair a collar, or start free health records.',create:'Add my pet',baseline:'Personal health baseline',group:'Using group reference',learning:'Collecting valid readings',ready:'Personal reference in use',pending:'14 valid days collected; calibration can apply from the next eligible measurement day',limited:'14 valid days reached; some channels still need eligible data',explain:'Initial references use species, breed information, age and size; eligible readings then personalize the reference.',safety:'Personalization does not remove extreme-value safety checks or rule out disease.',days:'valid days',heart:'Heart rate',breath:'Breathing rate',emergency:'If breathing is difficult or your pet collapses now, seek emergency veterinary care immediately.',red:'Labored breathing, blue or gray/pale gums or tongue, collapse or inability to stand require immediate care. Do not wait for another reading.',action:'Stop activity, keep your pet calm and cool, contact an emergency vet and travel safely. Do not give unprescribed medication.',observe:'If there are no such signs, check whether your pet was recently active or excited. Review readings at rest. Contact your vet if changes persist or your pet seems unwell.',short:'Short-nosed dogs such as pugs and French bulldogs are more prone to airway problems. Habitual noisy breathing does not mean it is safe.',historical:'This is a recorded event, not proof it is still happening. Check your pet’s current condition.',sample:'Demo or unconfirmed-source event, not a live medical alert.',rate:'A rate change alone does not confirm breathing distress or heart disease.',low:'Low',high:'High',setup:'Complete your pet profile first',visit:'Open health management'},
+ko:{start:'내 반려동물 돌봄 시작',startText:'반려동물 프로필을 만들고 목걸이를 연결하거나 무료 건강 기록부터 시작하세요.',create:'내 반려동물 추가',baseline:'개별 건강 기준',group:'집단 참고값 적용 중',learning:'유효 측정 수집 중',ready:'개별 기준 적용 중',pending:'유효 14일 수집, 다음 유효 측정일부터 보정 적용 가능',limited:'유효 14일 달성, 일부 항목은 보정 자료 부족',explain:'종류, 품종 정보, 나이, 체격으로 초기 참고값을 설정한 후 적합한 측정값으로 조정합니다.',safety:'개별 기준은 극단값 경고를 해제하거나 질병을 배제하지 않습니다.',days:'유효 일수',heart:'심박수',breath:'호흡수',emergency:'지금 호흡 곤란이나 실신이 있으면 즉시 응급 동물병원으로 가세요.',red:'힘든 호흡, 파랗거나 회색·창백한 잇몸 또는 혀, 쓰러짐이나 기립 불능은 즉시 진료가 필요합니다. 다음 측정을 기다리지 마세요.',action:'활동을 멈추고 안정되고 시원한 환경을 유지하며 응급 동물병원에 연락해 안전하게 이동하세요. 임의로 약을 투여하지 마세요.',observe:'이러한 증상이 없다면 최근 운동이나 흥분 여부를 확인하고 안정 시 측정값을 비교하세요. 변화가 지속되거나 상태가 나쁘면 수의사에게 문의하세요.',short:'퍼그와 프렌치 불도그 같은 단두종은 기도 문제가 더 흔합니다. 평소 호흡 소음이 있다고 안전한 것은 아닙니다.',historical:'기록된 이벤트이며 현재도 지속됨을 뜻하지 않습니다. 지금 상태를 확인하세요.',sample:'데모 또는 출처 미확인 이벤트로 실시간 의료 경보가 아닙니다.',rate:'심박수나 호흡수 변화만으로 호흡 곤란 또는 심장 질환을 확정할 수 없습니다.',low:'낮음',high:'높음',setup:'반려동물 프로필 먼저 작성',visit:'건강 관리 열기'}};
 function baselineStatus(b){const r=b?.canonicalReference||{},n=Number.isInteger(b?.days)?Math.max(0,Math.min(14,b.days)):0;return {n,phase:n===0?'group':n<14?'learning':!b.todayPersonalizationReady?'pending':(r.personalHeartWeight>0&&r.personalBreathWeight>0)?'ready':'limited',heartWeight:r.personalHeartWeight||0,breathWeight:r.personalBreathWeight||0};}
 function eventModel(f,source,short){if(!f||!['heart','breath'].includes(f.kind)||!['high','low'].includes(f.type)||!Number.isInteger(f.minute)||f.minute<0||f.minute>=1440||!/^\d{4}-\d{2}-\d{2}$/.test(f.date||''))return null;const readings=[f.kind,f.peer].filter(k=>['heart','breath'].includes(k)&&F(f.values?.[k])&&f.values[k]>0).map(k=>({kind:k,value:f.values[k],unit:k==='heart'?'bpm':'/min'}));return {date:f.date,time:`${String(Math.floor(f.minute/60)).padStart(2,'0')}:${String(f.minute%60).padStart(2,'0')}${Number.isInteger(f.second)?':'+String(f.second).padStart(2,'0'):''}`,readings,direction:f.type,source:source==='real'?'real':'unconfirmed',short:short===true};}
 root.DeepPetOwnerSafety288=Object.freeze({version:'10.288',words,baselineStatus,eventModel});
 if(typeof document==='undefined'||typeof state==='undefined'||typeof render!=='function')return;
 function put(host,cls,html,where='afterbegin'){let e=host.querySelector(':scope > .'+cls);if(!e){e=document.createElement('section');e.className=cls+' dp288-card';host.insertAdjacentElement(where,e);}if(e.dataset.markup!==html){e.innerHTML=html;e.dataset.markup=html;}}
 function sourceAt(date){try{const a=(root.DeepPetSignalScoring?.getDaily?.(state.dog)||[]).filter(x=>x.date===date);return a.length===1?root.DeepPetUnifiedDeep?.sourceKind(a[0]):null;}catch{return null;}}
-function sync(){if(state.dpExternalPublic)return;const main=document.querySelector('#app #main-scroll'),page=main?.querySelector('.app-pad');if(!page||page.querySelector('.dp-gallery-loading,.dp258-pending'))return;const l=words[state.lang]||words.en,blank=selectedBlank();
-// The investor demo remains LAFA. The owner path explicitly creates a separate pet.
-page.querySelectorAll('.dp288-start,.dp288-baseline').forEach(e=>e.remove());
-const f=state.dp1059AlertFocus,valid=state.tab==='deep'&&state.detail==='dp90-waveform'&&f?.pet===state.dog&&f.date===state.dp90WaveDate&&f.kind===state.dp90WaveKind&&f.minute===state.dp932WaveMinute;
-if(valid){
- const m=eventModel(f,sourceAt(f.date),root.DeepPetUnifiedDeep?.breedProfile(currentDog())?.respiratoryAttention);
- if(m){
-  const host=page.querySelector('.dp1065-evidence-card')||page;
-  for(const old of page.querySelectorAll('.dp288-event,.dp46-advice'))if(old.parentElement!==host)old.remove();
-  const preset=root.DeepPetPresentationMode299?.eligible?.()===true;
-  const source=m.source==='real'?dp42Words('事件紀錄','事件记录','Recorded event','記録されたイベント','기록된 이벤트'):
-   preset?dp42Words('預載紀錄','预载记录','Preloaded record','サンプル記録','샘플 기록'):
-   dp42Words('來源待確認','来源待确认','Source unconfirmed','記録元未確認','출처 미확인');
-  put(host,'dp288-event',`<b>${esc(l.event)}</b><p class="dp288-muted">${esc(source+' · '+m.date+' '+m.time)}</p>${m.readings.map(x=>`<div class="dp288-value">${esc(l[x.kind])} <strong>${esc(x.value.toFixed(1)+' '+x.unit)}</strong></div>`).join('')}<strong class="dp288-emergency">${esc(l.emergency)}</strong>`);
-  put(host,'dp46-advice',`<p>${esc(l.red)}</p><p>${esc(l.action)}</p><p>${esc(l.observe)}</p>${m.short?`<p>${esc(l.short)}</p>`:''}<p class="dp288-muted">${esc(l.rate)}</p>`,'beforeend');
-  const head=page.querySelector(':scope > .dp-independent-head');
-  const card=host.querySelector(':scope > .dp288-event'),steps=host.querySelector(':scope > .dp46-advice');
-  if(head&&head!==page.firstElementChild)page.prepend(head);
-  if(host===page&&head&&card&&head.nextElementSibling!==card)head.after(card);
-  if(card&&steps&&host===page&&card.nextElementSibling!==steps)card.after(steps);
-  page.classList.add('dp46-alert-view');
+// R51. Open a day on its latest confirmed event. A chart extremum alone
+// never produces an alert. Explicit selection always wins over this default.
+const T=(tw,cn,en,ja,ko)=>({zht:tw,zh:cn,en,ja,ko})[state.lang]||en;
+const stamp=n=>String(n).padStart(2,'0');
+const pretty=n=>(Math.round(n*10)/10).toFixed(1).replace(/\.0$/,'');
+const rate=k=>k==='heart'?T('心率','心率','Heart rate','心拍数','심박수'):T('呼吸頻率','呼吸频率','Breathing rate','呼吸数','호흡수');
+const unit=k=>k==='heart'?T('次/分','次/分','bpm','回/分','회/분'):T('次/分','次/分','breaths/min','回/分','회/분');
+const positive=v=>F(v)&&v>0;
+const midnight=d=>/^\d{4}-\d\d-\d\d$/.test(d||'')?Date.parse(d+'T00:00:00Z'):NaN;
+const sameView=()=>!state.dpExternalPublic&&!state.emptyPreview&&state.tab==='deep'&&
+ state.detail==='dp90-waveform'&&['heart','breath'].includes(state.dp90WaveKind)&&
+ (state.dp905WaveMode==='day'||![7,30].includes(Number(state.dp905WaveRange||state.range)))&&
+ F(midnight(state.dp90WaveDate))&&state.dp90WaveDate<=iso(localDate())&&!selectedBlank();
+function dayEvents(day){
+ const api=root.DeepPetRefine275;
+ if(!api)return [];
+ return api.flatten(api.events(day)).filter(e=>e&&e.date===day&&
+  ['heart','breath'].includes(e.kind)&&['high','low'].includes(e.type)&&positive(e.value)&&
+  Number.isInteger(e.minute)&&e.minute>=0&&e.minute<1440&&
+  (e.second==null||Number.isInteger(e.second)&&e.second>=0&&e.second<60))
+  .sort((a,b)=>b.minute-a.minute||(b.second??0)-(a.second??0));
+}
+function selectEvent(){
+ if(!sameView()||state.dp1059AlertFocus||state.dp932WaveMinute!=null||state.modal)return;
+ const kind=state.dp90WaveKind,day=state.dp90WaveDate,rows=dayEvents(day),
+  picked=rows.find(e=>e.kind===kind);
+ if(!picked)return;
+ const other=rows.find(e=>e.kind!==kind&&e.type===picked.type&&e.minute===picked.minute&&
+  (e.second??null)===(picked.second??null));
+ const values={[kind]:picked.value};if(other)values[other.kind]=other.value;
+ state.dp1059AlertFocus={pet:state.dog,date:day,minute:picked.minute,second:picked.second??null,
+   kind,peer:other?.kind||null,values,type:picked.type};
+ state.dp932WaveMinute=picked.minute;
+}
+const average=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+function sourceFor(row){
+ const api=root.DeepPetUnifiedDeep;
+ if(!row||row.unified?.date&&row.unified.date!==row.date)return null;
+ const owner=api?.periodOwner?.(row);
+ if(owner!==String(state.dog)&&(!owner||owner==='conflict'||typeof dpCurrentPetId!=='function'||owner!==String(dpCurrentPetId())))return null;
+ const source=api?.sourceKind?.(row);
+ if(!['real','synthetic'].includes(source))return null;
+ if(state.dog===0&&root.DeepPetMiloAdaptiveScores){
+  if((source==='synthetic')!==root.DeepPetMiloAdaptiveScores.usesFixture(row.date))return null;
+ }else if((source==='real')!==!!dpUsesRealMeasurements(state.dog))return null;
+ if(source==='real'&&state.dog!==0&&(row.source!=='20hz-waveform'||row.integrity?.realEvidenceValid!==true))return null;
+ return source;
+}
+// For a resting alert, compare to other quiet minutes in the same time band.
+// A day contributes once, even if it has many more samples. Snapshots with
+// only hourly means use the corresponding clock hour and are labelled as such.
+function dayMean(row,k,hour,mode,source){
+ if(!row||!F(row.scores?.[k]??row.unified?.scores?.[k]))return null;
+ let signals;
+ if(source==='synthetic'){
+  if(state.dog===0){
+   signals=root.DeepPetMiloAdaptiveScores?.viewFor?.(row.unified,row.date);
+   if(!signals)return null;
+  }else{
+   const snap=root.DeepPetLazyData?.aggregate?.(state.dog,row.date);
+   if(!snap||mode==='quiet'||mode==='active')return null;
+   const x=hour==null?snap.daily?.[k]:snap.hourly?.[k]?.[hour];
+   return positive(x)?x:null;
+  }
+ }else{
+  signals=dpSignals(row.date,[k,'activity']);
  }
-}else{
- page.querySelectorAll('.dp288-event,.dp46-advice').forEach(el=>el.remove());
- page.classList.remove('dp46-alert-view');
+ const a=signals?.[k],moves=signals?.activity;
+ if(!a||a.length!==1440)return null;
+ const vals=[];
+ for(let i=0;i<1440;i++){
+  const h=Math.floor(i/60),v=a[i];
+  if(!positive(v)||hour!=null&&h!==hour)continue;
+  if(mode==='quiet'||mode==='active'){
+   const motion=moves?.[i];if(!F(motion)||motion<0||motion>100||(motion<=25)!==(mode==='quiet'))continue;
+  }
+  vals.push(v);
+ }
+ return vals.length>=(hour==null?30:10)?average(vals):null;
 }
+// A detector threshold, group reference or median is never called an average.
+function compareDay(day,k,event){
+ const rows=root.DeepPetSignalScoring?.getDaily?.(state.dog)||[],days=new Map();
+ for(const r of rows)if(r?.date&&r.date<=day)days.set(r.date,days.has(r.date)?null:r);
+ const row=days.get(day),source=sourceFor(row);
+ if(!source)return {};
+ if(event?.source==='rapid'&&source!=='real')return {};
+ const earlier=[...days.values()].filter(r=>r&&r.date<day&&midnight(r.date)>=midnight(day)-45*86400000&&sourceFor(r)===source)
+  .sort((a,b)=>b.date.localeCompare(a.date)).slice(0,14);
+ const hour=event?Math.floor(event.minute/60):null;
+ const mode=!event?'day':event.source==='activity-context-review'?'active':
+  ['waveform-severe-review','waveform-context-review','resting-respiratory-review'].includes(event.source)||
+   ['night-rest','day-rest'].includes(event.context)?'quiet':'hour';
+ const actual=dayMean(row,k,null,'day',source);
+ // Gallery snapshots have aggregate hourly values but no historical minute stream.
+ const scope=event&&source==='synthetic'&&state.dog!==0?'hour':mode;
+ const priors=earlier.map(x=>dayMean(x,k,hour,scope,source)).filter(positive);
+ return {actual,mean:priors.length>=3?average(priors):null,count:priors.length,scope,hour};
 }
-const previous=render;render=function(...a){const v=previous.apply(this,a);try{sync();}catch(e){console.error('DeepPet 288 guidance',e);}return v;};
+function heading(k,event){
+ const name=rate(k);
+ if(!event)return name+T(' · 當日平均',' · 当日平均',' · Daily average',' · 当日の平均',' · 당일 평균');
+ const up=event.type==='high',sustained=event.durationClass==='sustained',sudden=event.durationClass==='sudden';
+ const tw=sustained?(up?'持續偏高':'持續偏低'):sudden?(up?'驟升':'驟降'):(up?'升高':'降低');
+ const cn=sustained?(up?'持续偏高':'持续偏低'):sudden?(up?'骤升':'骤降'):(up?'升高':'降低');
+ const en=sustained?(up?'stayed high':'stayed low'):sudden?(up?'rose suddenly':'fell suddenly'):(up?'increased':'decreased');
+ const ja=sustained?(up?'高い状態が継続':'低い状態が継続'):sudden?(up?'急上昇':'急低下'):(up?'上昇':'低下');
+ const ko=sustained?(up?'지속적 상승':'지속적 저하'):sudden?(up?'급상승':'급감'):(up?'상승':'하락');
+ return T('異常事件：'+name+tw,'异常事件：'+name+cn,'Alert: '+name.toLowerCase()+' '+en,
+  '異常記録：'+name+'が'+ja,'이상 기록: '+name+' '+ko);
+}
+function contextText(c){
+ const n=c.count,clock=stamp(c.hour)+':00–'+stamp(c.hour)+':59';
+ const base=c.scope==='quiet'?T('休息時','休息时','At rest','安静時','휴식 중'):
+  c.scope==='active'?T('活動時','活动时','During activity','活動時','활동 중'):'';
+ const span=c.scope==='day'?'':(' · '+clock);
+ return T('先前 '+n+' 天紀錄','此前 '+n+' 天记录',n+' prior days','過去'+n+'日分','이전 '+n+'일')+span+(base?' · '+base:'');
+}
+function comparison(k,day,event){
+ let c={};try{c=compareDay(day,k,event);}catch{}
+ const value=event?.value??c.actual;
+ const actual=T('這次','这次','This time','今回','이번'),usual=T('平常平均','平常平均','Usual average','普段の平均','평소 평균');
+ const reading=x=>positive(x)?pretty(x)+' '+unit(k):'—';
+ const block=(label,v)=>'<div><span>'+esc(label)+'</span><strong>'+(positive(v)?pretty(v)+' <span class="dp51-unit">'+esc(unit(k))+'</span>':'—')+'</strong></div>';
+ let s='<div class="dp51-values">'+block(usual,c.mean)+block(event?actual:T('當日平均','当日平均','Daily average','当日平均','당일 평균'),value)+'</div>';
+ if(!positive(c.mean)||!positive(value)){
+  const daily=event&&positive(c.actual)?T('當日平均 ','当日平均 ','Daily average ','当日平均 ','당일 평균 ')+reading(c.actual)+' · ':'';
+  const missing=positive(value)?T('平常紀錄還不夠，暫時無法比較。','平常记录还不够，暂时无法比较。','Not enough past readings to compare.','比較できる記録がまだ足りません。','이전 기록이 부족해 비교할 수 없어요.'):
+   T('當日紀錄還不夠，暫時無法比較。','当日记录还不够，暂时无法比较。','Not enough readings on this day to compare.','この日の記録がまだ足りません。','당일 기록이 부족해 비교할 수 없어요.');
+  return s+'<p class="dp51-note">'+esc(daily+missing)+'</p>';
+ }
+ const base=Math.round(c.mean*10),delta=Math.round(value*10)-base;
+ if(!base)return s;
+ const trend=delta>0?T('比平常高','比平常高','Above usual','普段より高い','평소보다 높음'):
+   delta<0?T('比平常低','比平常低','Below usual','普段より低い','평소보다 낮음'):
+   T('和平常一樣','和平常一样','Same as usual','普段と同じ','평소와 같음');
+ const number=pretty(Math.abs(delta)/10)+' '+unit(k),pct=' ('+pretty(Math.abs(delta)*100/base)+'%)';
+ const change=!delta?trend:T(trend+' '+number,trend+' '+number,
+  number+(delta>0?' above usual':' below usual'),
+  '普段より '+number+(delta>0?' 高い':' 低い'),
+  '평소보다 '+number+(delta>0?' 높음':' 낮음'))+pct;
+ return s+'<div class="dp51-change">'+esc(change)+'</div><small class="dp51-note">'+esc(contextText(c))+'</small>';
+}
+function sync(){
+ const page=document.querySelector('#app #main-scroll .app-pad');
+ if(!page||page.querySelector('.dp-gallery-loading,.dp258-pending')||state.dpExternalPublic)return;
+ const l=words[state.lang]||words.en;
+ page.querySelectorAll('.dp288-start,.dp288-baseline').forEach(e=>e.remove());
+ const clear=()=>{page.querySelectorAll('.dp288-event,.dp46-advice').forEach(el=>el.remove());page.classList.remove('dp46-alert-view');};
+ if(!sameView()||page.classList.contains('dp21-period-detail')){clear();return;}
+ const day=state.dp90WaveDate,k=state.dp90WaveKind,f=state.dp1059AlertFocus;
+ const active=f?.pet===state.dog&&f.date===day&&f.kind===k&&f.minute===state.dp932WaveMinute;
+ const rows=dayEvents(day),selected=active?rows.find(e=>e.kind===k&&e.minute===f.minute&&(e.second??null)===(f.second??null)&&e.type===f.type):null;
+ const m=active&&positive(f.values?.[k])?eventModel(f,sourceAt(day),root.DeepPetUnifiedDeep?.breedProfile(currentDog())?.respiratoryAttention):null;
+ const event=m?{...selected,type:f.type,minute:f.minute,value:f.values[k],kind:k}:null;
+ const host=m&&page.querySelector('.dp1065-evidence-card')||page;
+ for(const old of page.querySelectorAll('.dp288-event,.dp46-advice'))if(old.parentElement!==host)old.remove();
+ const preset=root.DeepPetPresentationMode299?.eligible?.()===true;
+ const source=m?.source==='real'?T('事件紀錄','事件记录','Recorded event','記録されたイベント','기록된 이벤트'):
+  preset?T('預載紀錄','预载记录','Preloaded record','読み込み済みの記録','미리 불러온 기록'):
+  T('來源待確認','来源待确认','Source unconfirmed','記録元未確認','출처 미확인');
+ const peer=m?.readings?.find(x=>x.kind!==k);
+ const peerLine=peer?'<div class="dp288-value dp51-peer"><span>'+esc(T('同時的','同时的','At the same time · ','同時刻の','같은 시각 ')+rate(peer.kind))+'</span><strong>'+esc(pretty(peer.value)+' '+unit(peer.kind))+'</strong></div>':'';
+ const when=m?source+' · '+day+' '+m.time:day;
+ put(host,'dp288-event','<b class="dp51-title">'+esc(heading(k,event))+'</b><time class="dp51-when" data-user-text="true">'+esc(when)+'</time>'+
+  comparison(k,day,event)+peerLine+(m?'<strong class="dp288-emergency">'+esc(l.emergency)+'</strong>':''));
+ const card=host.querySelector(':scope > .dp288-event');
+ card.classList.toggle('dp51-neutral',!m);
+ const head=page.querySelector(':scope > .dp-independent-head');
+ if(head&&head!==page.firstElementChild)page.prepend(head);
+ if(host===page&&head&&head.nextElementSibling!==card)head.after(card);
+ if(m){
+  put(host,'dp46-advice',`<p>${esc(l.red)}</p><p>${esc(l.action)}</p><p>${esc(l.observe)}</p>${m.short?`<p>${esc(l.short)}</p>`:''}<p class="dp288-muted">${esc(l.rate)}</p>`,'beforeend');
+  const steps=host.querySelector(':scope > .dp46-advice');
+  if(steps&&host===page&&card.nextElementSibling!==steps)card.after(steps);
+ }else page.querySelectorAll('.dp46-advice').forEach(el=>el.remove());
+ page.classList.toggle('dp46-alert-view',!!m);
+}
+const previous=render;
+render=function(...a){
+ try{selectEvent();}catch(e){console.warn('Event lookup unavailable',e);}
+ const v=previous.apply(this,a);
+ try{sync();}catch(e){console.error('DeepPet event card',e);}return v;
+};
+
 root.addEventListener('click',e=>{const b=e.target.closest?.('[data-dp288="create"]');if(!b||state.dpExternalPublic)return;e.preventDefault();e.stopImmediatePropagation();openModal('pet-add');},true);
 try{sync();}catch(e){console.error('DeepPet 288 guidance',e);}
 })(typeof window==='undefined'?globalThis:window);

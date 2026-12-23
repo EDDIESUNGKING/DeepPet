@@ -8,7 +8,7 @@
  const band=n=>!good(n)?-1:n<20?4:n<60?3:n<80?2:n<90?1:0;
  const limit=t=>t>=3?10:t===2?6:t===1?5:2;
  const meta={
-  cardio:['心肺綜合狀態','Cardio-respiratory status','심폐 상태','心肺の状態'],heart:['心跳','Heart rate','심박','心拍'],breath:['呼吸','Breathing','호흡','呼吸'],
+  cardio:['心肺狀態','Heart & breathing','심폐 상태','心肺の状態'],heart:['心跳','Heart rate','심박','心拍'],breath:['呼吸','Breathing','호흡','呼吸'],
   hrv:['HRV','HRV','HRV','HRV'],stable:['心搏節奏穩定度','Heart Rhythm Stability','심박 안정도','拍動の安定度'],sleep:['睡眠休息','Sleep and rest','수면·휴식','睡眠と休息'],
   activityRecovery:['精力與恢復','Energy and recovery','활력·회복','活力と回復'],energy:['精力','Energy','활력','活力'],recovery:['活動後恢復','Post-activity recovery','활동 후 회복','活動後の回復'],
   calm:['放鬆平穩度','Calmness','안정도','落ち着き']
@@ -165,10 +165,14 @@
   if(state.tab!=='deep'||state.detail)return;
   const deep=document.querySelector('#app .dp-owner-deep');if(!deep)return;
   const d=[1,7,30].includes(Number(state.range))?Number(state.range):1,kind=Number(state.deepType);
-  const keys=kind===0?['cardio','heart','breath','hrv','stable']:kind===1?['sleep']:['activityRecovery','energy','recovery','calm'];
-  const targets=[...deep.querySelectorAll('.dp116-evidence-copy')];
-  targets.forEach((el,i)=>{const k=keys[i];if(k)paragraphs(el,summary(k,d));});
-  if(kind===1)deep.querySelectorAll('.dp73-narrative').forEach(el=>el.remove());
+  if(kind!==1&&d!==1)return;
+  for(const el of deep.querySelectorAll('.dp116-evidence-copy')){
+   const field=el.closest('[data-dp903-metric],[data-dp51-energy]')?.dataset;
+   const k=field?.dp903Metric||field?.dp51Energy||(kind===1?'sleep':null);
+   if(k)paragraphs(el,summary(k,d));
+  }
+  if(kind!==1)return;
+  deep.querySelectorAll('.dp73-narrative').forEach(el=>el.remove());
   // One observation/advice box per tab, not a repeated stack of alerts.
   const boxes=[...deep.querySelectorAll('.dp-deep-alert-reasons')];
   if(boxes.length){
@@ -179,7 +183,7 @@
      lang('期間觀察建議','Period observation','기간 관찰·제안','期間中の観察と提案');
    }
    const text=box.querySelector('.dp-deep-alert-lines');
-   if(text){const key=keys[0],data=summary(key,d);text.replaceChildren();const p=document.createElement('p');
+   if(text){const key='sleep',data=summary(key,d);text.replaceChildren();const p=document.createElement('p');
     p.className='dp127-observation-text';
     const primary=data.lines.find((x,i)=>data.roles?.[i]==='fact')||data.lines[1]||data.lines[0];
     const action=data.lines.find((x,i)=>data.roles?.[i]==='action');
