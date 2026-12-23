@@ -4371,7 +4371,30 @@ function qualityDayGrid(){
   return `<div class="quality-days-grid">${cells}</div><p class="quality-days-caption">${label3('此日曆顯示最近14個自然日；個體基準另外累計所有合格佩戴日，達14個有效日才建立，不要求連續。','This grid shows the last 14 calendar dates; this pet’s baseline counts 14 cumulative verified wear days, not necessarily consecutive.','최근 14일 일정이며 기준은 누적 유효 착용 14일로 계산됩니다.')}</p>`;
  }
  const start=16;return `<div class="quality-days-grid">${Array.from({length:14},(_,k)=>{const idx=start+k,date=demoRecords(state.dog)[idx]?.date||iso(dateAdd(localDate(),k-13)),q=qualityForDay(idx),valid=window.DeepPetUnifiedDeep.baselineEligible(unifiedGalleryInput(state.dog,date),currentDog()),available=!q.reasons.includes('no_record');return `<button data-action="quality-day" data-index="${idx}" data-available="${available}" class="${valid?'valid':'invalid'}"><span>${date.slice(5)}</span><strong>${valid?'✓':'×'}</strong></button>`}).join('')}</div><p class="quality-days-caption">${label3('✓ 表示當天確實佩戴且量測品質合格；× 表示當天未穿戴或資料不合格。必須累積 14 個有效穿戴日（不要求連續），才能啟用個體健康基準；單純過了 14 個日曆日不算。','✓ means a genuinely worn and valid recording day; × means not worn or invalid. A this pet’s baseline requires 14 valid wear days (not necessarily consecutive), not 14 calendar days.','✓ 유효 착용일, × 미착용/무효. 유효 착용일 14일이 필요합니다.')}</p>`;}
-function qualityDayDetail(){const i=Math.max(0,Math.min(29,Number(state.qualityDayIndex??29))),q=qualityForDay(i),date=demoRecords(state.dog)[i].date,n=x=>x===null||x===undefined?'N/A':x;return `<div class="quality-day-detail"><h3>${date} · ${q.valid?label3('有效量測日','Valid recording day','유효 측정일'):label3('未列入基準','Excluded from baseline','기준에서 제외')}</h3><p>${q.valid?label3('本日量測品質良好。','Today’s recording quality is good.','오늘 측정 품질이 좋습니다.'):label3('未通過：','Failed: ','미통과: ')+q.reasons.map(qualityIssueName).join('、')}</p><div class="quality-audit-grid"><div>${label3('時長','Duration','시간')} <b>${q.durationMin===null?'N/A':q.durationMin+' min'}</b></div><div>${label3('接觸','Contact','접촉')} <b>${q.contactPct===null?'N/A':Math.round(q.contactPct*100)+'%'}</b></div><div>${label3('活動干擾','Motion','움직임')} <b>${q.motionPct===null?'N/A':Math.round(q.motionPct*100)+'%'}</b></div><div>${label3('有效心搏','Clean intervals','유효 박동')} <b>${n(q.nnIntervals)}</b></div></div><p class="baseline-smallprint">${label3('僅供檢查互動和分數建立邏輯，非真實設備量測。','Recording quality follows valid readings.','센서 실측값이 아닙니다.')}</p></div>`;}
+function dp58BaselineDayStatus(counted){
+ return counted?dp48BL('已計入基準','已计入基准','Included in baseline','基準に使用','기준에 포함'):dp48BL('未計入基準','未计入基准','Not included in baseline','基準の対象外','기준에 미포함');
+}
+function qualityDayDetail(){
+ const i=Number(state.qualityDayIndex??29),t=dp48BL;
+ const demo=Number.isInteger(i)&&i>=0&&i<30&&!dpUsesRealMeasurements()&&!state.emptyPreview;
+ const day=demo&&demoRecords(state.dog)[i]?.date;
+ if(!day)return '<p>'+t('尚無當天紀錄。','暂无当天记录。','No record for this day.','この日の記録はありません。','이날의 기록이 없어요.')+'</p>';
+ const q=qualityForDay(i),shown=window.DP54Date.display(day);
+ const counted=(baselineProfile().window||[]).some(row=>row.date===day);
+ const status=dp58BaselineDayStatus(counted);
+ const note=counted?t('計算平常的心跳和呼吸時，會參考這一天。','计算平常的心跳和呼吸时，会参考这一天。','This day helps establish your pet’s usual heart rate and breathing.','普段の心拍と呼吸の目安に、この日の記録を使います。','이날의 기록을 평소 심박수와 호흡을 파악하는 데 사용해요.'):
+  t('當天的紀錄可供查看，不計入目前的 14 天基準。','当天的记录可供查看，不计入目前的 14 天基准。','You can view this day’s readings, but they do not count toward the current 14-day baseline.','この日の記録は確認できますが、現在の14日間の基準には含まれません。','이날의 기록은 볼 수 있지만 현재 14일 기준에는 포함되지 않아요.');
+ const pct=v=>Number.isFinite(v)&&v>=0&&v<=1?Math.round(v*100)+'%':'N/A';
+ const mins=Number.isFinite(q.durationMin)&&q.durationMin>=0?Math.floor(q.durationMin):null;
+ const h=Math.floor(mins/60),m=mins%60;
+ const duration=mins===null?'N/A':(h?h+t(' 小時 ',' 小时 ',' h ','時間','시간 '):'')+m+t(' 分',' 分',' min','分','분');
+ const items=[[t('記錄時間','记录时间','Time recorded','記録時間','기록 시간'),duration],
+  [t('接觸良好','接触良好','Good contact','接触良好','양호한 접촉'),pct(q.contactPct)],
+  [t('活動干擾','活动干扰','Motion interference','動きの影響','움직임 영향'),pct(q.motionPct)],
+  [t('有效心搏','有效心搏','Usable beats','有効な心拍','유효 심박'),Number.isFinite(q.nnIntervals)?q.nnIntervals:'N/A']];
+ const caption=t('以上為展示資料。','以上为展示数据。','Sample readings.','表示中のデータはサンプルです。','예시 기록이에요.');
+ return `<div class="quality-day-detail"><h3>${shown} · ${status}</h3><p>${note}</p><div class="quality-audit-grid">${items.map(([name,val])=>`<div>${name} <b>${val}</b></div>`).join('')}</div><p class="baseline-smallprint">${caption}</p></div>`;
+}
 // Number of calendar days with demo recordings for this individual pet. The count
 // of VALID days is calculated separately by baselineProfile(), after quality checks.
 // All fifteen showcase pets have comparable 30-day histories; new user-created pets start empty / accumulating.
@@ -4545,7 +4568,7 @@ function dp105BaselineContext(b){
 }
 function baselineDetail(){const b=baselineProfile(),days=Math.min(14,b.days),phase=baselinePhase(b);return `<div class="baseline-detail-wrap baseline-stage-${phase.key}">
  ${dp48Guide(b)}
- ${b.updatedOn?'<p class="dp48-baseline-dates">'+dp48BL('最近收集日期','最近收集日期','Latest day recorded','最終記録日','최근 기록일')+' · '+b.updatedOn+'</p>':''}
+ ${b.updatedOn?'<p class="dp48-baseline-dates">'+dp48BL('最近收集日期','最近收集日期','Latest day recorded','最終記録日','최근 기록일')+' · '+(dpUsesRealMeasurements()?b.updatedOn:window.DP54Date.display(b.updatedOn))+'</p>':''}
  ${days||dpUsesRealMeasurements()?qualityAuditCard():''}<h4>${dp48BL('本月基準紀錄','本月基准记录','This month’s baseline records','今月の基準の記録','이번 달 기준 기록')}</h4>${qualityDayGrid(b)}
  ${days>0?`<div class="baseline-summary-grid dp-baseline-mean-cards"><div class="dp-baseline-mean-card"><small>${dp48BL('近期紀錄','近期记录','Recent records','最近の記録','최근 기록')}</small>${dpDotScore(dpBaselineAverageScore(),'health')}<b>${dp48BL('近期平均分數','近期平均分数','Average score','平均スコア','평균 점수')}</b></div><div class="dp-baseline-stage-card"><small>${dp48BaselineTitle()}</small><strong>${b.ready?dp48BL('已建立','已建立','Ready','作成済み','완료'):dp48BL('自動收集中','自动收集中','Learning','自動集計中','자동 수집 중')}</strong><span class="dp-baseline-stage-count">${dp48Collected(days)}</span></div></div>
  <p class="baseline-mean-explain">${dpBaselineAverageExplanation()}</p>`:''}</div>`}
@@ -7476,7 +7499,7 @@ if(m==='empty-collar-guide')return f(label3('連接 DeepPet 項圈','Pair a Deep
  if(m==='pet-switch'){const core=showcasePetCore(),item=i=>{if(i==='blank')return `<button type="button" class="pet-switch-empty ${selectedBlank()?'active':''}" data-action="select-blank"><span class="pet-blank-avatar">${vicon('plus',23)}</span><span>${label3('空白／首次使用','No pet / First visit','반려동물 없음')}</span><small>${label3('完全沒有寵物或設備資料','No pet or device data','등록된 데이터 없음')}</small></button>`;const base=allPets()[i],pet={...base,...(state.petOverrides?.[i]||{})},face=dp58FaceAsset(i,pet),name=dp58FreshDisplayName(pet);return `<button type="button" class="pet-switch-item ${!selectedBlank()&&state.dog===i?'active':''}" data-action="select-pet" data-index="${i}"><img src="${esc(face)}" alt="${esc(name)}"/><span>${esc(name)}</span></button>`};return f(dpR34AllPetsLabel(),`<h3 class="dp-r34-roster-heading">${esc(dpR34RosterLabel())}</h3><div class="pet-switch-grid" data-dp34-core>${core.map(item).join('')}</div><h3 class="dp-r34-roster-heading">${esc(dpR34OtherPetsLabel())}</h3><div class="pet-switch-grid" data-dp34-other>${showcasePetOrder().filter(i=>!core.includes(i)).map(item).join('')}</div>`);}
  if(m==='show-summary'||m==='rhythm-detail')return f(window.DP47.title('health'),window.DP47.summaryHTML());
  if(m==='baseline-detail')return f(label3('14 天健康基準','14-day health baseline','14일 건강 기준'),baselineDetail());
- if(m==='quality-day')return f(label3('每日量測品質','Daily recording quality','일일 측정 품질'),qualityDayDetail());
+ if(m==='quality-day')return f(dp48BL('每日紀錄','每日记录','Daily record','1日の記録','일별 기록'),qualityDayDetail());
  if(m==='care-detail')return f(label3('今天怎麼陪我 · 恢復進展','Today’s care & recovery','오늘의 돌봄 및 회복'),recoveryProgressDetail());
  if(m==='dp-events')return f(label3('心肺時刻 · 7天回放','Heart & breathing · 7-day replay','심폐 순간 · 7일 다시보기'),dpEventDetail());
  if(m==='dp-solo')return f(label3('獨處安心觀察','Time alone insights','혼자 있는 시간'),dpSoloModal());
@@ -14456,7 +14479,7 @@ function dp54MetricIcon(age,detail){
    <section class="dp928-detail-panel"><div class="dp928-panel-heading"><span class="dp928-heading-icon">◉</span><div><h3>${t('近 30 天健康趨勢','30-day wellness trend','30일 건강 추세','30日健康推移')}</h3><p>${t('每日的健康狀態','Daily health scores','일별 건강 상태','毎日の健康状態')}</p></div></div>${lineChart(chartData,'score',t('分','Score','점','点'))}</section>
    <section class="dp928-detail-panel"><div class="dp928-panel-heading"><span class="dp928-heading-icon dp928-age-icon">✧</span><div><h3>${t('AI 推算健康年齡趨勢','AI wellness age trend','AI 추정 나이 추세','AI 推定年齢推移')}</h3><p>${t('追蹤健康狀態對應的年齡估計，並非實際生物年齡或壽命預測','A wellness-age estimate, not biological age or lifespan prediction','건강 추세 추정치이며 실제 생물학적 나이는 아닙니다.','健康傾向の推定値で、生物学的年齢ではありません。')}</p></div></div>${lineChart(chartData,'ageYears',t('歲','Years','세','歳'))}</section>
    <section class="dp928-detail-panel"><div class="dp928-panel-heading"><span class="dp928-heading-icon">✦</span><div><h3>${t('查看分析來源','Analysis sources','분석 출처','分析元')}</h3><p>${t('分別查看兩項結果所使用的資訊類別','The information sources for each result are listed separately','두 결과의 자료 출처를 구분했습니다.','2つの結果の資料元を分けて表示')}</p></div></div>
-   <div class="dp1054-source-groups"><div><h4>${t('健康狀態依據','How the score is calculated','건강 상태 산출 기준','健康状態の算出方法')}</h4><p>${t('綜合當天的健康紀錄，精力評估已參考 HRV。','Based on today’s readings. Energy already takes HRV into account.','오늘의 기록을 종합해요. HRV는 활력 평가에 반영돼요.','当日の記録をまとめたものです。HRV は活力に反映されます。')}</p></div><div><h4>${t('健康年齡推算依據','How health age is estimated','건강 나이 추정 기준','健康年齢の推定方法')}</h4><p>${t('以實際年齡與近 30 天的健康趨勢推算。','Based on actual age and health trends over 30 days.','실제 나이와 최근 30일의 건강 추세를 반영합니다.','実年齢と直近30日の健康傾向から推定します。')}</p></div></div>
+   <div class="dp1054-source-groups"><div><h4>${t('健康狀態依據','How the score is calculated','건강 상태 산출 기준','健康状態の算出方法')}</h4><p>${t('依當天六項指標的分數加權計算。','The six daily scores are weighted to calculate the total.','그날의 여섯 항목에 가중치를 적용해 계산해요.','その日の6項目のスコアに重みをつけて算出します。')}</p></div><div><h4>${t('健康年齡推算依據','How health age is estimated','건강 나이 추정 기준','健康年齢の推定方法')}</h4><p>${t('以實際年齡與近 30 天的健康趨勢推算。','Based on actual age and health trends over 30 days.','실제 나이와 최근 30일의 건강 추세를 반영합니다.','実年齢と直近30日の健康傾向から推定します。')}</p></div></div>
    ${factor(dp42Words("心跳與呼吸","心跳与呼吸","Heart and breathing","心拍と呼吸","심박수와 호흡"),dp42Words("心跳和呼吸和平常一樣嗎？","心跳和呼吸和平常一样吗？","Are heart rate and breathing as usual?","心拍や呼吸はいつもどおり？","심박수와 호흡이 평소와 비슷한가요?"),'cardio','♥')}
    ${factor(t('睡眠與休息','Sleep & rest','수면·휴식','睡眠と休息'),dp42Words("休息了多久？睡得安穩嗎？","休息了多久？睡得安稳吗？","How long and how peacefully did your pet rest?","どれくらい落ち着いて休めた？","얼마나 오래 편안히 쉬었나요?"),'sleep','☾')}
    ${factor(dp42Words("精力與恢復","精力与恢复","Energy and recovery","活力と回復","활력과 회복"),dp42Words("活動後，心跳有慢下來嗎？","活动后，心跳有慢下来吗？","Did the heart rate slow down after activity?","運動後に心拍は落ち着いた？","활동 후 심박수가 내려갔나요?"),'energy','⌁')}
@@ -19558,14 +19581,18 @@ return {version:'9.95',strictDate,ownerValid,realQuality,kindOf,admitted,scoreCh
  const oldMore=dpTodayMorePage;dpTodayMorePage=function(){return String(oldMore()).replace(/<span class="dp1035-priority-tag">[^<]*<\/span>/g,'');};
  // Display a complete current calendar month; the eligibility algorithm still
  // calculates 14 valid measurement dates from its original 45-day window.
- function monthGrid(b){const now=localDate(),yy=now.getFullYear(),mm=now.getMonth(),length=new Date(yy,mm+1,0).getDate();
+ function monthGrid(b){
+  const rolling=!dpUsesRealMeasurements()&&window.DP54Date.active();
+  const now=rolling?new Date():localDate(),yy=now.getFullYear(),mm=now.getMonth(),length=new Date(yy,mm+1,0).getDate();
   const first=(new Date(yy,mm,1).getDay()+6)%7,rows=dpUsesRealMeasurements()?[]:demoRecords(state.dog),idxByDate=new Map(rows.map((r,i)=>[r.date,i]));
   const verified=new Set((b?.window||[]).map(x=>x.date));
   const cells=Array.from({length:first},()=>'<span class="dp1039-calendar-spacer" aria-hidden="true"></span>');
-  for(let d=1;d<=length;d++){const date=`${yy}-${String(mm+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`,idx=idxByDate.get(date),future=d>now.getDate();
-   const valid=!future&&verified.has(date);
+  for(let d=1;d<=length;d++){const date=`${yy}-${String(mm+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`,sourceDay=rolling?window.DP54Date.raw(date):date;
+   const idx=idxByDate.get(sourceDay),future=d>now.getDate();
+   const valid=!future&&verified.has(sourceDay);
+   const dayLabel=future?dp48BL('未到日期','未到日期','Future date','今後の日付','예정일'):dp58BaselineDayStatus(valid);
    const classname=future?'future':valid?'valid':'invalid',symbol=valid?'✓':'—',content=`<small>${d}</small><strong>${symbol}</strong>`;
-   cells.push(!future&&!dpUsesRealMeasurements()&&idx!==undefined?`<button type="button" class="dp1039-day ${classname}" data-action="quality-day" data-index="${idx}" data-available="true" aria-label="${date}: ${valid?'valid':'invalid'}">${content}</button>`:`<span class="dp1039-day ${classname}" aria-label="${date}: ${valid?'valid':future?'future':'invalid'}">${content}</span>`);
+   cells.push(!future&&!dpUsesRealMeasurements()&&idx!==undefined?`<button type="button" class="dp1039-day ${classname}" data-action="quality-day" data-index="${idx}" data-available="true" aria-label="${date} · ${dayLabel}">${content}</button>`:`<span class="dp1039-day ${classname}" aria-label="${date} · ${dayLabel}">${content}</span>`);
   }
   return `<div class="dp1039-month-calendar"><div class="dp1039-month-title">${yy} / ${String(mm+1).padStart(2,'0')} · ${L('整月記錄','Month overview','月間記録','월간 기록')}</div><div class="dp1039-weekdays">${[L('一','Mon','月','월'),L('二','Tue','火','화'),L('三','Wed','水','수'),L('四','Thu','木','목'),L('五','Fri','金','금'),L('六','Sat','土','토'),L('日','Sun','日','일')].map(x=>`<span>${x}</span>`).join('')}</div><div class="quality-days-grid dp1039-month-grid">${cells.join('')}</div></div>`;
  }
@@ -25710,39 +25737,12 @@ return Object.freeze({version:'10.44',create,waveformPresent});
 
 
 ;/* assets/js/ux_v1113.js */
-/* V10.114: presentation-only integrity of Home summary and language prompts.
- * No synthetic measurement, score or algorithm is changed here. */
 (function(root){'use strict';
- const L=(tw,en,ja,ko)=>state.lang==='en'?en:state.lang==='ja'?ja:state.lang==='ko'?ko:
-  state.lang==='zh'&&typeof toSimplified==='function'?toSimplified(tw):tw;
  const prior=modalUI;
  modalUI=function(...args){
   let html=prior.apply(this,args);
   if(state.modal==='language-detail'&&state.lang==='zh')return html.replace(/选择介面语言/g,'选择界面语言');
-  if(state.modal!=='show-summary')return html;
-  const date=typeof iso==='function'&&typeof localDate==='function'?iso(localDate()):null;
-  if(!date)return html;
-  const today=root.DeepPetSignalScoring?.getDaily?.(state.dog)?.find(x=>x?.date===date);
-  if(!today)return html;
-  let alerts=[];
-  try{
-   const timed=root.DeepPetContextAlerts1061?.forCurrentPet?.(date,today);
-   const rapid=root.DeepPetUrgentEvents1062?.forCurrentPet?.(date);
-   alerts=[...(Array.isArray(timed)?timed:[]),...(Array.isArray(rapid)?rapid:[])];
-  }catch(_error){return html;}
-  if(!alerts.length)return html;
-  const message=dp42Words('請查看首頁的應急提醒。','请查看首页的应急提醒。','See urgent alerts on Home.','ホームの緊急通知をご確認ください。','홈에서 긴급 알림을 확인하세요.');
-  if(html.includes('class="r48-primary"'))return html.replace('<h3 class="r48-primary">','<p class="dp113-modal-alert" role="note">'+message+'</p><h3 class="r48-primary">');
-  // Remove the old blanket reassurance only when an actual, date-matched
-  // episode is available for the currently selected pet.
-  for(const outdated of [
-   '今天沒有明顯需要優先處理的變化，維持平常的健康管理節奏即可。',
-   '今天没有明显需要优先处理的变化，维持平常的健康管理节奏即可。',
-   'No priority changes today. Maintain the usual care routine.',
-   '오늘 우선적으로 조치할 변화는 없습니다. 평소 관리를 유지해 주세요.'
-  ])html=html.replace(outdated,message);
-  return html.replace('<div class="summary-detail-v44">',
-   `<div class="summary-detail-v44"><p class="dp113-modal-alert" role="note">${message}</p>`);
+  return html;
  };
  root.DeepPetUX1113=Object.freeze({version:'10.114'});
 })(window);

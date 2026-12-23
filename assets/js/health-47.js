@@ -1,16 +1,16 @@
-/* R57. Six visible readings. The daily score keeps its five existing inputs.
+/* R58. Six qualified readings, one dated score for each pet.
    Product weights and display ceilings are not validated medical thresholds.
    This reducer never creates, removes or grades an emergency event. */
 (function(root){
 'use strict';
 const api=root.DP47||(root.DP47={});
-const version='DP52-five-daily-v1';
-const weights=Object.freeze({heart:25,breath:25,sleep:20,energy:10,recovery:20});
+const version='DP58-six-daily-v1';
+// Direct weights on the six displayed scores. Energy draws on correlated
+// observations, including HRV. Do not add any legacy group or unscored proxy.
+const weights=Object.freeze({heart:25,breath:25,sleep:15,energy:10,hrv:10,recovery:15});
 const keys=Object.freeze(Object.keys(weights));
-// The same order and destination are used by the score sheet and care links.
-// The recorded HRV score already contributes through cardio -> energy.
 const sections=Object.freeze({heart:0,breath:0,sleep:1,energy:2,hrv:0,recovery:2});
-const primaryKeys=Object.freeze(Object.keys(sections));
+const primaryKeys=keys;
 const fields=Object.freeze([...primaryKeys,'calm','stable']);
 const finiteScore=n=>Number.isFinite(n)&&n>=0&&n<=100;
 const dateOK=d=>typeof d==='string'&&/^\d{4}-\d\d-\d\d$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(d+'T00:00:00Z').toISOString().slice(0,10)===d;
@@ -19,7 +19,7 @@ function blank(date,reason){
  return {version,date,score:null,base:null,limit:null,weights,parts:select(keys),measures:select(fields),
   contributions:null,source:null,reason,missing:[...keys]};
 }
-// Only same-day validated leaf scores may enter here. Never subtract a part
+// Only same-day qualified scores may enter here. Never subtract a part
 // of a rounded composite, rescale for missing readings or count steps twice.
 function combine(values,date,source){
  const measures=select(fields,values),parts=select(keys,measures);
@@ -31,7 +31,7 @@ function combine(values,date,source){
  // One ceiling, no second lowest-item subtraction. A red heart or breathing
  // result stays red. Other low primary scores must not yield an all-clear.
  const vital=Math.min(parts.heart,parts.breath);
- const other=Math.min(parts.sleep,parts.energy,parts.recovery);
+ const other=Math.min(parts.sleep,parts.energy,parts.hrv,parts.recovery);
  const limit=vital<60?59:vital<80?79:other<60?89:100;
  const rounded=Math.round(base);
  return {version,date,score:Math.min(limit,rounded),base,limit,capped:rounded>limit,weights,

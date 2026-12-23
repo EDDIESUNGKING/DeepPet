@@ -9,8 +9,6 @@
 #app#app .summary-card .summary-top{margin-bottom:10px!important}
 :is(#app,#overlay-root) .r47-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,2vw,12px);align-items:stretch;width:100%;padding:0;margin:0;min-width:0;box-sizing:border-box}
 :is(#app,#overlay-root) .r47-grid button.r47-tile{background:#f3f6fc!important;color:#172947!important;padding:13px 3px!important;display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start;gap:7px;width:100%!important;min-width:0!important;min-height:0!important;border:none!important;border-radius:18px!important;box-shadow:none!important;line-height:1.35;text-align:center!important;margin:0!important;cursor:pointer;white-space:normal;box-sizing:border-box;overflow:visible}
-#app#app .r47-grid button.r47-tile[data-r47=sleep]{background:#eff9f4!important}
-#app#app .r47-grid button.r47-tile[data-r47=steps]{background:#eff5ff!important}
 :is(#app,#overlay-root) .r47-grid .r47-name{width:100%;font-size:clamp(12px,3.55vw,15px)!important;font-weight:750!important;line-height:1.3;letter-spacing:-.015em;min-height:1.35em;display:grid;place-items:center;text-wrap:balance;overflow-wrap:anywhere;color:#172947!important}
 :is(#app,#overlay-root) .r47-grid button.r47-tile:active{filter:brightness(.965)}
 :is(#app,#overlay-root) .r47-meter{width:min(89%,96px);max-width:100%;aspect-ratio:1;position:relative;display:grid!important;place-items:center;flex:none;color:black!important;font-variant-numeric:tabular-nums}
@@ -20,7 +18,6 @@
 :is(#app,#overlay-root) .r47-center strong{font-size:clamp(22px,7.2vw,31px)!important;line-height:1.05!important;font-weight:780!important;color:#000!important;-webkit-text-fill-color:#000!important;letter-spacing:-.04em;padding:0!important}
 :is(#app,#overlay-root) .r47-center small{font-size:10px!important;line-height:1.15!important;color:#53627b!important;margin:0!important;font-weight:600!important}
 :is(#app,#overlay-root) .r47-status{display:block;font-weight:750!important;line-height:1.3!important;font-size:clamp(11px,3.15vw,13px)!important;color:var(--r47-ink)!important;-webkit-text-fill-color:var(--r47-ink)!important;text-align:center;overflow-wrap:anywhere}
-#app .r47-count{font-variant-numeric:tabular-nums;font-size:clamp(11px,3.1vw,13px);font-weight:650;line-height:1.3;color:#355074;margin-top:-4px}
 /* The pet switcher and Me keep their own information. The photo uses a name only. */
 #app#app#app#app .home-hero-poster:not(.blank-home-hero) :is(.hero-meta,.dp1001-profile-metadata),#app#app#app#app .dp58-first-hero .dp1001-profile-metadata{display:none!important}
 #overlay-root#overlay-root .modal-sheet:has(.r47-content){max-height:calc(100dvh - 30px)!important;overscroll-behavior:contain;scrollbar-width:thin}
@@ -33,7 +30,6 @@
 #overlay-root#overlay-root .r48-description{min-width:0;max-width:58%;display:grid;gap:5px;text-align:left}
 #overlay-root#overlay-root .r47-total .r47-status{font-size:clamp(21px,6.2vw,26px)!important;font-weight:800!important;text-align:left}
 #overlay-root#overlay-root .r47-total time{font-size:13px;font-variant-numeric:tabular-nums;color:#52637d}
-#overlay-root#overlay-root .r47-content .dp113-modal-alert{font-size:12px;line-height:1.45;border-radius:11px;margin:0;padding:7px 10px}
 #overlay-root#overlay-root .r47-content h3{font-size:15px!important;line-height:1.4;margin:13px 0 7px!important;text-align:left}
 #overlay-root#overlay-root .r47-content button.r47-tile{padding:10px 3px!important;background:#f4f7fc!important;border-radius:15px!important;gap:5px;transition:background-color .14s,box-shadow .14s,transform .14s}
 #overlay-root#overlay-root .r47-content button[data-index="0"]{--hover-bg:#eeefff;--hover-ink:#463ea7;--hover-edge:#ada9ef}
@@ -76,7 +72,6 @@
  #overlay-root#overlay-root .modal-sheet:has(.r47-content) .modal-head{margin-block:0 6px!important}
  #overlay-root#overlay-root .r47-content .r47-total{margin:0 0 6px}
  #overlay-root#overlay-root .r47-content h3.r48-primary{margin:6px 0 4px!important}
- #overlay-root#overlay-root .r47-content .dp113-modal-alert{padding:5px 8px}
 
  #overlay-root#overlay-root .r47-total .r47-meter{width:80px}
  #overlay-root#overlay-root .r47-total .r47-center strong{font-size:31px!important}
@@ -108,3 +103,19 @@
  display:block!important;color:#52637e!important;font-size:12px!important;line-height:1.45!important;
  font-weight:500!important;grid-column:2/-1;white-space:normal;font-variant-numeric:tabular-nums
 }
+
+/* Keep the explanation visible even before the total is expanded. */
+#overlay-root#overlay-root .r47-content :is(.r58-explainer,.r58-waiting){
+ margin:0 0 8px!important;padding:0!important;font-size:clamp(13px,3.5vw,14px)!important;
+ font-weight:500!important;color:#425576!important;line-height:1.52!important;
+ text-align:start!important;text-wrap:pretty;white-space:normal;overflow-wrap:anywhere
+}
+#overlay-root#overlay-root .r47-content .r58-waiting{color:#795015!important}
+#app#app#app .summary-card .r47-grid [data-r47=steps] .r47-status{
+ color:#234c82!important;-webkit-text-fill-color:#234c82!important;
+ font-variant-numeric:tabular-nums;white-space:normal;line-height:1.3!important
+}
+
+#overlay-root#overlay-root .r47-total .r47-meter[data-value=""] strong{font-size:clamp(24px,8vw,33px)!important}
+#app#app .summary-card .r47-meter[data-value=""] strong{font-size:clamp(17px,5vw,23px)!important}
+#overlay-root#overlay-root .r47-content .r47-sub .r47-meter[data-value=""] strong{font-size:14px!important}

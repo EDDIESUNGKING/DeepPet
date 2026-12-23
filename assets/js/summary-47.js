@@ -26,7 +26,7 @@ function meter(value){
  const n=valid(value)?Math.round(value):null;
  if(rings.has(n))return rings.get(n);
  const q=Math.round((n||0)*.48),paint=color(n);
- const s='<span class="r47-meter" data-value="'+(n??'')+'" style="--r47-ink:'+paint+'"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g fill="'+paint+'">'+dots.slice(0,q).join('')+'</g><g fill="'+(n==null?'#dde3ec':paint)+'" fill-opacity="'+(n==null?'1':'.19')+'">'+dots.slice(q).join('')+'</g></svg><span class="r47-center"><strong>'+(n??'—')+'</strong><small>/100</small></span></span>';
+ const s='<span class="r47-meter" data-value="'+(n??'')+'" style="--r47-ink:'+paint+'"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><g fill="'+paint+'">'+dots.slice(0,q).join('')+'</g><g fill="'+(n==null?'#dde3ec':paint)+'" fill-opacity="'+(n==null?'1':'.19')+'">'+dots.slice(q).join('')+'</g></svg><span class="r47-center"><strong>'+(n??'N/A')+'</strong>'+(n===null?'':'<small>/100</small>')+'</span></span>';
  rings.set(n,s);return s
 }
 const empty=()=>({score:null,date:state.emptyPreview&&!state.dpExternalPublic?iso(localDate()):null,parts:{},measures:{}});
@@ -39,20 +39,18 @@ function stepInfo(){
  if(state.dpExternalPublic||state.emptyPreview||typeof api.steps!=='function')return {};
  return api.steps()||{}
 }
-function tile(k,n,action,detail=false,meta='',label=''){
+function tile(k,n,action,label=''){
  const text=label||grade(n);
- return '<button type="button" class="r47-tile" data-r47="'+k+'" '+action+' style="--r47-ink:'+color(n)+'"><span class="r47-name">'+title(k)+'</span>'+meter(n)+'<span class="r47-status">'+html(text)+'</span>'+meta+'</button>';
+ return '<button type="button" class="r47-tile" data-r47="'+k+'" '+action+' style="--r47-ink:'+color(n)+'"><span class="r47-name">'+title(k)+'</span>'+meter(n)+'<span class="r47-status">'+html(text)+'</span></button>';
 }
-const shortSteps=n=>n.toLocaleString(({zht:'zh-TW',zh:'zh-CN',ja:'ja-JP',en:'en-US',ko:'ko-KR'})[lang()]||'en-US')+L(' 步',' 步',' steps',' 歩','걸음');
-const fit=d=>d.label||fitDefault(d);
-const fitDefault=d=>d.direction==='low'?L('低於參考','低于参考','Below range','目安未満','범위 미만'):d.direction==='high'?L('高於參考','高于参考','Above range','目安超過','범위 초과'):d.direction==='within'?L('範圍內','范围内','In range','目安内','범위 내'):d.reason==='partial'?L('記錄中','记录中','Recording','記録中','기록 중'):grade(null);
-const keyFor=(m,s)=>[state.dog,!!state.emptyPreview,lang(),m.date,m.score,m.parts.sleep,s.count,s.score,s.direction,s.reason].join('|');
+const shortSteps=n=>n.toLocaleString(({zht:'zh-TW',zh:'zh-CN',ja:'ja-JP',en:'en-US',ko:'ko-KR'})[lang()]||'en-US')+L(' 步',' 步',n===1?' step':' steps',' 歩','걸음');
+const keyFor=(m,s)=>[state.dog,!!state.emptyPreview,lang(),m.date,m.score,m.parts.sleep,s.count,s.score].join('|');
 function tiles(m,s){
  const count=Number.isSafeInteger(s.count)&&s.count>=0;
- const tag=count?'<span class="r47-count">'+shortSteps(s.count)+'</span>':'';
+ const steps=count?shortSteps(s.count):L('尚無紀錄','暂无记录','No data','記録なし','기록 없음');
  return tile('health',m.score,'data-action="show-summary" aria-haspopup="dialog"')+
   tile('sleep',m.parts.sleep,'data-action="summary-category" data-index="1"')+
-  tile('steps',s.score,'data-dp326-steps="1" aria-haspopup="dialog"',false,tag,fit(s))
+  tile('steps',s.score,'data-dp326-steps="1" aria-haspopup="dialog"',steps)
 }
 function grid(){
  const m=today(),s=stepInfo();
@@ -106,26 +104,38 @@ function summaryHTML(){
  const main=api.primaryKeys;
  const action=api.sections;
  const why=L('哪些因素影響健康狀態？','哪些因素影响健康状态？','What affects this score?','健康状態は何で決まる？','건강 상태는 어떻게 정해지나요?');
+ const intro=L(
+ '健康狀態由下方六項分數加權計算。<br>點選任一項，查看當天的詳細紀錄。',
+ '健康状态由下方六项分数加权计算。<br>点击任一项，查看当天的详细记录。',
+ 'The six scores below carry different weights in your pet’s health score. Tap any one to see the day’s details.',
+ '健康状態は、下の6項目のスコアにそれぞれ重みをつけて算出します。各項目をタップすると、その日の詳しい記録を確認できます。',
+ '아래 여섯 항목의 점수에 각각 다른 비중을 두어 건강 상태를 계산해요. 항목을 누르면 그날의 자세한 기록을 볼 수 있어요.');
  const desc=L(
- '總分看心跳、呼吸、睡眠、精力和恢復。精力評估已參考 HRV。點選下方分數可查看當天紀錄。',
- '总分看心跳、呼吸、睡眠、精力和恢复。精力评估已参考 HRV。点选下方分数可查看当天记录。',
- 'The total combines heart rate, breathing, sleep, energy and recovery. Energy already takes HRV into account. Tap any score for the day’s details.',
- '心拍、呼吸、睡眠、活力、回復から総合点を算出します。HRV は活力に反映されます。各スコアをタップすると、その日の記録を確認できます。',
- '심박수, 호흡, 수면, 활력, 회복을 종합한 점수예요. HRV는 활력 평가에 반영돼요. 아래 점수를 누르면 그날의 기록을 볼 수 있어요.');
+ '心跳和呼吸對總分的影響最大。單項分數偏低時，總分會有上限，以免其他高分掩蓋需要留意的變化。',
+ '心跳和呼吸对总分的影响最大。单项分数偏低时，总分会有上限，以免其他高分掩盖需要留意的变化。',
+ 'Heart rate and breathing carry the most weight. Low scores can limit the total so a drop in one area is easier to notice.',
+ '心拍と呼吸を特に重視します。気になる変化を見逃さないよう、低い点数の項目があると総合点に上限が設けられます。',
+ '심박수와 호흡의 비중이 가장 커요. 한 항목의 점수가 낮을 때는 다른 높은 점수에 중요한 변화가 가려지지 않도록 총점에 상한을 둬요.');
  const missing=(m.missing||[]).map(k=>title(k)).join(L('、','、',', ','、',', '));
- const waiting=missing&&!valid(m.score)?L(
+ const waiting=missing&&!valid(m.score)?((m.missing||[]).length===main.length?L(
+  '六項紀錄齊全後，這裡就會顯示總分。','六项记录齐全后，这里就会显示总分。',
+  'The total will appear once all six scores are available.',
+  '6項目のスコアがそろうと、総合点が表示されます。',
+  '여섯 항목의 점수가 모두 모이면 총점이 표시돼요.'):L(
   missing+'的紀錄還不夠，暫時沒有總分。',
   missing+'的记录还不够，暂时没有总分。',
   'More data needed for '+missing+' before a total is available.',
   missing+'の記録が不足しているため、総合点はまだ表示できません。',
-  missing+' 기록이 부족해 아직 총점을 표시할 수 없어요.'):'';
+  missing+' 기록이 부족해 아직 총점을 표시할 수 없어요.')):'';
 
  return '<div class="summary-detail-v44"><div class="r47-content" data-pet53="'+html(state.dog)+'" data-day53="'+html(m.date)+'" data-l48="'+lang()+'">'+
- '<div class="r47-total" style="--r47-ink:'+color(m.score)+'"><button type="button" class="dp55-total" data-r47="total" aria-label="'+html(title('health')+' '+(m.score??'—')+' / 100 · '+why)+'" aria-controls="dp55-why" aria-expanded="false">'+meter(m.score)+'</button>'+
+ '<div class="r47-total" style="--r47-ink:'+color(m.score)+'"><button type="button" class="dp55-total" data-r47="total" aria-label="'+html(title('health')+' '+(valid(m.score)?m.score+' / 100':grade(null))+' · '+why)+'" aria-controls="dp55-why" aria-expanded="false">'+meter(m.score)+'</button>'+
  '<div class="r48-description"><b class="r47-status">'+grade(m.score)+'</b><time>'+html(root.DP54Date.display(m.date)||'')+'</time>'+'</div></div>'+
- '<div class="r47-how" id="dp55-why" hidden><strong>'+why+'</strong><p>'+desc+'</p>'+(waiting?'<p>'+html(waiting)+'</p>':'')+'</div>'+
+ '<p class="r58-explainer">'+intro+'</p>'+
+ (waiting?'<p class="r58-waiting">'+html(waiting)+'</p>':'')+
+ '<div class="r47-how" id="dp55-why" hidden><strong>'+why+'</strong><p>'+desc+'</p></div>'+
  '<h3 class="r48-primary">'+L('主要指標','主要指标','Key indicators','主な指標','주요 지표')+'</h3>'+
- '<div class="r47-grid r47-sub" data-l47="'+lang()+'">'+main.map(k=>tile(k,values[k],route(k,action[k]),true)).join('')+'</div>'+
+ '<div class="r47-grid r47-sub" data-l47="'+lang()+'">'+main.map(k=>tile(k,values[k],route(k,action[k]))).join('')+'</div>'+
  '</div></div>';
 }
 
