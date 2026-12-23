@@ -8,13 +8,11 @@ function desc(key){
  const W=window.DeepPetSleep49.words;
  if(key==='sleep')return W('看看牠休息了多久，睡得安不安穩。','看看它休息了多久，睡得安不安稳。','How long and how peacefully your pet rested.','どれくらい長く、落ち着いて休めたかが分かります。','얼마나 오래 편안히 쉬었는지 살펴보세요.');
  const lines={
-  heart:['心跳快慢有明顯變化嗎？','心跳快慢有明显变化吗？','Did the heart rate change much?','心拍数に大きな変化はありましたか？','심박수가 크게 달라졌나요?'],
-  breath:['呼吸有沒有忽快忽慢？','呼吸有没有忽快忽慢？','Was breathing steady?','呼吸は安定していましたか？','호흡이 일정했나요?'],
-  hrv:['休息時，每兩下心跳的間隔變化有多大？','休息时，每两下心跳的间隔变化有多大？','How much did the time between beats vary at rest?','休息時、拍と拍の間隔はどれくらい変わった？','쉴 때 박동 간격이 얼마나 달라졌나요?'],
-  stable:['心跳間隔是逐漸變化，還是常突然變快、變慢？','心跳间隔是逐渐变化，还是经常突然变快、变慢？','Did the gaps between beats change smoothly or suddenly?','拍の間隔はなめらかに変わった？ 急に変わった？','박동 간격이 서서히 변했나요, 갑자기 변했나요?'],
-  energy:['這一天活動時有精神嗎？','这一天活动时有精神吗？','How active was your pet?','元気に動いていましたか？','활발하게 움직였나요?'],
-  recovery:['活動後，心跳和呼吸有慢下來嗎？','活动后，心跳和呼吸有慢下来吗？','Did heart rate and breathing slow after activity?','運動後、心拍と呼吸は落ち着きましたか？','활동 후 심박과 호흡이 느려졌나요?'],
-  calm:['休息時，心跳和呼吸安穩嗎？','休息时，心跳和呼吸平稳吗？','Were heart rate and breathing steady at rest?','休んでいるときの心拍と呼吸は穏やか？','쉴 때 심박과 호흡이 안정적이었나요?']
+  heart:["心跳快慢變化大嗎？","心跳快慢变化大吗？","Did heart rate vary?","心拍数の変化は？","심박 변화가 컸나요?"],
+  breath:["呼吸有沒有忽快忽慢？","呼吸有没有忽快忽慢？","Was breathing steady?","呼吸は安定していた？","호흡이 일정했나요?"],
+  hrv:["心跳間隔變化多大？","心跳间隔变化多大？","How beat gaps vary","心拍の間隔の変化","심장 박동 간격의 변화"],
+  energy:["牠活動得多嗎？","它活动得多吗？","How active were they?","よく動いていた？","활발하게 움직였나요?"],
+  recovery:["活動後平復得快嗎？","活动后平复得快吗？","Quick to recover?","運動後すぐ落ち着く？","운동 후 빨리 회복했나요?"],
  };
  return lines[key]?W(...lines[key]):'';}
 function subtitle(host,key){if(q(host,'.dp222-caption'))return;let old=q(host,':scope > .dp217-energy-caption');if(old){old.classList.add('dp222-caption');return;}let h=q(host,'h2,h3');if(h)h.after(el('p','dp222-caption',desc(key)));}

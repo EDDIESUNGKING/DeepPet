@@ -1,4 +1,4 @@
-/* DeepPet R52. Shared daily wellness index for the five primary readings.
+/* R57. Six visible readings. The daily score keeps its five existing inputs.
    Product weights and display ceilings are not validated medical thresholds.
    This reducer never creates, removes or grades an emergency event. */
 (function(root){
@@ -7,26 +7,22 @@ const api=root.DP47||(root.DP47={});
 const version='DP52-five-daily-v1';
 const weights=Object.freeze({heart:25,breath:25,sleep:20,energy:10,recovery:20});
 const keys=Object.freeze(Object.keys(weights));
-const fields=Object.freeze([...keys,'calm','hrv','stable']);
-const breakdown=Object.freeze([...fields,'quiet','beats']);
+// The same order and destination are used by the score sheet and care links.
+// The recorded HRV score already contributes through cardio -> energy.
+const sections=Object.freeze({heart:0,breath:0,sleep:1,energy:2,hrv:0,recovery:2});
+const primaryKeys=Object.freeze(Object.keys(sections));
+const fields=Object.freeze([...primaryKeys,'calm','stable']);
 const finiteScore=n=>Number.isFinite(n)&&n>=0&&n<=100;
 const dateOK=d=>typeof d==='string'&&/^\d{4}-\d\d-\d\d$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(d+'T00:00:00Z').toISOString().slice(0,10)===d;
 const select=(names,m)=>Object.fromEntries(names.map(k=>[k,finiteScore(m?.[k])?m[k]:null]));
 function blank(date,reason){
- return {version,date,score:null,base:null,limit:null,weights,parts:select(keys),measures:select(breakdown),
+ return {version,date,score:null,base:null,limit:null,weights,parts:select(keys),measures:select(fields),
   contributions:null,source:null,reason,missing:[...keys]};
 }
 // Only same-day validated leaf scores may enter here. Never subtract a part
 // of a rounded composite, rescale for missing readings or count steps twice.
 function combine(values,date,source){
- const measures=select(breakdown,values),parts=select(keys,measures);
- // The two expansions are explanations only. Neither feeds back into the five-item score.
- // Equal starting weights, then move 35% of the gap towards the lower score,
- // matching the existing rest rule. Keep integer arithmetic until the last step.
- const {hrv,stable}=measures;
- measures.beats=hrv===null||stable===null?null:
-  Math.round((13*(hrv+stable)+14*Math.min(hrv,stable))/40);
- if(['heart','breath','hrv','quiet'].some(k=>measures[k]===null))measures.calm=null;
+ const measures=select(fields,values),parts=select(keys,measures);
  const missing=keys.filter(k=>parts[k]===null);
  if(missing.length)return {...blank(date,'insufficient'),parts,measures,source,missing};
  const terms=keys.map(k=>parts[k]*weights[k]);
@@ -84,7 +80,7 @@ function observations(m,measures){
   sdnn:ok('hrv')?ms(h.sdnn):null,
   intervalCount:ok('stable')?usableIntervals(h):null,
   duration:ok('stable')?positive(h.minutes):null,
-  quiet:ok('quiet')&&Number.isFinite(fraction)&&fraction>=0&&fraction<=1&&
+  quiet:ok('calm')&&Number.isFinite(fraction)&&fraction>=0&&fraction<=1&&
     positive(minutes)&&minutes<=1440.01?Math.round(fraction*minutes):null
  };
 }
@@ -98,11 +94,6 @@ function evaluate(rows,i,date,withReadings=false){
  if(m!==record&&record.scores&&Object.keys(record.scores).some(k=>!Object.is(record.scores[k],m.scores?.[k])))return blank(date,'conflict');
  const complete=m.evidence?.complete;
  const values=Object.fromEntries(fields.map(k=>[k,complete?.[k]===true?m.scores?.[k]:null]));
- // The quiet component is the quality term used by the original daily model.
- // Minutes are an observation only. Never infer a missing component from the total.
- const q=m.details?.calm;
- const sameRecord=q&&['heart','breath','hrv'].every(k=>q[k]==null||q[k]===m.scores?.[k]);
- values.quiet=finiteScore(values.calm)&&sameRecord&&finiteScore(q.quiet)?q.quiet:null;
  const result=combine(values,date,source);
  if(withReadings)result.observations=observations(m,result.measures);
  return result;
@@ -155,12 +146,15 @@ function health(i=selected(),date=asOf(i),withReadings=false){
  }
  return result;
 }
-function ringEntry(i,date){
- const r=health(i,date);return {date:r.date,score:r.score};
+function ringEntry(i,date,forDisplay=false){
+ const r=health(i,date);
+ // Presentation dates are local to the pet. Keep the record key for lookups.
+ const built=r.source==='synthetic'&&r.date===root.DeepPetWalkthrough274?.asOf&&demo(i);
+ return {date:forDisplay&&built?iso(new Date()):r.date,score:r.score};
 }
 function ringsRefresh(){
  if(typeof state==='undefined'||root.__dpBooting||root.__dp299Switching)return;
  root.DeepPetPresentation298?.syncRings?.();
 }
-Object.assign(api,{dailyVersion:version,primaryKeys:keys,health,healthHistory,ringEntry,ringsRefresh});
+Object.assign(api,{dailyVersion:version,primaryKeys,sections,weightedKeys:keys,health,healthHistory,ringEntry,ringsRefresh});
 })(window);

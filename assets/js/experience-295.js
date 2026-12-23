@@ -22,7 +22,7 @@ function upsert(host,cls,html,position='beforeend'){if(!host)return;let e=host.q
 // No protocol/step inference. Adapter is not yet available. No score dependence.
 function ingestSteps(r){return root.DeepPetStepsView326?.accept(r)===true;}
 function stepValue(){return root.DeepPetStepsView326?.snapshot()?.total??null;}
-function stepHTML(n,demo=false){return `<span class="dp294-step-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><rect x="9" y="27" width="7" height="13" rx="3.5" fill="#33b6ad"/><rect x="20.5" y="19" width="7" height="21" rx="3.5" fill="#5a8ef0"/><rect x="32" y="9" width="7" height="31" rx="3.5" fill="#7963db"/><path d="M10 21l11-8 7 1 10-9" stroke="#295caa" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="dp294-step-copy"><b>${L('今日步數','今日步数','Today’s steps','오늘 걸음 수')}</b><small>${demo?L('預載紀錄（非實測）','预载记录（非实测）','Preloaded (not measured)','사전 로드 (실측 아님)'):n===null?L('尚無項圈步數資料','暂无项圈步数数据','No collar step data','목걸이 걸음 자료 없음'):L('查看步數紀錄','查看步数记录','View step history','걸음 기록 보기')}</small></span><strong>${n===null?'—':n.toLocaleString(state.lang==='ko'?'ko':state.lang==='en'?'en':'zh')}</strong><span class="dp326-chevron" aria-hidden="true">›</span>`;}
+function stepHTML(n,demo=false){return `<span class="dp294-step-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><rect x="9" y="27" width="7" height="13" rx="3.5" fill="#33b6ad"/><rect x="20.5" y="19" width="7" height="21" rx="3.5" fill="#5a8ef0"/><rect x="32" y="9" width="7" height="31" rx="3.5" fill="#7963db"/><path d="M10 21l11-8 7 1 10-9" stroke="#295caa" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="dp294-step-copy"><b>${L('今日步數','今日步数','Today’s steps','오늘 걸음 수')}</b><small>${demo?L('示意數據（非實測）','示意数据（非实测）','Preloaded (not measured)','사전 로드 (실측 아님)'):n===null?L('尚無項圈步數資料','暂无项圈步数数据','No collar step data','목걸이 걸음 자료 없음'):L('查看步數紀錄','查看步数记录','View step history','걸음 기록 보기')}</small></span><strong>${n===null?'—':n.toLocaleString(state.lang==='ko'?'ko':state.lang==='en'?'en':'zh')}</strong><span class="dp326-chevron" aria-hidden="true">›</span>`;}
 let running=false;function sync(){if(running||root.__dpBooting||root.__dp299Switching||state.dpExternalPublic)return;running=true;try{const main=document.querySelector('#app #main-scroll');if(!main)return;
  main.querySelectorAll('[data-action="garden-detail"]').forEach(e=>{e.hidden=true;e.setAttribute('aria-hidden','true');});
  // No-medication confirmation remains accessible after the aggregate dashboard was retired.
@@ -68,6 +68,8 @@ root.addEventListener('click',e=>{
  if(state.dpExternalPublic||state.detail||!needsPurchase())return;
  const target=e.target;if(!target?.closest?.('#app #main-scroll'))return;
  const action=target.closest('[data-action]')?.dataset.action||'';
+ // The shared Health Status sheet can be inspected before pairing.
+ if(action==='show-summary'&&target.closest('button[data-r47="health"]'))return;
  const home=state.tab==='home'&&['show-summary','rhythm-detail'].includes(action);
  // A no-data panel may not have a data-action. Match its specific metric or score,
  // not the containing period card (which also contains date navigation and alerts).

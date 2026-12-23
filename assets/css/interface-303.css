@@ -13,10 +13,6 @@
 #app .app-main .dp-owner-deep .dp303-compact-metric :is(.dp903-metric-left,.dp901-card-copy,.dp222-copy){justify-content:flex-start!important;max-height:none!important}
 #app .app-main .dp-owner-deep .dp303-compact-head :is(.dp903-metric-left,.dp901-card-copy){justify-content:center!important}
 #app .app-main .dp-owner-deep .dp303-compact-metric .dp215-guidance>.dp215-risk-label{margin:0 0 3px!important;padding:6px 8px!important}
-#app .app-main .dp-owner-deep .dp284-track-actions.dp303-trend-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;width:100%!important;margin:8px 0 4px!important;box-sizing:border-box}
-#app .app-main .dp-owner-deep button.dp303-trend-card{display:grid!important;grid-template-columns:minmax(0,1fr) 16px!important;grid-template-rows:auto auto!important;align-items:center!important;gap:8px 3px!important;min-height:91px!important;padding:12px 10px!important;border:1px solid var(--dp222-border,#dbe5f4)!important;background:linear-gradient(150deg,#fff,var(--dp222-tint,#f1f5fd))!important;box-shadow:0 3px 10px #26375b08!important;border-radius:15px!important;color:var(--dp222-accent,#345d9d)!important;font-size:12px!important;line-height:1.4!important;text-align:left!important;white-space:normal!important;overflow-wrap:anywhere;box-sizing:border-box;width:100%;margin:0!important}
-#app .dp303-trend-art{width:45px;height:24px;grid-column:1;grid-row:1;color:inherit}#app .dp303-trend-copy{grid-column:1;grid-row:2;font-weight:650;min-width:0}#app .dp303-trend-card>.dp303-care-chevron{grid-column:2;grid-row:1 / 3;align-self:center}
-#app .dp303-trend-card:focus-visible{outline:2px solid #315f9e;outline-offset:2px}
 #app .dp303-care-chevron{width:19px;height:19px;display:grid;place-items:center;color:#596780;flex:0 0 19px}#app .dp303-care-chevron svg{width:19px;height:19px}
 /* Exact same horizontal body width for diet, medication, vaccination, deworming and recovery. */
 #app .dp1070-health-page .dp1063-care-list .dp303-care-row,#app .dp1075-health-page .dp1063-care-list .dp303-care-row{display:flex!important;flex-direction:row!important;align-items:center!important;gap:10px!important;padding:12px 0!important;margin:0!important;width:100%!important;min-width:0!important;max-width:100%!important;min-height:0!important;height:auto!important;box-sizing:border-box!important}
@@ -33,7 +29,6 @@
 #app .dp1070-health-page .dp1063-care-list>.care-menu .dp303-care-row.dp1071-shared-row{gap:10px!important;padding:12px 0!important;min-height:0!important;height:auto!important}
 #app .dp1070-health-page .dp1063-care-list>.care-menu .dp303-care-row .thumb{width:42px!important;height:42px!important;flex:0 0 42px!important}
 #app .dp1070-health-page .dp1063-care-list>.care-menu .dp303-care-row .grow{align-items:stretch!important;min-width:0!important;gap:3px!important}
-#app .app-main .dp-owner-deep .dp284-track-actions.dp303-trend-grid{grid-column:1/-1!important;min-width:0!important}
 
 /* V10.304: compact five equal record-progress indicators; calories share the arrow's vertical center. */
 #app .app-main :is(.dp1070-health-page,.dp1075-health-page) .dp1063-care-list .dp303-care-row .dp294-meter{width:100%!important;max-width:100%!important;margin:5px 0 0!important;display:block!important;min-width:0!important;flex:none!important}
@@ -69,11 +64,6 @@
 #app .dp850-score-panel .dp850-mean .dp-dotted-meter[style*="#d58b2d"] .dp-dot-meter-center small{color:#99550d!important;-webkit-text-fill-color:#99550d!important}
 #app .dp283-free-shipping{color:#176d45!important;-webkit-text-fill-color:#176d45!important}
 
-/* V10.322: wider true-series preview, same 0–100 scale, calendar icon when no history. */
-#app .app-main .dp-owner-deep .dp303-trend-card{min-height:108px!important;gap:5px 4px!important;}
-#app .app-main .dp-owner-deep .dp303-trend-card .dp303-trend-art{display:block;width:100%;height:44px;max-width:144px;justify-self:start;}
-#app .app-main .dp-owner-deep .dp303-trend-card .dp303-trend-art[data-series="none"]{width:64px;height:38px;}
-#app .app-main .dp-owner-deep .dp303-trend-copy{line-height:1.35;}
 #app .dp-food-overview .food-hero b{font-variant-numeric:tabular-nums;}
 
 #app .dp-food-overview[data-dp322-no-target="true"] .food-progress{display:none!important;}

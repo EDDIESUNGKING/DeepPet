@@ -6,9 +6,9 @@
  const L=(tw,zh,en,ko)=>({zht:tw,zh,en,ko})[state.lang]||en;
  const finite=v=>typeof v==='number'&&Number.isFinite(v), mean=a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:null;
  const fmt=v=>String(Math.round(v*10)/10), pct=(v,b)=>Math.round(100*(v/b-1));
- const names={heart:['心率','心率','Heart rate','심박수'],breath:['呼吸','呼吸','Breathing','호흡'],hrv:['HRV','HRV','HRV','HRV'],stable:['心搏節奏','心搏节奏','Heartbeat rhythm','심박 리듬'],sleep:['睡眠','睡眠','Sleep','수면'],energy:['精力','精力','Energy','활력'],recovery:['活動後恢復','活动后恢复','Post-activity recovery','활동 후 회복'],calm:['放鬆平穩度','放松平稳度','Resting steadiness','안정도'],cardio:['心肺狀態','心肺状态','Heart & Breathing','심폐 상태'],activityRecovery:['精力與恢復','精力与恢复','Energy and recovery','활력·회복']};
- const name=k=>state.lang==='ja'?({heart:'心拍',breath:'呼吸',hrv:'HRV',stable:'心拍のリズム',sleep:'睡眠',energy:'活力',recovery:'運動後の回復',calm:'安静時の落ち着き',cardio:'心拍と呼吸',activityRecovery:'活力と回復'}[k]||L(...names[k])):L(...names[k]);
- const domains={cardio:['heart','breath','hrv','stable'],sleep:['sleep'],activityRecovery:['energy','recovery','calm']};
+ const names={heart:['心率','心率','Heart rate','심박수'],breath:['呼吸','呼吸','Breathing','호흡'],hrv:['HRV','HRV','HRV','HRV'],sleep:['睡眠','睡眠','Sleep','수면'],energy:['精力','精力','Energy','활력'],recovery:['活動後恢復','活动后恢复','Post-activity recovery','활동 후 회복'],cardio:['心跳與呼吸','心跳与呼吸','Heart & Breathing','심폐 상태'],activityRecovery:['精力與恢復','精力与恢复','Energy and recovery','활력·회복']};
+ const name=k=>state.lang==='ja'?({heart:'心拍',breath:'呼吸',hrv:'HRV',sleep:'睡眠',energy:'活力',recovery:'運動後の回復',cardio:'心拍と呼吸',activityRecovery:'活力と回復'}[k]||L(...names[k])):L(...names[k]);
+ const domains={cardio:['heart','breath','hrv'],sleep:['sleep'],activityRecovery:['energy','recovery']};
  const model=r=>r?.unified||r;
  function population(all,today){const U=root.DeepPetUnifiedDeep, by=new Map();for(const r of all||[]){if(!r?.date||r.date>today||r.date<U.dateAdd(today,-45))continue;const a=by.get(r.date)||[];a.push(r);by.set(r.date,a);}const now=by.get(today)||[];if(now.length!==1)return {m:null,history:[],source:null};const r=now[0],m=model(r),source=U.sourceKind(r),owner=U.periodOwner(r);if(!m||!['real','synthetic'].includes(source)||!owner||owner==='conflict'||m.date!==today)return {m:null,history:[],source:null};const tagged=x=>({...model(x),petId:owner,dataProvenance:source==='real'?'sdk-waveform-unified':'sdk-demo-fixture'});const history=[...by.entries()].filter(([d,a])=>d<today&&a.length===1&&U.sourceKind(a[0])===source&&U.periodOwner(a[0])===owner&&model(a[0])?.date===d&&model(a[0])?.deviceId===m.deviceId&&model(a[0])?.mappingId===m.mappingId).sort((a,b)=>b[0].localeCompare(a[0])).map(x=>tagged(x[1][0]));return {m:tagged(r),history,source};}
  // Archived rest bins include all valid observations, not just quiet seconds.
@@ -42,7 +42,7 @@
  function summarize(all,key,today){const g=root.DeepPetGuidance216,{m,source,out,history}=findings(all,today),eligible=g.scope(all,key,1,today),score=eligible.stat.score,result={score,risk:g.tier(score),lines:[],source};const relevant=out.filter(x=>x.targets.includes(key));if(relevant.length&&result.risk!=='high')result.risk='medium';
  const children=domains[key]||[key],qualified=m?children.filter(k=>m.evidence?.complete?.[k]===true&&finite(m.scores?.[k])&&m.scores[k]>=0&&m.scores[k]<=100):[];
  const low=qualified.filter(k=>m.scores[k]<80).sort((a,b)=>m.scores[a]-m.scores[b]);
- if(m&&finite(score)&&m.evidence?.complete?.[key]===true&&score>=0&&score<80&&!low.includes(key)&&(!low.length||score<Math.min(...low.map(k=>m.scores[k]))))low.push(key);
+ if(key==='sleep'&&m&&finite(score)&&m.evidence?.complete?.[key]===true&&score>=0&&score<80&&!low.includes(key)&&(!low.length||score<Math.min(...low.map(k=>m.scores[k]))))low.push(key);
  low.sort((a,b)=>m.scores[a]-m.scores[b]);
  // High-risk findings always outrank comparisons; do not print generic normal values.
  if(low.some(k=>m.scores[k]<60))result.risk="high";else if(low.length&&result.risk!=="high")result.risk="medium";
@@ -53,14 +53,130 @@
  }
  // Existing per-metric reasons, not another UI module. Today-only, no period leakage.
  function appendContextReasons(reason,selected){if(!selected.length)return;let list=reason.querySelector(':scope > ul');if(!list){list=document.createElement('ul');const existing=reason.querySelector(':scope > p');if(existing){const li=document.createElement('li');li.textContent=existing.textContent;list.append(li);existing.replaceWith(list);}else reason.append(list);}for(const f of selected){const li=document.createElement('li');li.className='dp237-context-reason';li.textContent=f.text;list.append(li);}}
- function renderExistingReasons(){const app=document.querySelector('#app');if(!app)return;app.querySelectorAll('.dp237-context-reason').forEach(x=>x.remove());if(state.tab!=='deep'||state.emptyPreview||state.dog===31||root.DeepPetGalleryPreparation?.status())return;const today=iso(localDate());const guides=[...app.querySelectorAll('[data-dp215-metric][data-range="1"]')].filter(x=>x.dataset.date===today);if(!guides.length)return;const {out}=findings(root.DeepPetSignalScoring?.getDaily(state.dog)||[],today);for(const guide of guides){const k=guide.dataset.dp215Metric;if(!['heart','breath','sleep','recovery','energy','calm','hrv','stable','cardio','activityRecovery'].includes(k))continue;const reason=guide.querySelector('.dp215-reason');if(!reason)continue;appendContextReasons(reason,out.filter(x=>x.targets.includes(k)));}}
+ function renderExistingReasons(){const app=document.querySelector('#app');if(!app)return;app.querySelectorAll('.dp237-context-reason').forEach(x=>x.remove());if(state.tab!=='deep'||state.emptyPreview||state.dog===31||root.DeepPetGalleryPreparation?.status())return;const today=iso(localDate());const guides=[...app.querySelectorAll('[data-dp215-metric][data-range="1"]')].filter(x=>x.dataset.date===today);if(!guides.length)return;const {out}=findings(root.DeepPetSignalScoring?.getDaily(state.dog)||[],today);for(const guide of guides){const k=guide.dataset.dp215Metric;if(!['heart','breath','sleep','recovery','energy','hrv','cardio','activityRecovery'].includes(k))continue;const reason=guide.querySelector('.dp215-reason');if(!reason)continue;appendContextReasons(reason,out.filter(x=>x.targets.includes(k)));}}
+
+ // R56. Reuse the detail page's event source, independent of the daily score.
+ // A low score alone never becomes an event, and a good score cannot hide one.
+ const words=(zht,zh,en,ja,ko)=>({zht,zh,en,ja,ko})[state.lang]||en;
+ const dayLoading=()=>words('正在讀取紀錄。','正在读取记录。','Loading records.','記録を読み込んでいます。','기록을 불러오고 있어요.');
+ const noRecord=()=>words('這天的紀錄不足，還無法判斷。','这天的记录不足，还无法判断。','There are not enough readings to assess this day.','この日は記録が少なく、まだ判断できません。','이날은 기록이 부족해 아직 판단하기 어려워요.');
+ const join=a=>a.join(words('、','、',', ','、',', '));
+ const clock=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+ function eventLines(day,rows){
+  const parsed=new Map(), lines=[], hits=new Set();
+  let incomplete=false;
+  for(const e of rows){
+   if(e?.date!==day)continue;
+   if(!['high','low'].includes(e.type)||!['heart','breath'].includes(e.kind)||!finite(e.value)||e.value<=0||!Number.isInteger(e.minute)||e.minute<0||e.minute>=1440||
+     (e.second!=null&&(!Number.isInteger(e.second)||e.second<0||e.second>=60))){incomplete=true;continue;}
+   const group=e.kind+'-'+e.type;
+   if(!parsed.has(group))parsed.set(group,new Map());
+   parsed.get(group).set(e.minute*60+(e.second??0),e);
+   hits.add(e.kind);
+  }
+  for(const [kind,high] of [['heart',true],['heart',false],['breath',true],['breath',false]]){
+   const g=parsed.get(kind+'-'+(high?'high':'low'));if(!g)continue;
+   const h=kind==='heart', n=g.size;
+   const e=[...g.values()].reduce((a,b)=>(high?b.value>a.value:b.value<a.value)?b:a);
+   const value=fmt(e.value), time=clock(e.minute);
+   const tw=h?'心率':'呼吸',en=h?'heart rate':'breathing rate',ja=h?'心拍数':'呼吸数',ko=h?'심박수':'호흡수';
+   const direction=h?(high?'偏高':'偏低'):(high?'偏快':'偏慢');
+   const line=`${tw}${direction} ${n} 次，${n===1?'':(high?'最高':'最低')}每分鐘 ${value} ${h?'下':'次'}（${time}）。`;
+   lines.push(words(line,line.replace('鐘','钟'),
+    `${n} ${high?'high':'low'} ${en} ${n===1?'alert':'alerts'}. ${n===1?'Recorded':high?'Highest':'Lowest'} ${value} ${h?'bpm':'breaths/min'} at ${time}.`,
+    `${ja}が${high?'高い':'低い'}記録が${n}回ありました。${time}に毎分${value}回でした。`,
+    `${ko}가 ${high?'높게':'낮게'} 나타난 기록이 ${n}회 있어요. ${time}에 분당 ${value}회였어요.`));
+  }
+  if(incomplete)lines.push(words('另有異常提醒，詳細讀數不完整。','另有异常提醒，详细读数不完整。','Some alerts lack full readings.','一部の通知には詳しい数値がありません。','일부 알림에 측정값이 빠져 있어요.'));
+  return {lines,hits};
+ }
+ function recoveryLine(m){
+  const e=m.details?.recovery?.primary;
+  if(!validEvent(e,m.date))return '';
+  const h=finite(e.baseH)&&e.baseH>0&&+fmt(e.to)>+fmt(e.baseH),
+        r=finite(e.toRR)&&finite(e.baseR)&&e.baseR>0&&+fmt(e.toRR)>+fmt(e.baseR);
+  if(!h&&!r)return '';
+  const k=h&&r?words('心率和呼吸','心率和呼吸','heart and breathing rates','心拍数と呼吸数','심박수와 호흡수'):h?words('心率','心率','heart rate','心拍数','심박수'):words('呼吸','呼吸','breathing rate','呼吸数','호흡수');
+  return words(`活動結束兩分鐘後，${k}仍高於休息時的參考值。`,
+               `活动结束两分钟后，${k}仍高于休息时的参考值。`,
+               `Two minutes after activity, the ${k} remained above the resting reference.`,
+               `運動終了から2分後も、${k}が安静時の目安を上回った記録があります。`,
+               `활동이 끝나고 2분 후에도 ${k}가 쉴 때의 기준보다 높았던 기록이 있어요.`);
+ }
+ function dailyText(key,day,measures,events,m,context){
+  const isHeart=key==='cardio', valid=k=>finite(measures[k])&&measures[k]>=0&&measures[k]<=100;
+  const {lines,hits}=eventLines(day,isHeart?events:[]);
+  const event=lines.length>0;
+  const labels={heart:name('heart'),breath:name('breath'),hrv:words('心跳間隔變化（HRV）','心跳间隔变化（HRV）','HRV','心拍変動（HRV）','심박 변이도(HRV)'),energy:name('energy'),recovery:words('恢復','恢复','Recovery','回復','회복')};
+  const missing=domains[key].filter(k=>!valid(k));
+  const flagged=domains[key].filter(k=>valid(k)&&measures[k]<90);
+  const sorted=flagged.filter(k=>!hits.has(k)).sort((a,b)=>measures[a]-measures[b]);
+  const risk=event||flagged.some(k=>measures[k]<60)?'high':flagged.some(k=>measures[k]<80)||context?'medium':flagged.length?'mild':missing.length?'unknown':'healthy';
+  if(sorted.length){
+   const facts=sorted.map(k=>{
+    const label=labels[k],mild=measures[k]>=80,low=measures[k]<60;
+    if(k==='recovery'&&low&&m&&recoveryLine(m))
+     return words('活動後恢復較慢','活动后恢复较慢','Recovery after activity was slow','運動後の回復に時間がかかりました','활동 후 회복이 느렸어요');
+    return words(`${label}分數${mild?'略低':low?'明顯偏低':'偏低'}`,`${label}分数${mild?'略低':low?'明显偏低':'偏低'}`,
+     `${label} score is ${mild?'slightly ':low?'very ':''}low`,`${label}のスコアが${mild?'やや':low?'かなり':''}低めです`,
+     `${label} 점수가 ${mild?'조금 ':low?'매우 ':''}낮아요`);
+   });
+   const stop=words('。','。','.','。','.');
+   lines.push(facts.join(words('。','。','. ','。','. '))+stop);
+   if(sorted.includes('recovery')&&m){
+    const reason=recoveryLine(m);if(reason)lines.push(reason);
+   }
+  }
+  if(context&&!event&&!flagged.length&&missing.length<domains[key].length)lines.push(isHeart?
+   words('部分時段的心跳或呼吸和平常不同，請查看下方紀錄。','部分时段的心跳或呼吸和平常不同，请查看下方记录。','Heart rate or breathing differed from usual at times. Check the readings below.','心拍や呼吸が普段と異なる時間がありました。下の記録を確認しましょう。','평소와 심박이나 호흡이 달랐던 시간이 있어요. 아래 기록을 확인해 주세요.'):
+   words('活動或恢復情況和平常不同，請查看下方紀錄。','活动或恢复情况和平常不同，请查看下方记录。','Activity or recovery differed from usual. Check the readings below.','活動や回復が普段と異なりました。下の記録を確認しましょう。','활동이나 회복이 평소와 달랐어요. 아래 기록을 확인해 주세요.'));
+  if(missing.length){
+   const title=join(missing.map(k=>labels[k]));
+   lines.push(missing.length===domains[key].length?noRecord():words(`${title}的紀錄還不夠。`,`${title}的记录还不够。`,`Not enough data for ${title}.`,`${title}の記録が足りません。`,`${title} 기록이 아직 부족해요.`));
+  }
+  if(!lines.length)lines.push(isHeart?
+   words('這天的心跳和呼吸紀錄沒有明顯異常。','这天的心跳和呼吸记录没有明显异常。','No notable changes in heart rate or breathing were recorded.','心拍と呼吸の記録に目立った変化はありません。','심박과 호흡 기록에 눈에 띄는 변화가 없어요.'):
+   words('這天的精力和活動後恢復沒有明顯異常。','这天的精力和活动后恢复没有明显异常。','No notable changes in energy or recovery after activity were recorded.','活力と運動後の回復に目立った変化はありません。','활력과 활동 후 회복에 눈에 띄는 변화가 없어요.'));
+  return {lines,risk};
+ }
+ function ownerBrief(key,day){
+  const no={risk:'unknown',lines:[noRecord()]};
+  if(root.DeepPetGalleryPreparation?.status())return {...no,lines:[dayLoading()]};
+  if(state.emptyPreview||state.dpExternalPublic||state.dog===31||root.DeepPetPrivacy375?.restricted?.()||
+    (typeof selectedBlank==='function'&&selectedBlank())||(typeof isFreePet==='function'&&isFreePet()))return no;
+  const scored=root.DP47?.health?.(state.dog,day);
+  if(!scored||!['real','synthetic'].includes(scored.source)&&scored.reason!=='no-data')return no;
+  const all=root.DeepPetSignalScoring.getDaily(state.dog);
+  let events=[];
+  if(key==='cardio'){
+   const raw=root.DeepPetHealthRouting239.currentEvents(day,all);
+   events=root.DeepPetRefine275.flatten(raw);
+  }
+  const {out,m}=findings(all,day);
+  return dailyText(key,day,scored.measures,events,m,out.some(x=>x.targets?.includes(key)));
+ }
+ function renderOwnerBrief(key,day,today,picker){
+  let d;
+  try{d=ownerBrief(key,day);}
+  catch(err){console.error('Daily summary unavailable',err);d={risk:'unknown',lines:[noRecord()]};}
+  const box=document.createElement('section');
+  box.className='dp236-today-summary';box.dataset.dp56Summary=key;box.dataset.userText='true';box.dataset.date=day;box.dataset.metric=key;box.dataset.risk=d.risk;
+  const title=day===today?words('今日總結','今日总结','Today’s summary','今日のまとめ','오늘 요약'):words('當日總結','当日总结','Day summary','この日のまとめ','이날 요약');
+  const header=document.createElement('div');header.className='dp-deep-alert-heading';const b=document.createElement('b');b.textContent=title;header.append(b);box.append(header);box.setAttribute('aria-label',title);
+  const lines=document.createElement('div');lines.className='dp-deep-alert-lines';
+  for(const line of d.lines){const p=document.createElement('p');p.textContent=line;lines.append(p);}
+  box.append(lines);picker.after(box);
+ }
  function renderSummary(){
-  if(Number(state.deepType)!==1)return;
   const page=document.querySelector('#app .dp-owner-deep');if(!page)return;
   page.querySelectorAll('.dp236-today-summary').forEach(x=>x.remove());
   const today=iso(localDate()),key=keys[Number(state.deepType)];
-  if(state.tab!=='deep'||state.detail||Number(state.range)!==1||!key||deepChosenDate()!==today)return;
+  if(state.tab!=='deep'||state.detail||Number(state.range)!==1||!key)return;
   const picker=page.querySelector('.deep-day-picker');if(!picker)return;
+  const day=deepChosenDate();
+  if(!day||day>today)return;
+  if(key!=='sleep')return renderOwnerBrief(key,day,today,picker);
+  if(day!==today)return;
   const pending=root.DeepPetGalleryPreparation?.status();
   let d;
   if(pending)d={score:null,risk:'unknown',lines:[L('正在載入今日紀錄。','正在加载今日记录。','Loading today’s records.','오늘 기록을 불러오는 중입니다.')]};
@@ -68,16 +184,18 @@
   else d=summarize(root.DeepPetSignalScoring?.getDaily(state.dog)||[],key,today);
 
   const box=document.createElement('section');box.className='dp-deep-alert-reasons dp236-today-summary';box.dataset.date=today;box.dataset.metric=key;box.dataset.risk=d.risk;box.dataset.score=finite(d.score)?String(d.score):'';
-  const header=document.createElement('div');header.className='dp-deep-alert-heading';const title=document.createElement('b');title.textContent=L('今日總結','今日总结','Daily Summary','오늘 요약');header.append(title);box.setAttribute('aria-label',title.textContent);
+  const header=document.createElement('div');header.className='dp-deep-alert-heading';const title=document.createElement('b');title.textContent=words('今日總結','今日总结','Today’s summary','今日のまとめ','오늘 요약');header.append(title);box.setAttribute('aria-label',title.textContent);
   box.append(header);
-  const lines=document.createElement('div');lines.className='dp-deep-alert-lines';for(const text of [...new Set(d.lines.filter(Boolean))]){const p=document.createElement('p');p.textContent=d.source==='synthetic'&&['今天的有效紀錄表現良好，未發現明顯異常。','今天的有效记录表现良好，未发现明显异常。','Today’s valid records look good; no marked changes detected.','오늘 유효 기록은 양호하며 뚜렷한 이상 변화가 없습니다.','今天未發現明顯異常。','今天未发现明显异常。','No marked changes detected today.','오늘 뚜렷한 이상 변화가 확인되지 않았습니다.'].includes(text)?window.DeepPetSleep49.words('這份範例沒有明顯異常。實際狀況請看牠今天的表現。','这份示例没有明显异常。实际情况请看它今天的表现。','This example shows no major changes. Check how your pet is doing today.','このサンプルに大きな変化はありません。今日の様子は実際に確認しましょう。','예시 기록에는 큰 변화가 없어요. 오늘 상태는 직접 살펴보세요.'):text;lines.append(p);}box.append(lines);
+  const lines=document.createElement('div');lines.className='dp-deep-alert-lines';for(const text of [...new Set(d.lines.filter(Boolean))]){const p=document.createElement('p');p.textContent=['今天的有效紀錄表現良好，未發現明顯異常。','今天的有效记录表现良好，未发现明显异常。','Today’s valid records look good; no marked changes detected.','오늘 유효 기록은 양호하며 뚜렷한 이상 변화가 없습니다.','今天未發現明顯異常。','今天未发现明显异常。','No marked changes detected today.','오늘 뚜렷한 이상 변화가 확인되지 않았습니다.'].includes(text)?
+    (d.score>=90?words('今天的睡眠紀錄沒有明顯異常。','今天的睡眠记录没有明显异常。','No notable changes were recorded in sleep today.','今日の睡眠記録に目立った変化はありません。','오늘 수면 기록에 뚜렷한 변화가 없어요.'):
+     words('今天的睡眠分數略低。','今天的睡眠分数略低。','Today’s sleep score is slightly low.','今日の睡眠スコアはやや低めです。','오늘 수면 점수가 조금 낮아요.')):text;lines.append(p);}box.append(lines);
   // Encourage the next useful action, without converting a score into a diagnosis.
   if(!pending&&d.source==='real'&&finite(d.score)){
    const guidance={zht:{good:'持續記錄日常狀態，讓個體趨勢更清楚。',review:'查看下方相關指標，持續記錄變化；如有不適請諮詢獸醫。'},zh:{good:'持续记录日常状态，让个体趋势更清楚。',review:'查看下方相关指标，持续记录变化；如有不适请咨询兽医。'},en:{good:'Keep recording daily routines to build a clearer personal trend.',review:'Review the related readings below. Track changes and consult your vet if your pet seems unwell.'},ko:{good:'일상 상태를 꾸준히 기록해 반려동물의 변화를 살펴보세요.',review:'아래 관련 지표를 확인하고 변화를 기록하세요. 이상 증상이 있으면 수의사와 상담하세요.'},ja:{good:'日々の状態を記録し、いつもの傾向を把握しましょう。',review:'下の関連指標を確認し、変化を記録しましょう。体調が悪い場合は獣医師に相談してください。'}};
-   const copy=guidance[state.lang]||guidance.en;const severe=d.risk==='high';const message=!severe?(d.score>=90&&d.risk==='healthy'?copy.good:copy.review):null;
+   const copy=state.lang==='ja'?{good:'日々の記録を続けると、普段の傾向がわかります。',review:'下の記録を確認し、体調が気になる場合は獣医師に相談してください。'}:guidance[state.lang]||guidance.en;const severe=d.risk==='high';const message=!severe?(d.score>=90&&d.risk==='healthy'?copy.good:copy.review):null;
    if(message&&!d.lines.includes(message)){const p=document.createElement('p');p.className='dp31-next-action';p.textContent=message;lines.append(p);}
   }
-  if(d.source==='synthetic'){const note=document.createElement('small');note.className='dp236-source';note.textContent=L('非實測紀錄','非实测记录','Non-measured record','실측이 아닌 기록');box.append(note);}
+  if(d.source==='synthetic'){const note=document.createElement('small');note.className='dp236-source';note.textContent=L('示意數據','示意数据','Illustrative data','예시 데이터');box.append(note);}
   picker.after(box);
  }
  const previous=render;render=function(...args){const r=previous.apply(this,args);try{renderSummary();renderExistingReasons();}catch(e){console.error('DeepPet today summary',e);}return r;};

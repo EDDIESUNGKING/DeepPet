@@ -8,12 +8,12 @@
  const band=n=>!good(n)?-1:n<20?4:n<60?3:n<80?2:n<90?1:0;
  const limit=t=>t>=3?10:t===2?6:t===1?5:2;
  const meta={
-  cardio:['心肺狀態','Heart & breathing','심폐 상태','心肺の状態'],heart:['心跳','Heart rate','심박','心拍'],breath:['呼吸','Breathing','호흡','呼吸'],
-  hrv:['HRV','HRV','HRV','HRV'],stable:['心搏節奏穩定度','Heart Rhythm Stability','심박 안정도','拍動の安定度'],sleep:['睡眠休息','Sleep and rest','수면·휴식','睡眠と休息'],
+  cardio:['心跳與呼吸','Heart & breathing','심폐 상태','心肺の状態'],heart:['心跳','Heart rate','심박','心拍'],breath:['呼吸','Breathing','호흡','呼吸'],
+  hrv:['HRV','HRV','HRV','HRV'],stable:['心跳規律度','Heart Rhythm Stability','심박 안정도','拍動の安定度'],sleep:['睡眠休息','Sleep and rest','수면·휴식','睡眠と休息'],
   activityRecovery:['精力與恢復','Energy and recovery','활력·회복','活力と回復'],energy:['精力','Energy','활력','活力'],recovery:['活動後恢復','Post-activity recovery','활동 후 회복','活動後の回復'],
-  calm:['放鬆平穩度','Calmness','안정도','落ち着き']
+  calm:['休息時的表現','Calmness','안정도','落ち着き']
  };
- const comp={cardio:['breath','heart','hrv','stable'],activityRecovery:['energy','calm','recovery']};
+ const comp={cardio:['breath','heart','hrv'],activityRecovery:['energy','recovery']};
  const name=k=>lang(...(meta[k]||[k,k,k,k]));
  const shortName=k=>k==='recovery'?lang('恢復','Recovery','회복','回復'):name(k);
  const all=()=>root.DeepPetSignalScoring?.getDaily?.(state.dog)||[];
@@ -215,14 +215,14 @@
   const row=all().find(x=>x?.date===today);
   for(const card of document.querySelectorAll('#app .dp-today-action')){
    const index=Number(card.dataset.index),heading=card.querySelector('.ai-suggestion-title')?.textContent||'';
-   let key=card.classList.contains('dp-today-deep')&&[0,1,2].includes(index)?['cardio','sleep','activityRecovery'][index]:null;
+   let key=card.dataset.dp54Metric?card.dataset.dp54Metric:card.classList.contains('dp-today-deep')&&[0,1,2].includes(index)?['cardio','sleep','activityRecovery'][index]:null;
    const match=heading.match(/HRV|心搏節奏|heartbeat stability|呼吸|Breath|心跳|Heart rate|睡眠|Sleep|精力|Energy/i);
    // A domain card has an explicit index; never replace it with a child metric inferred from its title.
    if(match&&!key){if(/HRV/i.test(match[0]))key='hrv';else if(/心搏節奏|heartbeat stability/i.test(match[0]))key='stable';else if(/呼吸|Breath/i.test(match[0]))key='breath';else if(/心跳|Heart rate/i.test(match[0]))key='heart';}
    const body=card.querySelector('.ai-suggestion-body');
    const sub=card.querySelector('.ai-suggestion-sub');
    if(row&&key&&body){
-    const s=summary(key,1,today);const f=s.lines.slice(1).filter(x=>!/(立即停止|立即送|Stop extra exercise|今すぐ運動)/.test(x));
+    const s=card.dataset.dp54Metric?{lines:['',body.querySelector('p')?.textContent||'']}:summary(key,1,today);const f=s.lines.slice(1).filter(x=>!/(立即停止|立即送|Stop extra exercise|今すぐ運動)/.test(x));
     body.replaceChildren();const p=document.createElement('p');p.className='dp127-home-reason';
     p.textContent=(f.find(x=>/%|比參考|比参考|vs \d+|보다 약|より約/.test(x))||f[0]||'').slice(0,140);
     body.append(p);

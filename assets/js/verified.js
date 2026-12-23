@@ -1984,10 +1984,10 @@ DP_SHOWCASE_PHYSIOLOGY.push(...[{"hr":0,"rr":0,"rest":0,"move":1.02,"hrv":1.0,"r
 const LANG={
  zh:{home:'今日',deep:'深入分析',health:'健康管理',me:'我的',demo:'监测数据非实测',notLive:'非真实设备数据',current:'现在的状态',waiting:'最近有效读数',connected:'尚未实际配对',heartRate:'心率',breath:'呼吸',activity:'活动',resting:'休息中',active:'活动中',lastSync:'最近同步',battery:'电量',today:'今日总结',score:'健康状态',storyTag:'我今天想告诉你',viewEvidence:'查看数据依据',attention:'需要关注',attentionAll:'另外的提醒',bioAge:'生理年龄',aiAge:'AI 生理年龄',actualAge:'实际年龄',years:'岁',vsAge:'比实际年龄高',trend:'近14天趋势',ageBasis:'了解估算依据',suggestions:'AI 专属建议',suggBasis:'结合品种、年龄、体重及有效监测数据',viewAll:'查看全部',collapse:'收起',overview:'健康概览',night:'Night Guardian · 昨夜守护',nightView:'查看昨夜报告',moment:'Heart Moments · 心动时刻',momentText:'把我们珍贵的心动时刻留在一张卡片里。',createMoment:'制作心跳卡片',week:'最近7天',day:'天',days:'天',personal:'14 天基準',heartCategory:'心跳与呼吸',sleepCategory:'睡眠情况',activeCategory:'精力与恢复',details:'查看详细数据',dateRange:'日期范围',heartInsight:'我今天的心跳与呼吸大致接近平常，也会一起参考 HRV 状态。',sleepInsight:'我昨晚安静休息的时间与平常接近。',activeInsight:'我今天活动后，需要比平常多一点恢复时间。',average:'平均',range:'范围',effective:'有效数据覆盖',noSensor:'数据质量不足时不显示可信分数',aiInterpret:'AI 数据解读',aboutBaseline:'优先与这只宠物近 14 天的平常状态比较，而不是只看一个固定范围。',advanced:'详细统计（进阶）',min:'最低',max:'最高',dataPoints:'有效数据点',careToday:'今天需要处理的事',food:'饮食目标',med:'用药记录',reports:'体检报告',vaccines:'疫苗记录',notes:'额外记录',foodHint:'每日热量、喂食量和进食记录',medHint:'今天的用药、服用状态及疗程',reportsHint:'化验结果、健康和需要关注',vaccineHint:'接种安排及到期提醒',notesHint:'快速记录今天不一样的事情',foodDaily:'每日热量目标',logged:'已记录',foodRemaining:'今日剩余',foodGrams:'每日建议食量',foodDensity:'食物热量密度',kcal100:'kcal / 100g',meal:'记录食物',addMeal:'添加进食记录',editTarget:'修改饮食目标',foodExplain:'建议量以已确认的每日目标及食物能量密度换算，非自动医疗处方。',dailyMed:'今天的用药安排',nextDose:'下一次用药',taken:'已服用',pending:'待服用',skip:'略过',undo:'撤回',addMedicine:'新增药物',medHistory:'用药历史',medExplain:'提醒不代表已经服药。数据变化与用药时间的关联不等于药物因果。',normal:'健康',attentionCount:'需要关注',review:'需要关注',reportLatest:'最近体检报告',reportSubtitle:'体检项目与判读结果',openReport:'查看检查项目',uploadReport:'上传新报告',reportNotice:'缺少明确可比依据的项目应标记为待核实，不计入健康或异常。',noFiles:'本演示不会自动解析真实医疗报告',vaxUpcoming:'下一次接种安排',daysTo:'距离预约',vaxHistory:'接种记录',addVax:'新增接种',vaxExplain:'实际疫苗计划请以兽医建议和当地规定为准。',quickNote:'今天有什么不一样？',notePlaceholder:'添加简单说明（可选）',saveNote:'保存这条记录',noteHistory:'最近记录',noteChips:['食欲变化','睡眠变化','比平常少动','刚看过兽医','肠胃状况','其他'],petProfile:'宠物档案',managePets:'管理与切换宠物',myDevice:'我的设备',garden:'宠物花园',gardenHint:'附近宠物社交（自愿加入）',family:'家庭共享',alerts:'提醒与通知',language:'语言 / Language',privacy:'隐私与数据说明',setting:'应用设置',device:'设备',deviceType:'设备版本',bluetooth:'Bluetooth 健康版',cellular:'4G 定位版',connect:'模拟连接',disconnect:'断开模拟连接',gardenOpt:'选择加入宠物花园',gardenOff:'默认关闭位置共享。尚无真实用户时不会显示虚构邻居。',join:'同意加入寵物花園',leave:'退出花园',gardenDemo:'未获取实时附近宠物',petSwitch:'切换宠物',view:'查看',close:'关闭',save:'保存',cancel:'取消',ok:'确定',done:'完成',share:'保存图片',preview:'预览',healthCare:'健康管理',weight:'体重',date:'日期',foodNow:'今日已吃',petDetails:'宠物信息',breed:'品种',age:'年龄',allGood:'目前沒有需要優先關注的變化。',reportShare:'导出兽医摘要',exported:'已生成摘要',disclaimer:'演示版：所有生理读数、分数、医疗记录和 AI 文案均为模拟，用于评估 UI/UX，不用于诊疗。',inputError:'请输入有效数值',saved:'已保存',later:'操作已更新',uploadHint:'已保存文件名；未进行医疗解读。'},
  en:{home:'Home',deep:'Analysis',health:'Health',me:'Me',demo:'Sensor data not measured',notLive:'Not real device data',current:'Current status',waiting:'Last available reading',connected:'Not Paired',heartRate:'Heart rate',breath:'Breathing',activity:'Activity',resting:'Resting',active:'Active',lastSync:'Last synced',battery:'Battery',today:'Daily summary',score:'Health status',storyTag:'What I want to tell you',viewEvidence:'See evidence',attention:'Needs attention',attentionAll:'More alerts',bioAge:'Health Age',aiAge:'AI Health Age',actualAge:'Actual age',years:'yr',vsAge:'Above actual age by',trend:'Last 14-day trend',ageBasis:'How this is estimated',suggestions:'AI guidance for this pet',suggBasis:'Based on this pet’s breed, age, weight and valid trends',viewAll:'View all',collapse:'Collapse',overview:'Health overview',night:'Night Guardian',nightView:'View last night',moment:'Heart Moment',momentText:'Save a memorable heartbeat moment in a photo card.',createMoment:'Create a heart card',week:'Past 7 days',day:'day',days:'days',personal:'14-Day Baseline',heartCategory:'Heart & Breathing',sleepCategory:'Sleep',activeCategory:'Energy & Recovery',details:'View Details',dateRange:'Date range',heartInsight:'Today’s heartbeat and breathing are close to usual, with HRV status shown alongside.',sleepInsight:'I rested quietly for about my usual amount of time.',activeInsight:'I needed a little more recovery time after activity.',average:'Average',range:'Range',effective:'Data Coverage',noSensor:'Insufficient Data',aiInterpret:'AI Insights',aboutBaseline:'Compare with this pet’s last 14-day usual pattern, not only a generic range.',advanced:'Detailed statistics',min:'Min',max:'Max',dataPoints:'Readings',careToday:'What needs doing today',food:'Nutrition',med:'Medication',reports:'Reports',vaccines:'Vaccinations',notes:'Additional records',foodHint:'Daily energy and feeding plan',medHint:'Doses, reminders and course history',reportsHint:'Healthy and concerning results',vaccineHint:'Appointments and vaccination history',notesHint:'Quickly log what changed today',foodDaily:'Daily calorie target',logged:'Logged',foodRemaining:'Remaining today',foodGrams:'Suggested daily food',foodDensity:'Food energy density',kcal100:'kcal / 100g',meal:'Log food',addMeal:'Add meal',editTarget:'Edit target',foodExplain:'Amount is calculated from confirmed calories and food density, not a medical prescription.',dailyMed:'Today’s schedule',nextDose:'Next dose',taken:'Taken',pending:'Due',skip:'Skip',undo:'Undo',addMedicine:'Add medicine',medHistory:'Medication history',medExplain:'Reminder acknowledgement is not proof of taking medication. Timing correlation does not prove cause.',normal:'Healthy',attentionCount:'Needs attention',review:'Needs attention',reportLatest:'Latest exam report',reportSubtitle:'Exam items and review results',openReport:'View test results',uploadReport:'Upload report',reportNotice:'Review imported values before classifying results.',noFiles:'No clinical interpretation',vaxUpcoming:'Upcoming vaccination',daysTo:'Days until visit',vaxHistory:'Vaccination history',addVax:'Add vaccine',vaxExplain:'Confirm schedules with a veterinarian and local rules.',quickNote:'Anything different today?',notePlaceholder:'Add a short description (optional)',saveNote:'Save note',noteHistory:'Recent notes',noteChips:['Appetite change','Sleep change','Less active','Visited vet','Digestion','Other'],petProfile:'Pet profile',managePets:'Manage pets',myDevice:'My device',garden:'Pet Garden',gardenHint:'Opt-in nearby pet community',family:'Family sharing',alerts:'Alerts & reminders',language:'Language',privacy:'Privacy & data',setting:'App settings',device:'Device',deviceType:'Device version',bluetooth:'Bluetooth Health',cellular:'4G + GPS',connect:'Connect Locally',disconnect:'Disconnect Locally',gardenOpt:'Join Pet Garden (opt-in)',gardenOff:'Location sharing is off. No fake nearby members are shown.',join:'Join Locally',leave:'Leave garden',gardenDemo:'No Live Nearby Pets',petSwitch:'Switch pet',view:'View',close:'Close',save:'Save',cancel:'Cancel',ok:'OK',done:'Done',share:'Save image',preview:'Preview',healthCare:'Care management',weight:'Weight',date:'Date',foodNow:'Logged today',petDetails:'Pet details',breed:'Breed',age:'Age',allGood:'No priority concerns right now.',reportShare:'Export vet brief',exported:'Report created — not a clinical report',disclaimer:'Includes simulated health data. Not medical advice.',inputError:'Enter valid numbers',saved:'Saved',later:'Updated',uploadHint:'File name saved; no clinical interpretation.'},
- ko:{home:'오늘 상태',deep:'심층 분석',health:'건강 관리',me:'내 정보',demo:'센서 데이터는 실측값이 아닙니다.',notLive:'실제 기기 데이터가 아닙니다',current:'현재 상태',waiting:'마지막 유효 측정',connected:'기기 미연결',heartRate:'심박수',breath:'호흡',activity:'활동',resting:'휴식 중',active:'활동 중',lastSync:'마지막 동기화',battery:'배터리',today:'오늘의 요약',score:'건강 상태',storyTag:'오늘 제가 하고 싶은 말',viewEvidence:'근거 보기',attention:'주의 필요',attentionAll:'다른 알림',bioAge:'건강 나이',aiAge:'AI 건강 나이',actualAge:'실제 나이',years:'세',vsAge:'실제 나이보다',trend:'최근 14일 추이',ageBasis:'산출 근거',suggestions:'AI 맞춤 조언',suggBasis:'품종·나이·체중 및 유효 데이터 기반',viewAll:'전체 보기',collapse:'접기',overview:'건강 개요',night:'Night Guardian · 야간 모니터링',nightView:'지난밤 보기',moment:'Heart Moments · 심장 박동 순간',momentText:'소중한 심장 박동 순간을 사진으로 남겨요.',createMoment:'하트 카드 만들기',week:'최근 7일',day:'일',days:'일',personal:'14일 건강 기준',heartCategory:'심폐 상태',sleepCategory:'수면',activeCategory:'활력 및 회복',details:'상세 보기',dateRange:'날짜 범위',heartInsight:'오늘 심박과 호흡은 평소와 비슷하며 HRV 상태도 함께 보여줘요.',sleepInsight:'평소와 비슷한 시간 동안 편히 쉬었어요.',activeInsight:'활동 후 회복에 평소보다 시간이 더 걸렸어요.',average:'평균',range:'범위',effective:'데이터 범위',noSensor:'데이터 부족 시 점수 계산 안 함',aiInterpret:'AI 분석',aboutBaseline:'평균값보다 이 반려동물의 최근 14일 기준과 비교해요.',advanced:'상세 통계',min:'최소',max:'최대',dataPoints:'유효 데이터',careToday:'오늘 돌볼 일',food:'영양 관리',med:'투약 기록',reports:'검사 보고서',vaccines:'예방접종',notes:'메모',foodHint:'열량 및 식사량 관리',medHint:'투약 계획과 완료 여부',reportsHint:'정상 및 주의 결과',vaccineHint:'예방접종 예약과 이력',notesHint:'오늘의 변화 간단히 기록',foodDaily:'일일 열량 목표',logged:'기록됨',foodRemaining:'오늘 남은 양',foodGrams:'권장 식사량',foodDensity:'사료 열량 밀도',kcal100:'kcal / 100g',meal:'식사 기록',addMeal:'식사 추가',editTarget:'목표 수정',foodExplain:'양은 열량 목표와 사료 열량으로 환산하며 의료 처방이 아닙니다.',dailyMed:'오늘의 투약',nextDose:'다음 투약',taken:'복용함',pending:'예정',skip:'건너뜀',undo:'취소',addMedicine:'약 추가',medHistory:'투약 이력',medExplain:'알림 확인은 복용의 증거가 아닙니다. 시간적 연관은 인과관계가 아닙니다.',normal:'정상',attentionCount:'주의',review:'주의 필요',reportLatest:'최근 검사 결과',reportSubtitle:'검사 항목 및 검토 결과',openReport:'검사 결과 보기',uploadReport:'보고서 업로드',reportNotice:'7개 항목의 참고범위가 확인되지 않았습니다. 정상 또는 이상으로 자동 판단하지 마세요.',noFiles:'의료 해석이 제공되지 않습니다.',vaxUpcoming:'예정된 접종',daysTo:'예약까지',vaxHistory:'접종 이력',addVax:'접종 추가',vaxExplain:'접종 일정은 수의사에게 확인하세요.',quickNote:'오늘 달라진 점이 있나요?',notePlaceholder:'간단한 설명 (선택)',saveNote:'메모 저장',noteHistory:'최근 메모',noteChips:['식욕 변화','수면 변화','활동 감소','동물병원 방문','소화 상태','기타'],petProfile:'반려동물 프로필',managePets:'반려동물 관리',myDevice:'내 기기',garden:'Pet Garden',gardenHint:'선택형 근처 반려동물 커뮤니티',family:'가족 공유',alerts:'알림',language:'언어',privacy:'정보 보호',setting:'설정',device:'기기',deviceType:'기기 버전',bluetooth:'블루투스 건강 버전',cellular:'4G + GPS',connect:'로컬 연결',disconnect:'연결 해제',gardenOpt:'Pet Garden 참여',gardenOff:'위치 공유는 기본적으로 꺼져 있습니다. 가상 이웃은 표시하지 않습니다.',join:'로컬 참여',leave:'나가기',gardenDemo:'실제 근처 사용자 아님',petSwitch:'반려동물 변경',view:'보기',close:'닫기',save:'저장',cancel:'취소',ok:'확인',done:'완료',share:'이미지 저장',preview:'미리보기',healthCare:'건강 관리',weight:'체중',date:'날짜',foodNow:'오늘 섭취량',petDetails:'프로필 상세',breed:'품종',age:'나이',allGood:'지금은 우선 확인할 사항이 없어요.',reportShare:'수의사용 요약 내보내기',exported:'보고서 생성 완료 · 진료용 아님',disclaimer:'합성 건강 데이터가 포함되며 실측이나 진료용이 아닙니다.',inputError:'올바른 값을 입력하세요',saved:'저장됨',later:'업데이트됨',uploadHint:'파일명만 저장되며 의료 해석은 제공되지 않습니다.'}
+ ko:{home:'오늘 상태',deep:'심층 분석',health:'건강 관리',me:'내 정보',demo:'센서 데이터는 실측값이 아닙니다.',notLive:'실제 기기 데이터가 아닙니다',current:'현재 상태',waiting:'마지막 유효 측정',connected:'기기 미연결',heartRate:'심박수',breath:'호흡',activity:'활동',resting:'휴식 중',active:'활동 중',lastSync:'마지막 동기화',battery:'배터리',today:'오늘의 요약',score:'건강 상태',storyTag:'오늘 제가 하고 싶은 말',viewEvidence:'근거 보기',attention:'주의 필요',attentionAll:'다른 알림',bioAge:'건강 나이',aiAge:'AI 건강 나이',actualAge:'실제 나이',years:'세',vsAge:'실제 나이보다',trend:'최근 14일 추이',ageBasis:'산출 근거',suggestions:'AI 맞춤 조언',suggBasis:'품종·나이·체중 및 유효 데이터 기반',viewAll:'전체 보기',collapse:'접기',overview:'건강 개요',night:'Night Guardian · 야간 모니터링',nightView:'지난밤 보기',moment:'Heart Moments · 심장 박동 순간',momentText:'소중한 심장 박동 순간을 사진으로 남겨요.',createMoment:'하트 카드 만들기',week:'최근 7일',day:'일',days:'일',personal:'14일 건강 기준',heartCategory:'심박과 호흡',sleepCategory:'수면',activeCategory:'활력 및 회복',details:'상세 보기',dateRange:'날짜 범위',heartInsight:'오늘 심박과 호흡은 평소와 비슷하며 HRV 상태도 함께 보여줘요.',sleepInsight:'평소와 비슷한 시간 동안 편히 쉬었어요.',activeInsight:'활동 후 회복에 평소보다 시간이 더 걸렸어요.',average:'평균',range:'범위',effective:'데이터 범위',noSensor:'데이터 부족 시 점수 계산 안 함',aiInterpret:'AI 분석',aboutBaseline:'평균값보다 이 반려동물의 최근 14일 기준과 비교해요.',advanced:'상세 통계',min:'최소',max:'최대',dataPoints:'유효 데이터',careToday:'오늘 돌볼 일',food:'영양 관리',med:'투약 기록',reports:'검사 보고서',vaccines:'예방접종',notes:'메모',foodHint:'열량 및 식사량 관리',medHint:'투약 계획과 완료 여부',reportsHint:'정상 및 주의 결과',vaccineHint:'예방접종 예약과 이력',notesHint:'오늘의 변화 간단히 기록',foodDaily:'일일 열량 목표',logged:'기록됨',foodRemaining:'오늘 남은 양',foodGrams:'권장 식사량',foodDensity:'사료 열량 밀도',kcal100:'kcal / 100g',meal:'식사 기록',addMeal:'식사 추가',editTarget:'목표 수정',foodExplain:'양은 열량 목표와 사료 열량으로 환산하며 의료 처방이 아닙니다.',dailyMed:'오늘의 투약',nextDose:'다음 투약',taken:'복용함',pending:'예정',skip:'건너뜀',undo:'취소',addMedicine:'약 추가',medHistory:'투약 이력',medExplain:'알림 확인은 복용의 증거가 아닙니다. 시간적 연관은 인과관계가 아닙니다.',normal:'정상',attentionCount:'주의',review:'주의 필요',reportLatest:'최근 검사 결과',reportSubtitle:'검사 항목 및 검토 결과',openReport:'검사 결과 보기',uploadReport:'보고서 업로드',reportNotice:'7개 항목의 참고범위가 확인되지 않았습니다. 정상 또는 이상으로 자동 판단하지 마세요.',noFiles:'의료 해석이 제공되지 않습니다.',vaxUpcoming:'예정된 접종',daysTo:'예약까지',vaxHistory:'접종 이력',addVax:'접종 추가',vaxExplain:'접종 일정은 수의사에게 확인하세요.',quickNote:'오늘 달라진 점이 있나요?',notePlaceholder:'간단한 설명 (선택)',saveNote:'메모 저장',noteHistory:'최근 메모',noteChips:['식욕 변화','수면 변화','활동 감소','동물병원 방문','소화 상태','기타'],petProfile:'반려동물 프로필',managePets:'반려동물 관리',myDevice:'내 기기',garden:'Pet Garden',gardenHint:'선택형 근처 반려동물 커뮤니티',family:'가족 공유',alerts:'알림',language:'언어',privacy:'정보 보호',setting:'설정',device:'기기',deviceType:'기기 버전',bluetooth:'블루투스 건강 버전',cellular:'4G + GPS',connect:'로컬 연결',disconnect:'연결 해제',gardenOpt:'Pet Garden 참여',gardenOff:'위치 공유는 기본적으로 꺼져 있습니다. 가상 이웃은 표시하지 않습니다.',join:'로컬 참여',leave:'나가기',gardenDemo:'실제 근처 사용자 아님',petSwitch:'반려동물 변경',view:'보기',close:'닫기',save:'저장',cancel:'취소',ok:'확인',done:'완료',share:'이미지 저장',preview:'미리보기',healthCare:'건강 관리',weight:'체중',date:'날짜',foodNow:'오늘 섭취량',petDetails:'프로필 상세',breed:'품종',age:'나이',allGood:'지금은 우선 확인할 사항이 없어요.',reportShare:'수의사용 요약 내보내기',exported:'보고서 생성 완료 · 진료용 아님',disclaimer:'합성 건강 데이터가 포함되며 실측이나 진료용이 아닙니다.',inputError:'올바른 값을 입력하세요',saved:'저장됨',later:'업데이트됨',uploadHint:'파일명만 저장되며 의료 해석은 제공되지 않습니다.'}
 };
 // Japanese interface pass. Untranslated long-form clinical notes temporarily retain their English fallback.
-const JA_UI={home:'ホーム',deep:'詳しい分析',health:'健康管理',me:'マイページ',today:'今日のまとめ',score:'健康状態',current:'現在の状態',waiting:'最新の記録',connected:'未接続',heartRate:'心拍数',breath:'呼吸',activity:'活動',resting:'安静',active:'活動中',lastSync:'最終同期',battery:'バッテリー',aiAge:'AI推定健康年齢',bioAge:'生理年齢',actualAge:'実年齢',years:'歳',ageBasis:'推定根拠を見る',viewEvidence:'根拠を確認',deep:'詳しい分析',heartCategory:'心肺の状態',sleepCategory:'睡眠の状態',activeCategory:'活力と回復状態',details:'詳しいデータ',dateRange:'期間',day:'日',days:'日',average:'平均',range:'範囲',careToday:'今日の対応事項',food:'食事目標',med:'服薬記録',reports:'健康診断レポート',vaccines:'ワクチン記録',notes:'追加記録',personal:'14日間の基準',healthCare:'健康管理',managePets:'ペットの管理',myDevice:'マイデバイス',language:'言語',device:'デバイス',bluetooth:'Bluetooth健康版',cellular:'4G位置情報版',connect:'接続',disconnect:'切断',view:'表示',close:'閉じる',save:'保存',cancel:'キャンセル',ok:'確認',done:'完了',weight:'体重',age:'年齢',date:'日付',petProfile:'ペット情報',petDetails:'ペット情報',breed:'品種',editTarget:'目標を変更',meal:'食事記録',addMeal:'食事を追加',normal:'健康',review:'要確認',pending:'未確認',taken:'服用済み',skip:'スキップ',undo:'元に戻す',shop:'ストア',foodDaily:'1日のカロリー目標',addMedicine:'薬を追加',addVax:'ワクチンを追加',reportShare:'獣医師向け要約を作成',alert:'通知',score:'健康スコア'};
+const JA_UI={home:'ホーム',deep:'詳しい分析',health:'健康管理',me:'マイページ',today:'今日のまとめ',score:'健康状態',current:'現在の状態',waiting:'最新の記録',connected:'未接続',heartRate:'心拍数',breath:'呼吸',activity:'活動',resting:'安静',active:'活動中',lastSync:'最終同期',battery:'バッテリー',aiAge:'AI推定健康年齢',bioAge:'生理年齢',actualAge:'実年齢',years:'歳',ageBasis:'推定根拠を見る',viewEvidence:'根拠を確認',deep:'詳しい分析',heartCategory:'心肺の状態',sleepCategory:'睡眠の状態',activeCategory:'活力と回復',details:'詳しいデータ',dateRange:'期間',day:'日',days:'日',average:'平均',range:'範囲',careToday:'今日の対応事項',food:'食事目標',med:'服薬記録',reports:'健康診断レポート',vaccines:'ワクチン記録',notes:'追加記録',personal:'14日間の基準',healthCare:'健康管理',managePets:'ペットの管理',myDevice:'マイデバイス',language:'言語',device:'デバイス',bluetooth:'Bluetooth健康版',cellular:'4G位置情報版',connect:'接続',disconnect:'切断',view:'表示',close:'閉じる',save:'保存',cancel:'キャンセル',ok:'確認',done:'完了',weight:'体重',age:'年齢',date:'日付',petProfile:'ペット情報',petDetails:'ペット情報',breed:'品種',editTarget:'目標を変更',meal:'食事記録',addMeal:'食事を追加',normal:'健康',review:'要確認',pending:'未確認',taken:'服用済み',skip:'スキップ',undo:'元に戻す',shop:'ストア',foodDaily:'1日のカロリー目標',addMedicine:'薬を追加',addVax:'ワクチンを追加',reportShare:'獣医師向け要約を作成',alert:'通知',score:'健康スコア'};
 const JA_EXTRA={
  demo:'センサーの実測データがありません',notLive:'実際の機器データではありません',storyTag:'今日伝えたいこと',attention:'要確認',attentionAll:'その他の通知',vsAge:'実年齢との差',trend:'過去14日間の傾向',suggestions:'AIからのアドバイス',suggBasis:'品種・年齢・体重・測定傾向から推定',viewAll:'すべて見る',collapse:'閉じる',overview:'健康概要',night:'昨夜の記録',nightView:'昨夜の報告を見る',moment:'心拍の思い出',momentText:'心拍の瞬間を写真に残しましょう',createMoment:'心拍カードを作る',week:'過去7日間',heartInsight:'心拍と呼吸の状態を確認しましょう',sleepInsight:'昨夜の安静時間を確認しましょう',activeInsight:'活動後の回復状態を確認しましょう',effective:'有効測定率',noSensor:'データ不足のためスコアを表示できません',aiInterpret:'AIによる解説',aboutBaseline:'同じペットの過去14日間を基準に比較します',advanced:'詳細な統計',min:'最低',max:'最高',dataPoints:'有効データ数',foodHint:'食事目標と食事記録',medHint:'服薬予定と記録',reportsHint:'検査結果を確認',vaccineHint:'接種予定と履歴',notesHint:'日々の変化を記録',logged:'記録済み',foodRemaining:'今日の残り',foodGrams:'1日の推奨量',foodDensity:'フードのエネルギー密度',editTarget:'食事目標を変更',foodExplain:'食事目標は診断や処方ではありません',dailyMed:'今日の服薬予定',nextDose:'次の服薬',medHistory:'服薬履歴',medExplain:'服薬の確認は実際の服用を証明するものではありません',attentionCount:'要確認',reportLatest:'最新の健康診断',reportSubtitle:'検査項目と確認結果',openReport:'検査項目を見る',uploadReport:'検査結果を追加',reportNotice:'検査値は獣医師と確認してください',noFiles:'デモは医療レポートを自動診断しません',vaxUpcoming:'次のワクチン',daysTo:'予約までの日数',vaxHistory:'予防接種履歴',vaxExplain:'ワクチン計画は獣医師に確認してください',quickNote:'今日いつもと違うことは？',notePlaceholder:'メモを入力（任意）',saveNote:'記録を保存',noteHistory:'過去の記録',noteChips:['食欲の変化','睡眠の変化','活動が少ない','動物病院に行った','消化の状態','その他'],garden:'ペットガーデン',gardenHint:'近くのペットとの交流（任意）',family:'家族と共有',alerts:'通知とリマインダー',privacy:'プライバシーとデータ',setting:'アプリ設定',deviceType:'デバイスの種類',gardenOpt:'ペットガーデンに参加',gardenOff:'位置情報の共有はオフです',join:'参加する',leave:'退出する',gardenDemo:'交流デモ（実際の近隣ユーザーではありません）',petSwitch:'ペットを切り替え',share:'画像を保存',preview:'プレビュー',foodNow:'今日の食事量',allGood:'今のところ優先的な注意事項はありません',exported:'デモレポートを作成しました',disclaimer:'デモ：生理データ・スコア・医療記録はシミュレーションです。診断には使用できません',inputError:'正しい値を入力してください',saved:'保存しました',later:'更新しました',uploadHint:'ファイル名のみ保存しました（診断は行いません）'
 };
@@ -3545,7 +3545,7 @@ function dp52HealthCalendar(length,index=state.dog){
  const byDate=new Map();
  for(const day of history){
   if(!day?.date)continue;
-  const ok=day.source===source&&Number.isFinite(day.score)&&globalThis.DP47.primaryKeys.every(k=>Number.isFinite(day.measures?.[k]));
+  const ok=day.source===source&&Number.isFinite(day.score)&&globalThis.DP47.weightedKeys.every(k=>Number.isFinite(day.measures?.[k]));
   byDate.set(day.date,ok&&!byDate.has(day.date)?day:null);
  }
  return dates.map(date=>byDate.get(date)||{date,score:null,source:null});
@@ -3567,7 +3567,7 @@ function dpHealthSummary(days=state.healthSummaryDays===30?30:7){
   const panel=(title,desc)=>`<section class="card dp324-empty-summary-panel"><div><h3>${title}</h3><p>${desc}</p></div><strong aria-label="${L('無有效分數','无有效分数','No valid score','유효 점수 없음')}">–</strong></section>`;
   const care=(icon,name)=>`<div class="dp324-empty-care-row"><span>${icon} ${name}</span><b>${L('0 筆','0 笔','0 records','0 건')}</b></div>`;
   return `<section class="card dp324-empty-summary-hero"><span>${range}</span><p>${L('尚無有效量測，暫不顯示健康分數。','暂无有效测量，暂不显示健康分数。','No valid readings yet. Health scores are unavailable.','유효한 측정이 없어 건강 점수를 표시할 수 없습니다.')}</p></section>
-  ${panel(dp52RecapTitle(),dp42Words('心跳、呼吸、睡眠、精力和恢復','心跳、呼吸、睡眠、精力和恢复','Heart rate, breathing, sleep, energy and recovery','心拍、呼吸、睡眠、活力、回復','심박수, 호흡, 수면, 활력과 회복'))}
+  ${panel(dp52RecapTitle(),dp42Words('心跳、呼吸、睡眠、精力、HRV 和恢復','心跳、呼吸、睡眠、精力、HRV 和恢复','Heart rate, breathing, sleep, energy, HRV and recovery','心拍、呼吸、睡眠、活力、HRV、回復','심박수, 호흡, 수면, 활력, HRV, 회복'))}
   <section class="card dp324-empty-care"><h3>${L('日常健康紀錄','日常健康记录','Daily health records','일상 건강 기록')}</h3>${care('✚',L('用藥紀錄','用药记录','Medication','복약'))}${care('▤',L('體檢報告','体检报告','Examination reports','검진 보고서'))}${care('◈',L('疫苗紀錄','疫苗记录','Vaccinations','예방접종'))}</section>`;
  }
 
@@ -3575,10 +3575,10 @@ function dpHealthSummary(days=state.healthSummaryDays===30?30:7){
  const valid=records.filter(r=>Number.isFinite(r.score));
  const avg=values=>values.length?Math.round(values.reduce((a,b)=>a+b,0)/values.length):null;
  const total=avg(valid.map(r=>r.score));
- const parts=globalThis.DP47.primaryKeys.map(k=>({name:globalThis.DP47.title(k),val:avg(valid.map(r=>r.measures[k]))}));
+ const parts=globalThis.DP47.primaryKeys.map(k=>({name:globalThis.DP47.title(k),val:avg(valid.map(r=>r.measures[k]).filter(Number.isFinite))}));
  const scoreColor=n=>n===null?'#7788a1':scoreScheme(n).color;
- const tiles=items=>`<div class="dp850-components" style="grid-template-columns:repeat(6,minmax(0,1fr))">${items.map((item,i)=>`<div class="dp850-part" style="grid-column:span ${i<3?2:3}"><span>${item.name}</span><b style="color:${scoreColor(item.val)}">${item.val===null?'—':item.val}<small>/100</small></b></div>`).join('')}</div>`;
- const panel=(no,title,score,parts,values,shade,validCount)=>`<section class="card dp850-score-panel" data-dp52-recap style="--dp850-accent:${shade}"><div class="dp850-panel-head"><div class="dp850-panel-titles"><h3>${title}</h3><small>${start.slice(5).replace('-','/')} – ${end.slice(5).replace('-','/')} · ${label3('有效評分','Valid scores','유효 점수')} ${validCount}/${days}</small></div><div class="dp850-mean">${dpDotScore(score,'health')}<span>${label3('平均分','Average','평균')}</span></div></div>${dpReviewPeriodCurve(values,shade,no,records.map(r=>r.date))}${tiles(parts)}${validCount===days?'':`<p class="dp1011-missing-note">${dp42Words('只計入五項都有記錄的日子。','只计入五项都有记录的日子。','Only days with all five scores are included.','5項目がそろった日のみを集計します。','다섯 항목이 모두 있는 날짜만 집계합니다.')}</p>`}</section>`;
+ const tiles=items=>`<div class="dp850-components" style="grid-template-columns:repeat(2,minmax(0,1fr))">${items.map(item=>`<div class="dp850-part"><span>${item.name}</span><b style="color:${scoreColor(item.val)}">${item.val===null?'—':item.val}<small>/100</small></b></div>`).join('')}</div>`;
+ const panel=(no,title,score,parts,values,shade,validCount)=>`<section class="card dp850-score-panel" data-dp52-recap style="--dp850-accent:${shade}"><div class="dp850-panel-head"><div class="dp850-panel-titles"><h3>${title}</h3><small>${start.slice(5).replace('-','/')} – ${end.slice(5).replace('-','/')} · ${label3('有效評分','Valid scores','유효 점수')} ${validCount}/${days}</small></div><div class="dp850-mean">${dpDotScore(score,'health')}<span>${label3('平均分','Average','평균')}</span></div></div>${dpReviewPeriodCurve(values,shade,no,records.map(r=>r.date))}${tiles(parts)}${validCount===days?'':`<p class="dp1011-missing-note">${dp42Words('只計入有健康總分的日子。','只计入有健康总分的日子。','Averages include only days with a health score.','総合点がある日のみを集計します。','건강 총점이 있는 날만 집계해요.')}</p>`}</section>`;
  const demo=dpReviewDemoCare(state.dog),pk=String(state.dog),personalMeds=(state.medHistoryByPet?.[pk]||[]).filter(x=>x.status==='taken').map(x=>({...x,id:x.id||`real-med-${x.date}`,kind:'med'})),userReports=(state.userReportEntries?.[pk]||[]).filter(x=>x.date).map(x=>({...x,kind:'report',name:x.clinic||x.name||'體檢報告',id:x.id||`real-report-${x.date}`})),vaccinations=vaxForDog().filter(x=>x.status==='done'&&(!dpUsesRealMeasurements()||x.source!=='sample'&&x.sample!==true)).map(x=>({...x,kind:'vaccines',date:x.doneDate||x.date,actualDateUnknown:!x.doneDate,id:x.id||x.key}));
  // The care journal must list the exact examination reports shown in Health,
  // not an independent set of sample reports with different dates and counts.
@@ -4656,29 +4656,6 @@ function rhythmMiniChart(key='recover',days=7,height=115){
 }
 
 
-function rhythmDetailModal(){
- if(!signalQuality().valid)return `<div class="rhythm-unavailable-dialog">${qualityInline()}</div>`;
- const m=rhythmData().today,total=rhythmCompositeScore(m),keys=['calm','stable'];
- const values=keys.map(k=>({key:k,score:rhythmPositiveValue(k,m)}));
- const strong=values.filter(v=>v.score>=80).sort((a,b)=>b.score-a.score);
- const attention=values.filter(v=>v.score<80).sort((a,b)=>a.score-b.score);
- const note={
- calm:label3('安靜時的身體反應比較平穩，代表近期的放鬆狀態較好。','Quiet-time responses are steadier, suggesting better calmness.','쉬는 동안 생리 반응이 안정적이며 편안함이 좋아요.'),
- load:label3('活動與休息後的身體調節比較平順，負荷適應表現較好。','Responses to activity and rest are better balanced.','활동과 휴식 후 조절 상태가 더 안정적이에요.'),
- stable:label3('心搏節奏接近牠的平常模式，整體變化比較一致。','Heartbeat rhythm is close to its usual pattern.','심박 리듬이 평소 패턴과 비슷해요.')};
- const weak={
- calm:label3('休息時的表現較低，請看看最近活動、環境與休息有沒有變化。','Calmness is below usual; review activity, environment and rest.','안정도가 낮아요. 활동과 휴식을 확인하세요.'),
- load:label3('活動與休息平衡分數偏低，可以看看最近是不是活動太多、休息不夠。','Activity–rest balance is lower; check whether activity has increased or rest has been insufficient.','활동·휴식 균형 점수가 낮아요. 최근 활동이 많거나 휴식이 부족했는지 확인해 주세요.'),
- stable:label3('心搏節奏近期較不一致，請到心跳與呼吸查看詳細趨勢。','Heartbeat rhythm is less consistent; review heart trends.','심박 리듬 변화가 커져 심폐 추세를 확인하세요.')};
- const target=k=>k==='stable'?label3('心跳與呼吸','Heart & breathing','심폐 상태'):label3('精力與恢復','Activity & energy','활동과 활력');
- const findings=(items,positive)=>items.map(v=>`<button class="summary-finding ${positive?'good':'concern'} dp-rhythm-finding" data-action="rhythm-to-deep" data-key="${v.key}" title="${esc(target(v.key))}"><span class="finding-mark">${positive?'✓':'!'}</span><span>${positive?note[v.key]:weak[v.key]}</span>${vicon('chev',15)}</button>`).join('');
- return `<div class="summary-detail-v44 dp-rhythm-summary"><p class="summary-detail-lead"><strong>${label3('身體節奏分數','Body rhythm score','몸의 리듬 점수')}：${total} /100</strong><br>${label3('看今天休息時是否平穩，以及心跳變化是否接近平常；會和牠過去的有效紀錄比較。','Checks whether rest is steady and heartbeat changes resemble this pet’s usual pattern, compared with its own valid history.','오늘 휴식이 안정적인지, 심박 변화가 평소와 비슷한지 과거 유효 기록과 비교합니다.')}</p>
- <div class="summary-three-rings">${values.map(v=>`<button class="summary-ring-item" data-action="rhythm-to-deep" data-key="${v.key}" data-hint="${esc(rhythmLabel(v.key))} · ${v.score}/100 · ${esc(target(v.key))}" aria-label="${esc(rhythmLabel(v.key))} ${v.score}/100 · ${esc(target(v.key))}"><span class="summary-ring-label">${rhythmLabel(v.key)}</span>${scoreRing(v.score)}<span class="summary-ring-status" style="color:${scoreScheme(v.score).color}">${scoreLabel(v.score)} · ${target(v.key)} ›</span></button>`).join('')}</div>
- <section class="summary-detail-section"><h3>${label3('表現較好的地方','What looks good','좋은 부분')}</h3>${strong.length?findings(strong,true):`<div class="summary-finding neutral">${label3('目前沒有明顯突出的項目，建議先看最近幾天的變化。','No clear strong area yet; review the recent days.','뚜렷하게 좋은 항목이 아직 없어요.')}</div>`}</section>
- <section class="summary-detail-section"><h3>${label3('需要關注的地方','What needs attention','주의할 부분')}</h3>${attention.length?findings(attention,false):`<div class="summary-finding neutral">${label3('三項表現目前都相對平穩，繼續維持熟悉的身體節奏。','All three look steady. Keep the usual routine.','세 가지 상태가 모두 비교적 안정적이에요.')}</div>`}</section>
- <p class="notices">${label3('點擊任一圓形分數，可直接查看該項在 Deep 的詳細趨勢。','Tap any ring to view its detailed trend in Deep.','원을 눌러 Deep에서 해당 추세를 확인하세요.')}</p></div>`;
-}
-
 function technicalBasisNote(kind='rhythm'){return ''}
 // V10.139 24-hour canine/cat gallery rest evidence model. 24 h window:
 // previous calendar day 20:00 -> selected day 20:00. In the owner-facing date,
@@ -4840,7 +4817,7 @@ function metricBand(value,baseline,tolerance=.08){if(!Number.isFinite(value)||!N
 function currentCardioSnapshot(){const rows=demoRecords(state.dog),rec=rows.at(-1),base=baselineProfile();return {rec,base,heart:metricBand(rec.heart,base.heart,.06),breath:metricBand(rec.breath,base.breath,.08),rmssd:metricBand(rec.rmssd,base.rm,.1),sdnn:metricBand(rec.sdnn,base.sd,.1),nnvgr:metricBand(rec.nvgr,base.hr,.06)}}
 function lifeStageTag(d=currentDog()){const age=Number(d.age)||0;if(age<1)return label3('幼年期','Young','성장기');if(age<7)return label3('成年期','Adult','성견기');return label3('熟齡期','Senior stage','시니어기')}
 function suggestionIcon(id){return ({1:'activity',2:'spark',3:'moon',4:'food',5:'med',6:'report',7:'heart'})[id]||'spark'}
-function suggestionPageLabel(id){return id===7?label3('前往心跳與呼吸','Open heart & breathing','심폐 상태 보기'):id===1?label3('前往精力與恢復','Open energy & activity','에너지·활동 보기'):id===3?label3('前往睡眠情況','Open sleep & rest','수면·휴식 보기'):id===2||id===4?label3('前往飲食管理','Open nutrition','식사 보기'):id===5?label3('前往用藥紀錄','Open medication','복약 보기'):label3('前往體檢報告','Open reports','검사 보기')}
+function suggestionPageLabel(id){return id===7?label3('前往心跳與呼吸','Open heart & breathing','심박과 호흡 보기'):id===1?label3('前往精力與恢復','Open energy & activity','에너지·활동 보기'):id===3?label3('前往睡眠情況','Open sleep & rest','수면·휴식 보기'):id===2||id===4?label3('前往飲食管理','Open nutrition','식사 보기'):id===5?label3('前往用藥紀錄','Open medication','복약 보기'):label3('前往體檢報告','Open reports','검사 보기')}
 
 function recItems(){if(!signalQuality().valid)return `<div class="ai-pending-data">${vicon('activity',18)}<p>${label3('量測品質不足，先修正項圈貼合與量測條件，暫不產生新的 AI 建議。','Signal quality is insufficient. Improve collar fit and recording conditions before generating AI guidance.','신호 품질이 부족해 AI 제안을 보류합니다.')}</p><button data-action="baseline-detail">${label3('檢查量測品質','Check signal quality','측정 품질 보기')}</button></div>`;const d=currentDog(),today=dpTodayUnifiedScores(),evidence=recoveryEvidence();
  // Advice must read the same verified, event-capped daily domains as Home/Deep.
@@ -5074,11 +5051,9 @@ function dpTodayDeepItems(){
    ['heart','心跳','Heart rate','心拍数','심박'],
    ['breath','呼吸','Breathing','呼吸数','호흡'],
    ['hrv','HRV','HRV','HRV','HRV'],
-   ['stable','心跳規律度','Heartbeat rhythm stability','心拍の規則性','심박 규칙성']
   ]:[
    ['energy','精力情況','Energy status','元気の状態','활력 상태'],
    ['recovery','恢復情況','Recovery status','回復状態','회복 상태'],
-   ['calm','休息時的表現','Rest & steadiness','リラックスと安定度','휴식·안정도']
   ];
   const validParts=names.filter(([k])=>valid(scoredToday[k]));
   if(!validParts.length)return '';
@@ -5155,12 +5130,13 @@ function dpTodayActionCard(item){
 function dpHealthTodayTasksMarkup(items){return items.length?items.map(item=>`<button class="care-action" ${dpTodayActionClickAttrs(item)}><div class="care-action-icon">${vicon(item.icon,18)}</div><div class="grow"><b>${esc(item.title)}</b><div class="subtitle">${esc(item.detail)}</div></div>${vicon('chev',17)}</button>`).join(''):`<div class="empty-inline">${vicon('check',17)} ${label3('今天沒有需要處理的健康事項。','No health tasks to handle today.','오늘 처리할 건강 관리 항목이 없습니다.')}</div>`}
 function dp54Attention(){
  const previous=dpTodayDeepItems();
- const entries=previous.filter(x=>!/^deep-[012]$/.test(x.id));
+ const entries=previous.filter(x=>!/^(?:deep-[012]|dp239-qualified-low-(?:cardio|activityRecovery|sleep))$/.test(x.id));
  const api=window.DP47;
  if(!api?.health||state.emptyPreview||state.dpExternalPublic)return entries;
- const {parts,date}=api.health(),W=dp42Words;
+ const {parts,date,measures}=api.health(),W=dp42Words;
  if(!parts||date!==iso(localDate()))return entries;
  const messages={
+  hrv:W('查看休息時的心跳間隔變化。','查看休息时的心跳间隔变化。','Review how the time between beats varies at rest.','安静時の心拍間隔の変化を見ましょう。','쉴 때 심박 간격이 얼마나 달라지는지 살펴보세요.'),
   heart:W('看看心跳在哪些時段變快或變慢。','看看心跳在哪些时段变快或变慢。','See when the heart rate rose or fell.','心拍数が上がったり下がったりした時間を確認しましょう。','심박수가 오르거나 내린 시간대를 확인해 보세요.'),
   breath:W('看看安靜時的呼吸和平常有什麼不同。','看看安静时的呼吸和平常有什么不同。','Compare breathing at rest with a typical day.','安静時の呼吸を普段と比べてみましょう。','쉴 때 호흡이 평소와 다른지 살펴보세요.'),
   sleep:W('看看昨晚休息了多久，中途有沒有經常醒來。','看看昨晚休息了多久，中途有没有经常醒来。','Check rest time and interruptions last night.','昨夜の休息時間と途中で目覚めた回数を確認しましょう。','지난밤 쉰 시간과 중간에 자주 깼는지 살펴보세요.'),
@@ -5168,9 +5144,9 @@ function dp54Attention(){
   recovery:W('活動結束後，心跳有像平常一樣慢下來嗎？','活动结束后，心跳有像平常一样慢下来吗？','Did the heart rate settle as usual after activity?','運動後、いつものように心拍数は落ち着きましたか？','활동 후 심박수가 평소처럼 가라앉았나요?')
  };
  for(const metric of api.primaryKeys){
-  const score=parts[metric];
-  if(!Number.isFinite(score)||score>=90||entries.some(x=>x.id==='deep-metric-'+metric))continue;
-  const index=({heart:0,breath:0,sleep:1,energy:2,recovery:2})[metric];
+  const score=measures?.[metric];
+  if(!Number.isFinite(score)||score>=(metric==='hrv'?80:90)||entries.some(x=>x.metric===metric||x.id==='deep-metric-'+metric))continue;
+  const index=api.sections[metric];
   const title=api.title(metric)+' · '+score+'/100',detail=messages[metric];
   entries.push({id:'dp54-'+metric,type:'deep',index,metric,score,title,detail,lines:[title,detail],page:'deep',
    icon:['heart','moon','activity'][index],priority:score<60?0:score<80?1:2,date});
@@ -5283,8 +5259,8 @@ function tourMiniSvg(kind){
 }
 function tourContent(){const x=Math.min(2,Math.max(0,Number(state.tourStep)||0)),scenarios=[
  {pet:0,title:label3('平常健康時，能看到什麼？','What can you see on a normal day?','평소에는 무엇을 볼 수 있나요?'),body:label3('打開 APP 就能看懂今天過得好不好、需要注意什麼，以及 AI 生理年齡。','One glance shows how your pet is doing, what to watch, and AI biological age.','앱을 열면 오늘 컨디션과 주의할 점, AI 생체 나이를 알 수 있어요.'),items:[
-  {svg:'rings',title:label3('今日總結','Daily health & rhythm','오늘의 건강 요약'),desc:label3('身體狀態評分看今天的心肺、睡眠和精力；身體節奏分數看休息是否平穩、心跳變化是否接近平常。','Body condition scores today’s heart, breathing, sleep and energy. Body rhythm compares rest & steadiness (58%) and heartbeat rhythm stability (42%) with usual patterns.','몸 상태 점수는 오늘의 심폐·수면·활력을, 몸의 리듬 점수는 평소와 비교한 휴식과 안정도(58%)·심박 규칙성(42%)을 나타냅니다.')},
-  {svg:'vitals',title:label3('精力與恢復','Energy & recovery','활력과 회복'),desc:label3('直接看到精力、恢復和休息時的表現三個分數，了解今天是否有精神、活動後恢復得如何。','See energy, recovery and rest & steadiness scores to understand how your pet feels and recovers after activity.','활력·회복·휴식과 안정도 세 점수로 오늘의 상태를 쉽게 파악해요.')},
+  {svg:'rings',title:dp42Words('今日總結','今日总结','Today’s summary','今日のまとめ','오늘 요약'),desc:dp42Words('點選健康狀態，查看當天的六項指標和詳細紀錄。','点选健康状态，查看当天的六项指标和详细记录。','Tap Health Status for the day’s six indicators and their details.','健康状態を開くと、その日の6項目の詳細を確認できます。','건강 상태를 눌러 오늘의 여섯 가지 지표와 상세 기록을 확인하세요.')}, 
+  {svg:'vitals',title:dp42Words('精力與恢復','精力与恢复','Energy & recovery','活力と回復','활력과 회복'),desc:dp42Words('看看牠今天活動了多久，活動後心跳和呼吸有沒有慢下來。','看看它今天活动了多久，活动后心跳和呼吸有没有慢下来。','See how active your pet was and how quickly their heart rate and breathing settled afterward.','活動量と運動後に心拍や呼吸が落ち着いたかを確認できます。','활동량과 활동 후 심박수와 호흡이 가라앉았는지 확인하세요.')}, 
   {svg:'age',title:label3('多維度 AI 生理年齡','Multi-signal AI biological age','다차원 AI 생체 나이'),desc:label3('結合多項健康表現估算生理年齡，並和實際年齡比較；例如5.3歲比5.0歲略高。','AI estimates biological age from multiple health measures, then compares it with actual age (e.g. 5.3 vs 5.0).','다양한 건강 지표로 생체 나이를 추정하고 실제 나이와 비교해요(예: 5.3세 vs 5.0세).')}
  ]},
  {pet:2,title:label3('出現變化時，能看懂什麼？','What if something changes?','변화가 생기면 무엇을 알 수 있나요?'),body:label3('不只是提醒你有變化，還讓你知道時間、內容與下一步。','See the time, the change itself, and a helpful next step.','변화 시간과 내용, 다음 행동까지 쉽게 보여줘요.'),items:[
@@ -5341,7 +5317,7 @@ function vetTrendInteractive(d,m){
  return inspectSvg(svg,vals,{kind:m.key,unit:m.unit,dates:valid.map(p=>p.date),color:m.color,left:l,right:r,top:t,bottom:b,width:w,height:h,yCoords:vals.map(y),xRatios:ratios,compact:true});
 }
 function vetMetricCard(d,m){const vals=d.valid.map(r=>r[m.key]).filter(x=>typeof x==='number'&&Number.isFinite(x)),avg=vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:null;return `<section class="vet-chart-card"><div class="vet-chart-head"><h3>${m.title}</h3><div><b>${avg===null?'—':vetNum(avg,m.digits)}</b><small>${m.unit} · ${label3('有效日平均','Valid-day mean','평균')}</small></div></div>${vetTrendInteractive(d,m)}<p class="vet-chart-summary">${vetTrendSummary(d,m)}</p></section>`}
-function vetReportContent(d){const species=qualitySpec(d.pet).species==='cat'?label3('貓','Cat','고양이'):label3('狗','Dog','강아지'),name=d.pet.name,labNormal=d.labs.filter(x=>x.status==='normal').length,labAttention=d.labs.filter(x=>x.status==='alert').length,mean=m=>{const values=d.valid.map(r=>r[m]).filter(x=>typeof x==='number'&&Number.isFinite(x));return values.length?values.reduce((a,b)=>a+b,0)/values.length:null};const zero=!d.sensor?(d.real?label3('尚未配對項圈，無可輸出的生理量測資料；以下僅列已保存的這隻寵物日常健康紀錄。','No paired collar: no sensor trends are available. Only saved health records are shown.','목걸리 미연결: 저장한 건강관리 기록만 표시합니다.'):label3('尚未連接項圈；沒有生理量測資料。','No paired collar; sensor trends are unavailable.','목걸이 미연결로 생체 데이터가 없습니다.')):label3('量測資料不足；未通過品質檢查的日期不納入統計，趨勢線只連接已觀測到的有效資料點。','Insufficient data; excluded dates are omitted from statistics. Lines connect valid observations only.','품질 미충족 데이터는 통계에서 제외하고 유효 관측점만 이어 표시합니다.');return `<div class="vet-report-root"><header class="vet-report-header"><div class="vet-brand"><span class="vet-brand-icon">✦</span><span>DeepPet <small>HEALTH INTELLIGENCE</small></span></div><div class="vet-report-tag">${(d.real?label3('健康觀察｜非醫療診斷','OBSERVATIONAL · NOT FOR DIAGNOSIS','관찰 자료 · 진단용 아님'):label3('非實測｜不作診斷','NOT MEASURED · NOT FOR DIAGNOSIS','실측 아님 · 진단용 아님'))}</div></header><div class="vet-report-title"><div><p>${label3('寵物健康觀察報告','Pet health observation report','반려동물 건강 관찰 보고서')}</p><h2>${label3('就診健康摘要','Veterinary Visit Report','진료 건강 요약')}</h2><span>${d.start} — ${d.latest} · ${d.days} ${label3('天','days','일')}</span></div><div class="vet-report-issued">${label3('產生日期','Generated','작성일')}<b>${d.generated}</b></div></div><section class="vet-patient-card"><div><small>${label3('寵物姓名','Patient','반려동물')}</small><b>${esc(name)}</b></div><div><small>${label3('種類與品種','Species / Breed','종류 및 품종')}</small><b>${species} · ${esc(breedText(d.pet))}</b></div><div><small>${label3('年齡／體重','Age / Weight','나이 / 체중')}</small><b>${esc(String(d.pet.age))} ${label3('歲','yr','세')} · ${esc(String(d.pet.weight))} kg</b></div><div><small>${label3('個體基準','Pet-specific baseline','개별 기준')}</small><b>${!d.sensor?label3('未啟用','Not available','없음'):d.baseline?label3('已建立','Established','완료'):label3('建立中','In progress','구축 중')}</b></div></section><section class="vet-report-section"><h2><span>01</span>${label3('量測資料概況','Measurement quality','측정 데이터')}</h2><div class="vet-stat-grid"><div><small>${label3('有效量測日','Valid recording days','유효 측정일')}</small><strong>${d.valid.length}<em> / ${d.days}</em></strong></div><div><small>${label3('平均心率','Mean HR','평균 심박')}</small><strong>${mean('heart')===null?'—':vetNum(mean('heart'),0)}<em> bpm</em></strong></div><div><small>${label3('平均呼吸','Mean RR','평균 호흡')}</small><strong>${mean('breath')===null?'—':vetNum(mean('breath'),0)}<em> /min</em></strong></div><div><small>${label3('平均夜間安靜休息','Mean overnight quiet rest','평균 야간 안정 휴식')}</small><strong>${mean('sleep')===null?'—':vetNum(mean('sleep'),1)}<em> h</em></strong></div></div><p class="vet-data-note">${d.sensor?label3(`品質合格 ${d.valid.length} 天／可取得 ${d.rows.length} 天；曲線連接有效量測點，灰色短刻痕標示無效日期。`,`Quality-passed ${d.valid.length}/${d.rows.length} days; solid lines connect valid observations and gray ticks mark excluded dates.`,`유효 ${d.valid.length}/${d.rows.length}일 · 회색 표시는 제외된 날짜`):zero}</p></section><section class="vet-report-section vet-trend-section"><h2><span>02</span>${label3('生理指標趨勢','Physiological trends','생리 지표 추세')}</h2>${d.sensor?`<div class="vet-report-charts">${vetMetricDefinitions().map(m=>vetMetricCard(d,m)).join('')}</div>`:`<div class="vet-report-no-data">${zero}</div>`}<div class="vet-hrv-explainer"><p><b>RMSSD</b> — ${dpHrvPlain('rmssd')}</p><p><b>SDNN</b> — ${dpHrvPlain('sdnn')}</p><p>${dpHrvPlain('mood')}</p></div><p class="vet-method-note">${label3('每張曲線依日期順序連接有效量測點；灰色短刻痕代表缺測／排除日期，跨越該日期的連線只是視覺連接，不代表當日有量測。近期／前期比較採用有效日的前後各最多三個值；變化不等於疾病或健康管理成效。','Each chart connects valid observations in date order. Gray ticks mark excluded days; connecting across them is visual only, not an inferred measurement. Recent vs earlier uses up to three valid readings at each end; changes do not establish diagnosis or causation.','차트 선은 날짜순 유효 관측값만 연결합니다. 회색 표시는 무효 날짜이며 선이 지나가도 측정값을 추정하지 않습니다. 변화는 진단이 아닙니다.')}</p></section><section class="vet-report-section"><h2><span>03</span>${label3('體檢檢驗結果','Examination and laboratory findings','검진 및 검사 결과')}</h2><div class="vet-report-lab-head"><span>${label3('所選體檢日期','Selected exam date','선택된 검사 날짜')} · ${esc(reportAvailableDates()[Math.max(0,Math.min(state.activeReport||0,reportAvailableDates().length-1))]||'—')}</span><span>${labNormal} ${t('normal')} · ${labAttention} ${t('attentionCount')}${d.labs.filter(x=>!['normal','alert'].includes(x.status)).length?` · ${d.labs.filter(x=>!['normal','alert'].includes(x.status)).length} ${label3('待確認','Needs review','검토 필요')}`:''}</span></div><table class="vet-report-lab-table"><thead><tr><th>${label3('檢驗項目（中英文）','Laboratory test (name & code)','검사 항목 (한국어·영문)')}</th><th>${label3('結果','Result','결과')}</th><th>${label3('分類','Status','분류')}</th></tr></thead><tbody>${d.labs.map(x=>{const info=labI18n(x.name);return `<tr><td><strong>${esc(info.known?(state.lang==='ko'?info.ko:state.lang==='en'?info.en:info.zh):x.name)} (${esc(info.code)})</strong><small>${esc(info.known?info.en:label3('自訂檢驗項目','Custom test','사용자 검사 항목'))}</small></td><td>${esc(x.value)} ${esc(x.unit||'')}</td><td><span class="vet-lab-status ${x.status==='alert'?'attention':x.status==='normal'?'normal':'pending'}">${x.status==='alert'?t('attentionCount'):x.status==='normal'?t('normal'):label3('待確認','Needs review','검토 필요')}</span></td></tr>`}).join('')}</tbody></table><p class="vet-method-note">${label3('分類依已確認的紀錄；缺少檢驗參考區間時，不能自動判讀疾病。','Status labels are not a diagnosis. Laboratory reference intervals are unavailable.','검사 분류는 예시/사용자 확인 정보로 진단에 사용하지 않습니다.')}</p></section><section class="vet-report-section"><h2>${label3('身體節奏指標摘要','Body rhythm summary','몸의 리듬 요약')}</h2><div class="vet-stat-grid">${[['calm',label3('休息時的表現','Calmness','안정도')],['stable',label3('心跳規律度','Rhythm stability','심박 리듬 안정')]].map(([k,name])=>{const vals=rhythmData().values.slice(-d.days).map(x=>rhythmPositiveValue(k,x));return `<div><small>${name}</small><strong>${vals.length?Math.round(vals.reduce((a,b)=>a+b,0)/vals.length):'—'}<em> / 100</em></strong></div>`;}).join('')}</div><p>${label3('上述分數反映最近一段時間的生理表現，用於追蹤個體變化，並非疾病診斷。','These scores summarize this pet’s trends and are not diagnostic measurements.','이 점수는 이 반려동물의 추세를 나타내며 진단은 아닙니다.')}</p></section><section class="vet-report-section"><h2><span>04</span>${label3('健康管理與用藥紀錄','Care and treatment records','관리 및 투약 기록')}</h2><div class="vet-care-columns"><div><h3>${label3('用藥清單','Medication','약물')}</h3>${d.meds.length?d.meds.map(m=>`<p>${esc(m.name)} · ${esc(m.time)} · ${m.status==='taken'?t('taken'):m.status==='skipped'?t('skip'):t('pending')}</p>`).join(''):`<p>${label3('尚無已存用藥。例：關節補充品，每日09:00，1顆（僅供填寫參考）。','No saved medication. Example format: Joint supplement, daily 09:00, 1 tablet (not a saved dose).','저장된 복약 기록 없음. 입력 예: 관절 보조제, 매일 09:00, 1정.')}</p>`}</div><div><h3>${label3('疫苗紀錄','Vaccinations','예방접종')}</h3>${d.vax.length?d.vax.map(x=>`<p>${esc(x.name)} · ${esc(x.date)} · ${x.status==='done'?t('done'):label3('待確認','Scheduled','예정')}</p>`).join(''):'<p>—</p>'}</div></div><h3>${label3('近期健康管理備註','Recent care notes','최근 관리 메모')}</h3>${d.notes.length?d.notes.map(x=>`<p class="vet-note-entry">${esc(x.date)} · ${esc(displayNote(x).cat)} · ${esc(displayNote(x).text)}</p>`).join(''):'<p>—</p>'}</section><section class="vet-report-section vet-report-footer"><h2><span>05</span>${label3('方法、限制與獸醫備註','Limitations & veterinary notes','제한 및 수의사 메모')}</h2><p>${label3('本報告含示意數據，不作醫療診斷。請以獸醫判讀為準。','Contains illustrative data. Not a medical diagnosis; follow your veterinarian’s assessment.','예시 데이터이 포함되어 있습니다. 진단용이 아니며 수의사의 판단을 따르세요.')}</p><div class="vet-doctor-note">${label3('獸醫臨床備註（留白）','Clinician notes','수의사 메모')}</div><div class="vet-report-signoff">DeepPet · ${d.generated} <span>${label3('非實測 · 不作診斷','Not measured · Not diagnostic','실측 아님 · 진단용 아님')}</span></div></section></div>`}
+function vetReportContent(d){const species=qualitySpec(d.pet).species==='cat'?label3('貓','Cat','고양이'):label3('狗','Dog','강아지'),name=d.pet.name,labNormal=d.labs.filter(x=>x.status==='normal').length,labAttention=d.labs.filter(x=>x.status==='alert').length,mean=m=>{const values=d.valid.map(r=>r[m]).filter(x=>typeof x==='number'&&Number.isFinite(x));return values.length?values.reduce((a,b)=>a+b,0)/values.length:null};const zero=!d.sensor?(d.real?label3('尚未配對項圈，無可輸出的生理量測資料；以下僅列已保存的這隻寵物日常健康紀錄。','No paired collar: no sensor trends are available. Only saved health records are shown.','목걸리 미연결: 저장한 건강관리 기록만 표시합니다.'):label3('尚未連接項圈；沒有生理量測資料。','No paired collar; sensor trends are unavailable.','목걸이 미연결로 생체 데이터가 없습니다.')):label3('量測資料不足；未通過品質檢查的日期不納入統計，趨勢線只連接已觀測到的有效資料點。','Insufficient data; excluded dates are omitted from statistics. Lines connect valid observations only.','품질 미충족 데이터는 통계에서 제외하고 유효 관측점만 이어 표시합니다.');return `<div class="vet-report-root"><header class="vet-report-header"><div class="vet-brand"><span class="vet-brand-icon">✦</span><span>DeepPet <small>HEALTH INTELLIGENCE</small></span></div><div class="vet-report-tag">${(d.real?label3('健康觀察｜非醫療診斷','OBSERVATIONAL · NOT FOR DIAGNOSIS','관찰 자료 · 진단용 아님'):label3('非實測｜不作診斷','NOT MEASURED · NOT FOR DIAGNOSIS','실측 아님 · 진단용 아님'))}</div></header><div class="vet-report-title"><div><p>${label3('寵物健康觀察報告','Pet health observation report','반려동물 건강 관찰 보고서')}</p><h2>${label3('就診健康摘要','Veterinary Visit Report','진료 건강 요약')}</h2><span>${d.start} — ${d.latest} · ${d.days} ${label3('天','days','일')}</span></div><div class="vet-report-issued">${label3('產生日期','Generated','작성일')}<b>${d.generated}</b></div></div><section class="vet-patient-card"><div><small>${label3('寵物姓名','Patient','반려동물')}</small><b>${esc(name)}</b></div><div><small>${label3('種類與品種','Species / Breed','종류 및 품종')}</small><b>${species} · ${esc(breedText(d.pet))}</b></div><div><small>${label3('年齡／體重','Age / Weight','나이 / 체중')}</small><b>${esc(String(d.pet.age))} ${label3('歲','yr','세')} · ${esc(String(d.pet.weight))} kg</b></div><div><small>${label3('個體基準','Pet-specific baseline','개별 기준')}</small><b>${!d.sensor?label3('未啟用','Not available','없음'):d.baseline?label3('已建立','Established','완료'):label3('建立中','In progress','구축 중')}</b></div></section><section class="vet-report-section"><h2><span>01</span>${label3('量測資料概況','Measurement quality','측정 데이터')}</h2><div class="vet-stat-grid"><div><small>${label3('有效量測日','Valid recording days','유효 측정일')}</small><strong>${d.valid.length}<em> / ${d.days}</em></strong></div><div><small>${label3('平均心率','Mean HR','평균 심박')}</small><strong>${mean('heart')===null?'—':vetNum(mean('heart'),0)}<em> bpm</em></strong></div><div><small>${label3('平均呼吸','Mean RR','평균 호흡')}</small><strong>${mean('breath')===null?'—':vetNum(mean('breath'),0)}<em> /min</em></strong></div><div><small>${label3('平均夜間安靜休息','Mean overnight quiet rest','평균 야간 안정 휴식')}</small><strong>${mean('sleep')===null?'—':vetNum(mean('sleep'),1)}<em> h</em></strong></div></div><p class="vet-data-note">${d.sensor?label3(`品質合格 ${d.valid.length} 天／可取得 ${d.rows.length} 天；曲線連接有效量測點，灰色短刻痕標示無效日期。`,`Quality-passed ${d.valid.length}/${d.rows.length} days; solid lines connect valid observations and gray ticks mark excluded dates.`,`유효 ${d.valid.length}/${d.rows.length}일 · 회색 표시는 제외된 날짜`):zero}</p></section><section class="vet-report-section vet-trend-section"><h2><span>02</span>${label3('生理指標趨勢','Physiological trends','생리 지표 추세')}</h2>${d.sensor?`<div class="vet-report-charts">${vetMetricDefinitions().map(m=>vetMetricCard(d,m)).join('')}</div>`:`<div class="vet-report-no-data">${zero}</div>`}<div class="vet-hrv-explainer"><p><b>RMSSD</b> — ${dpHrvPlain('rmssd')}</p><p><b>SDNN</b> — ${dpHrvPlain('sdnn')}</p><p>${dpHrvPlain('mood')}</p></div><p class="vet-method-note">${label3('每張曲線依日期順序連接有效量測點；灰色短刻痕代表缺測／排除日期，跨越該日期的連線只是視覺連接，不代表當日有量測。近期／前期比較採用有效日的前後各最多三個值；變化不等於疾病或健康管理成效。','Each chart connects valid observations in date order. Gray ticks mark excluded days; connecting across them is visual only, not an inferred measurement. Recent vs earlier uses up to three valid readings at each end; changes do not establish diagnosis or causation.','차트 선은 날짜순 유효 관측값만 연결합니다. 회색 표시는 무효 날짜이며 선이 지나가도 측정값을 추정하지 않습니다. 변화는 진단이 아닙니다.')}</p></section><section class="vet-report-section"><h2><span>03</span>${label3('體檢檢驗結果','Examination and laboratory findings','검진 및 검사 결과')}</h2><div class="vet-report-lab-head"><span>${label3('所選體檢日期','Selected exam date','선택된 검사 날짜')} · ${esc(reportAvailableDates()[Math.max(0,Math.min(state.activeReport||0,reportAvailableDates().length-1))]||'—')}</span><span>${labNormal} ${t('normal')} · ${labAttention} ${t('attentionCount')}${d.labs.filter(x=>!['normal','alert'].includes(x.status)).length?` · ${d.labs.filter(x=>!['normal','alert'].includes(x.status)).length} ${label3('待確認','Needs review','검토 필요')}`:''}</span></div><table class="vet-report-lab-table"><thead><tr><th>${label3('檢驗項目（中英文）','Laboratory test (name & code)','검사 항목 (한국어·영문)')}</th><th>${label3('結果','Result','결과')}</th><th>${label3('分類','Status','분류')}</th></tr></thead><tbody>${d.labs.map(x=>{const info=labI18n(x.name);return `<tr><td><strong>${esc(info.known?(state.lang==='ko'?info.ko:state.lang==='en'?info.en:info.zh):x.name)} (${esc(info.code)})</strong><small>${esc(info.known?info.en:label3('自訂檢驗項目','Custom test','사용자 검사 항목'))}</small></td><td>${esc(x.value)} ${esc(x.unit||'')}</td><td><span class="vet-lab-status ${x.status==='alert'?'attention':x.status==='normal'?'normal':'pending'}">${x.status==='alert'?t('attentionCount'):x.status==='normal'?t('normal'):label3('待確認','Needs review','검토 필요')}</span></td></tr>`}).join('')}</tbody></table><p class="vet-method-note">${label3('分類依已確認的紀錄；缺少檢驗參考區間時，不能自動判讀疾病。','Status labels are not a diagnosis. Laboratory reference intervals are unavailable.','검사 분류는 예시/사용자 확인 정보로 진단에 사용하지 않습니다.')}</p></section><section class="vet-report-section"><h2><span>04</span>${label3('健康管理與用藥紀錄','Care and treatment records','관리 및 투약 기록')}</h2><div class="vet-care-columns"><div><h3>${label3('用藥清單','Medication','약물')}</h3>${d.meds.length?d.meds.map(m=>`<p>${esc(m.name)} · ${esc(m.time)} · ${m.status==='taken'?t('taken'):m.status==='skipped'?t('skip'):t('pending')}</p>`).join(''):`<p>${label3('尚無已存用藥。例：關節補充品，每日09:00，1顆（僅供填寫參考）。','No saved medication. Example format: Joint supplement, daily 09:00, 1 tablet (not a saved dose).','저장된 복약 기록 없음. 입력 예: 관절 보조제, 매일 09:00, 1정.')}</p>`}</div><div><h3>${label3('疫苗紀錄','Vaccinations','예방접종')}</h3>${d.vax.length?d.vax.map(x=>`<p>${esc(x.name)} · ${esc(x.date)} · ${x.status==='done'?t('done'):label3('待確認','Scheduled','예정')}</p>`).join(''):'<p>—</p>'}</div></div><h3>${label3('近期健康管理備註','Recent care notes','최근 관리 메모')}</h3>${d.notes.length?d.notes.map(x=>`<p class="vet-note-entry">${esc(x.date)} · ${esc(displayNote(x).cat)} · ${esc(displayNote(x).text)}</p>`).join(''):'<p>—</p>'}</section><section class="vet-report-section vet-report-footer"><h2><span>05</span>${label3('方法、限制與獸醫備註','Limitations & veterinary notes','제한 및 수의사 메모')}</h2><p>${label3('本報告含示意數據，不作醫療診斷。請以獸醫判讀為準。','Contains illustrative data. Not a medical diagnosis; follow your veterinarian’s assessment.','예시 데이터이 포함되어 있습니다. 진단용이 아니며 수의사의 판단을 따르세요.')}</p><div class="vet-doctor-note">${label3('獸醫臨床備註（留白）','Clinician notes','수의사 메모')}</div><div class="vet-report-signoff">DeepPet · ${d.generated} <span>${label3('非實測 · 不作診斷','Not measured · Not diagnostic','실측 아님 · 진단용 아님')}</span></div></section></div>`}
 function vetBriefModal(){const d=vetReportData();return `<div class="vet-brief-modal vet-report-modal"><p class="vet-brief-intro">${label3('選擇當天、7天或30天，預覽並儲存 PDF。','Choose Today, 7 or 30 days. Preview and save as PDF.','오늘, 7일 또는 30일 보고서를 선택하고 PDF로 저장하세요.')}</p><div class="vet-period">${[1,7,30].map(v=>`<button class="${d.days===v?'active':''}" data-action="vet-days" data-days="${v}">${v===1?label3('當天','Today','오늘'):`${v} ${label3('天','days','일')}`}</button>`).join('')}</div><div class="vet-report-actions"><button class="cta full" data-action="download-vet">${label3('列印／另存 PDF','Print / Save as PDF','인쇄 / PDF 저장')}</button></div>${vetReportContent(d)}</div>`}
 function exportVet(){
  const data=vetReportData(),holder=document.createElement('div');
@@ -5553,12 +5529,12 @@ function dpDailyNarrative(d=currentDog(),m=rhythmData().today){
   [label3('我今天整體狀態很好。','I am having a very good day overall.','오늘 전반적인 상태가 아주 좋아요.'),label3('我今天的健康表現很亮眼。','My health measures look particularly good today.','오늘 건강 지표가 특히 좋아요.'),label3('今天我大致保持在很好的狀態。','I have stayed in a strong overall state today.','오늘은 전반적으로 매우 좋은 상태예요.')]
  ];
  const Hweak=[
-  [label3('心肺這一項最需要關心。','Heart and breathing need the most attention.','심폐 상태를 가장 살펴봐 주세요.'),label3('心跳與呼吸的表現比較值得留意。','Heart and breathing readings deserve another look.','심박과 호흡 수치를 더 살펴봐 주세요.'),label3('今天可以多觀察我的心肺變化。','Please watch my heart and breathing changes.','오늘 심폐 변화를 조금 더 지켜봐 주세요.')],
+  [label3('心肺這一項最需要關心。','Heart and breathing need the most attention.','심박과 호흡를 가장 살펴봐 주세요.'),label3('心跳與呼吸的表現比較值得留意。','Heart and breathing readings deserve another look.','심박과 호흡 수치를 더 살펴봐 주세요.'),label3('今天可以多觀察我的心肺變化。','Please watch my heart and breathing changes.','오늘 심폐 변화를 조금 더 지켜봐 주세요.')],
   [label3('睡眠情況是今天較弱的一項。','Rest and sleep are my weaker area today.','오늘은 수면과 휴식이 상대적으로 약해요.'),label3('我今天更需要把休息安排好。','I could benefit from better rest today.','오늘은 휴식을 조금 더 챙겨주세요.'),label3('我的休息品質比較值得留意。','My rest pattern deserves a little more attention.','휴식 패턴을 조금 더 살펴봐 주세요.')],
-  [label3('今天的精力活動表現較弱。','My energy and recovery are lower today.','오늘은 활력과 회복 상태가 낮아요.'),label3('我今天的活動節奏需要多觀察。','My activity pattern needs another look today.','오늘 활동 흐름을 더 지켜봐 주세요.'),label3('精力這一項還有改善空間。','My energy level has some room to improve.','활력 상태는 더 좋아질 수 있어요.')]
+  [label3('今天的精力活動表現較弱。','My energy and recovery are lower today.','오늘은 활력과 회복가 낮아요.'),label3('我今天的活動節奏需要多觀察。','My activity pattern needs another look today.','오늘 활동 흐름을 더 지켜봐 주세요.'),label3('精力這一項還有改善空間。','My energy level has some room to improve.','활력 상태는 더 좋아질 수 있어요.')]
  ];
  const Hbest=[
-  [label3('心肺表現特別平穩。','Heart and breathing are a strong point.','심폐 상태가 특히 안정적이에요.'),label3('心跳與呼吸是我今天的亮點。','Heart and breathing are a bright spot today.','오늘 심박과 호흡이 좋은 편이에요.')],
+  [label3('心肺表現特別平穩。','Heart and breathing are a strong point.','심박과 호흡가 특히 안정적이에요.'),label3('心跳與呼吸是我今天的亮點。','Heart and breathing are a bright spot today.','오늘 심박과 호흡이 좋은 편이에요.')],
   [label3('休息表現很不錯。','My rest is looking strong.','휴식 상태가 좋아요.'),label3('睡眠情況是我今天的亮點。','Sleep status is a bright spot today.','오늘 수면과 휴식이 좋은 편이에요.')],
   [label3('今天的活動狀態尤其不錯。','My activity is a strong point today.','오늘 활동 상태가 특히 좋아요.'),label3('精力表現是我今天的亮點。','Energy is a bright spot today.','활력 상태가 오늘의 좋은 점이에요.')]
  ];
@@ -6440,11 +6416,6 @@ function dpOwnerRecoveryCurve(row,recovery){
  const caption=dp42Words(`${time0} 心跳每分鐘 ${first} 下。兩分鐘後（${time2}），每分鐘 ${last} 下。`,`${time0} 心跳每分钟 ${first} 下。两分钟后（${time2}），每分钟 ${last} 下。`,`Heart rate was ${first} bpm at ${time0} and ${last} bpm two minutes later at ${time2}.`,`${time0}の心拍数は毎分${first}回、2分後（${time2}）は毎分${last}回でした。`,`${time0}의 심박수는 분당 ${first}회, 2분 뒤(${time2})에는 분당 ${last}회였어요.`);
  return `<div class="dp-recovery-two-minute-curve">${inspectSvg(svg,values,{kind:'heart',title:label3('恢復心率','Recovery heart rate','회복 심박수'),unit:'bpm',minute:true,color:'#377cc3',timeLabels:steps.map(i=>`${i*60} s`),left:l,right,top,bottom,width:W,height:H,yCoords:xy.map(p=>p[1]),xRatios:steps.map(i=>i/2)})}<p>${caption}</p><small>${dp42Words('圖上每個點相隔一分鐘，顯示心跳如何變化。這些是估計值，無法單靠這張圖判斷是否生病。','图上每个点相隔一分钟，显示心跳如何变化。这些是估计值，无法单靠这张图判断是否生病。','Each point estimates the heart rate one minute apart. This chart alone cannot tell if your pet is ill.','1分ごとの心拍数の推移を示します。推定値のため、このグラフだけで病気かどうかはわかりません。','1분 간격으로 추정한 심박수예요. 이 그래프만으로 질병을 판단할 수는 없어요.')}</small></div>`;
 }
-function dpOwnerRhythmCard(row,cp){
- const now=rhythmData().values[row.idx];if(!now)return '';
- const val=dpOwnerQualityValue(rhythmPositiveValue('stable',now)),grade=dp66Grade(val);
- return `<section class="card dp66-rhythm-short dp66-risk-${grade}"><div><b>${label3('心跳規律度','Heartbeat rhythm stability','심박 규칙성')}</b><p><strong>${dp66GradeName(grade)}</strong> · ${val>=80?label3('心跳間隔接近平常，整體較平穩','Beat timing is close to usual','심박 간격이 평소와 비슷합니다'):label3('心跳間隔與平常不同，先檢查佩戴及活動干擾','Beat timing differs from usual; check fit and movement','심박 간격 변화가 있어 착용과 움직임을 확인하세요')}</p><small>${label3('這是趨勢提示，不是心電圖診斷。','A trend indication, not an ECG diagnosis.','추세 알림이며 심전도 진단이 아닙니다.')}</small></div>${dpDeepDottedScore(val,cp.accent)}</section>`;
-}
 function dpHeartComposite(row){const heart=dpOwnerVitalScore(row,'heart'),breath=dpOwnerVitalScore(row,'breath');if(heart===null||breath===null)return null;return dpRiskGuard((heart+breath)/2,[heart,breath]);}
 function dpOwnerPeriodHeartScore(rows){const values=rows.map(dpHeartComposite).filter(v=>v!==null&&v!==undefined&&Number.isFinite(Number(v)));return values.length?dpOwnerQualityValue(values.reduce((sum,v)=>sum+v,0)/values.length):null;}
 function dpOwnerQualityValue(value){return Number.isFinite(value)?Math.max(0,Math.min(100,Math.round(value))):null;}
@@ -6679,11 +6650,6 @@ function dp66SleepAlert(row,score){
  return `<div class="dp66-status-alert dp66-risk-${actual}"><b>${dp66GradeName(actual)}</b><span>${summary}</span></div>`;
 }
 function dp66EnergyAlert(label,score,expl){const grade=dp66Grade(score);return `<p class="dp66-inline-risk dp66-risk-${grade<0?'none':grade}"><b>${grade<0?label3('資料不足','Insufficient Data','데이터 부족'):dp66GradeName(grade)}</b><span>${expl}</span></p>`;}
-function dp66PeriodRhythm(rows,cp){
- const all=rhythmData().values,values=rows.map(r=>all[r.idx]).filter(Boolean).map(v=>dpOwnerQualityValue(rhythmPositiveValue('stable',v)));
- const avg=values.length?Math.round(values.reduce((a,b)=>a+b,0)/values.length):null;
- return `<section class="card dp66-rhythm-short"><div><b>${label3('心跳規律度','Heartbeat rhythm stability','심박 규칙성')}</b><p>${avg===null?label3('資料不足','Not enough data','데이터 부족'):avg>=80?label3('這段時間心搏節奏較平穩','Beat timing looks fairly steady in this period','이 기간 심박 리듬이 비교적 안정적입니다'):label3('這段時間心搏節奏起伏較明顯，建議留意','Beat timing has varied more than usual','평소보다 심박 리듬 변동이 큽니다')}</p></div>${dpDeepDottedScore(avg,cp.accent)}</section>`;
-}
 function dp66UrgentHome(){
  if(selectedBlank()||dp58FreshPet()||!signalQuality().valid)return '';
  const rows=demoRecords(state.dog),row={...rows.at(-1),idx:rows.length-1};
@@ -7516,7 +7482,7 @@ if(m==='empty-collar-guide')return f(label3('連接 DeepPet 項圈','Pair a Deep
  if(m==='dp-solo')return f(label3('獨處安心觀察','Time alone insights','혼자 있는 시간'),dpSoloModal());
  if(m==='minute-inspector')return f(label3('逐分鐘趨勢明細','Minute-by-minute trends','분별 추세 상세'),minuteDetailView());
  if(m==='live-heart'||m==='live-breath'){const heart=m==='live-heart',title=heart?dp42Words("心跳變化","心跳变化","Heartbeat","心拍の変化","심박 변화"):dp42Words("呼吸變化","呼吸变化","Breathing","呼吸の変化","호흡 변화"),kind=heart?'heart':'breath',accent=heart?'#d77c9c':'#c45c7c';return f(title,`<div class="deep-live-preview"><div class="deep-live-top"><span><i></i>${dp42Words("心跳和呼吸","心跳和呼吸","Heart and breathing","心拍と呼吸","심박과 호흡")}</span><span>${dp42Words("最近 8 秒","最近 8 秒","Last 8 seconds","直近8秒","최근 8초")}</span></div>${streamingPanel(kind,accent,heart?t('heartRate'):t('breath'),heart?d.hr:d.rr)}<button class="cta secondary full" data-action="inspect-live-minute" data-kind="${kind}">${heart?label3('查看今天心跳趨勢','View today’s heart-rate trend','오늘 심박 추세 보기'):label3('查看今天呼吸趨勢','View today’s breathing trend','오늘 호흡 추세 보기')}</button><div class="deep-live-context"><strong>${heart?dp42Words("過去14天平均心率","过去 14 天的平均心率","Average heart rate over 14 days","過去14日間の平均心拍数","최근 14일 평균 심박수"):dp42Words("過去14天平均呼吸頻率","过去 14 天的平均呼吸频率","Average breathing rate over 14 days","過去14日間の平均呼吸数","최근 14일 평균 호흡수")}</strong><span>${heart?dp66Avg14('heart')+' bpm':dp66Avg14('breath')+' /min'}</span></div></div>`);}
- if(m==='rhythm-detail')return f(label3('三項節奏狀態','Three rhythm indicators','리듬 상태 세 가지'),rhythmDetailModal());
+
 if(m==='age-detail')return f(t('bioAge'),`<div class="age-modal"><div class="age-modal-big"><div><span>${t('aiAge')}</span><strong>${(signalQuality().valid&&Number.isFinite(currentBioAge()))?currentBioAge().toFixed(1):'—'} <small>${t('years')}</small></strong></div><div><span>${t('actualAge')}</span><strong>${(Number.isFinite(d.age)?(Number.isFinite(d.age)?d.age.toFixed(1):'—'):'—')} <small>${t('years')}</small></strong></div></div>${signalQuality().valid?`<div class="bio-age-modal-delta">${bioAgeDeltaBadge()}</div>`:''}${signalQuality().valid?ageTrendCard(false)+dpBioAgeReasons():`<div class="bio-quality-empty">${qualityMessage()}</div>`}<div class="section-title" style="margin:16px 0 9px">${label3('多維度估算依據','Multidimensional inputs','다차원 추정 근거')}</div>${vitalAgeFactors()}</div>`);
 
 if(m==='sleep-day')return f(label3('當晚休息詳情','Nightly rest details','밤별 휴식 상세'),sleepDateDetail());
@@ -8008,7 +7974,6 @@ case 'family-deny':{const id=target.dataset.id;if(!(state.familyJoinRequests||[]
 case 'family-revoke':{const id=target.dataset.id;if(!(state.familyMembers||[]).some(r=>r.id===id&&(r.petIndex??0)===state.dog))break;if(!dpRootCommit(['familyMembers','familyPermissions','dp335FamilyScopes'],()=>{if(state.dp335FamilyScopes)delete state.dp335FamilyScopes[dp335FamilyKey(state.dog,id)];const member=state.familyMembers.find(r=>r.id===id&&(r.petIndex??0)===state.dog);state.familyMembers=state.familyMembers.filter(r=>r.id!==id||(r.petIndex??0)!==state.dog);if(member&&state.familyPermissions)delete state.familyPermissions[`${state.dog}:${member.name}`];}))break;renderModal();toast(label3('已撤銷本機授權紀錄','Local authorization revoked','로컬 승인을 철회했습니다.'));break;}
 case 'privacy-to-family':openModal('family-detail');break;
 case 'privacy-to-device':closeModal();state.tab='me';render(true);openModal('device-detail');break;
-case 'dp53-expand':window.DP47.toggleGroup(target);return;
 case 'summary-category':{
   const index=Number(target.dataset.index);
   if(![0,1,2].includes(index))break;
@@ -8632,7 +8597,7 @@ meView=function(){const root=F(oldMe());const age=root.querySelector('.dp68-age-
  if(avatar){avatar.src=dp58FaceAsset(state.dog,currentDog());avatar.loading='eager';avatar.decoding='async';}
  if(age){const bio=bioAgeDelta(),valid=signalQuality().valid&&Number.isFinite(bio.bio),delta=bio?bio.diff:0;age.classList.add('dp70-age-hero');const summary=age.querySelector('summary');if(summary){const old=summary.querySelector('strong');old?.remove();const block=document.createElement('div');block.className='dp70-age-metrics';block.innerHTML=valid?`<div><small>${L('推算年齡','推算年龄','Estimated age','추정 나이')}</small><strong>${bio.bio.toFixed(1)} <em>${t('years')}</em></strong></div><div><small>${L('實際年齡','实际年龄','Actual age','실제 나이')}</small><b>${bio.actual.toFixed(1)} ${t('years')}</b><span class="dp70-age-diff">${delta<0?'−':delta>0?'+':'±'}${Math.abs(delta).toFixed(1)} ${t('years')}</span></div>`:`<div><strong>—</strong><small>${L('資料建立中','数据建立中','Building estimate','추정 중')}</small></div>`;summary.appendChild(block);}
  }
- if(baseline){baseline.classList.add('dp70-baseline-hero');const grow=baseline.querySelector('.grow');if(grow){grow.insertAdjacentHTML('beforeend',`<span class="dp70-baseline-chart-caption">${L('最近 14 天心跳與呼吸趨勢','最近14天心跳与呼吸趋势','14-day heart & breathing trend','14일 심폐 상태 추세')}</span>${baselineMiniChart()}`);}}
+ if(baseline){baseline.classList.add('dp70-baseline-hero');const grow=baseline.querySelector('.grow');if(grow){grow.insertAdjacentHTML('beforeend',`<span class="dp70-baseline-chart-caption">${L('最近 14 天心跳與呼吸趨勢','最近14天心跳与呼吸趋势','14-day heart & breathing trend','14일 심박과 호흡 추세')}</span>${baselineMiniChart()}`);}}
  return H(root);};
 // Performance: already generated small face images avoid decoding very large embedded photos.
 // Preserve user-uploaded photo overrides and the original portrait used in full-screen Heart Moments.
@@ -8941,7 +8906,7 @@ function heartTheme(root){
  if(!heart)return;
  heart.classList.add('dp74-heart-palette');
  const lead=heart.querySelector('.dp68-period-lead');
- if(lead){const notes={zht:'日期卡呈現每天的心跳與呼吸；驚嘆號表示當天心跳或呼吸需另外留意，點選日期可查看詳情。',zh:'日期卡显示每天的心跳与呼吸；感叹号表示当天心跳或呼吸需要另外留意，点击日期可查看详情。',en:'Each date shows that day’s heart and breathing status; ! marks readings worth reviewing. Tap a date for details.',ko:'날짜별 심폐 상태와 추가 확인이 필요한 항목(!)을 확인하세요.',ja:'日付ごとの心肺状態を示します。！は心拍・呼吸に注意が必要な日です。'};lead.textContent=notes[state.lang]||notes.en;}
+ if(lead){const notes={zht:'日期卡呈現每天的心跳與呼吸；驚嘆號表示當天心跳或呼吸需另外留意，點選日期可查看詳情。',zh:'日期卡显示每天的心跳与呼吸；感叹号表示当天心跳或呼吸需要另外留意，点击日期可查看详情。',en:'Each date shows that day’s heart and breathing status; ! marks readings worth reviewing. Tap a date for details.',ko:'날짜별 심박과 호흡와 추가 확인이 필요한 항목(!)을 확인하세요.',ja:'日付ごとの心拍と呼吸を示します。！は心拍・呼吸に注意が必要な日です。'};lead.textContent=notes[state.lang]||notes.en;}
  // Existing charts can encode their colors directly in SVG attributes; correct
  // colored series without touching ring colors (graded score hues are meaningful).
  heart.querySelectorAll('svg path[stroke],svg polyline[stroke],svg line[stroke]').forEach(el=>{
@@ -9533,20 +9498,6 @@ attentionItems=function(d=currentDog()){
  });
 };
 
-// Only two source scores in the click-through summary, each navigating to its own Deep metric.
-rhythmDetailModal=function(){
- if(!signalQuality().valid)return qualityInline();
- const m=rhythmData().today,keys=['calm','stable'],s=rhythmCompositeScore(m);
- return `<div class="summary-detail-v44 dp-rhythm-summary dp90-rhythm-detail"><p class="summary-detail-lead"><strong>${L('身體節奏分數','身体节奏分数','Body rhythm score','몸의 리듬 점수')}：${s} /100</strong></p><p class="dp90-description">${L('由休息時的表現55%、心跳規律度45%加權構成；點擊下方可查看對應分析。','由休息时的表现55%、心跳规律度45%加权构成；点击下方查看对应分析。','Weighted index: rest & steadiness 55%, heartbeat rhythm stability 45%. Tap for details.','휴식·안정도 55%, 심박 규칙성 45%의 가중 지수입니다.')}</p><div class="summary-three-rings dp90-two-rings">${keys.map(k=>{const n=dpOwnerQualityValue(rhythmPositiveValue(k,m));return `<button class="summary-ring-item" data-action="dp90-rhythm-nav" data-key="${k}"><span class="summary-ring-label">${rhythmLabel(k)}</span>${scoreRing(n)}<span class="summary-ring-status" style="color:${scoreScheme(n).color}">${grade(n)} ›</span></button>`}).join('')}</div><p class="notices">${L('這些是模型化的個體趨勢分數，不能單獨判斷疾病。','这些是模型化的个体趋势分数，不能单独诊断疾病。','Modeled this pet’s trend scores; not a medical diagnosis.','이 반려동물의 추세 점수이며 진단이 아닙니다.')}</p></div>`;
-};
-
-// Only heart rhythm stability needs explanation in the heart category.
-const priorHeartCard=dpOwnerRhythmCard,priorPeriodRhythm=dp66PeriodRhythm;
-const beatExplanation=()=>`<details class="dp90-beat-help"><summary>${L('什麼是心跳規律度？','什么是心跳规律度？','What is heartbeat rhythm stability?','심박 규칙성이란?')}</summary><p>${L('比較有效心搏間隔的規律性、短期變化與這隻寵物的個體基準；分數越高代表越接近模型定義的平常模式。不能由此診斷心律不整，也不是變化越小越健康。','比较有效心搏间隔的规律性、短期变化与这只宠物的个体基准；较高分表示更接近平常模式。不能诊断心律失常，也不是变化越小越健康。','Compares valid beat-interval consistency and short-term variation with this pet’s own pattern. It cannot diagnose arrhythmia.','유효 심박 간격의 일관성과 단기 변화를 반려동물 자체 기준에 비교합니다. 부정맥 진단이 아닙니다.')}</p></details>`;
-dpOwnerRhythmCard=function(row,cp){return priorHeartCard(row,cp).replace('</section>',beatExplanation()+'</section>');};
-dp66PeriodRhythm=function(rows,cp){return priorPeriodRhythm(rows,cp).replace('</section>',beatExplanation()+'</section>');};
-
-
 // Precise flagged minute on a demonstrated one-minute series, NEVER described as a raw waveform event.
 function signalData(date,kind){
  const r=dpSignals(date,[kind,'heart','breath']);const series=r[kind];
@@ -9601,10 +9552,6 @@ const actionOld=onAction;
 onAction=function(target){const action=target?.dataset?.action;
  if(action==='dp90-wave-open'){state.dp90WaveKind=target.dataset.kind==='breath'?'breath':'heart';state.dp90WaveDate=deepChosenDate();state.tab='deep';state.modal='';state.detail='dp90-waveform';render(true);return;}
  if(action==='dp90-wave-back'){state.detail=null;render(true);return;}
- if(action==='dp90-rhythm-nav'){
-  const k=target.dataset.key==='stable'?'stable':'calm';state.modal='';state.tab='deep';state.detail=null;state.deepType=k==='stable'?0:2;state.range=1;state.deepSelectedDate=iso(localDate());state.dp1007DayManuallyChosen=false;render(true);
-  requestAnimationFrame(()=>{const el=document.querySelector(k==='stable'?'.dp66-rhythm-short':'.dp90-calm-card');const sc=document.getElementById('main-scroll');if(el&&sc)sc.scrollTo({top:Math.max(0,el.getBoundingClientRect().top-sc.getBoundingClientRect().top+sc.scrollTop-24),behavior:'smooth'});});return;
- }
  return actionOld(target);
 };
 
@@ -9650,30 +9597,26 @@ function expander(label,body){
 }
 function metricCard(title,score,description,options={}){
   const {color,metaHtml='',chartLabel='',chartHtml='',key}=options;
-  return `<section class="dp901-metric-card${key==='calm'?' dp902-calm-target':''}" data-dp51-energy="${key}"><div class="dp901-card-head"><div class="dp901-card-copy"><h3>${title}</h3></div>${scoreCol(score,color)}</div><p class="dp901-metric-desc">${description}</p>${metaHtml}${expander(chartLabel,chartHtml)}</section>`;
+  return `<section class="dp901-metric-card" data-dp51-energy="${key}"><div class="dp901-card-head"><div class="dp901-card-copy"><h3>${title}</h3></div>${scoreCol(score,color)}</div><p class="dp901-metric-desc">${description}</p>${metaHtml}${expander(chartLabel,chartHtml)}</section>`;
 }
 // V10.95: reuse the measured Energy/Recovery factory for Lucky and Blank,
 // with null values instead of an obsolete "activity / two-minute HR" page.
-function restLabel(){return tx('休息時的表現','休息时的表现','Resting patterns','휴식 중 상태','休息時の様子');}
 function unmeasuredEnergy(days){
  const trend=()=>'<div class="dp936-chart-na">N/A</div>';
  const chartLabel=tx('查看詳情','查看详情','View details','상세 보기','詳細を見る');
  const specs=[
   [tx('精力情況','精力情况','Energy status','활력 상태','活力状況'),tx('依有效活動與休息記錄比較精力變化。','依据有效活动与休息记录比较精力变化。','Energy compares valid movement and rest records.','활동·휴식 기록으로 활력 변화를 비교합니다.','活動・休息記録から活力を比較します。')],
   [tx('恢復情況','恢复情况','Recovery status','회복 상태','回復状況'),tx('依活動後兩分鐘心率回落及個體歷史計算恢復。','依据活动后两分钟心率下降及个体历史计算恢复。','Recovery compares two-minute post-activity heart-rate changes with valid prior records.','활동 후 2분간 심박 회복을 비교합니다.','活動後2分間の回復を比較します。')],
-  [restLabel(),tx('有足夠紀錄後就會顯示。','有足够记录后就会显示。','Available once there are enough readings.','기록이 충분히 쌓이면 표시돼요.','記録が集まると表示されます。')]
+
  ];
  const cards=specs.map(([name,desc],i)=>{
   const card=metricCard(name,null,desc,
-   {key:['energy','recovery','calm'][i],...i===1?{chartLabel,chartHtml:trend()}:{}});
+   {key:['energy','recovery'][i],...i===1?{chartLabel,chartHtml:trend()}:{}});
   return card;
  }).join('');
  return `<div class="dp901-health-score dp901-status-panel dp51-group dp51-energy">${cards}</div>`;
 }
-window.DeepPetSharedCards901=Object.freeze({unmeasuredEnergy,metricNames:['energy','recovery','calm']});
-function rhythmHelp(){
-  return `<details class="dp901-rhythm-help"><summary>${tx('什麼是心跳規律度？','什么是心跳规律度？','What is heartbeat rhythm stability?','심박 규칙성란?','心拍の規則性とは？')}</summary><p>${tx('比較安靜時連續幾分鐘的心率變化是否接近平常。它不同於參考 RMSSD、SDNN 的休息時的表現；不是心電圖，也不能診斷心律不整。','比较安静时连续几分钟的心率变化是否接近平常。它不同于参考 RMSSD、SDNN 的休息时的表现；不是心电图，也不能诊断心律失常。','Checks whether heart-rate changes across quiet minutes resemble the usual pattern. Unlike rest & steadiness, it does not use RMSSD/SDNN in the same way. It is not an ECG or an arrhythmia diagnosis.','편안한 몇 분간 심박 흐름이 평소와 비슷한지 봅니다. RMSSD·SDNN을 참고하는 휴식과 안정도와 다르며 심전도 진단은 아닙니다.','安静時の連続数分間の心拍数の変化を普段と比べます。RMSSD・SDNNを参考にするリラックスと安定度とは別で、心電図による診断ではありません。')}</p></details>`;
-}
+window.DeepPetSharedCards901=Object.freeze({unmeasuredEnergy,metricNames:['energy','recovery']});
 function recoveryNarrative(recovery){
   if(!recovery)return tx('當天沒有足夠品質的活動結束點與心率序列，暫不給出恢復分數。','当天没有足够质量的活动结束点与心率序列，暂不显示恢复分数。','There is no valid activity-end / heart-rate pair, so a recovery score is withheld.','유효한 회복 자료가 없어 회복 점수를 표시하지 않습니다.','有効な回復データがないため、回復点数は表示しません。');
   return tx(`活動結束後兩分鐘，心率平均下降 ${safe(recovery.average,1)} bpm。${recovery.reference!==null?`與同一隻寵物、相近活動的前期均值 ${safe(recovery.reference,1)} bpm 比較，差異 ${recovery.diff>=0?'+':''}${safe(recovery.diff,1)} bpm。`:'相近活動紀錄仍在建立比較基準。'}`,
@@ -9683,7 +9626,7 @@ function recoveryNarrative(recovery){
             `活動終了後2分間で心拍数は平均 ${safe(recovery.average,1)} bpm 低下しました。`);
 }
 function energyDayView(cp,row){
-  const scores=dpOwnerDayScores(row,true), raw=rhythmData().values[row.idx], calm=raw?dpOwnerQualityValue(rhythmPositiveValue('calm',raw)):null, recovery=dpOwnerRecoveryComparison(row), recScore=recovery?.score??null;
+  const scores=dpOwnerDayScores(row,true), recovery=dpOwnerRecoveryComparison(row), recScore=recovery?.score??null;
   const energy=metricCard(
     tx('精力情況','精力情况','Energy status','활력 상태','活力状況'),
     scores.energy,
@@ -9697,33 +9640,8 @@ function energyDayView(cp,row){
     recoveryNarrative(recovery),
     {key:'recovery',color:recScore===null?'#aab0bc':scoreScheme(recScore).color, metaHtml:recoveryMeta, chartLabel:recovery?tx('查看兩分鐘心率下降曲線','查看两分钟心率下降曲线','View 2-minute HR recovery','2분 심박 회복 보기','2分間の心拍回復を見る'):'', chartHtml:recovery?dpOwnerRecoveryCurve(row,recovery):''}
   );
-  const calmCard=metricCard(restLabel(),calm,
-    tx('看看安靜休息時，心跳和呼吸是否平穩。','看看安静休息时，心跳和呼吸是否平稳。','Are heart rate and breathing steady at rest?','쉴 때 심박수와 호흡이 안정적인가요?','休息中の心拍と呼吸は落ち着いていますか？'),{key:'calm'});
-  return `<div class="dp901-health-score dp901-status-panel dp51-group dp51-energy">${energy}${recover}${calmCard}</div>`;
+  return `<div class="dp901-health-score dp901-status-panel dp51-group dp51-energy">${energy}${recover}</div>`;
 }
-// Replace heartbeat rhythm stability card with a stable right-score layout.
-const oldRhythmDay=dpOwnerRhythmCard;
-dpOwnerRhythmCard=function(row,cp){
-  const now=rhythmData().values[row.idx];
-  if(!now)return oldRhythmDay(row,cp);
-  const val=dpOwnerQualityValue(rhythmPositiveValue('stable',now));
-  const peak=dp66DemoPeak(row.date,'heart');
-  const base=tx(`當日穩定度 ${val}/100。${peak?.time?`心率序列在 ${peak.time} 附近有較明顯的變化，請先回看佩戴、活動或呼吸干擾。`:'分數反映今天心搏間隔與平常模式的接近程度。'}這是趨勢提示，不是心電圖診斷。`,
-                `当日稳定度 ${val}/100。${peak?.time?`心率序列在 ${peak.time} 附近有较明显的变化，请先回看佩戴、活动或呼吸干扰。`:'分数反映今天心搏间隔与平常模式的接近程度。'}这是趋势提示，不是心电图诊断。`,
-                `${val}/100 today. ${peak?.time?`A more noticeable change appears around ${peak.time}; first review fit, movement or breathing interference.`:'The score reflects how close today’s beat-interval pattern is to the usual pattern.'} This is a trend prompt, not an ECG diagnosis.`,
-                `오늘 안정도는 ${val}/100입니다. 추세 참고용이며 심전도 진단이 아닙니다.`,
-                `本日の安定度は ${val}/100 です。傾向を見るための指標で、心電図診断ではありません。`);
-  return `<section class="card dp901-rhythm-card"><div class="dp901-rhythm-head"><div class="dp901-rhythm-copy"><h3>${tx('心跳規律度','心跳规律度','Beat regularity','심박 규칙성','心拍の規則性')}</h3><p class="dp901-rhythm-desc">${base}</p></div>${scoreCol(val,(cp&&cp.accent)||scoreScheme(val).color)}</div>${rhythmHelp()}</section>`;
-};
-const oldRhythmPeriod=dp66PeriodRhythm;
-dp66PeriodRhythm=function(rows,cp){
-  const all=rhythmData().values, values=rows.map(r=>all[r.idx]).filter(Boolean).map(v=>dpOwnerQualityValue(rhythmPositiveValue('stable',v)));
-  const avgVal=values.length?Math.round(values.reduce((a,b)=>a+b,0)/values.length):null;
-  const desc=avgVal===null?tx('這段時間有效資料不足。','这段时间有效数据不足。','Not enough valid data in this period.','이 기간 유효 데이터가 부족합니다.','この期間は有効データが不足しています。'):
-    avgVal>=80?tx('這段時間的心搏節奏大致接近平常模式，可繼續觀察是否維持穩定。','这段时间的心搏节奏大致接近平常模式，可继续观察是否维持稳定。','During this period, heartbeat rhythm is broadly close to the usual pattern; continue to watch whether it stays stable.','이 기간 심박 리듬은 대체로 평소와 비슷합니다.','この期間の心拍リズムは概ね普段に近い状態です。'):
-    tx('這段時間的心搏節奏起伏較明顯，建議配合呼吸、活動與佩戴品質一起回看。','这段时间的心搏节奏起伏较明显，建议配合呼吸、活动与佩戴质量一起回看。','Heartbeat rhythm varies more noticeably in this period; review it together with breathing, activity and signal quality.','이 기간 심박 리듬 변동이 더 뚜렷합니다.','この期間は心拍リズムの変動がやや大きく見られます。');
-  return `<section class="card dp901-rhythm-card"><div class="dp901-rhythm-head"><div class="dp901-rhythm-copy"><h3>${tx('心跳規律度','心跳规律度','Beat regularity','심박 규칙성','心拍の規則性')}</h3><p class="dp901-rhythm-desc">${desc}</p></div>${scoreCol(avgVal,(cp&&cp.accent)||scoreScheme(avgVal).color)}</div>${rhythmHelp()}</section>`;
-};
 const prevDay=dpOwnerDayDetail;
 dpOwnerDayDetail=function(kind,cp,row){
   if(kind!==2)return prevDay(kind,cp,row);
@@ -9796,65 +9714,6 @@ deepView=function(){
  // The retained third card is already the single rest-and-steadiness entry.
  root.querySelectorAll('.dp90-calm-card').forEach(el=>el.remove());
  return root.innerHTML;
-};
-// Body rhythm must show its two components AND the two useful interpretation sections.
-function rhythmScore(m,k){const n=rhythmPositiveValue(k,m);return n===null||n===undefined||!Number.isFinite(Number(n))?null:dpOwnerQualityValue(n);}
-function rhythmTopic(k){return k==='calm'?L('休息時的表現','休息时的表现','Rest & steadiness','휴식과 안정도','リラックスと安定度'):L('心跳規律度','心跳规律度','Beat regularity','심박 규칙성','心拍の規則性');}
-function rhythmFinding(k,n,positive){
- const name=rhythmTopic(k),detail=k==='calm'?
- (positive?L('安靜時心搏與 HRV 趨勢較接近這隻寵物的平常基準。','安静时心搏与 HRV 趋势较接近这只宠物的平常基准。','Quiet-time beat and HRV trends are relatively close to this pet’s baseline.','휴식 중 심박 및 HRV가 평소 기준과 비슷합니다.','安静時の心拍とHRVは、このペットの普段の傾向に近い状態です。'):L('安靜時的心搏與 HRV 變化值得回看，並結合佩戴、休息及作息比較。','安静时的心搏与 HRV 变化值得回看，结合佩戴、休息和作息比较。','Review quiet-time heartbeat and HRV changes together with fit, rest and routine.','휴식 중 HRV 변화를 착용 상태와 함께 확인하세요.','安静時の心拍とHRVの変化を、装着状態や休息と合わせて確認してください。')):
- (positive?L('心搏節奏較接近平常模式，短期變化目前相對平穩。','心搏节奏较接近平常模式，短期变化目前相对平稳。','Beat timing is closer to the usual pattern and appears broadly steady.','심박 간격은 평소 패턴과 비슷합니다.','心拍間隔は普段のパターンに近く、おおむね安定しています。'):L('心搏間隔的近期變化值得回看，請先排除活動與訊號干擾。','心搏间隔的近期变化值得回看，先排除活动与信号干扰。','Review beat-interval changes and first check for movement or signal interference.','심박 간격 변화와 신호 간섭을 확인하세요.','心拍間隔の最近の変化を確認し、まず動きや信号の乱れを点検してください。'));
- return `<button type="button" class="summary-finding ${positive?'good':'concern'}" data-action="dp90-rhythm-nav" data-key="${k}"><span class="finding-mark">${positive?'✓':'!'}</span><div><b>${name} · ${n}/100 · ${scoreName(n)}</b><p>${detail}</p></div><span aria-hidden="true">›</span></button>`;
-}
-rhythmDetailModal=function(){
- // Missing data must use the same two-indicator layout with N/A, never read
- // another pet's simulated score or hide the terms the user came to learn.
- const valid=signalQuality().valid;
- const m=valid?rhythmData().today:null;
- const scores=['calm','stable'].map(k=>({k,n:valid?rhythmScore(m,k):null}));
- const total=valid?rhythmCompositeScore(m):null;
- const available=scores.filter(x=>Number.isFinite(x.n));
- const good=available.filter(x=>x.n>=90);
- const concerns=available.filter(x=>x.n<90);
- const helpGood=good.length?good.map(x=>rhythmFinding(x.k,x.n,true)).join(''):
-  `<div class="summary-finding neutral">${available.length<2?L('部分指標尚無足夠有效資料，暫不評定。','部分指标尚无足够有效数据，暂不评定。','Some indicators do not yet have enough valid data to assess.','일부 지표에 유효 자료가 부족해 평가하지 않습니다.','一部の指標は有効なデータが不足しているため判定しません。'):L('兩項指標目前都未達90分；請先比較個體趨勢。','两项指标目前都未达90分，请先比较个体趋势。','Neither indicator is above 90; review this pet’s trend.','두 지표 모두 90점 미만이므로 이 반려동물의 추세를 확인하세요.','両指標とも90点未満です。個体の推移を確認してください。')}</div>`;
- const helpAttention=concerns.length?concerns.map(x=>rhythmFinding(x.k,x.n,false)).join(''):
-  `<div class="summary-finding neutral">${available.length<2?L('尚有指標未完成有效量測，不能排除或判定節奏異常。','尚有指标未完成有效测量，不能排除或判断节奏异常。','An indicator is unmeasured; no overall rhythm conclusion is available.','일부 지표가 측정되지 않아 전체 리듬을 판단할 수 없습니다.','未測定の指標があるため、全日常のリズムは判定できません。'):L('目前兩項分數均達90分，尚無需優先回看的節奏項目。','目前两项分数均达到90分，暂无优先查看的节奏项目。','Both scores are at least 90; no priority rhythm indicator is shown.','두 점수가 90점 이상이며 우선 확인할 항목이 없습니다.','両指標とも90点以上で、優先確認項目はありません。')}</div>`;
- return `<div class="summary-detail-v44 dp-rhythm-summary dp90-rhythm-detail dp902-rhythm-detail">
- <p class="summary-detail-lead"><strong>${L('身體節奏分數','身体节奏分数','Body rhythm score','몸의 리듬 점수','身体リズムスコア')}：${Number.isFinite(total)?total:'—'}/100</strong></p>
- ${valid?'':`<div class="dp105-no-data-note">${qualityInline()}</div>`}
- <p class="dp90-description">${L('這個分數比較今天休息時是否平穩、心跳變化是否接近平常。休息時的表現佔55%，心跳規律度佔45%。','这个分数比较今天休息时是否平稳、心跳变化是否接近平常。休息时的表现占55%，心跳规律度占45%。','Compares today’s rest & steadiness and heartbeat patterns with this pet’s usual readings. Rest & steadiness counts for 55% and heartbeat rhythm stability for 45%.','오늘의 휴식과 안정도와 심박 변화가 평소와 얼마나 비슷한지 비교합니다. 휴식과 안정도 55%, 심박 규칙성 45%로 계산합니다.','今日のリラックスと安定度と心拍の変化が普段に近いか比較します。リラックスと安定度55%、心拍の規則性45%で計算します。')}</p>
- <div class="summary-three-rings dp90-two-rings">${scores.map(({k,n})=>`<button type="button" class="summary-ring-item" data-action="dp90-rhythm-nav" data-key="${k}"><span class="summary-ring-label">${rhythmTopic(k)}</span>${scoreRing(n)}<span class="summary-ring-status" style="color:${scoreScheme(n).color}">${scoreName(n)} ›</span></button>`).join('')}</div>
- <section class="dp105-rhythm-explainer" aria-label="${L('兩項分數的差別','两项分数的区别','How the two scores differ','두 점수의 차이','2つの点数の違い')}">
-  <h3>${L('這兩項到底差在哪裡？','这两项到底有什么不同？','What is the difference?','두 점수는 어떻게 다른가요?','2つの違いは？')}</h3>
-  <p><b>${rhythmTopic('calm')}</b> — ${dpHrvPlain('calm')}</p>
-  <p><b>${rhythmTopic('stable')}</b> — ${L('看牠安靜時，連續幾分鐘的心率變化是否和平常一樣有規律。它看的是節奏，不是心跳次數，也不能用來診斷心律不整。','看它安静时，连续几分钟的心率变化是否像平常一样有规律。它看的是节奏，不是心跳次数，也不能用来诊断心律失常。','Looks at how steadily the heart rate changes across consecutive quiet minutes. This is about rhythm patterns, not the number of beats, and cannot diagnose arrhythmia.','조용히 있을 때 연속된 몇 분 동안 심박수 변화가 평소처럼 일정한지 봅니다. 박동 횟수 자체나 부정맥 진단을 뜻하지 않습니다.','安静時の連続した数分間で、心拍数の変わり方が普段と同じように規則的かを見ます。拍数そのものや不整脈の診断ではありません。')}</p>
-  <small>${dpHrvPlain('difference')}</small>
- </section>
- <section class="summary-detail-section"><h3>${L('表現較好的地方','表现较好的地方','What looks good','좋은 부분')}</h3>${helpGood}</section>
- <section class="summary-detail-section"><h3>${L('需要關注的地方','需要关注的地方','What needs attention','주의할 부분')}</h3>${helpAttention}</section>
- <p class="notices">${L('個體趨勢不作疾病診斷。','个体趋势不作疾病诊断。','These are modeled this pet’s trends, not diagnostic evidence.','이 반려동물의 추세 모델이며 질병 진단이 아닙니다.')}</p>
- </div>`;
-};
-// Correct obsolete three-indicator modal header everywhere, without changing other dialogs.
-const oldModalUI=modalUI;
-modalUI=function(){
- const html=oldModalUI();
- if(state.modal!=='rhythm-detail')return html;
- return html.replace(/三項節奏狀態|三项节奏状态|Three rhythm indicators|리듬 상태 세 가지|3つのリズム指標/g,
-    L('身體節奏的兩項指標','身体节奏的两项指标','Two body rhythm metrics','몸의 리듬을 보는 두 지표','身体リズムの2指標'));
-};
-// Tap a rhythm score => go to the exact Deep metric, scroll and outline in red temporarily.
-const oldAction=onAction;
-onAction=function(target){
- if(target?.dataset?.action==='dp90-rhythm-nav'){
-  const k=target.dataset.key==='stable'?'stable':'calm';
-  state.modal='';state.tab='deep';state.detail=null;state.deepType=k==='stable'?0:2;state.range=1;
-  state.deepSelectedDate=iso(localDate());state.dp1007DayManuallyChosen=false;
-  render(true);
-  return;
- }
- return oldAction(target);
 };
 })();
 
@@ -9942,7 +9801,7 @@ const previousUnified=dpTodayUnifiedScores;
 dpTodayUnifiedScores=function(){const v=previousUnified(),rows=demoRecords(state.dog),idx=rows.length-1,cur={...rows[idx],idx},h=four(cur),b=dpOwnerDayScores(cur,true);v.heart=h.all;v.energy=b.energy;v.recovery=b.recovery;v.calm=b.calm;v.stable=rhythmData().values[idx]?.stable??null;v.energyActivity=b.energyActivity;return v;};
 
 function scoreBlock(score,main=false){return `<div class="dp903-score-col ${main?'main':'sub'} ${tier(score)}">${score===null?'<div class="dp903-no-score">—</div>':dpDeepDottedScore(score,color(score))}<span class="dp903-grade">${grade(score)}</span></div>`;}
-function metricName(key){return ({heart:L('心跳情況','心跳情况','Heart rate','심박 상태','心拍状況'),breath:L('呼吸情況','呼吸情况','Breathing','호흡 상태','呼吸状況'),hrv:'HRV',stable:L('心跳規律度','心跳规律度','Beat regularity','심박 규칙성','心拍の規則性')})[key]||key};
+function metricName(key){return ({heart:L('心跳情況','心跳情况','Heart rate','심박 상태','心拍状況'),breath:L('呼吸情況','呼吸情况','Breathing','호흡 상태','呼吸状況'),hrv:'HRV'})[key]||key};
 function metricCard(key,n,desc,extras='',chart='',observation=''){
  // A computed zero is a genuine numerical score, not "no reading". Existing
  // localized helper text can lag after waveform-driven score reconciliation.
@@ -9973,18 +9832,16 @@ function heartCards(metrics){
 }
 function unmeasuredHeart(days){
  const wave=key=>`<button type="button" class="dp903-open-wave" data-action="dp90-wave-open" data-kind="${key}">${L('查看詳細數據','查看详细数据','View Details','상세 데이터 보기','詳細データを見る')} ›</button>`;
- const stableHelp=`<details class="dp903-beat-help"><summary>${L('什麼是心跳規律度？','什么是心跳规律度？','What is heartbeat rhythm stability?','심박 규칙성이란?','心拍の規則性とは？')}</summary><p>${L('看休息時心跳的間隔是否和平常一樣規律。分數高表示比較接近平常，不能用來診斷心臟疾病。','看休息时心跳的间隔是否和平常一样规律。分数高表示比较接近平常，不能用来诊断心脏疾病。','Checks whether heartbeat timing at rest resembles this pet’s usual pattern, not whether it has heart disease.','휴식 중 박동 간격이 평소와 비슷한지 봅니다. 질병 진단이 아닙니다.','安静時の心拍間隔が普段と近いかを見ます。病気の診断ではありません。')}</p></details>`;
  const desc={
   heart:L('平均心率與個體歷史比較會顯示在此。','平均心率与个体历史比较会显示在此。','Daily heart rate and its personal comparison appear here.','심박수와 개인 기준 비교가 여기에 표시됩니다.','心拍数と個体比較を表示します。'),
   breath:L('平均呼吸與相近活動狀態的比較會顯示在此。','平均呼吸与相近活动状态的比较会显示在此。','Breathing and activity-matched comparisons appear here.','호흡과 활동 조건별 비교가 표시됩니다.','呼吸数と活動別比較を表示します。'),
   hrv:L('比較短時間和整段的心跳變化，看看是否跟牠平常一樣。','比较短时间和整段的心跳变化，看看是否跟它平常一样。','Compare short-term and overall heartbeat changes with this pet’s usual readings.','짧은 시간과 전체 심박 변화를 평소와 비교합니다.','短い時間と記録全体の心拍変化を普段と比べます。'),
-  stable:L('看看休息時心跳的間隔是否和平常一樣規律。','看看休息时心跳的间隔是否和平常一样规律。','Checks whether heartbeat timing at rest resembles its usual pattern.','휴식 중 박동 간격이 평소와 비슷한지 봅니다.','安静時の心拍間隔を普段と比較します。')
  };
- const metrics=['heart','breath','hrv','stable'].map(key=>metricCard(key,null,desc[key],
-   key==='heart'||key==='breath'?wave(key):key==='hrv'?dp904HrvHelp():stableHelp));
+ const metrics=['heart','breath','hrv'].map(key=>metricCard(key,null,desc[key],
+   key==='heart'||key==='breath'?wave(key):dp904HrvHelp()));
  return heartCards(metrics);
 }
-window.DeepPetSharedCards903=Object.freeze({unmeasuredHeart,metricNames:['heart','breath','hrv','stable']});
+window.DeepPetSharedCards903=Object.freeze({unmeasuredHeart,metricNames:['heart','breath','hrv']});
 function dp904HrvHelp(){return `<div class="dp904-hrv-help"><p><b>RMSSD</b>：${dpHrvPlain('rmssd')}</p><p><b>SDNN</b>：${dpHrvPlain('sdnn')}</p><p>${dpHrvPlain('mood')}</p></div>`;}
 function dayHeart(cp,row){
  const daily=window.DeepPetSignalScoring?.getFeatures?.(state.dog);
@@ -9994,15 +9851,14 @@ function dayHeart(cp,row){
  const extracted=daily?.find(day=>day?.date===row?.date);
  if(extracted)row={...row,heart:extracted.heartRate,breath:extracted.breathRate,rmssd:extracted.rmssd,sdnn:extracted.sdnn};
  else if(real)row={...row,heart:null,breath:null,rmssd:null,sdnn:null};
- const h=four(row),i=row.idx,r=rhythmData().values[i];
+ const h=four(row);
  const timed=kind=>`<button class="dp903-open-wave" type="button" data-action="dp90-wave-open" data-kind="${kind}">${L('查看波形','查看波形','View waveform','파형 보기','波形を見る')} ›</button>`;
  const hrdesc=L(`當日平均心率 ${safe(row.heart,0)} bpm；依照個體過往有效心率記錄比較。`,`当日平均心率 ${safe(row.heart,0)} bpm；与这只宠物过去有效记录比较。`,`Daily average ${safe(row.heart,0)} bpm, compared with this pet's valid history.`,`일평균 심박수 ${safe(row.heart,0)} bpm.`,`本日の平均心拍 ${safe(row.heart,0)} bpm。`);
  const rrdesc=L(`當日平均呼吸 ${safe(row.breath,1)} 次／分；請結合休息及活動狀態觀察。`,`当日平均呼吸 ${safe(row.breath,1)} 次／分；结合休息及活动情况比较。`,`Daily average breathing ${safe(row.breath,1)}/min; compare similar rest and activity states.`,`일평균 호흡 ${safe(row.breath,1)}회/분.`,`本日の平均呼吸 ${safe(row.breath,1)}回/分。`);
  const hrvDesc=L(`RMSSD ${safe(row.rmssd,1)} ms、SDNN ${safe(row.sdnn,1)} ms；分數參考同一隻寵物之前有效紀錄的相對變化，不是絕對疾病門檻。`,`RMSSD ${safe(row.rmssd,1)} ms、SDNN ${safe(row.sdnn,1)} ms；评分依据同宠物历史有效记录的相对变化，不是疾病门槛。`,`RMSSD ${safe(row.rmssd,1)} ms, SDNN ${safe(row.sdnn,1)} ms. Scored by deviation from this pet's valid prior readings, not clinical cutoffs.`,`RMSSD ${safe(row.rmssd,1)}ms, SDNN ${safe(row.sdnn,1)}ms.`,`RMSSD ${safe(row.rmssd,1)}ms、SDNN ${safe(row.sdnn,1)}ms。`);
- const rhythmDesc=L('看安靜時每分鐘心率變化是否接近平常，不是逐搏心律診斷。','看安静时每分钟心率变化是否接近平常，不是逐搏心律诊断。','Compares resting minute-by-minute heart-rate regularity, not beat-to-beat ECG rhythm.','휴식 시 분 단위 심박 추세를 비교합니다.','安静時の分単位の心拍変化を比較します。');
  const record=row?.date?window.DP47?.health?.(state.dog,row.date,true):null;
  const raw=k=>window.DP47?.readingText?.(k,record?.observations||{})||'';
- const metrics=[metricCard('heart',h.heart,hrdesc,timed('heart'),'',raw('heart')),metricCard('breath',h.breath,rrdesc,timed('breath')),metricCard('hrv',h.hrv,hrvDesc,dp904HrvHelp()),metricCard('stable',h.stable,rhythmDesc,`<details class="dp903-beat-help"><summary>${L('什麼是心跳規律度？','什么是心跳规律度？','What is heartbeat rhythm stability?','심박 규칙성이란?','心拍の規則性とは？')}</summary><p>${L('看看休息時心跳的間隔是否和平常一樣規律。分數高只表示更接近平常，不能用來診斷心臟疾病。','看看休息时心跳的间隔是否和平常一样规律。分数高只表示更接近平常，不能用来诊断心脏疾病。','Compares valid beat intervals with the individual baseline. High scores mean close to usual; it cannot diagnose arrhythmia.','이 반려동물의 심박 간격 기준과 비교하며 부정맥 진단이 아닙니다.','個体基準と比べた傾向で、不整脈の診断ではありません。')}</p></details>` ,'',raw('stable'))];
+ const metrics=[metricCard('heart',h.heart,hrdesc,timed('heart'),'',raw('heart')),metricCard('breath',h.breath,rrdesc,timed('breath')),metricCard('hrv',h.hrv,hrvDesc,dp904HrvHelp())];
  return heartCards(metrics);
 }
 const priorDayDetail=dpOwnerDayDetail;
@@ -10011,7 +9867,7 @@ const prevDeep=deepView;
 deepView=function(){
  const markup=prevDeep();if(state.detail==='dp90-waveform')return markup;
  const root=document.createElement('div');root.innerHTML=markup;
- // Remove stale standalone HRV and rhythm cards from earlier wrappers when the new four-card layout is present.
+ // Remove stale standalone HRV and rhythm cards from earlier wrappers when the heart and breathing cards are present.
  if(state.deepType===0){const primary=root.querySelector('.dp903-heart');if(primary){
   root.querySelectorAll('.dp71-hrv,.dp901-rhythm-card,.dp66-rhythm-short,.dp90-wave-shortcuts,.dp-hrv-visible').forEach(el=>{if(!primary.contains(el))el.remove();});
  }}
@@ -10082,14 +9938,6 @@ bottomNav=function(){if((state.tab==='me'&&['dp903-garden','dp903-profile','chat
 const originalAction=onAction;
 onAction=function(target){
  const action=target?.dataset?.action;
- // The rhythm-stability card moved into the four-card heart section. Keep the
- // Home score shortcut pointing to that exact card rather than a removed legacy card.
- if(action==='dp90-rhythm-nav'){
-  const isStable=target.dataset.key==='stable';
-  state.modal='';state.tab='deep';state.detail=null;state.deepType=isStable?0:2;state.range=1;
-  state.deepSelectedDate=iso(localDate());state.dp1007DayManuallyChosen=false;render(true);
-  return;
- }
  if(dp44DiscoveryAction(target))return;
  if(action==='garden-detail'||action==='garden-inbox-open'){
   state.dp903GardenOrigin={tab:state.tab,detail:state.detail};state.modal='';state.tab='me';state.detail='dp903-garden';state.gardenMode=action==='garden-inbox-open'?'messages':(state.gardenMode||'map');render(true);return;
@@ -10399,9 +10247,6 @@ deepView=function(){
  if(state.deepType!==0)return html;
  return html.replace(/查看波形|查看心跳趨勢|查看心跳趋势|查看呼吸趨勢|查看呼吸趋势|View waveform|파형 보기|波形を見る/g,T('查看詳細數據','查看详细数据','View Details','상세 보기','詳細データを見る'));
 };
-// Home rhythm: exactly two equally-sized score cards rather than old 3-column shell.
-const oldRhythm=rhythmDetailModal;
-rhythmDetailModal=function(){return oldRhythm().replace('summary-three-rings dp90-two-rings','summary-three-rings dp90-two-rings dp905-two-rings');};
 // Prevention: show the TOP THREE priorities immediately, only show More when >3.
 const priorHomePrevention=dp67HomePrevention;
 dp67HomePrevention=function(){
@@ -10636,36 +10481,8 @@ document.addEventListener('pointerover',ev=>{
  if(!target)return;
  const parent=target.closest('.dp908-synced-sleep');if(parent)dpSyncSleepSlot(parent,Number(target.dataset.slot),true);
 });
-function calmEvidence(){
- if(state.tab!=='deep'||Number(state.deepType)!==2||state.detail)return;
- const root=document.querySelector('.dp-owner-deep')||document.querySelector('.app-main');if(!root)return;
- const cards=root.querySelectorAll('.dp901-metric-card,.dp903-metric-card');const card=[...cards].find(c=>/休息時的表現|休息时的表现|Rest\s*&\s*steadiness/i.test(c.querySelector('h3')?.textContent||''));if(!card)return;
- const days=state.range===1?1:[7,30].includes(Number(state.range))?Number(state.range):7;
- let rows=state.range===1?demoRecords(state.dog).filter(r=>r.date===deepChosenDate()).map(r=>({...r,idx:demoRecords(state.dog).findIndex(x=>x.date===r.date)})):dayRowsWithIndex(days);
- rows=rows.filter(r=>validDaySample(r,r.idx).valid);
- // Quiet-time HRV evidence is independent of the recovery composite. In
- // particular, an owner pet must never inherit the gallery's row.rmssd/sdnn
- // values merely because its collar has a valid reading for this date.
- const owner=typeof dpUsesRealMeasurements==='function'&&dpUsesRealMeasurements();
- const featureMap=new Map((window.DeepPetSignalScoring?.getFeatures?.(state.dog)||[])
-  .filter(r=>r?.date&&r?.quality?.hrvValid===true&&(!owner||
-   ['verified_beat_timestamps','sdk_quality_gated_metric','sdk-verified','beat-timestamps'].includes(r.quality.hrvProvenance)))
-  .map(r=>[r.date,r]));
- // Same accepted day-pair as Deep/HRV: never use independent row data when
- // its beat-timing source failed quality gates, even for a gallery animal.
- const paired=rows.map(r=>featureMap.get(r.date)).filter(r=>r&&
-  r.rmssd!==null&&r.rmssd!==undefined&&Number.isFinite(Number(r.rmssd))&&Number(r.rmssd)>0&&
-  r.sdnn!==null&&r.sdnn!==undefined&&Number.isFinite(Number(r.sdnn))&&Number(r.sdnn)>0);
- if(!paired.length)return;
- const mean=k=>paired.reduce((sum,r)=>sum+Number(r[k]),0)/paired.length;
- const rm=mean('rmssd'),sd=mean('sdnn');
- const b=document.createElement('p');b.className='dp908-calm-evidence';
- b.textContent=dpHrvLocale(`依據 ${paired.length} 天有效記錄：RMSSD ${rm.toFixed(1)} ms · SDNN ${sd.toFixed(1)} ms。`,`依据 ${paired.length} 天有效记录：RMSSD ${rm.toFixed(1)} ms · SDNN ${sd.toFixed(1)} ms。`,`Across ${paired.length} valid day(s): RMSSD ${rm.toFixed(1)} ms · SDNN ${sd.toFixed(1)} ms.`,`유효한 ${paired.length}일의 기록: RMSSD ${rm.toFixed(1)} ms · SDNN ${sd.toFixed(1)} ms.`,`有効な${paired.length}日分の記録：RMSSD ${rm.toFixed(1)} ms · SDNN ${sd.toFixed(1)} ms。`)+` ${dpHrvPlain('difference')}`;
- card.append(b);
-}
 function cleanupUi(){
  const root=document.getElementById('app');statusLabels(root);statusLabels(document.getElementById('overlay-root'));
- calmEvidence();
 }
 const oldRender=render;
 render=function(reset=false){oldRender(reset);cleanupUi();};
@@ -14639,7 +14456,7 @@ function dp54MetricIcon(age,detail){
    <section class="dp928-detail-panel"><div class="dp928-panel-heading"><span class="dp928-heading-icon">◉</span><div><h3>${t('近 30 天健康趨勢','30-day wellness trend','30일 건강 추세','30日健康推移')}</h3><p>${t('每日的健康狀態','Daily health scores','일별 건강 상태','毎日の健康状態')}</p></div></div>${lineChart(chartData,'score',t('分','Score','점','点'))}</section>
    <section class="dp928-detail-panel"><div class="dp928-panel-heading"><span class="dp928-heading-icon dp928-age-icon">✧</span><div><h3>${t('AI 推算健康年齡趨勢','AI wellness age trend','AI 추정 나이 추세','AI 推定年齢推移')}</h3><p>${t('追蹤健康狀態對應的年齡估計，並非實際生物年齡或壽命預測','A wellness-age estimate, not biological age or lifespan prediction','건강 추세 추정치이며 실제 생물학적 나이는 아닙니다.','健康傾向の推定値で、生物学的年齢ではありません。')}</p></div></div>${lineChart(chartData,'ageYears',t('歲','Years','세','歳'))}</section>
    <section class="dp928-detail-panel"><div class="dp928-panel-heading"><span class="dp928-heading-icon">✦</span><div><h3>${t('查看分析來源','Analysis sources','분석 출처','分析元')}</h3><p>${t('分別查看兩項結果所使用的資訊類別','The information sources for each result are listed separately','두 결과의 자료 출처를 구분했습니다.','2つの結果の資料元を分けて表示')}</p></div></div>
-   <div class="dp1054-source-groups"><div><h4>${t('健康狀態依據','How the score is calculated','건강 상태 산출 기준','健康状態の算出方法')}</h4><p>${t('依當天五項指標加權計算。','Five daily indicators are weighted together.','당일 지표 5개에 가중치를 적용합니다.','その日の5つの指標を重み付けして算出します。')}</p></div><div><h4>${t('健康年齡推算依據','How health age is estimated','건강 나이 추정 기준','健康年齢の推定方法')}</h4><p>${t('以實際年齡與近 30 天的健康趨勢推算。','Based on actual age and health trends over 30 days.','실제 나이와 최근 30일의 건강 추세를 반영합니다.','実年齢と直近30日の健康傾向から推定します。')}</p></div></div>
+   <div class="dp1054-source-groups"><div><h4>${t('健康狀態依據','How the score is calculated','건강 상태 산출 기준','健康状態の算出方法')}</h4><p>${t('綜合當天的健康紀錄，精力評估已參考 HRV。','Based on today’s readings. Energy already takes HRV into account.','오늘의 기록을 종합해요. HRV는 활력 평가에 반영돼요.','当日の記録をまとめたものです。HRV は活力に反映されます。')}</p></div><div><h4>${t('健康年齡推算依據','How health age is estimated','건강 나이 추정 기준','健康年齢の推定方法')}</h4><p>${t('以實際年齡與近 30 天的健康趨勢推算。','Based on actual age and health trends over 30 days.','실제 나이와 최근 30일의 건강 추세를 반영합니다.','実年齢と直近30日の健康傾向から推定します。')}</p></div></div>
    ${factor(dp42Words("心跳與呼吸","心跳与呼吸","Heart and breathing","心拍と呼吸","심박수와 호흡"),dp42Words("心跳和呼吸和平常一樣嗎？","心跳和呼吸和平常一样吗？","Are heart rate and breathing as usual?","心拍や呼吸はいつもどおり？","심박수와 호흡이 평소와 비슷한가요?"),'cardio','♥')}
    ${factor(t('睡眠與休息','Sleep & rest','수면·휴식','睡眠と休息'),dp42Words("休息了多久？睡得安穩嗎？","休息了多久？睡得安稳吗？","How long and how peacefully did your pet rest?","どれくらい落ち着いて休めた？","얼마나 오래 편안히 쉬었나요?"),'sleep','☾')}
    ${factor(dp42Words("精力與恢復","精力与恢复","Energy and recovery","活力と回復","활력과 회복"),dp42Words("活動後，心跳有慢下來嗎？","活动后，心跳有慢下来吗？","Did the heart rate slow down after activity?","運動後に心拍は落ち着いた？","활동 후 심박수가 내려갔나요?"),'energy','⌁')}
@@ -14903,7 +14720,7 @@ const phases=[
  {key:'general',n:'01',title:['BCG 連續感測 · 每秒了解身體變化','Continuous BCG sensing · Every second matters','BCG 연속 측정','BCG連続センシング'],desc:['DeepPet 的常規功能涵蓋心跳波形、心率、呼吸、睡眠休息和活動變化，4G 版本另有定位及電子圍欄。核心使用 BCG（Ballistocardiography，心衝擊圖）技術：偵測心臟射血帶來的身體微小機械振動，不是以心電訊號或只有零星活動紀錄去猜測心跳。正確佩戴且訊號有效時，項圈可持續取樣、每秒追蹤心搏與呼吸變化；實際準確度仍取決於貼合、動作干擾與後續驗證。','DeepPet covers continuous heartbeat waveforms, heart rate, breathing, rest/sleep and activity; 4G adds location and geofencing. BCG (ballistocardiography) senses tiny mechanical body movements caused by each heartbeat, not ECG electricity or activity-only guesses. When correctly worn, the collar can sample every second; accuracy depends on contact, movement and validation.','BCG로 심장 박동의 미세 기계적 움직임을 연속 측정하여 심박·호흡·휴식·활동을 관찰합니다. 위치/안전구역은 4G 전용입니다.','BCG心弾動図は心拍に伴う微小な機械振動を連続検出し、心拍・呼吸・睡眠・活動を記録します。位置情報は4G版のみ。'],tags:[['連續心搏波形','Continuous beat waveform','연속 박동 파형','連続心拍波形'],['呼吸與睡眠','Breathing & sleep','호흡·수면','呼吸と睡眠'],['活動與休息','Activity & rest','活動・休息','活動と休息'],['4G 電子圍欄','4G geofence','4G 안전구역','4Gジオフェンス']],pic:'event',scene:'scene_01.webp',go:'home',goLabel:['查看首頁','Open Home','홈 보기','ホームを見る']},
  {key:'deep',n:'02',title:['心肺 HRV 與深度週期分析','Cardio HRV and longitudinal insights','심폐 HRV 심층 분석','心肺HRVと周期解析'],desc:['透過項圈的持續訊號，觀察當天、7 天及 30 天的心肺、睡眠休息、精力與恢復變化。心跳與呼吸不只看心率，也分析 HRV（心率變異度），包括 RMSSD（休息與恢復參考）和 SDNN（自然心跳變化參考）；再整合成「身體狀態評分」與「身體節奏分數」，幫你更深入理解寵物的日常生理節律、負荷與恢復趨勢。','Follow daily, 7-day and 30-day cardio, sleep, energy and recovery changes. HRV includes RMSSD (rest and recovery) and SDNN (usual heartbeat variation). Body-status and body rhythm scores help reveal longer-term patterns beyond a single reading.','심폐 HRV(RMSSD·SDNN), 수면과 회복의 1·7·30일 추세를 통합 점수로 살펴봅니다.','HRV（RMSSD・SDNN）と心肺・休息・回復の1/7/30日推移から身体の状態・身体リズムを理解できます。'],tags:[['心肺 HRV · RMSSD','Cardio HRV · RMSSD','심폐 HRV','心肺HRV'],['身體狀態評分','Body condition score','상태 점수','身体の状態'],['身體節奏分數','Body rhythm score','리듬 점수','身体リズム'],['當天／7／30 天趨勢','1/7/30-day trends','1/7/30일 추세','1/7/30日推移']],pic:'trend',scene:'scene_02.webp',go:'deep',goLabel:['看看 Deep','Explore Deep','Deep 보기','Deep を見る']},
  {key:'health',n:'03',title:['健康記錄與體檢指標趨勢追蹤','Health records and lab trends','건강 기록·검진 추세','健康記録と検査推移'],desc:['把不同日期的體檢報告與檢驗項目連成持續追蹤的趨勢，顯示哪些指標改善、哪些偏離同年齡與體型適用的參考範圍。並整合用藥、疫苗、驅蟲與飲食記錄，讓主人看見日常照顧和體檢變化之間的脈絡，長期追蹤每隻寵物的健康。','Compare individual laboratory measurements across exam dates, including improvement and out-of-range changes against applicable references. Keep medication, vaccines, deworming and dietary records together for a continuous health history.','검진 수치의 날짜별 변화와 투약·백신·구충·식단 기록을 함께 추적합니다.','検査値の経時変化、投薬・ワクチン・駆虫・食事を一つの記録に。'],tags:[['體檢報告趨勢','Examination trends','검진 추세','検査推移'],['用藥管理','Medication records','복약','投薬管理'],['疫苗與驅蟲','Vaccines & deworming','예방·구충','ワクチン・駆虫'],['飲食追蹤','Diet records','식단','食事管理']],pic:'report',scene:'scene_03.webp',go:'health',goLabel:['開始健康管理','Open Health','건강 관리','Health を開く']},
- {key:'model',n:'04',title:['個體 AI 健康模型 · 推算健康年齡','AI wellness model for this pet and age','AI 개별 건강 모델','個体AI健康モデル'],desc:['健康狀態彙整當天五項指標。AI 健康年齡另依實際年齡和近 30 天的有效紀錄推估。','The Health Status combines five daily indicators. AI health age uses actual age and valid records from the past 30 days.','건강 상태는 하루의 지표 5개를 종합합니다. AI 건강 나이는 실제 나이와 최근 30일의 유효한 기록으로 추정합니다.','健康状態は当日の5つの指標をまとめます。AI健康年齢は実年齢と直近30日の有効な記録から推定します。'],tags:[['專屬健康模型','Pet-specific wellness model','개별 모델','個体健康モデル'],['健康狀態','Health Status','건강 상태','健康状態'],['AI 推算健康年齡','AI wellness age','AI 추정 나이','AI推定健康年齢'],['持續趨勢判讀','Long-term trends','장기 추세','長期推移']],pic:'age',scene:'scene_04.webp',go:'me',goLabel:['前往我的','Open Me','마이페이지','Me を開く']}
+ {key:'model',n:'04',title:['個體 AI 健康模型 · 推算健康年齡','AI wellness model for this pet and age','AI 개별 건강 모델','個体AI健康モデル'],desc:['健康狀態呈現當天的健康紀錄。AI 健康年齡另依實際年齡和近 30 天的有效紀錄推估。','Health Status shows today’s readings. AI health age uses actual age and valid records from the past 30 days.','건강 상태에서 오늘의 기록을 확인할 수 있어요. AI 건강 나이는 실제 나이와 최근 30일의 유효한 기록으로 추정합니다.','健康状態ではその日の記録を確認できます。AI健康年齢は実年齢と直近30日の有効な記録から推定します。'],tags:[['專屬健康模型','Pet-specific wellness model','개별 모델','個体健康モデル'],['健康狀態','Health Status','건강 상태','健康状態'],['AI 推算健康年齡','AI wellness age','AI 추정 나이','AI推定健康年齢'],['持續趨勢判讀','Long-term trends','장기 추세','長期推移']],pic:'age',scene:'scene_04.webp',go:'me',goLabel:['前往我的','Open Me','마이페이지','Me を開く']}
 ];
 const label=a=>tx(a[0],a[1],a[2],a[3]);
 const svgOf=k=>typeof tourMiniSvg==='function'?tourMiniSvg(k):'';
@@ -14992,14 +14809,14 @@ function tourPhoneArt(key){
 phases[0].title=['一條項圈，同時看心跳與呼吸','One collar, heartbeat and breathing','한 목걸이로 심박과 호흡','首輪ひとつで心拍と呼吸'];
 phases[0].desc=['項圈利用 BCG 感測心跳帶來的細微振動，同時觀察呼吸變化。紅線代表心跳，綠線代表呼吸；下方波形只是原理示意，不是當前真實量測。訊號中斷或歸零時，請先檢查佩戴與接觸。','BCG senses tiny movements from heartbeats alongside breathing. Red is heartbeat and green is breathing. These waveforms illustrate the idea, not live readings. A signal dropout means check collar fit.','BCG로 심박과 호흡을 관찰합니다. 파형은 실측값이 아닙니다.','BCGで心拍と呼吸を同時に観察します。図は実測ではなく模式図です。'];
 phases[0].tags=[['紅線 · 心跳','Red · Heartbeat','빨강 · 심박','赤 · 心拍'],['綠線 · 呼吸','Green · Breathing','초록 · 호흡','緑 · 呼吸'],['訊號歸零先檢查佩戴','Zero signal → Check fit','신호 0 → 착용 확인','信号ゼロ→装着確認']];
-phases[1].title=['看懂每天的身體狀態與節奏','Understand daily status and rhythm','하루의 몸 상태와 리듬','毎日の身体の状態とリズム'];
-phases[1].desc=['RMSSD 幫助觀察牠安靜休息時，放鬆與恢復是否如常；SDNN 幫助觀察心跳是否保有平常的自然變化。兩者接近平常通常較安穩，連續明顯偏低就要留意休息、活動及當時的情況，並非越高越好，也不能用來判斷開不開心。身體狀態評分看心肺、睡眠、精力與恢復；身體節奏分數看休息時的表現、心跳規律度。','RMSSD helps show whether rest and recovery look usual; SDNN shows whether natural heartbeat variation is usual. Being near the pet’s own usual readings is generally reassuring; repeated lows call for checking rest, activity and context. Higher is not always better, and neither tells you whether a pet is happy. Body condition covers cardio, sleep, energy and recovery; body rhythm covers rest & steadiness and heartbeat rhythm stability.','RMSSD는 휴식과 회복이 평소 같은지, SDNN은 심박의 자연스러운 변화가 평소 같은지 살핍니다. 평소에 가까우면 대체로 안정적이며 계속 크게 낮다면 휴식·활동·측정 상황을 확인하세요. 높다고 무조건 좋은 것도, 행복 여부를 알려 주는 것도 아닙니다. 몸 상태 점수와 몸의 리듬 점수를 구분합니다.','RMSSDは休息と回復、SDNNは心拍の自然な変化が普段に近いかを見る指標です。普段に近ければおおむね安定しており、低い値が続く場合は休息・運動・測定状況を確認します。高いほど良いわけではなく、喜びの判定もできません。身体状態と身体リズムは別のスコアです。'];
-phases[1].tags=[['RMSSD · 休息與恢復','RMSSD · Rest & recovery','RMSSD · 휴식과 회복','RMSSD · 休息と回復'],['SDNN · 平常的心跳變化','SDNN · Usual heartbeat pattern','SDNN · 평소 심박 변화','SDNN · 普段の心拍変化'],['與牠自己的平常值比','Compare to own usual levels','개별 평소 수치와 비교','この子の普段と比較']];
+phases[1].title=['看懂今天的健康狀態','Today’s health at a glance','오늘의 건강 상태','今日の健康状態'];
+phases[1].desc=['點選任一分數，就能看到牠當天的紀錄。','Tap any score to see that day’s readings.','점수를 누르면 그날의 기록을 볼 수 있어요.','各スコアをタップするとその日の記録を確認できます。'];
+phases[1].tags=[['心跳和呼吸','Heart rate and breathing','심박수와 호흡','心拍と呼吸'],['睡眠和精力','Sleep and energy','수면과 활력','睡眠と活力'],['HRV 和恢復','HRV and recovery','HRV와 회복','HRVと回復']];
 phases[2].title=['健康管理，一眼看懂重要紀錄','Care history at a glance','건강 기록 한눈에','健康記録を一目で'];
 phases[2].desc=['集中管理用藥、疫苗、體檢、飲食與活動。','Medication, vaccines, exams, meals and activity stay together. Exam items mean measurements recorded in a checkup, such as kidney or liver markers—not tasks left to do. This illustration does not assume a pet has any particular tests.','투약·접종·검진·식사·활동을 정리합니다. 검진 항목은 검사 결과이며 남은 할 일이 아닙니다.','投薬・予防接種・検診・食事・活動を整理します。検査項目は実施済みの測定内容を指します。'];
 phases[2].tags=[['體檢結果 · 有來源日期','Exam results · Dated','검진 · 날짜 기록','検診 · 日付'],['用藥與疫苗紀錄','Medication & vaccines','투약과 예방접종','投薬と予防接種'],['飲食與日常照顧','Food & daily care','식사·일상 관리','食事と日常ケア']];
 phases[3].title=['專屬健康模型，觀察長期改變','This pet’s long-term health model','반려동물별 건강 모델','個体別健康モデル'];
-phases[3].desc=['健康狀態彙整當天五項指標。AI 健康年齡另依實際年齡和近 30 天的有效紀錄推估。','The Health Status combines five daily indicators. AI health age uses actual age and valid records from the past 30 days.','건강 상태는 하루의 지표 5개를 종합합니다. AI 건강 나이는 실제 나이와 최근 30일의 유효한 기록으로 추정합니다.','健康状態は当日の5つの指標をまとめます。AI健康年齢は実年齢と直近30日の有効な記録から推定します。'];
+phases[3].desc=['健康狀態呈現當天的健康紀錄。AI 健康年齡另依實際年齡和近 30 天的有效紀錄推估。','Health Status shows today’s readings. AI health age uses actual age and valid records from the past 30 days.','건강 상태에서 오늘의 기록을 확인할 수 있어요. AI 건강 나이는 실제 나이와 최근 30일의 유효한 기록으로 추정합니다.','健康状態ではその日の記録を確認できます。AI健康年齢は実年齢と直近30日の有効な記録から推定します。'];
 phases[3].tags=[['個體健康基準','Pet-specific baseline','개별 기준','個体基準'],['每日健康狀態','Daily Health Status','일일 건강 상태','毎日の健康状態'],['長期觀察 · 非診斷','Long-term trend · Not diagnostic','장기 관찰','長期観察']];
 const tourIllustration=(key)=>{
  const card=(icon,title,detail,cls='')=>`<div class="dp1011-info-tile ${cls}"><span aria-hidden="true">${icon}</span><strong>${title}</strong><small>${detail}</small></div>`;
@@ -15008,7 +14825,7 @@ const tourIllustration=(key)=>{
   const green=Array.from({length:241},(_,i)=>`${i?'L':'M'} ${(24+i*1.31).toFixed(1)} ${(87-12*Math.sin(i*.065)).toFixed(1)}`).join(' ');
   return `<figure class="dp990-four-dogs dp1011-tour-dogs"><img src="assets/tour/intro_four_dogs.png" alt="Four pets wearing DeepPet collars"/></figure><div class="dp1011-wave-art"><div class="dp1011-wave-legend"><span class="heart">♥ ${tx('心跳','Heartbeat','심박','心拍')}</span><span class="breath">〰 ${tx('呼吸','Breathing','호흡','呼吸')}</span><small>${tx('感測原理示意','Not Measured','추정 파형','模式図')}</small></div><svg viewBox="0 0 360 137" role="img" aria-label="${tx('心跳與呼吸疊加波形（非實測）','Heartbeat and breathing waveform (not measured)','심박·호흡 파형 (실측 아님)','心拍・呼吸の模式図')}"><line x1="24" y1="19" x2="24" y2="110" stroke="#7d95a5"/><line x1="24" y1="110" x2="343" y2="110" stroke="#7d95a5"/><text x="10" y="25" fill="#697c90" font-size="9">${tx('變化','Level','변화','変化')}</text><text x="330" y="128" fill="#697c90" font-size="9">${tx('時間','Time','시간','時間')} →</text><path d="${green}" fill="none" stroke="#1eaa83" stroke-width="2.5"/><path d="${red}" fill="none" stroke="#e9505b" stroke-width="1.9"/></svg></div>`;
  }
- if(key==='deep')return `<div class="dp1011-tour-schematic">${card('♥',tx('身體狀態評分','Body condition score','몸 상태 점수','身体状態スコア'),tx('心肺 · 睡眠 · 精力與恢復','Cardio · Sleep · Energy & recovery','심폐 · 수면 · 회복','心肺・睡眠・活力と回復'),'primary')}${card('◎',tx('身體節奏分數','Body rhythm score','몸의 리듬 점수','身体リズムスコア'),tx('休息時的表現 · 心跳規律度','Rest & steadiness · Heartbeat rhythm stability','휴식과 안정도 · 심박 규칙성','リラックスと安定度・心拍の規則性'),'secondary')}${card('✧','RMSSD',tx('休息與恢復是否如常','Rest & recovery as usual','평소 같은 휴식·회복','普段どおりの休息と回復'))}${card('≈','SDNN',tx('心跳的自然變化是否如常','Usual heartbeat variation','평소 심박의 자연스러운 변화','普段どおりの心拍変化'))}</div>`;
+ if(key==='deep')return `<div class="dp1011-tour-schematic">${card('♥',tx('心跳與呼吸','Heart & breathing','심박과 호흡','心拍と呼吸'),tx('心率、呼吸和 HRV','Heart rate, breathing and HRV','심박수, 호흡과 HRV','心拍数・呼吸・HRV'),'primary')}${card('☾',tx('睡眠','Sleep','수면','睡眠'),tx('休息與清醒時段','Rest and wake times','휴식 및 깨어 있는 시간','休息と覚醒の時間帯'),'secondary')}${card('✧',tx('精力與恢復','Energy & recovery','활력과 회복','活力と回復'),tx('活動量和活動後的恢復','Activity and recovery','활동량과 활동 후 회복','活動量と運動後の回復'))}</div>`;
  if(key==='health')return `<div class="dp1011-tour-schematic">${card('▤',tx('體檢報告','Examination reports','검진 보고서','検診記録'),tx('每份有日期、檢測結果與項目','Date · Measurements · Results','날짜 · 검사 값','日付・検査結果'),'primary')}${card('✚',tx('用藥紀錄','Medication records','투약 기록','投薬記録'),tx('藥品 · 日期 · 是否完成','Medication · Date · Completion','약품 · 날짜 · 완료','薬・日付・記録'))}${card('◈',tx('疫苗紀錄','Vaccination records','백신 기록','予防接種'),tx('接種時間與下次提醒','Dates and reminders','접종·알림','接種日と予定'))}${card('◉',tx('飲食與活動','Food & activity','식사와 활동','食事と活動'),tx('日常照顧統一整理','Daily care together','일상 관리','日常ケア'))}</div>`;
  return `<div class="dp1011-tour-schematic dp1011-tour-model">${card('🐾',tx('個體背景','Pet profile','반려동물 정보','個体情報'),tx('品種 · 年齡 · 體重','Breed · Age · Weight','품종 · 나이 · 체중','品種・年齢・体重'))}${card('▤',tx('有效健康資料','Valid health records','유효 건강 기록','有効な健康記録'),tx('心肺 · 睡眠 · 恢復 · 體檢','Cardio · Sleep · Recovery · Exams','심폐 · 수면 · 검사','心肺・休息・検診'))}<div class="dp1011-inverse"><div><b>↑ ${tx('健康分數較高','Higher score','높은 점수','高いスコア')}</b><span>↓ ${tx('推算年齡較低','Younger estimate','낮은 나이','若い推定年齢')}</span></div><div><b>↓ ${tx('健康分數較低','Lower score','낮은 점수','低いスコア')}</b><span>↑ ${tx('推算年齡較高','Older estimate','높은 나이','高い推定年齢')}</span></div></div></div>`;
 };
@@ -15065,7 +14882,7 @@ function gpsFrame(d){const fourG=!!state.connected&&(state.deviceType==='4g');re
 function pageHome(){const d=info();return `<div class="app-pad home-page-v30 dp931-newcomer-page">${homePetStrip()}${photoHero(d)}${dp924TourEntry()}${stages(d)}<section class="dp931-placeholder-status"><b>${l('現在狀態','Current status','현재 상태','現在の状態')}</b><span>${l('尚未取得有效監測','No sensor readings yet','측정 없음','測定なし')}</span></section>${rings()}<section class="card dp931-empty-focus"><b>${l('今日最值得知道','Today’s focus','오늘의 핵심','今日の注目')}</b><p>${l('尚無待辦或監測提醒','No tasks or sensor alerts yet','할 일이나 알림 없음','まだ記録がありません')}</p></section>${modelEmpty()}${gpsFrame(d)}<button type="button" class="card dp931-heart-start" data-action="heart-moment">💗 ${l('心動時刻','Heart Moment','심박 순간','心拍のひととき')} <span>›</span></button><div class="footer-space"></div></div>`;}
 blankHomeView=pageHome;dp58FreshHome=pageHome;freeCareHomeView=pageHome;
 // All three Deep sections exist even without sensor recordings.
-function pageDeep(){const idx=Number(state.deepType)||0;const captions=[l('心跳與呼吸','Cardio & breathing','심폐 상태','心肺'),l('睡眠休息','Sleep & rest','수면·휴식','睡眠'),l('精力與恢復','Energy & recovery','활력과 회복','回復')];const paired=!!state.connected;const labels=[['心跳情況','呼吸情況','HRV','心跳規律度'],['睡眠分數','全天休息','活動時間','休息中斷'],['精力情況','恢復情況','休息時的表現']][idx];return `<div class="app-pad dp931-empty-deep">${homePetStrip()}<div class="dp931-deep-tabs">${captions.map((name,i)=>`<button data-dp931="deep-tab" data-index="${i}" class="${idx===i?'selected':''}">${name}</button>`).join('')}</div><div class="dp931-date-tabs">${[1,7,30].map(n=>`<button data-dp931="period" data-days="${n}" class="${state.range===n?'selected':''}">${n===1?l('當天','Today','오늘','今日'):n+l('天',' days','일','日')}</button>`).join('')}</div><section class="card dp931-empty-deep-main"><header><span>${captions[idx]}</span><strong>—<small>/100</small></strong></header><p>${l('尚未有有效生理資料','No valid sensor data yet','측정된 데이터 없음','測定データなし')}</p><div class="dp931-empty-chart"><i></i><i></i><i></i><i></i><i></i><i></i></div></section><div class="dp931-metric-mini">${labels.map(n=>`<div><small>${n}</small><strong>—</strong></div>`).join('')}</div><button class="card dp931-empty-link" data-action="${paired?'device-detail':blank()?'pet-add':'device-find'}">${paired?l('項圈已連接，等待有效量測資料','Collar connected; awaiting valid readings','측정 대기','測定待ち'):l('連接設備後開始記錄；目前所有結果保持空白','Pair a collar to start; scores remain blank','연결 후 기록 시작','接続すると計測開始')} ›</button><div class="footer-space"></div></div>`;}
+function pageDeep(){return root.DeepPetCanonicalUI1094.deep();}
 blankDeepView=pageDeep;freeCareDeepView=pageDeep;
 dp58FreshEmptyTab=function(){return state.tab==='deep'?pageDeep():state.tab==='me'?pageMe():pageHealth();};
 function pageHealth(){const d=info(),items=[['🥣',l('飲食目標','Food goals','영양 관리','食事') ,'food'],['💊',l('用藥計畫','Medication','복약','投薬'),'med'],['🩺',l('體檢分析','Health examinations','건강검진','検診'),'reports'],['💉',l('疫苗計畫','Vaccinations','예방접종','予防接種'),'vaccines'],['🐛',l('驅蟲計畫','Deworming','구충','駆虫'),'deworming'],['📝',l('額外記錄','Extra records','기타 기록','追加記録'),'notes']];if(d&&state.detail&&state.detail!=='dp921-report'&&state.detail!=='dp921-list')return healthView();return `<div class="app-pad dp931-empty-health">${homePetStrip()}<section class="card dp931-empty-health-intro"><h3>${l('健康管理','Health management','건강 관리','健康管理')}</h3><p>${l('可建立及保存真實記錄；未輸入的項目保持空白。','Add your own records; empty fields remain empty.','직접 기록을 추가하세요.','実際の記録を入力')}</p></section>${items.map(([emoji,name,kind])=>`<button type="button" class="card dp931-health-row" data-dp931="health-open" data-kind="${kind}"><span>${emoji}</span><div><strong>${name}</strong><small>N/A · ${l('尚無資料','No records yet','기록 없음','記録なし')}</small></div><b>›</b></button>`).join('')}<div class="footer-space"></div></div>`;}
@@ -15080,7 +14897,7 @@ const T=[
  {title:['日常守護與電子圍欄','Daily monitoring & geofence','일상 관찰','日常ケア'],desc:['了解心跳、呼吸、休息與活動；4G 版另有電子圍欄。','Heart, breathing, sleep and activity; geofence needs 4G.','심박·호흡·활동','心拍・呼吸'],image:'assets/onboarding/scenes/scene_01.webp',tiles:[['💓','心跳','Heart'],['🌬️','呼吸','Breathing'],['🛏️','休息','Rest'],['📍','電子圍欄（4G）','Geofence (4G)']]},
  {title:['連接項圈 · 深度週期分析','Pair collar · Deep analysis','목걸이 연결과 분석','首輪と分析'],desc:['透過項圈觀察當天、7 天與 30 天的心肺、睡眠、精力與恢復趨勢。','Pair a collar and explore today, 7-day and 30-day trends.','오늘·7일·30일 분석','当日・7日・30日'],image:'assets/onboarding/scenes/scene_02.webp',tiles:[['🫀','心跳與呼吸','Cardio'],['🌙','睡眠休息','Sleep'],['⚡','精力與恢復','Energy'],['📈','7 / 30 天趨勢','7 / 30-day trends']]},
  {title:['健康記錄與體檢分析','Health records & exams','건강 기록','健康記録'],desc:['即使沒有購買項圈，也能保存體檢、用藥、疫苗、驅蟲和飲食記錄。','Health records work without purchasing a collar.','목걸이 없이 기록','首輪なしでも利用'],image:'assets/onboarding/scenes/scene_03.webp',tiles:[['🩺','體檢報告','Exams'],['💊','用藥','Medicine'],['💉','疫苗與驅蟲','Vaccines'],['🥣','飲食記錄','Food']]},
- {title:['寵物健康模型與 AI 年齡','Wellness model & AI age','건강 모델','健康モデル'],desc:['健康狀態彙整當天五項指標。AI 健康年齡另依實際年齡和近 30 天的有效紀錄推估。','The Health Status combines five daily indicators. AI health age uses actual age and valid records from the past 30 days.','건강 상태는 하루의 지표 5개를 종합합니다. AI 건강 나이는 실제 나이와 최근 30일의 유효한 기록으로 추정합니다.','健康状態は当日の5つの指標をまとめます。AI健康年齢は実年齢と直近30日の有効な記録から推定します。'],image:'assets/onboarding/scenes/scene_04.webp',tiles:[['🟢','健康狀態','Health Status'],['✨','AI 推算年齡','AI age'],['📊','30 天趨勢','30-day trends'],['📝','體檢參考','Exam history']]}
+ {title:['寵物健康模型與 AI 年齡','Wellness model & AI age','건강 모델','健康モデル'],desc:['健康狀態呈現當天的健康紀錄。AI 健康年齡另依實際年齡和近 30 天的有效紀錄推估。','Health Status shows today’s readings. AI health age uses actual age and valid records from the past 30 days.','건강 상태에서 오늘의 기록을 확인할 수 있어요. AI 건강 나이는 실제 나이와 최근 30일의 유효한 기록으로 추정합니다.','健康状態ではその日の記録を確認できます。AI健康年齢は実年齢と直近30日の有効な記録から推定します。'],image:'assets/onboarding/scenes/scene_04.webp',tiles:[['🟢','健康狀態','Health Status'],['✨','AI 推算年齡','AI age'],['📊','30 天趨勢','30-day trends'],['📝','體檢參考','Exam history']]}
 ];
 tourContent=function(){const i=Math.max(0,Math.min(3,Number(state.tourStep)||0)),p=T[i],zh=state.lang!=='en';return `<section class="dp931-tour"><header><small>${l('60 秒認識 DeepPet','DeepPet in 60 seconds','DeepPet 60초','DeepPet 60秒')}</small><b>${i+1} / 4 · ${(i+1)*15} ${l('秒','sec','초','秒')}</b></header><div class="dp931-tour-hero"><img src="${p.image}" alt=""/><div><span>${String(i+1).padStart(2,'0')} / 04</span><h2>${state.lang==='ja'?p.title[3]:state.lang==='en'?p.title[1]:state.lang==='zh'&&typeof toSimplified==='function'?toSimplified(p.title[0]):p.title[0]}</h2></div></div><p>${state.lang==='ja'?p.desc[3]:state.lang==='en'?p.desc[1]:state.lang==='zh'&&typeof toSimplified==='function'?toSimplified(p.desc[0]):p.desc[0]}</p><div class="dp931-tour-tiles">${p.tiles.map(([ico,cn,en])=>`<div><span>${ico}</span><strong>${state.lang==='ja'?(window.JA_PHRASES?.[cn]||en):state.lang==='en'?en:state.lang==='zh'&&typeof toSimplified==='function'?toSimplified(cn):cn}</strong></div>`).join('')}</div><div class="dp931-tour-steps">${T.map((_,j)=>`<i class="${j===i?'now':j<i?'passed':''}"></i>`).join('')}</div><div class="dp931-tour-actions"><button data-action="tour-back" ${i===0?'disabled':''}>${l('上一步','Back','뒤로','戻る')}</button><button data-action="${i===3?'tour-enter':'tour-next'}">${i===3?l('開始使用','Get started','시작','開始'):l('下一步','Next','다음','次へ')} →</button></div></section>`;};
 const prevAction=onAction;
@@ -15669,23 +15486,24 @@ function noSignalDeep(){
  const tab=Math.max(0,Math.min(2,Number(state.deepType)||0)),days=[1,7,30].includes(Number(state.range))?Number(state.range):7;
  const real=realPet(),today=iso(localDate()),anchor=days===1?(state.deepSelectedDate||today):today;
  const scores=real?root.DeepPetBCG?.calendarWindow?.(realEvidence(),days,anchor)||[]:[];
+ if(!scores.length&&root.DeepPetCanonicalUI1094?.deep)return root.DeepPetCanonicalUI1094.deep();
  const avg=(key)=>{const vals=scores.map(x=>x.scores?.[key]).filter(Number.isFinite);return vals.length?Math.round(vals.reduce((a,b)=>a+b,0)/vals.length):null;};
  const mainKey=['cardio','sleep','activityRecovery'][tab];
- const mainScore=avg(mainKey),metricKeys=[['heart','breath','hrv','stable'],['sleep',null,null],['energy','recovery','calm']][tab];
+ const mainScore=avg(mainKey),metricKeys=[['heart','breath','hrv'],['sleep',null,null],['energy','recovery']][tab];
  const scoreMarkup=(s)=>Number.isFinite(s)?`<strong style="color:${scoreScheme(s).color}">${s}<small>/100</small></strong>`:'<strong>N/A</strong>';
  const cp=[{color:'#c65e82',soft:'#fff5f8',border:'#f0d8e3',key:'heart'}, {color:'#40a078',soft:'#f2fbf6',border:'#d7eee2',key:'sleep'}, {color:'#4287dc',soft:'#f1f7ff',border:'#d9e9fd',key:'activity'}][tab];
- const names=[tr('心跳與呼吸','Heart & breathing','심폐 상태','心肺'),tr('睡眠休息','Sleep & rest','수면·휴식','睡眠・休息'),tr('精力與恢復','Energy & recovery','활력과 회복','活力・回復')];
+ const names=[tr('心跳與呼吸','Heart & breathing','심박과 호흡','心肺'),tr('睡眠休息','Sleep & rest','수면·휴식','睡眠・休息'),tr('精力與恢復','Energy & recovery','활력과 회복','活力・回復')];
  const details=[
-  [tr('心跳情況','Heart-rate status','심박 상태','心拍'),tr('呼吸情況','Breathing status','호흡','呼吸'),tr('HRV · RMSSD / SDNN','HRV · RMSSD / SDNN','HRV','HRV'),tr('心跳規律度','Beat regularity','심박 규칙성','心拍の規則性')],
+  [tr('心跳情況','Heart-rate status','심박 상태','心拍'),tr('呼吸情況','Breathing status','호흡','呼吸'),'HRV'],
   [tr('休息情況','Rest duration','휴식 시간','休息時間'),tr('夜間中斷','Rest interruptions','휴식 중단','休息中断'),tr('睡眠與休息時間軸','Sleep & rest timeline','수면·휴식','睡眠・休息の推移')],
-  [tr('精力情況','Energy status','활력 상태','活力'),tr('恢復情況','Recovery','회복','回復'),tr('休息時的表現','Rest & steadiness','안정·평온','安静・安定')]
+  [tr('精力情況','Energy status','활력 상태','活力'),tr('恢復情況','Recovery','회복','回復')]
  ][tab];
  const msg=real&&Number.isFinite(mainScore)?tr('僅顯示已驗證的每日摘要；尚未取得原始時序波形。','Verified daily summaries only; raw time-series waves are not yet available.','검증된 일일 요약만 표시하며 원시 파형은 아직 없습니다.','検証済みの日次要約のみ表示。生波形は未取得です。'):tr('等待項圈配對及有效量測，尚無可計算的生理指標。','Awaiting a paired collar and valid recordings. No sensor-derived scores are available.','목걸이 연결 및 유효한 측정 데이터가 필요합니다.','首輪の接続と有効な測定データをお待ちください。');
  const date=iso(localDate());
  const dayScores=new Map(scores.map(x=>[x.date,x.scores?.[mainKey]]));
  const calendar=days>1?`<div class="dp936-energy-day-grid dp943-empty-calendar" aria-label="${tr('有效日期','Available dates','유효 날짜','有効日')}">${Array.from({length:days},(_,i)=>{const d=iso(dateAdd(localDate(),i-days+1)),s=dayScores.get(d),valid=Number.isFinite(s);return `<button type="button" data-action="deep-day-view" data-date="${d}" class="${d===state.deepSelectedDate?'active':''}"><b>${d.slice(5)}</b><small ${valid?`style="color:${scoreScheme(s).color}"`:''}>${valid?Math.round(s)+'/100':'N/A'}</small></button>`;}).join('')}</div>`:'';
  const noData='<div class="dp936-chart-na dp943-no-signal">N/A</div>';
- return `<div class="app-pad deep-themed deep-theme-${cp.key} dp-owner-deep dp943-empty-deep" style="--deep-accent:${cp.color};--deep-soft:${cp.soft};--deep-border:${cp.border};--deep-contrast:${cp.color}"><div class="tabs">${names.map((n,i)=>`<button type="button" class="tab ${i===tab?'active':''}" data-action="deep-category" data-index="${i}"><span class="tab-icon">${['♡','☾','⚡'][i]}</span>${n}</button>`).join('')}</div><div class="segment">${[1,7,30].map(n=>`<button type="button" class="seg-btn ${days===n?'active':''}" data-action="range" data-value="${n}">${n===1?tr('當天','Today','오늘','今日'):n+'D'}</button>`).join('')}</div>${calendar}<section class="card dp-owner-status-card dp-owner-period-card"><div class="dp-owner-status-heading dp-heart-overall-heading"><div><h2>${names[tab]}</h2><p class="dp-heart-overall-verdict">${msg}</p></div><div class="dp943-empty-main-score">${Number.isFinite(mainScore)?`<span style="color:${scoreScheme(mainScore).color}">${mainScore}</span>`:'N/A'} <small>/100</small></div></div><div class="dp943-empty-metrics">${details.map((n,i)=>`<div class="dp-vital-panel"><div class="dp-vital-heading"><div><b>${n}</b>${scoreMarkup(avg(metricKeys[i]))}</div></div>${noData}</div>`).join('')}</div></section><div class="footer-space"></div></div>`;
+ return `<div class="app-pad deep-themed deep-theme-${cp.key} dp-owner-deep dp943-empty-deep" style="--deep-accent:${cp.color};--deep-soft:${cp.soft};--deep-border:${cp.border};--deep-contrast:${cp.color}"><div class="tabs">${names.map((n,i)=>`<button type="button" class="tab ${i===tab?'active':''}" data-action="deep-category" data-index="${i}"><span class="tab-icon">${['♡','☾','⚡'][i]}</span>${n}</button>`).join('')}</div><div class="segment">${[1,7,30].map(n=>`<button type="button" class="seg-btn ${days===n?'active':''}" data-action="range" data-value="${n}">${n===1?tr('當天','Today','오늘','今日'):n+'D'}</button>`).join('')}</div>${calendar}<section class="card dp-owner-status-card dp-owner-period-card"><div class="dp-owner-status-heading dp-heart-overall-heading"><div><h2>${names[tab]}</h2><p class="dp-heart-overall-verdict">${msg}</p></div><div class="dp943-empty-main-score">${Number.isFinite(mainScore)?`<span style="color:${scoreScheme(mainScore).color}">${mainScore}</span>`:'N/A'} <small>/100</small></div></div><div class="dp943-empty-metrics">${details.map((n,i)=>`<div class="dp-vital-panel" ${tab===0?'data-dp903-metric="'+metricKeys[i]+'"':tab===2?'data-dp51-energy="'+metricKeys[i]+'"':i===0?'data-dp57-empty-sleep=""':''}><div class="dp-vital-heading"><div><b>${n}</b>${scoreMarkup(avg(metricKeys[i]))}</div></div>${noData}</div>`).join('')}</div></section><div class="footer-space"></div></div>`;
 }
 function noSignalHealth(){
  const care=[['med',t('med'),t('medHint'),'#f3efff'],['vaccines',t('vaccines'),t('vaccineHint'),'#fff2e6'],['deworming',tr('驅蟲計畫','Deworming','구충','駆虫'),'#eaf7ee'],['notes',t('notes'),t('notesHint'),'#edf2ff'],['recovery-care',tr('恢復情況','Recovery check','회복 상태','回復の確認'),'#edf6ff']];
@@ -15872,7 +15690,7 @@ function alertPanel(app){if(state.tab!=='home')return;
  if(summary)summary.insertAdjacentHTML('afterend',block);else if(focus)focus.insertAdjacentHTML('beforebegin',block);else main.insertAdjacentHTML('afterbegin',block);
 }
 function tabLabelFix(app){if(state.tab!=='deep')return;
- const third=app.querySelectorAll('.tabs .tab')[2];if(third){const text=tr('精力與恢復狀態','Energy & Recovery','활력과 회복 상태','活力と回復状態');for(const n of third.childNodes)if(n.nodeType===Node.TEXT_NODE&&n.textContent.trim())n.textContent=text;}
+ const third=app.querySelectorAll('.tabs .tab')[2];if(third){const text=tr('精力與恢復狀態','Energy & Recovery','활력과 회복','活力と回復');for(const n of third.childNodes)if(n.nodeType===Node.TEXT_NODE&&n.textContent.trim())n.textContent=text;}
  for(const e of app.querySelectorAll('.dp932-energy-markers,.dp932-energy-changes,.dp932-energy-highlow,.dp-energy-markers'))if(state.detail!=='dp936-energy-detail')e.remove();
  for(const el of app.querySelectorAll('span,b,strong')){
   if(/^(健康|Healthy|良好|Good|건강|良好)$/.test(el.textContent?.trim()||'')){el.classList.add('dp936-healthy-green');}
@@ -16382,7 +16200,7 @@ const allowBeforeProfile=new Set(['nav','select-pet','select-blank','pet-switch'
 // Blank and profile-only pets exist so engineers can inspect the exact four
 // no-data page layouts. Browsing these pages must not force an Edit Pet modal.
 // Actual measurements, alerts, pairing and record-writing remain gated.
-const inspectionActions=new Set(['dp53-expand','dp204-wave-date','dp204-wellness-open','dp204-wellness-factor','dp204-pair','device-find','show-summary','rhythm-detail','summary-category','dp90-rhythm-nav','dp90-wave-open','dp90-wave-back','dp905-date-open','dp905-energy-day-link','dp905-detail-back','dp904-wave-day','dp904-wave-event','dp905-event-pick','dp905-review-point','dp908-energy-period-open','deep-detail','deep-drill','health-detail','health-back','deep-category','range','deep-day-view','deep-select-day','deep-day-step','deep-day-jump','food-day','food-window','health-summary-range','baseline-detail','baseline-page-back','age-detail-back','owner-all-nights-open','owner-all-nights-back','dp924-back-home','empty-open-health','free-open-health','dp70-watch-open','dp905-watch-more']);
+const inspectionActions=new Set(['dp204-wave-date','dp204-wellness-open','dp204-wellness-factor','dp204-pair','device-find','show-summary','rhythm-detail','summary-category','dp90-wave-open','dp90-wave-back','dp905-date-open','dp905-energy-day-link','dp905-detail-back','dp904-wave-day','dp904-wave-event','dp905-event-pick','dp905-review-point','dp908-energy-period-open','deep-detail','deep-drill','health-detail','health-back','deep-category','range','deep-day-view','deep-select-day','deep-day-step','deep-day-jump','food-day','food-window','health-summary-range','baseline-detail','baseline-page-back','age-detail-back','owner-all-nights-open','owner-all-nights-back','dp924-back-home','empty-open-health','free-open-health','dp70-watch-open','dp905-watch-more']);
 const inspectionSubActions=new Set(['back-health','open-report','back','wave-back','wave-date','day','day-select','energy-date','back-energy','range','open-list','list','details','detail','close','expand','collapse']);
 function inspectionBrowse(el,action){return (action==='vet-brief'&&selectedBlank()&&state.tab==='health'&&!state.detail&&!state.modal)||action==='dp928-model-back'||el?.dataset?.dp931==='model-back'||inspectionActions.has(action)||['dp916','dp921','dp932','dp936'].some(prefix=>inspectionSubActions.has(el?.dataset?.[prefix]));}
 function isStore(el){const val=String([el?.dataset?.action,el?.dataset?.page,el?.dataset?.detail,el?.dataset?.kind,el?.getAttribute?.('href')].join(' '));return /(?:shop|store|product|cart|checkout|purchase)/i.test(val);}
@@ -16407,6 +16225,13 @@ onAction=function(el){if(dp44DiscoveryAction(el)||mustGateAction(el?.dataset?.ac
 root.addEventListener('click',ev=>{const el=ev.target?.closest?.('button,[role="button"],a');if(!el||!fresh())return;
   // Closing a read-only Heart Moment is always allowed even with an incomplete profile.
   if(el.id==='dp54-exit'||el.id==='dp-story-close')return;
+  // R57. Reading an empty score sheet and returning from it is safe before setup.
+  // The collar prompt also needs its own buttons while it owns the top layer.
+  if(!state.dpExternalPublic&&(
+    el.matches('#dp295-buy-dialog[open] button.dp295-buy-close,#dp295-buy-dialog[open] button.dp295-buy-store')||
+    el.matches('#app #dp-route-back')||
+    state.modal==='show-summary'&&el.matches('#overlay-root .r47-content button[data-r47=total]')
+  ))return;
   // R34: the mandatory first avatar must be crop-able before the profile is complete.
   // The crop editor's own epoch/owner checks still govern acceptance.
   if(el.matches('#dp379-square-crop button[data-crop=apply],#dp379-square-crop button[data-crop=cancel]')&&!state.dpExternalPublic&&(state.modal==='pet-add'||(['edit-pet','avatar-choice'].includes(state.modal)&&dp227CanEditProfile())))return;
@@ -18077,37 +17902,6 @@ return {version:'9.95',strictDate,ownerValid,realQuality,kindOf,admitted,scoreCh
    }
   }
 
-  // Original report used rhythmData().values.slice() with no valid-day filter;
-  // invalid signal days and unavailable real measurements could show 0/100
-  // or an inflated average. Align by the original calendar index and never
-  // include a score from a quality-excluded day.
-  const title=label3('身體節奏指標摘要','Body rhythm summary','몸의 리듬 요약');
-  const start=`<section class="vet-report-section"><h2>${title}</h2>`;
-  const beginning=html.indexOf(start);
-  if(beginning!==-1){
-   const end=html.indexOf('</section>',beginning+start.length);
-   if(end!==-1){
-    const values=Array.isArray(rhythmData()?.values)?rhythmData().values:[];
-    const valid=(d.usable||[]).filter(item=>item.valid&&Number.isInteger(item.record?.idx));
-    const parts=[
-     ['calm',L('休息時的表現','Rest & steadiness','편안함과 안정감','落ち着きと安定度')],
-     ['stable',L('心跳規律度','Beat regularity','심박 규칙성','心拍の規則性')]
-    ];
-    const cards=parts.map(([key,name])=>{
-     const observed=valid.map(item=>({date:item.record.date,value:rhythmPositiveValue(key,values[item.record.idx])}))
-      .filter(item=>typeof item.value==='number'&&Number.isFinite(item.value));
-     const mean=observed.length?Math.round(observed.reduce((sum,item)=>sum+item.value,0)/observed.length):null;
-     const time=observed.length?`${esc(observed[0].date)} – ${esc(observed.at(-1).date)}`:L('尚無有效紀錄','No valid readings','유효 측정 없음','有効な記録なし');
-     return `<div><small>${esc(name)}</small><strong>${mean===null?'—':mean}<em> / 100</em></strong><small class="dp1012-evidence-window">${time}<br/>${observed.length} ${L('個有效日','valid days','유효일','有効日')}</small></div>`;
-    }).join('');
-    const foot=L('僅使用該日期品質合格且能計算分數的紀錄；沒有有效數據就不顯示分數。',
-     'Only quality-passed, scoreable days contribute. No valid readings means no score.',
-     '품질 검사를 통과하고 점수를 계산할 수 있는 날짜만 반영합니다.',
-     '品質検査済みで得点化できる日だけを集計します。');
-    const replacement=`<section class="vet-report-section"><h2>${L('身體節奏指標摘要','Body rhythm summary','몸의 리듬 요약','身体リズム指標の概要')}</h2><div class="vet-stat-grid">${cards}</div><p class="vet-method-note">${foot}</p></section>`;
-    html=html.slice(0,beginning)+replacement+html.slice(end+'</section>'.length);
-   }
-  }
   // The chart renderer really breaks the line at missing dates. The old
   // report claimed that it drew across gaps; correct the method statement.
   const inaccurate=[
@@ -19684,13 +19478,13 @@ return {version:'9.95',strictDate,ownerValid,realQuality,kindOf,admitted,scoreCh
    desc:say('BCG（Ballistocardiography，心搏震動圖）透過心臟搏動產生的微小身體振動，持續捕捉心跳與呼吸節奏。DeepPet 設計為全天 24 小時、每週 7 天、每秒連續監測，讓細微變化也能被記錄；相較於每數分鐘才取樣一次的間歇式方案，能保留更完整的趨勢細節。核心訊號辨識準確度目標達 90% 以上。','BCG (ballistocardiography) detects tiny body movements caused by heartbeats to track heart and breathing rhythms. DeepPet is designed for continuous, second-by-second, 24/7 monitoring, capturing subtleties missed between intermittent measurements taken minutes apart. Core signal recognition targets over 90% accuracy.','BCG（心弾動図）は心拍による微小な体の振動を捉えます。DeepPetは24時間365日、秒単位の連続監視を目指し、数分おきの間欠測定では見えにくい細かな変化まで追います。主要信号の認識精度目標は90%以上です。','BCG(탄도심장도)는 심장박동으로 생기는 미세한 신체 진동을 감지합니다. DeepPet은 주 7일 하루 24시간 초 단위 연속 모니터링을 목표로 하며 수분 간격 측정보다 세밀한 추세를 포착합니다. 핵심 신호 인식 정확도 목표는 90% 이상입니다.'),
    note:say('4G 項圈支援遠端定位與電子圍欄及健康監測。','The 4G collar supports remote location viewing, geofencing and health monitoring.','4G版は遠隔位置確認、ジオフェンス、健康管理に対応します。','4G 모델은 원격 위치 확인, 지오펜스 및 건강 모니터링을 지원합니다.'),tiles:[]},
   {key:'scores',image:'assets/onboarding/scenes/scene_02.webp',title:say('看懂今日健康狀態','Your pet’s health today','今日の健康状態','오늘의 건강 상태'),
-   desc:say('從今日總結查看健康狀態、睡眠情況和步數。點開健康狀態，就能看心跳、呼吸、睡眠、精力與恢復。','Check your pet’s health status, sleep and steps. Tap Health Status to see how your pet is doing.','健康状態、睡眠、歩数をひと目で確認できます。スコアをタップすると心肺、睡眠、活力と回復、リラックス、心拍リズムの詳細を表示します。','건강 상태, 수면 상태와 걸음 수를 확인하세요. 건강 상태를 누르면 심폐, 수면, 활력과 회복, 이완, 심박 리듬을 볼 수 있어요.'),
+   desc:say('點開健康狀態，選擇心跳、呼吸、睡眠、精力、HRV 或恢復，就能查看當天的紀錄。','Tap Health Status and choose heart rate, breathing, sleep, energy, HRV or recovery to see the day’s details.','健康状態を開くと、心拍、呼吸、睡眠、活力、HRV、回復の記録を確認できます。','건강 상태를 누르면 심박수, 호흡, 수면, 활력, HRV, 회복 기록을 확인할 수 있어요.'),
    tiles:[['phys',say('健康狀態','Health Status','健康状態','건강 상태')],['sleep',say('睡眠情況','Sleep','睡眠状態','수면 상태')],['rhythm',say('步數','Steps','歩数','걸음 수')]]},
   {key:'care',image:'assets/onboarding/scenes/scene_03.webp',title:say('完整健康追蹤，讓日常管理更有方向','Full health tracking in one place','健康記録をまとめて管理','건강 기록과 관리를 한곳에서'),
    desc:say('體檢報告、用藥、疫苗，以及飲食與活動紀錄，都能在同一處管理。已儲存且完成核對的體檢報告會自動納入 AI 寵物健康模型校正，使後續分析更貼近寵物本身。','Manage examinations, medication, vaccines, food and activity together. Saved and reviewed examination results automatically inform personalization of the pet AI wellness model.','検診・投薬・予防接種・食事・活動をまとめて管理。保存・確認した検診結果はAIペット健康モデルの個別調整に自動反映します。','검진·투약·예방접종·식사·활동을 관리합니다. 저장하고 확인한 검진 결과를 AI 반려동물 건강 모델 보정에 자동 반영합니다.'),
    tiles:[['exam',say('體檢報告','Exam reports','健康診断','건강 검진')],['med',say('用藥紀錄','Medication','投薬記録','투약 기록')],['vax',say('疫苗紀錄','Vaccinations','予防接種','예방접종')],['food',say('飲食與活動','Food & activity','食事と活動','식사와 활동')]]},
   {key:'model',image:'assets/onboarding/scenes/scene_05.webp',title:say('健康狀態與 AI 健康年齡','Health Status and AI health age','健康状態とAI健康年齢','건강 상태와 AI 건강 나이'),
-   desc:say('健康狀態綜合當天的心跳、呼吸、睡眠、精力和恢復情況。AI 健康年齡另依實際年齡和近 30 天的有效紀錄推估。','Health Status combines daily heart rate, breathing, sleep, energy and recovery. AI health age uses actual age and valid records from the past 30 days.','健康状態には当日の心拍、呼吸、睡眠、活力、回復を反映します。AI健康年齢は実年齢と直近30日の有効な記録から推定します。','건강 상태는 하루 동안의 심박수, 호흡, 수면, 활력, 회복을 종합해요. AI 건강 나이는 실제 나이와 최근 30일의 유효한 기록으로 추정합니다.'),
+   desc:say('健康狀態反映當天的紀錄。AI 健康年齡則參考實際年齡和近 30 天的健康變化。','Health Status reflects today’s readings. AI health age uses your pet’s actual age and the past 30 days of records.','健康状態にはその日の記録が反映されます。AI健康年齢は実年齢と過去30日の記録から推定します。','건강 상태에는 오늘의 기록이 반영돼요. AI 건강 나이는 실제 나이와 최근 30일 기록으로 추정해요.'),
    tiles:[['age',say('AI 推算健康年齡','AI Health Age','AI推定健康年齢','AI 추정 건강 나이')],['wellness',say('健康狀態','Health Status','健康状態','건강 상태')]]}
  ];
  // Preserve existing tour actions and stage state. Only the interior scrolls;
@@ -21236,7 +21030,7 @@ return Object.freeze({version:'10.44',create,waveformPresent});
    const measured=demoRecords(state.dog).at(-1);
    if(!measured||!validDaySample(measured,demoRecords(state.dog).length-1)?.valid)return original;
    const row=typeof dpOwnerExplanation==='function'?
-     dpOwnerExplanation(0,score,measured):L('今天的心肺表現平穩。','Heart and breathing look steady today.','今日の心肺は安定しています。','오늘 심폐 상태가 안정적입니다.');
+     dpOwnerExplanation(0,score,measured):L('今天的心肺表現平穩。','Heart and breathing look steady today.','今日の心肺は安定しています。','오늘 심박과 호흡가 안정적입니다.');
    return `<section class="dp-deep-alert-reasons dp1049-steady-cardio" aria-label="${escHtml(L('今日觀察與建議','Today’s observations & advice','今日の観察とアドバイス','오늘의 관찰과 조언'))}"><div class="dp-deep-alert-heading"><b>${L('今日觀察與建議','Today’s observations & advice','今日の観察とアドバイス','오늘의 관찰과 조언')}</b><span>${Math.round(score)}/100</span></div><div class="dp-deep-alert-lines"><p>${vicon('check',15)}<span>${escHtml(row)}</span></p></div></section>`;
  };
 
@@ -23547,7 +23341,7 @@ return Object.freeze({version:'10.44',create,waveformPresent});
  const unmeasured=()=>state.emptyPreview===true||typeof selectedBlank==='function'&&selectedBlank()||typeof dp58FreshPet==='function'&&dp58FreshPet()||typeof isFreePet==='function'&&isFreePet()||typeof dpUsesRealMeasurements==='function'&&dpUsesRealMeasurements()&&!dpLafaHasCanonicalHistory()&&!(root.DeepPetSignalScoring?.getDaily?.(state.dog)||[]).some(x=>x?.source==='20hz-waveform'&&x?.quality?.heartValid===true&&x?.quality?.respValid===true&&x?.quality?.wearValid===true&&x?.quality?.signalValid===true&&x?.quality?.timeContinuityValid===true&&Number(x?.quality?.timeCoverage)>=.5&&Number(x?.quality?.observedSeconds)>=900&&Number.isFinite(x?.quality?.observedDayFraction));
 
  // The same dictionary is consumed by both populated and empty navigation.
- const categories={zh:['心跳与呼吸','睡眠情况','精力与恢复状态'],zht:['心跳與呼吸','睡眠情況','精力與恢復狀態'],en:['Heart & breathing','Sleep','Energy & recovery status'],ja:['心肺状態','睡眠状態','活力と回復状態'],ko:['심폐 상태','수면','활력과 회복 상태']};
+ const categories={zh:['心跳与呼吸','睡眠情况','精力与恢复状态'],zht:['心跳與呼吸','睡眠情況','精力與恢復狀態'],en:['Heart & breathing','Sleep','Energy & recovery status'],ja:['心拍と呼吸','睡眠','活力と回復'],ko:['심박과 호흡','수면','활력과 회복']};
  if(typeof LANG==='object'&&LANG){for(const [language,labels] of Object.entries(categories))if(LANG[language]){
   LANG[language].heartCategory=labels[0];LANG[language].sleepCategory=labels[1];LANG[language].activeCategory=labels[2];
  }}
@@ -23945,7 +23739,7 @@ return Object.freeze({version:'10.44',create,waveformPresent});
   const page=document.querySelector('#app .dp1063-empty-deep');if(!page)return;
   page.classList.add('dp1070-empty-deep');
   const section=page.querySelector('.dp1063-empty-card');if(section&&!page.classList?.contains?.('dp1073-empty-compact')){
-   const labels=[L('心跳與呼吸','Heart & breathing','心肺状態','심폐 상태'),L('睡眠情況','Sleep','睡眠','수면'),L('精力與恢復','Energy & recovery','活力と回復','활력과 회복')];
+   const labels=[L('心跳與呼吸','Heart & breathing','心拍と呼吸','심박과 호흡'),L('睡眠情況','Sleep','睡眠','수면'),L('精力與恢復','Energy & recovery','活力と回復','활력과 회복')];
    const label=labels[Math.max(0,Math.min(2,Number(state.deepType)||0))];
    section.className='card dp1063-empty-card dp1070-empty-summary';
    section.innerHTML=`<div class="dp1070-empty-icon" aria-hidden="true">${typeof vicon==='function'?vicon(['heart','moon','activity'][Math.max(0,Math.min(2,Number(state.deepType)||0))],28):'○'}</div><h2>${label}</h2><p>${text()}</p>`;
@@ -24584,12 +24378,10 @@ return Object.freeze({version:'10.44',create,waveformPresent});
   'heart':'[data-dp903-metric="heart"]',
   'breath':'[data-dp903-metric="breath"]',
   'hrv':'[data-dp903-metric="hrv"]',
-  '1':'.dp235-sleep-head,.dp1048-sleep-day-head,.dp-owner-sleep,.dp1046-primary-head',
+  '1':'.dp235-sleep-head,.dp1048-sleep-day-head,.dp-owner-sleep,.dp1046-primary-head,[data-dp57-empty-sleep]',
   '2':'[data-dp51-energy="energy"],.dp901-metric-card',
   'energy':'[data-dp51-energy="energy"],.dp901-metric-card',
   'recovery':'[data-dp51-energy="recovery"]',
-  'quiet':'[data-dp51-energy="calm"] details[data-meaning48="quiet"]',
-  'stable':'[data-dp903-metric="stable"]','calm':'[data-dp51-energy="calm"],.dp902-calm-target'
  };
  function sectionTarget(key,m){
   for(const selector of (sectionLinks[key]||'').split(',')){
@@ -24604,7 +24396,12 @@ return Object.freeze({version:'10.44',create,waveformPresent});
   if(!Object.prototype.hasOwnProperty.call(sectionLinks,key)||!valid(parent())||!matchesRoute())return;
   const view=current,category=state.deepType,control=new AbortController(),signal=control.signal;
   stopAlign();
-  const stop=()=>control.abort();
+  let targetNode=null,observer=null,frame=0;
+  const stop=()=>{
+   control.abort();
+   observer?.disconnect();
+   if(frame)cancelAnimationFrame(frame);
+  };
   stopAlign=stop;
   for(const name of ['pointerdown','touchstart','wheel','keydown'])
    root.addEventListener(name,stop,{capture:true,passive:true,signal});
@@ -24612,11 +24409,10 @@ return Object.freeze({version:'10.44',create,waveformPresent});
    if(signal.aborted||view!==current||!valid(view)||!matchesRoute()||(!ageLink&&state.deepType!==category))return;
    const m=scroller();if(!m)return;
    const target=sectionTarget(key,m);if(!target)return;
-   if(key==='quiet'&&!target.open)target.open=true;
+   targetNode=target;
    if(target.dataset.dp46Anchor!==key){
     target.dataset.dp46Anchor=key;
-    if(key==='quiet')target.querySelector('summary')?.focus({preventScroll:true});
-    if(['stable','hrv','calm','heart','breath'].includes(key)){
+    if(['hrv','heart','breath','energy','recovery'].includes(key)){
      target.tabIndex=-1;
      target.setAttribute('aria-label',root.DP47.title(key));
      target.focus({preventScroll:true});
@@ -24627,17 +24423,29 @@ return Object.freeze({version:'10.44',create,waveformPresent});
      target.focus({preventScroll:true});
     }
    }
-   // The last section may already be at the scroll limit. Expose its
-   // explanation without creating another page or shifting the other cards.
-   if(key==='stable'||key==='calm'){
-    const details=target.querySelector('[data-meaning48="'+key+'"]');
-    if(details&&!details.open)details.open=true;
-   }
-   const offset=target.getBoundingClientRect().top-m.getBoundingClientRect().top-14;
+   // Start with the daily context when the first card is requested. For another
+   // metric keep its own heading in focus, and show the summary only when both fit.
+   const y=target.getBoundingClientRect().top;
+   const brief=target.closest('.dp-owner-deep')?.querySelector('.dp236-today-summary');
+   const start=brief?.getBoundingClientRect().top;
+   const first=['heart','0','energy','2','1'].includes(key);
+   const fit=brief&&start<=y&&y-start+(first?122:Math.min(320,target.offsetHeight))<=m.clientHeight-70;
+   const offset=(fit?start:y)-m.getBoundingClientRect().top-14;
    if(Math.abs(offset)>1)m.scrollTop=Math.max(0,m.scrollTop+offset);
   };
+  // A late profile refresh may replace an entire, already focused card.
+  // Watch only this visit. Never fight a manual scroll or refocus a stable node.
+  const host=document.getElementById('app');
+  if(host){
+   observer=new MutationObserver(()=>{
+    if(frame||signal.aborted||targetNode?.isConnected)return;
+    frame=requestAnimationFrame(()=>{frame=0;align();});
+   });
+   observer.observe(host,{childList:true,subtree:true});
+  }
   align();requestAnimationFrame(()=>{align();requestAnimationFrame(align);});
-  setTimeout(align,160);setTimeout(align,410);setTimeout(()=>{align();stop();},900);
+  setTimeout(align,160);setTimeout(align,410);setTimeout(align,900);
+  setTimeout(stop,3200);
  }
  function eventKey(f){
   return f?[f.pet,f.kind,f.date,f.minute,f.second??'',f.type].join('|'):'';
@@ -24784,8 +24592,7 @@ return Object.freeze({version:'10.44',create,waveformPresent});
   const anchor=b.dataset.dp54Metric?(b.dataset.dp54Metric==='sleep'?'1':b.dataset.dp54Metric):b.dataset.dp51Target&&b.closest('#overlay-root .r47-content')?
     (b.dataset.dp51Target==='sleep'?'1':b.dataset.dp51Target):
     b.matches('[data-dp50-age]')&&state.tab==='me'&&!state.detail?'age':
-    b.matches('[data-action="summary-category"],[data-action="today-open"][data-page="deep"]')?b.dataset.index:
-    b.matches('[data-action="dp90-rhythm-nav"]')?b.dataset.key:null;
+    b.matches('[data-action="summary-category"],[data-action="today-open"][data-page="deep"]')?b.dataset.index:null;
   // The header tabs change the selected analysis in place. Other deep links
   // may reuse deep-category and must still open their own child visit.
   const categoryTab=b.matches('.tabs > [data-action="deep-category"],[data-dp931="deep-tab"]');
@@ -24800,6 +24607,10 @@ return Object.freeze({version:'10.44',create,waveformPresent});
   if(anchor!=null&&state.modal==='show-summary'&&b.closest('#overlay-root .r47-content')){
    const sheet=b.closest('.modal-sheet');
    a.scoreSheet={...root.DP47.sheetState(sheet),key:b.dataset.r47};
+   if(state.emptyPreview){
+    a.scoreSheet.pet=String(state.dog);
+    if(!a.scoreSheet.day)a.scoreSheet.day=iso(localDate());
+   }
   }
   setTimeout(()=>{if(intent===a)intent=null;},0);
  }
@@ -25243,7 +25054,7 @@ return Object.freeze({version:'10.44',create,waveformPresent});
  const labels=()=>[t('heartCategory'),t('sleepCategory'),t('activeCategory')];
  const sleepTitle=()=>L('睡眠情況','Sleep & rest','睡眠状況','수면');
  function heart(days){
-  // The measured page uses V9.03's mainCard/metricCard for all four metrics.
+  // Use the same three heart, breathing and HRV cards as a recorded day.
   // Rendering that SAME factory with null values prevents another old shell.
   const render=root.DeepPetSharedCards903?.unmeasuredHeart;
   if(typeof render!=='function')throw Error('Missing canonical cardio metric factory');
@@ -25261,7 +25072,7 @@ return Object.freeze({version:'10.44',create,waveformPresent});
   return `<section class="card dp-owner-status-card dp-owner-sleep"><div class="dp-owner-status-inner">${head}<p class="dp49-empty">${window.DeepPetSleep49.empty()}</p></div></section>`;
  }
  function energy(days){
-  // Use the exact V9.01 measured Energy/Recovery card factory: three cards,
+  // Use the same two energy and recovery cards as a recorded day,
   // never the retired activity/two-minute-HR standalone metric labels.
   const render=root.DeepPetSharedCards901?.unmeasuredEnergy;
   if(typeof render!=='function')throw Error('Missing canonical recovery metric factory');
@@ -25920,7 +25731,7 @@ return Object.freeze({version:'10.44',create,waveformPresent});
    alerts=[...(Array.isArray(timed)?timed:[]),...(Array.isArray(rapid)?rapid:[])];
   }catch(_error){return html;}
   if(!alerts.length)return html;
-  const message=dp42Words('有心跳或呼吸提醒，請查看首頁的應急提醒。','有心跳或呼吸提醒，请查看首页的应急提醒。','Check urgent heart or breathing alerts on Home.','心拍や呼吸の通知があります。ホームの緊急通知をご確認ください。','심박 또는 호흡 알림이 있어요. 홈에서 긴급 알림을 확인하세요.');
+  const message=dp42Words('請查看首頁的應急提醒。','请查看首页的应急提醒。','See urgent alerts on Home.','ホームの緊急通知をご確認ください。','홈에서 긴급 알림을 확인하세요.');
   if(html.includes('class="r48-primary"'))return html.replace('<h3 class="r48-primary">','<p class="dp113-modal-alert" role="note">'+message+'</p><h3 class="r48-primary">');
   // Remove the old blanket reassurance only when an actual, date-matched
   // episode is available for the currently selected pet.

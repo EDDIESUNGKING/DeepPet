@@ -1,5 +1,10 @@
-/* Keep the five explanations private to the expandable panels. */
-#app#app .dp-owner-deep .dp222-child:is([data-dp903-metric="hrv"],[data-dp903-metric="stable"],.dp901-metric-card) .dp222-caption{display:none!important}
+/* Align each title and caption with the 76px score ring. Auxiliary readings
+   occupy their own row and never shift the title or hide the caption. */
+#app#app .dp-owner-deep .dp222-child .dp222-copy.dp223-copy {
+  align-content:start!important;
+  padding-block-start:14px!important;
+  box-sizing:border-box;
+}
 #app#app .dp-owner-deep .dp215-guidance details[data-meaning48]{
  --hint-ink:#963b5e;--hint-bg:#fff2f6;--hint-press:#fce4ed;
  display:block!important;grid-column:1/-1!important;box-sizing:border-box!important;

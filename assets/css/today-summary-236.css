@@ -7,3 +7,12 @@
 #app .dp236-today-summary[data-risk=unknown] .dp-deep-alert-heading>span{color:#717785}
 #app .dp236-today-summary .dp-deep-alert-lines p{display:block;font-size:12px;line-height:1.55;margin:6px 0;color:#404452;overflow-wrap:anywhere}
 #app .dp236-source{display:block;font-size:10px;color:#666d7b;margin-top:7px}
+
+/* The owner summary stays independent of action cards and respects each tab's palette. */
+#app#app#app .dp-owner-deep [data-dp56-summary]{
+ background:var(--shade44,#fff)!important;border:0!important;border-radius:18px!important;box-shadow:none!important;
+ padding:12px 14px!important;margin:10px 0 14px
+}
+#app#app#app .dp-owner-deep [data-dp56-summary=cardio]{border:1px solid #e2e8f1!important}
+#app#app#app .dp-owner-deep [data-dp56-summary] .dp-deep-alert-heading{color:var(--deep44,#344155)!important}
+#app#app#app .dp-owner-deep [data-dp56-summary] .dp-deep-alert-lines p{margin:4px 0 0!important;line-height:1.5!important;overflow-wrap:anywhere}

@@ -65,7 +65,10 @@ function note(node,v,opts={}){
   if((extent||c.segments?.length>3)&&finite(c.observedMin)&&c.observedMin>0){
    const mins=Math.max(1,Math.round(c.observedMin));
    if(mins>=1439)return;
-   title=L(`有紀錄的時段合計 ${mins} 分鐘`,`${mins} minutes recorded`,`記録は合計${mins}分です`,`총 ${mins}분 기록`);
+   const h=Math.floor(mins/60),m=mins%60;
+   const span=(hs,ms,sep=' ')=>[h?h+hs:'',m?m+ms:''].filter(Boolean).join(sep);
+   title=L('已記錄 '+span(' 小時',' 分鐘'),span(' h',' min')+' recorded',
+    '記録時間 '+span('時間','分',''),'총 '+span('시간','분')+' 기록');
   }
  }
  p.innerHTML=`<span class="dp-observation-clock" aria-hidden="true">◷</span><span>${esc(title)}${opts.main?`<small> · ${esc(opts.periodLocked?L('目前沒有可計算的期間分數','No scored dates in this period','全ての有効日が必要です','해당 기간 모든 유효일이 필요합니다'):qualityText(v))}</small>`:''}</span>`;
@@ -93,7 +96,7 @@ function sleepPaint(rootEl,value){if(!value)return;
 
 }
 function cardio(rootEl,n,d){const main=$('.dp903-overview',rootEl);if(!main)return;
- for(const key of ['heart','breath','hrv','stable']){
+ for(const key of ['heart','breath','hrv']){
   const card=$(`[data-dp903-metric="${key}"]`,main);if(!card)continue;
   const val=calc.period(d,n,key);paintCol($('.dp903-score-col',card),val,'#cf6684');
   // The earlier raw-SDK header may summarize measured dates even when the score
@@ -124,9 +127,6 @@ function cardio(rootEl,n,d){const main=$('.dp903-overview',rootEl);if(!main)retu
    finite(val.rmssd)&&finite(val.sdnn)?`RMSSD ${Math.round(val.rmssd)} ms · SDNN ${Math.round(val.sdnn)} ms · ${val.lastRecordedAt?.slice(11,16)||'—'}`:
     L('目前沒有足夠的心跳紀錄可查看 HRV。','More heartbeat readings are needed for HRV.','HRVを表示するには心拍の記録が足りません。','HRV를 확인하려면 심장 박동 기록이 더 필요해요.');
   }
-  else if(key==='stable')text.textContent=val.coverage?.observedMin>0?
-   L('只能看出心跳快慢的變化，還無法確認節奏是否規律。','We can see changes in heart rate, but cannot confirm how regular the beats are.','心拍数の変化はわかりますが、リズムが規則的かは確認できません。','심박수 변화는 확인되지만 리듬이 규칙적인지는 알 수 없어요.'):
-   L('這一天還沒有足夠的心跳紀錄。','There are too few heartbeat readings for this day.','この日の心拍の記録が足りません。','이날의 심박 기록이 부족해요.');
   else if(finite(val.score)){const v2=calc.dayScores(val.measuredDate).vitals;
    const measured=key==='heart'?v2.hrMedian:v2.rrMedian;
    const formatted=finite(measured)?String(Math.round(measured*10)/10):'—';
@@ -146,7 +146,7 @@ function sleep(rootEl,n,d){const main=$('.dp-owner-sleep,.dp905-sleep-summary,.d
  for(const detail of $$('.dp-owner-sleep-facts>div',main))note(detail,v,{periodLocked:n>1&&v.level==='locked'?v:null});
 }
 function energy(rootEl,n,d){const main=$('.dp901-health-score',rootEl);if(!main)return;
- const keys=['energy','recovery','calm'];$$('.dp901-metric-card',main).slice(0,3).forEach((card,i)=>{
+ const keys=['energy','recovery'];$$('.dp901-metric-card',main).slice(0,2).forEach((card,i)=>{
   const x=calc.period(d,n,keys[i]);paintCol($('.dp901-score-col',card),x,'#4387dc');if(x.coverage?.observedMin>0&&x.coverage.observedMin<1440)note($('.dp901-card-copy',card)||card,x,{periodLocked:n>1&&x.level==='locked'?x:null});
   const p=$('.dp901-metric-desc',card);if(!p)return;
   const k=keys[i];

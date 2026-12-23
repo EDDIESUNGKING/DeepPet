@@ -128,11 +128,12 @@ function rings(app=q('#app'),refresh=false){
    // Each preset uses its own dated model. Selecting a new owner profile
    // changes localDate(), but must not silently change all its neighbors.
    const day=i===p?d:built?(root.DeepPetWalkthrough274?.asOf||d):iso(new Date());
-   try{rows.set(i,root.DP47?.ringEntry?.(i,day)??null);}catch{rows.set(i,null);}
+   try{rows.set(i,root.DP47?.ringEntry?.(i,day,true)??null);}catch{rows.set(i,null);}
   }
   const row=rows.get(i),n=dpScoreValue(row?.score);
-  drawPetRing(el,n,row?.date||d);
-  if(n!==null&&row.date!==d)historical.add(row.date);
+  const stamp=row?.date||d;
+  drawPetRing(el,n,stamp);
+  if(n!==null&&stamp!==(root.DP54Date?.display(d)||d))historical.add(stamp);
  }
  if(strip){
   let note=strip.querySelector('.dp379r11-ring-note');
