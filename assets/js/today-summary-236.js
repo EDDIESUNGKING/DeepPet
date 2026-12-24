@@ -10,7 +10,28 @@
  const name=k=>state.lang==='ja'?({heart:'心拍',breath:'呼吸',hrv:'HRV',sleep:'睡眠',energy:'活力',recovery:'運動後の回復',cardio:'心拍と呼吸',activityRecovery:'活力と回復'}[k]||L(...names[k])):L(...names[k]);
  const domains={cardio:['heart','breath','hrv'],sleep:['sleep'],activityRecovery:['energy','recovery']};
  const model=r=>r?.unified||r;
- function population(all,today){const U=root.DeepPetUnifiedDeep, by=new Map();for(const r of all||[]){if(!r?.date||r.date>today||r.date<U.dateAdd(today,-45))continue;const a=by.get(r.date)||[];a.push(r);by.set(r.date,a);}const now=by.get(today)||[];if(now.length!==1)return {m:null,history:[],source:null};const r=now[0],m=model(r),source=U.sourceKind(r),owner=U.periodOwner(r);if(!m||!['real','synthetic'].includes(source)||!owner||owner==='conflict'||m.date!==today)return {m:null,history:[],source:null};const tagged=x=>({...model(x),petId:owner,dataProvenance:source==='real'?'sdk-waveform-unified':'sdk-demo-fixture'});const history=[...by.entries()].filter(([d,a])=>d<today&&a.length===1&&U.sourceKind(a[0])===source&&U.periodOwner(a[0])===owner&&model(a[0])?.date===d&&model(a[0])?.deviceId===m.deviceId&&model(a[0])?.mappingId===m.mappingId).sort((a,b)=>b[0].localeCompare(a[0])).map(x=>tagged(x[1][0]));return {m:tagged(r),history,source};}
+ // Summaries must not restore observations that daily and period scoring
+ // rejected. Check the envelope too, before flattening it into a day model.
+ const unusable=x=>x?.integrity?.realEvidenceValid===false||x?.requiresReingest===true;
+ const consistent=r=>!unusable(r)&&!unusable(r.unified)&&
+  (!r.unified||!r.scores||Object.keys(r.scores).every(k=>Object.is(r.scores[k],r.unified.scores?.[k])));
+ function population(all,today){
+  const U=root.DeepPetUnifiedDeep,by=new Map(),first=U.dateAdd(today,-45);
+  for(const r of all||[]){
+   if(!r?.date||r.date>today||r.date<first||!U.validBirthDate(r.date))continue;
+   const a=by.get(r.date)||[];a.push(r);by.set(r.date,a);
+  }
+  const now=by.get(today)||[];
+  if(now.length!==1||!consistent(now[0]))return {m:null,history:[],source:null};
+  const r=now[0],m=model(r),source=U.sourceKind(r),owner=U.periodOwner(r);
+  if(!m||!['real','synthetic'].includes(source)||!owner||owner==='conflict'||m.date!==today)return {m:null,history:[],source:null};
+  const tagged=x=>({...model(x),petId:owner,dataProvenance:source==='real'?'sdk-waveform-unified':'sdk-demo-fixture'});
+  const history=[...by.entries()].filter(([d,a])=>d<today&&a.length===1&&consistent(a[0])&&
+    U.sourceKind(a[0])===source&&U.periodOwner(a[0])===owner&&model(a[0])?.date===d&&
+    model(a[0])?.deviceId===m.deviceId&&model(a[0])?.mappingId===m.mappingId)
+   .sort((a,b)=>b[0].localeCompare(a[0])).map(x=>tagged(x[1][0]));
+  return {m:tagged(r),history,source};
+ }
  // Archived rest bins include all valid observations, not just quiet seconds.
  // Demand >=90% coverage AND >=95% quiet share AND low motion to minimize contamination.
  const validBin=b=>b?.valid===true&&b.night===true&&b.rest===true&&Number.isInteger(b.i)&&b.i>=0&&b.i<48&&finite(b.seconds)&&b.seconds>=1620&&b.seconds<=1800&&finite(b.quietSeconds)&&b.quietSeconds<=b.seconds&&b.quietSeconds>=.95*b.seconds&&finite(b.motion)&&b.motion<=25&&finite(b.breath)&&b.breath>0&&b.breath<=120&&finite(b.heart)&&b.heart>=25&&b.heart<=350;

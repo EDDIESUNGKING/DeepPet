@@ -505,8 +505,12 @@ function period(days,n,key,asOf=null){
  const source=sourceKind, owners=new Set(window.map(periodOwner).filter(v=>v!==null));
  const ownerConflict=owners.has('conflict')||owners.size>1||owners.size===1&&window.some(x=>periodOwner(x)===null);
  const model=x=>x.unified??x, scores=x=>model(x).scores??model(x), evidence=x=>model(x).evidence;
- const invalid=new Set(window.filter(x=>x.unified&&(x.unified.date!==x.date||x.scores&&Object.keys(x.scores).some(k=>!Object.is(x.scores[k],x.unified.scores?.[k])))).map(x=>x.date));
- const measured=window.filter(x=>source(x)&&(evidence(x)?.coverage>0||Object.values(scores(x)).some(v=>F(v)&&v>=0&&v<=100)));
+ // Apply the same integrity gate as daily Health Status to both the
+ // envelope and the model, before counting evidence or selecting a source.
+ const invalidEvidence=x=>x?.requiresReingest===true||x?.integrity?.realEvidenceValid===false;
+ const invalid=new Set(window.filter(x=>invalidEvidence(x)||invalidEvidence(x.unified)||
+   (x.unified&&(x.unified.date!==x.date||x.scores&&Object.keys(x.scores).some(k=>!Object.is(x.scores[k],x.unified.scores?.[k]))))).map(x=>x.date));
+ const measured=window.filter(x=>!invalid.has(x.date)&&source(x)&&(evidence(x)?.coverage>0||Object.values(scores(x)).some(v=>F(v)&&v>=0&&v<=100)));
  const dateSources=new Map();for(const x of measured){if(!dateSources.has(x.date))dateSources.set(x.date,new Set());dateSources.get(x.date).add(source(x));}
  const conflicted=new Set([...dateSources].filter(([,v])=>v.size>1||v.has('conflict')).map(([d])=>d));
  const clean=measured.filter(x=>!conflicted.has(x.date)&&!invalid.has(x.date));

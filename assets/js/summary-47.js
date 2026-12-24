@@ -91,6 +91,13 @@ function restoreSheet(sheet,saved){
  const row=Array.from(c.querySelectorAll('button[data-r47]')).find(b=>b.dataset.r47===saved.key);
  if(row&&!row.disabled)row.focus({preventScroll:true});
  sheet.scrollTop=saved.y;
+ // The final card spacing is applied during the layout pass. If the first
+ // assignment was clamped, restore it once without undoing a user's scroll.
+ const first=sheet.scrollTop;
+ if(first!==saved.y)requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(sheet.isConnected&&sheet.scrollTop===first&&c.isConnected&&c.closest('.modal-sheet')===sheet)
+   sheet.scrollTo({top:saved.y,behavior:'instant'});
+ }));
 }
 
 function setWhy(c,open){
@@ -100,7 +107,7 @@ function setWhy(c,open){
  trigger.setAttribute('aria-expanded',String(open));
 }
 function summaryHTML(){
- const m=today(),values=m.measures||{};
+ const m=today(),values=m.measures||{},shown=api.modelDay(m.date,m.source);
  const main=api.primaryKeys;
  const action=api.sections;
  const why=L('哪些因素影響健康狀態？','哪些因素影响健康状态？','What affects this score?','健康状態は何で決まる？','건강 상태는 어떻게 정해지나요?');
@@ -130,7 +137,7 @@ function summaryHTML(){
 
  return '<div class="summary-detail-v44"><div class="r47-content" data-pet53="'+html(state.dog)+'" data-day53="'+html(m.date)+'" data-l48="'+lang()+'">'+
  '<div class="r47-total" style="--r47-ink:'+color(m.score)+'"><button type="button" class="dp55-total" data-r47="total" aria-label="'+html(title('health')+' '+(valid(m.score)?m.score+' / 100':grade(null))+' · '+why)+'" aria-controls="dp55-why" aria-expanded="false">'+meter(m.score)+'</button>'+
- '<div class="r48-description"><b class="r47-status">'+grade(m.score)+'</b><time>'+html(root.DP54Date.display(m.date)||'')+'</time>'+'</div></div>'+
+ '<div class="r48-description"><b class="r47-status">'+grade(m.score)+'</b><time'+(shown?' datetime="'+html(shown)+'"':'')+'>'+html(shown)+'</time>'+'</div></div>'+
  '<p class="r58-explainer">'+intro+'</p>'+
  (waiting?'<p class="r58-waiting">'+html(waiting)+'</p>':'')+
  '<div class="r47-how" id="dp55-why" hidden><strong>'+why+'</strong><p>'+desc+'</p></div>'+

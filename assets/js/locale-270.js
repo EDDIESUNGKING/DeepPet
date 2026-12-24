@@ -259,7 +259,7 @@
  function run(){for(const el of document.querySelectorAll('#app,#overlay-root,#dp-story-panel,#dp-intro-root'))apply(el);
   const main=document.querySelector('#app .app-main');if(main){for(const e of main.querySelectorAll('.dp269-data-status')){if(e.textContent!==notice())e.textContent=notice();}}
   for(const e of document.querySelectorAll('#app .app-build-version')){
-   const text=root.DP54Date.active()?text43('展示版','展示版','Demo','데모','デモ')+' · R59':'R59';
+   const text=root.DP54Date.active()?text43('展示版','展示版','Demo','데모','デモ')+' · R60':'R60';
    if(e.dataset.dp54Build!==text)e.dataset.dp54Build=text;
   }
   root.DeepPetBuildVersion=root.DeepPetReleaseVersion;for(const e of document.querySelectorAll('#app .app-build-version'))if(e.textContent!==('DeepPet Version '+root.DeepPetReleaseVersion))e.textContent=('DeepPet Version '+root.DeepPetReleaseVersion);

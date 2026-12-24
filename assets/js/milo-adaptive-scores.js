@@ -20,12 +20,21 @@ const live=b0.flatMap(r=>{const at=Date.parse(r.at);if(r.quality!=='valid'||!fin
  if(ts.slice(0,10)!==r.localDate||ts.slice(11,19)!==r.localTime.slice(0,8))return [];
  return [{day:ts.slice(0,10),time:ts.slice(11,16),ts,hr:r.hr,rr:r.rr,motion:null,source:'b0',seconds:1,packetCount:1}];});
 const rows=[...h,...live].sort((a,b)=>a.ts.localeCompare(b.ts));
-const syntheticDate=root.DeepPetLafaWave23.date;
 const today=()=>typeof iso==='function'&&typeof localDate==='function'?iso(localDate()):new Date(Date.now()+8*3600000).toISOString().slice(0,10);
 const showroomLafa=()=>{try{return root.DeepPetShowroomMode===true&&typeof dp301LafaWalkthrough==='function'&&dp301LafaWalkthrough(0)&&root.DeepPetPresentationMode299?.eligible?.(0)===true&&!state.dpExternalPublic;}catch{return false;}};
-const fixtureDates=()=>{const out=[],U=root.DeepPetUnifiedDeep,end=today(),first=U.dateAdd(end,showroomLafa()?-29:-44);for(let d=showroomLafa()||first>syntheticDate?first:syntheticDate;d<=end;d=U.dateAdd(d,1))out.push(d);return out;};
+// Only the built-in presentation owns the bundled waveforms. Do not synthesize
+// missing days for an actual collar or fill a gap in the owner's journal.
+const fixtureDates=()=>{
+ if(!showroomLafa())return [];
+ const U=root.DeepPetUnifiedDeep,end=root.DeepPetWalkthrough274.asOf;
+ return Array.from({length:30},(_,i)=>U.dateAdd(end,i-29));
+};
 const dates=[...new Set([...rows.map(x=>x.day),...fixtureDates()])].sort();
-const usesFixture=d=>showroomLafa()?d>=root.DeepPetUnifiedDeep.dateAdd(today(),-29)&&d<=today():d>=syntheticDate&&d<=today()&&!inDay(d).length&&!inputHRV.some(r=>r.date===d);
+const usesFixture=d=>{
+ if(!showroomLafa())return false;
+ const end=root.DeepPetWalkthrough274.asOf;
+ return d>=root.DeepPetUnifiedDeep.dateAdd(end,-29)&&d<=end;
+};
 const displayRows=d=>usesFixture(d)?root.DeepPetLafaWave23.rows(d):inDay(d);
 let refreshDateKey=null;function refreshDates(){const key=today()+"|"+rows.length+"|"+inputHRV.length+"|"+showroomLafa();if(key===refreshDateKey)return dates;const next=[...new Set([...rows.map(x=>x.day),...inputHRV.map(x=>x.date),...fixtureDates()])].sort();dates.splice(0,dates.length,...next);refreshDateKey=key;return dates;}
 function observed(rowsInput){
@@ -342,7 +351,7 @@ function dayScores(d){
  const snapshot=root.DeepPetLafaPrecomputed,profile=profileForLafa();
  if(snapshotAvailable(d,profile)){const pre=snapshot.day(d);if(pre)return cacheValue(pre);}
  const synthetic=usesFixture(d),priorDates=synthetic?fixturePrior(d):dates.filter(date=>!usesFixture(date));
- if(synthetic){const prepared=root.DeepPetLafaPersistent256?.readValue(d,profile,priorDates)??(!showroomLafa()?root.DeepPetLafaFixtureCache255?.readValue(d,profile,priorDates):null);if(prepared)return cacheValue(prepared);}
+ if(synthetic){const prepared=root.DeepPetLafaPersistent256?.readValue(d,profile,priorDates);if(prepared)return cacheValue(prepared);}
 
  const U=root.DeepPetUnifiedDeep,inputs=new Map();
  const get=date=>{if(!inputs.has(date))inputs.set(date,synthetic?(usesFixture(date)?U.fromSeries(date,root.DeepPetLafaWave23.capture(date)):U.fromSeries(date,{})):U.fromRows(date,usesFixture(date)?[]:inDay(date)));return inputs.get(date);};
@@ -350,7 +359,7 @@ function dayScores(d){
  const q=ownerWaveHrvForDay(d,get(d));
  const inferred=estimate&&estimate.measurementDate===d?{rmssd:estimate.rmssdMs,sdnn:estimate.sdnnMs,confidence:estimate.qualified?1:estimate.signalConfidence,qualified:estimate.qualified===true,regularity:estimate.regularity??null,nvgr:estimate.nvgr,minutes:estimate.minutes,validMinutes:estimate.validMinutes,excludedMinutes:estimate.excludedMinutes,segmented:estimate.segmented,source:estimate.source,start:estimate.start,end:estimate.end}:null;
  const selectedHrv=synthetic?root.DeepPetLafaWave23.hrv(d):q;
- const model=synthetic?((!showroomLafa()?root.DeepPetLafaFixtureCache255?.read(d,profile,priorDates):null)??(root.DeepPetLafaPersistent256?root.DeepPetLafaPersistent256.get(d,profile,priorDates,()=>root.DeepPetRawGallery143.scoreDay(0,d,priorDates,profile)):root.DeepPetRawGallery143.scoreDay(0,d,priorDates,profile))):U.scoreDay({date:d,profile,get,priorDates,anchorKey:"lafa-real",hrv:selectedHrv,getHrv:date=>{if(usesFixture(date))return null;return ownerWaveHrvForDay(date,get(date));}});
+ const model=synthetic?(root.DeepPetLafaPersistent256?root.DeepPetLafaPersistent256.get(d,profile,priorDates,()=>root.DeepPetRawGallery143.scoreDay(0,d,priorDates,profile)):root.DeepPetRawGallery143.scoreDay(0,d,priorDates,profile)):U.scoreDay({date:d,profile,get,priorDates,anchorKey:"lafa-real",hrv:selectedHrv,getHrv:date=>{if(usesFixture(date))return null;return ownerWaveHrvForDay(date,get(date));}});
  const value=buildDayValue(d,synthetic,get,model,selectedHrv,q,inferred,estimate);if(synthetic)root.DeepPetLafaPersistent256?.rememberValue(d,profile,priorDates,value);return cacheValue(value);
 }
 // Strictly accept authenticated beat timestamps, not pulse-rate averages.

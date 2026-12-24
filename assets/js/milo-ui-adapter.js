@@ -5,7 +5,7 @@
  if(!engine)return;
  const finite=x=>typeof x==='number'&&Number.isFinite(x);
  const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const isMilo=()=>state.dog===0&&!state.emptyPreview&&!(typeof selectedBlank==='function'&&selectedBlank());
+ const isMilo=()=>state.dog===0&&!state.emptyPreview&&root.DeepPetPresentationMode299?.eligible?.(0)===true&&!(typeof selectedBlank==='function'&&selectedBlank());
  const T=(zh,en,ja,ko)=>state.lang==='en'?en:state.lang==='ja'?ja:state.lang==='ko'?ko:state.lang==='zh'&&typeof toSimplified==='function'?toSimplified(zh):zh;
  const $=(s,scope=document)=>scope?.querySelector(s);
  const lastDay=engine.latestDate;
@@ -53,7 +53,7 @@
    const p=$('.dp1052-sleep-reason, .dp1054-sleep-copy > p, .dp-owner-sleep .dp-owner-status-heading p',main);
    if(p)p.textContent=T('這次只有白天心率與呼吸；沒有夜間連續動靜與睡眠紀錄，不能推算睡眠分數。','Only daytime rates were recorded; no verified overnight movement or sleep data.','夜間の動静・睡眠データがないため睡眠スコアを計算できません。','야간 동작 및 수면 데이터가 없어 수면 점수를 계산할 수 없습니다.');
   }
-  const date=$('#deepDayDate',main);if(date){const bounds=deepDateBounds();date.min=bounds.min;date.max=bounds.max;if(n===1)date.value=selectedDay();}
+  const date=$('#deepDayDate',main);if(date){const bounds=deepDateBounds();date.min=window.DP54Date.display(bounds.min);date.max=window.DP54Date.display(bounds.max);if(n===1)date.value=window.DP54Date.display(selectedDay());}
  }
  const median=v=>{if(!v.length)return null;const a=[...v].sort((x,y)=>x-y),i=a.length>>1;return a.length%2?a[i]:(a[i-1]+a[i])/2;};
  function xyPlot(vals,kind,windowTitle,selected=null){
@@ -84,7 +84,7 @@
   const shell=$('.app-main .dp90-wave-page');if(!shell)return;
   const kind=state.dp90WaveKind==='breath'?'breath':'heart',key=kind==='heart'?'hr':'rr',day=String(state.dp90WaveDate||selectedDay());
   const x=engine.measuredDay(day),stats=engine.describe(engine.dayRows(day)),events=engine.events(kind,day);
-  const title=kind==='heart'?T('心跳狀況','Heart rate','心拍状態','심박 상태'):T('呼吸狀況','Breathing','呼吸状態','호흡 상태');
+  const title=kind==='heart'?T('心跳情況','Heart rate','心拍状態','심박 상태'):T('呼吸情況','Breathing','呼吸状態','호흡 상태');
   const unit=kind==='heart'?'bpm':T('次／分','/min','回／分','회/분');
   const val=kind==='heart'?stats.heart:stats.breath,low=kind==='heart'?stats.hrMin:stats.rrMin,high=kind==='heart'?stats.hrMax:stats.rrMax;
   const sessions=[];let prev=null,group=[];

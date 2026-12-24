@@ -13,6 +13,6 @@
  background:var(--shade44,#fff)!important;border:0!important;border-radius:18px!important;box-shadow:none!important;
  padding:12px 14px!important;margin:10px 0 14px
 }
-#app#app#app .dp-owner-deep [data-dp56-summary=cardio]{border:1px solid #e2e8f1!important}
+#app#app#app .dp-owner-deep [data-dp56-summary=cardio]{--shade44:#fff1f4}
 #app#app#app .dp-owner-deep [data-dp56-summary] .dp-deep-alert-heading{color:var(--deep44,#344155)!important}
 #app#app#app .dp-owner-deep [data-dp56-summary] .dp-deep-alert-lines p{margin:4px 0 0!important;line-height:1.5!important;overflow-wrap:anywhere}

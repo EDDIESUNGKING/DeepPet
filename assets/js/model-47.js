@@ -11,13 +11,38 @@ const label=()=>L('健康狀態','健康状态','Health Status','健康状態','
 const unknown=()=>L('資料不足','数据不足','Not enough data','データ不足','데이터 부족');
 const ageLabel=()=>L('AI 推算健康年齡','AI 推算健康年龄','AI Health Age','AI推定健康年齢','AI 추정 건강 나이');
 const dayLabel=()=>L('當日','当日','Daily','当日','당일');
-const periodLabel=()=>L('近 30 天','近 30 天','Last 30 days','直近30日','최근 30일');
+// Change calendar labels only. The sensor records and observation dates stay intact.
+const isoDay=x=>typeof x==='string'&&/^\d{4}-\d\d-\d\d$/.test(x)&&Number.isFinite(Date.parse(x+'T00:00:00Z'));
+function modelDay(date,source){
+ if(!isoDay(date))return '';
+ if(source==='real')return date;
+ const shown=root.DP54Date?.display?.(date);
+ return isoDay(shown)?shown:date;
+}
+api.modelDay=modelDay;
+function spanDates(date){
+ if(!isoDay(date))return null;
+ const day=new Date(date+'T12:00:00Z');
+ day.setUTCDate(day.getUTCDate()-29);
+ return [day.toISOString().slice(0,10),date];
+}
+function dateLabel(date,shortYear=false){
+ const [y,m,d]=date.split('-'),month=Number(m),day=Number(d);
+ const cjk=(shortYear?'':y+'年')+month+'月'+day+'日';
+ const kr=(shortYear?'':y+'년 ')+month+'월 '+day+'일';
+ return L(cjk,cjk,shortYear?date.slice(5):date,cjk,kr);
+}
+// Write the same date on the first frame and on all subsequent refreshes.
+api.modelStamp=function(r,detail){
+ const date=modelDay(r?.date,r?.source);
+ return date?'<time data-dp47-scope="1" data-dp54-mapped datetime="'+date+'" data-dp54-date="'+r.date+'">'+(detail?dateLabel(date):date)+'</time>':'<time data-dp47-scope="1"></time>';
+};
 const ageSource=()=>L(
- '從牠的實際年齡出發，參考近 30 天的心跳、呼吸、休息和活動。連續幾天的表現比平常差，推算的年齡就可能變大。',
- '从它的实际年龄出发，参考近 30 天的心跳、呼吸、休息和活动。连续几天的表现比平常差，推算的年龄就可能变大。',
- 'We start with your pet’s actual age and look at heart rate, breathing, rest and activity over the last 30 days. Several days of lower scores can raise the estimate.',
- '実年齢をもとに、直近30日間の心拍・呼吸・休息・活動の様子を見ます。低いスコアが数日続くと、推定年齢が上がることがあります。',
- '실제 나이를 기준으로 최근 30일간 심박수, 호흡, 휴식과 활동을 살펴봐요. 낮은 점수가 며칠 이어지면 추정 나이가 올라갈 수 있어요.');
+ '以牠的實際年齡為起點，參考這段時間的心跳、呼吸、休息和活動。連續幾天的表現比平常差，推算的年齡就可能變大。',
+ '以它的实际年龄为起点，参考这段时间的心跳、呼吸、休息和活动。连续几天的表现比平常差，推算的年龄就可能变大。',
+ 'We start with your pet’s actual age and look at heart rate, breathing, rest and activity during this period. Several days of lower scores can raise the estimate.',
+ '実年齢をもとに、この期間の心拍、呼吸、休息、活動の様子を見ます。低いスコアが数日続くと、推定年齢が上がることがあります。',
+ '실제 나이를 기준으로 이 기간의 심박, 호흡, 휴식과 활동을 살펴봐요. 낮은 점수가 며칠 이어지면 추정 나이가 올라갈 수 있어요.');
 // The daily aggregate has no capture timestamp. Show its calendar date
 // and actual recording duration, never a fabricated update time.
 function duration(result){
@@ -30,15 +55,19 @@ function duration(result){
  const hm=(hu,mu)=>[(h?h+hu:''),(m?m+mu:'')].filter(Boolean).join(' ');
  return L('已記錄 '+hm(' 小時',' 分鐘'),'已记录 '+hm(' 小时',' 分钟'),hm(' h',' min')+' recorded','記録時間 '+hm('時間','分'),hm('시간','분')+' 기록');
 }
-function scope(e,v){
- if(!e)return;
- let small=e.querySelector(':scope > small[data-dp47-scope]');
- if(!small){
-  small=document.createElement('small');small.dataset.dp47Scope='1';
-  small.style.cssText='display:block;margin:3px 0 2px;font-size:11px;font-weight:500;line-height:1.45';
-  e.querySelector(':scope > small')?.after(small);
+function period(e,date,source){
+ const stamp=e.querySelector('.dp50-age-period');if(!stamp)return;
+ const span=spanDates(date);
+ if(!span){
+  text(stamp,'');for(const a of ['data-dp54-from','data-dp54-to','aria-label'])stamp.removeAttribute(a);
+  return;
  }
- text(small,v);
+ const [a,b]=span.map(x=>modelDay(x,source)), sameYear=a.slice(0,4)===b.slice(0,4);
+ const full=dateLabel(a)+L('至','至',' – ','〜',' ~ ')+dateLabel(b,sameYear);
+ const compact=a+' – '+(sameYear?b.slice(5):b);
+ attr(stamp,'data-dp54-from',span[0]);attr(stamp,'data-dp54-to',span[1]);
+ attr(stamp,'aria-label',full);attr(stamp,'data-dp54-mapped','');
+ text(stamp,e.matches('button')?compact:full);
 }
 function dailyScore(el,r){
  const n=finite(r.score)?r.score:null;
@@ -46,9 +75,11 @@ function dailyScore(el,r){
  text(el.querySelector('.dp48-score-name')||el.querySelector(':scope > small'),name);
  const stamp=el.querySelector('time');
  if(stamp){
-  const date=/^\d{4}-\d\d-\d\d$/.test(r.date||'')?r.date:null;
-  text(stamp,date||dayLabel());
-  if(date)attr(stamp,'datetime',date);else stamp.removeAttribute('datetime');
+  const date=modelDay(r.date,r.source);
+  attr(stamp,'data-dp54-mapped','');
+  text(stamp,date?(el.closest('.dp928-wellness-page')?dateLabel(date):date):dayLabel());
+  if(date){attr(stamp,'datetime',date);attr(stamp,'data-dp54-date',r.date);}
+  else{stamp.removeAttribute('datetime');stamp.removeAttribute('data-dp54-date');}
  }
  text(el.querySelector('.dp48-observed'),duration(r));
  attr(el,'data-time-scope','calendar-day');attr(el,'data-score-ready',String(n!==null));
@@ -99,7 +130,7 @@ function details(page){
    note.dataset.dp47Lang=state.lang;
    note.replaceChildren(p);
  }
- text(panels[0]?.querySelector('h3'),L('近 30 天健康狀態趨勢','近 30 天健康状态趋势','Health Status over 30 days','直近30日の健康状態','최근 30일 건강 상태 추세'));
+ text(panels[0]?.querySelector('h3'),L('健康狀態趨勢','健康状态趋势','Health status trend','健康状態の推移','건강 상태 추세'));
  text(panels[0]?.querySelector('p'),L('每個點代表當天的分數。','每个点代表当天的分数。','Each point shows the score for one day.','各点はその日の点数を表します。','점 하나가 하루의 점수를 나타내요.'));
  text(panels[1]?.querySelector('h3'),L('AI 健康年齡趨勢','AI 健康年龄趋势','AI health age trend','AI健康年齢の推移','AI 건강 나이 추세'));
  text(panels[1]?.querySelector('p'),L('每個點代表當天的推算年齡，會參考往前 30 天的紀錄。','每个点代表当天的推算年龄，会参考往前 30 天的记录。','Each point shows the estimated age based on the 30 days ending on that date.','各点は、その日を含む過去30日間の記録から推定した年齢です。','각 점은 해당 날짜를 포함한 최근 30일간의 기록으로 추정한 나이예요.'));
@@ -138,11 +169,12 @@ api.modelRefresh=function(){
  const demo=main.querySelector('.dp47-model-preview');
  if(demo)demo.querySelector('.dp289-weather')?.remove();
  const area=main.querySelector('.dp928-wellness-metric');
- if(area)dailyScore(area,api.health());
+ const daily=area?api.health():null;
+ if(area)dailyScore(area,daily);
  const age=main.querySelector('.dp928-age-metric');
  if(age){
    attr(age,'data-time-scope','30-calendar-days');
-   text(age.querySelector('.dp50-age-name')||age.querySelector(':scope > small'),ageLabel());scope(age,periodLabel());
+   text(age.querySelector('.dp50-age-name')||age.querySelector(':scope > small'),ageLabel());period(age,daily?.date,daily?.source);
    const diff=age.querySelector('.dp928-age-comparison');
    if(diff&&/^(N\/A|±\s*(?:N\/A|—))$/.test(diff.textContent.trim()))diff.remove();
  }
