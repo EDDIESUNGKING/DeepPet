@@ -27,8 +27,8 @@ const stamp=(d,i)=>d+'T'+String(Math.floor(i/60)).padStart(2,'0')+':'+String(i%6
 // Life-stage model: approximate expected lifespan from adult size (not a diagnosis or a breed-specific survival forecast).
 // Use known adult/ideal mass if supplied; puppies' current mass is not a reliable adult-size predictor.
 // Breed adult-mass priors (kg, rounded AKC adult ranges); not clinical rate thresholds.
-const BREEDS=[[/alaskan malamute|阿拉斯加|말라뮤트/i,'malamute',36],[/golden retriever|金毛|黃金獵犬|골든 리트리버/i,'golden',29],[/labrador|拉布拉多/i,'labrador',30],[/german shepherd|德国牧羊|德國牧羊/i,'german-shepherd',34],[/saint bernard|st\.? bernard|圣伯纳|聖伯納/i,'saint-bernard',65],[/rottweiler|罗威纳|羅威納/i,'rottweiler',46],[/standard poodle|巨型贵宾|巨型貴賓|标准贵宾|標準貴賓/i,'standard-poodle',25],[/miniature poodle|迷你贵宾|迷你貴賓/i,'miniature-poodle',6],[/toy poodle|玩具贵宾|玩具貴賓/i,'toy-poodle',2.5],[/shiba|柴犬/i,'shiba',9],[/beagle|比格|米格魯/i,'beagle',10],[/french bulldog|法斗|法鬥|法国斗牛|法國鬥牛/i,'french-bulldog',11,true],[/pug|巴哥|八哥/i,'pug',7,true],[/english bulldog|英国斗牛|英國鬥牛/i,'bulldog',21,true],[/boxer|拳师|拳師/i,'boxer',28,true],[/cavalier king charles/i,'cavalier',7],[/chihuahua|吉娃娃/i,'chihuahua',2.5],[/dachshund|腊肠|臘腸/i,'dachshund',null],[/persian|波斯/i,'persian',null,true],[/exotic shorthair|异国短毛|異國短毛/i,'exotic',null,true],[/ragdoll|布偶/i,'ragdoll',null],[/british shorthair|英短|英国短毛|英國短毛/i,'british-shorthair',null],[/bengal|孟加拉/i,'bengal',null],[/scottish fold|折耳/i,'scottish-fold',null]];
-const breedName=p=>typeof p.breed==='string'?p.breed:Object.values(p.breed||{}).join(' ');
+const BREEDS=[[/alaskan malamute|阿拉斯加|말라뮤트/i,'malamute',36],[/golden retriever|金毛|黄金猎犬|黃金獵犬|골든 리트리버/i,'golden',29],[/labrador|拉布拉多/i,'labrador',30],[/german shepherd|德国牧羊|德國牧羊/i,'german-shepherd',34],[/saint bernard|st\.? bernard|圣伯纳|聖伯納/i,'saint-bernard',65],[/rottweiler|罗威纳|羅威納/i,'rottweiler',46],[/standard poodle|巨型贵宾|巨型貴賓|标准贵宾|標準貴賓/i,'standard-poodle',25],[/miniature poodle|迷你贵宾|迷你貴賓/i,'miniature-poodle',6],[/toy poodle|玩具贵宾|玩具貴賓/i,'toy-poodle',2.5],[/shiba|柴犬/i,'shiba',9],[/beagle|比格|米格魯/i,'beagle',10],[/french bulldog|프렌치 불도그|フレンチブルドッグ|dog-138\b|法斗|法鬥|法国斗牛|法國鬥牛/i,'french-bulldog',11,true],[/pug|巴哥|八哥|巴戈|哈巴狗|パグ|퍼그|dog-262\b/i,'pug',7,true],[/english bulldog|dog-341\b|英国斗牛|英國鬥牛/i,'bulldog',21,true],[/boxer|dog-61\b|拳师|拳師/i,'boxer',28,true],[/cavalier king charles/i,'cavalier',7],[/chihuahua|吉娃娃/i,'chihuahua',2.5],[/dachshund|腊肠|臘腸/i,'dachshund',null],[/persian|波斯/i,'persian',null,true],[/exotic shorthair|异国短毛|異國短毛/i,'exotic',null,true],[/ragdoll|布偶/i,'ragdoll',null],[/british shorthair|英短|英国短毛|英國短毛/i,'british-shorthair',null],[/bengal|孟加拉/i,'bengal',null],[/scottish fold|折耳/i,'scottish-fold',null]];
+const breedName=p=>[p.breedId,typeof p.breed==='string'?p.breed:Object.values(p.breed||{}).join(' ')].filter(Boolean).join(' ');
 const isCat=p=>{const v=String(p.species??'').trim().toLowerCase();if(/^(cat|feline|貓|猫|貓咪|猫咪|ねこ|ネコ|고양이)$/.test(v))return true;if(/^(dog|canine|犬|狗|狗狗|イヌ|いぬ|개|강아지)$/.test(v))return false;return /\bcat\b|貓|猫/i.test(breedName(p))||BREEDS.slice(18).some(x=>x[0].test(breedName(p)));};
 const numericProfile=v=>(typeof v==='number'||typeof v==='string'&&v.trim()!=='')&&F(Number(v))?Number(v):null;
 const positiveNumber=v=>numericProfile(v)>0?numericProfile(v):null;
@@ -55,10 +55,11 @@ function bandScore(v,lo,hi,k=5){const d=bandLoss(v,lo,hi);return F(d)?100*Math.e
 // A good but not optimal observation can score well without automatically becoming 100.
 function vitalFit(v,key,ref){const heart=key==='hr',lo=heart?ref.hrLow:ref.rrLow,hi=heart?ref.hrHigh:ref.rrHigh,center=heart?ref.hr:ref.rr;
  const broad=bandScore(v,lo,hi);if(!F(broad)||!F(center)||center<=0)return null;
- const relative=Math.abs(v-center)/center,tolerance=heart?(ref.hrTolerance??0):(ref.rrTolerance??0);
- return broad*(1-.18*(1-Math.exp(-8*Math.max(0,relative-tolerance)**2)));}
+ const fit=(c,t=0)=>1-.18*(1-Math.exp(-8*Math.max(0,Math.abs(v-c)/c-t)**2));
+ const base=heart?ref.groupHr:ref.groupRr,w=heart?ref.personalHeartWeight:ref.personalBreathWeight,t=heart?ref.hrTolerance:ref.rrTolerance;
+ return broad*(F(base)&&base>0&&w>0?(1-w)*fit(base)+w*fit(center,t):fit(center,t));}
 const contextualRefs=new WeakMap();
-const refAt=(ref,ts)=>{const h=Number(ts?.slice(11,13)),part=h<8||h>=20?'night':'day',c=F(h)?ref.contextPersonal?.[part]:null;if(!c)return ref;let entry=contextualRefs.get(ref);if(!entry){entry={};contextualRefs.set(ref,entry);}const old=entry[part];if(old&&old.hr===c.hr&&old.rr===c.rr)return old;return entry[part]=Object.assign(Object.create(ref),{hr:c.hr,rr:c.rr});};
+const refAt=(ref,ts)=>{const h=Number(ts?.slice(11,13)),part=h<8||h>=20?'night':'day',c=F(h)?ref.contextPersonal?.[part]:null;if(!c)return ref;let entry=contextualRefs.get(ref);if(!entry){entry={};contextualRefs.set(ref,entry);}const old=entry[part];if(old&&old.hr===c.hr&&old.rr===c.rr)return old;return entry[part]=Object.assign(Object.create(ref),c);};
 const smooth01=x=>{x=clamp(x,0,1);return x*x*(3-2*x);};
 const motionLoad=x=>smooth01((x-25)/50);
 // Keep the minute series for charts; score homogeneous, time-aligned observed runs.
@@ -102,7 +103,8 @@ function waveformAlerts(date,a,ref){const out=[],streak=new Map(),incidents=new 
  if(v<=extremeLow)rules.push({id:kind+'-absolute-low',kind,type:'low',value:v,reference:extremeLow,need:10,source:'activity-independent-extreme-review'});
  if(!quiet){const upper=contextualUpper(key,ref,z.contextLoad);if(v>upper*1.20)rules.push({id:kind+'-activity-high',kind,type:'high',value:v,reference:upper,need:30,source:'activity-context-review'});continue;}
  const ready=(key==='hr'?ref.personalHeartWeight:ref.personalBreathWeight)>0;
- const high=Math.max(hi,Math.min(hi*1.30,c+(ready?1:1.25)*Math.max(key==='hr'?24:9,c*(key==='hr'?.45:.70)))),low=Math.min(lo,Math.max(lo*.70,c-(ready?1:1.25)*Math.max(key==='hr'?24:9,c*(key==='hr'?.45:.70))));
+ const safety=center[key+'Safety']??c;
+ const high=Math.max(hi,Math.min(hi*1.30,safety+(ready?1:1.25)*Math.max(key==='hr'?24:9,safety*(key==='hr'?.45:.70)))),low=Math.min(lo,Math.max(lo*.70,safety-(ready?1:1.25)*Math.max(key==='hr'?24:9,safety*(key==='hr'?.45:.70))));
  if(v>high)rules.push({id:kind+'-high',kind,type:'high',value:v,reference:c,need:10,source:'waveform-severe-review'});
  if(v<low)rules.push({id:kind+'-low',kind,type:'low',value:v,reference:c,need:10,source:'waveform-severe-review'});
  const deltaHigh=Math.max(key==='hr'?18:6,c*(key==='hr'?.36:.43))*(ready?1:1.45),deltaLow=Math.max(key==='hr'?18:5,c*(key==='hr'?.34:.40))*(ready?1:1.45);
@@ -153,10 +155,10 @@ function quietStats(a){a=jointRuns(a);const q=a.filter(x=>motionGood(x)&&x.motio
 // Calibration days are not just days with a normal median. Reject materially abnormal
 // observed contextual burden independently for each channel. Same envelopes as daily scoring;
 // engineering eligibility guard, not a diagnostic threshold. Do not count ordinary exercise.
-function calibrationEvidence(a,ref){a=jointSeries(a);
+function calibrationEvidence(a,ref,context){
  const out={hr:{observed:0,outsideDose:0,severeDose:0,acute:0,extremeSeconds:0,extremeRun:0,severeRun:0},rr:{observed:0,outsideDose:0,severeDose:0,acute:0,extremeSeconds:0,extremeRun:0,severeRun:0}};
  const track={hr:{end:null,run:0,side:null},rr:{end:null,run:0,side:null}},severeTrack={hr:{end:null,run:0,side:null},rr:{end:null,run:0,side:null}};
- for(const x of contextVitals(a,true)){const load=x.contextLoad,seconds=Math.min(x.seconds,x.motionSeconds??x.seconds),t=Number(x.ts.slice(11,13))*3600+Number(x.ts.slice(14,16))*60,offsets=x.validOffsets??(seconds===60?Array.from({length:60},(_,i)=>i):[]);
+ for(const x of context){const load=x.contextLoad,seconds=Math.min(x.seconds,x.motionSeconds??x.seconds),t=Number(x.ts.slice(11,13))*3600+Number(x.ts.slice(14,16))*60,offsets=x.validOffsets??(seconds===60?Array.from({length:60},(_,i)=>i):[]);
   for(const k of ['hr','rr']){const e=out[k],z=track[k],loss=bandLoss(x[k],k==='hr'?ref.hrLow:ref.rrLow,contextualUpper(k,ref,load));if(!F(loss)||seconds<=0)continue;e.observed+=seconds;e.outsideDose+=seconds*(1-Math.exp(-loss));if(loss>=.30)e.severeDose+=seconds*(1-Math.exp(-loss));const high=k==='hr'?(ref.species==='cat'?280:250):90,low=k==='hr'?(ref.species==='cat'?55:30):6,side=x[k]>=high?'high':x[k]<=low?'low':null;
    if(side){e.extremeSeconds+=seconds;e.severeDose+=seconds;}e.acute=Math.max(e.acute,(1-Math.exp(-loss))*(1-Math.exp(-seconds/90)));
    const severe=severeTrack[k],direction=x[k]<ref[k+'Low']?'low':'high';if(loss>=.30&&offsets.length){for(const j of offsets){const at=t+j;if(severe.end!==at||severe.side!==direction)severe.run=0;severe.run++;severe.end=at+1;severe.side=direction;e.severeRun=Math.max(e.severeRun,severe.run);}}else{severe.end=null;severe.run=0;severe.side=null;}
@@ -171,47 +173,59 @@ function calibrationEvidence(a,ref){a=jointSeries(a);
 const baselineDayCache=new WeakMap();
 function baselineDay(a,g){
  const key=[g.species,g.hrLow,g.hrHigh,g.rrLow,g.rrHigh].join('|'),old=baselineDayCache.get(a);if(old?.key===key)return old.result;
- const supported=preciseRuns(a),blocks=Array(6).fill(0),quietBlocks=Array(6).fill(0),dayParts={night:{seconds:0,rest:0},day:{seconds:0,rest:0}};let seconds=0,activity=0;
+ const supported=contextVitals(a,true),blocks=Array(6).fill(0),quietBlocks=Array(6).fill(0),dayParts={night:{seconds:0,rest:0},day:{seconds:0,rest:0}};let seconds=0,activity=0;
  const quiet=[];
- for(const z of supported){const hour=Number(z.ts.slice(11,13)),b=Math.floor(hour/4),n=Math.min(z.seconds,z.motionSeconds??z.seconds);if(b<0||b>=6||!F(n)||n<=0)continue;seconds+=n;blocks[b]+=n;const part=dayParts[hour<8||hour>=20?'night':'day'];part.seconds+=n;activity+=n*smooth01((z.motion-25)/20);if(z.motion<=25){quietBlocks[b]+=n;part.rest+=n;quiet.push({...z,n,period:hour<8||hour>=20?'night':'day'});}}
+ for(const z of supported){const hour=Number(z.ts.slice(11,13)),b=Math.floor(hour/4),n=Math.min(z.seconds,z.motionSeconds??z.seconds);if(b<0||b>=6||!F(n)||n<=0)continue;seconds+=n;blocks[b]+=n;const part=dayParts[hour<8||hour>=20?'night':'day'];part.seconds+=n;activity+=n*smooth01((z.motion-25)/20);if(z.motion<=25){part.rest+=n;if(z.restWeight>=.95){quietBlocks[b]+=n;quiet.push({hr:z.hr,rr:z.rr,n,period:hour<8||hour>=20?'night':'day'});}}}
  let result=null;
  if(seconds>=21600&&blocks.filter(n=>n>=1800).length>=3&&quietBlocks.filter(n=>n>=450).length>=2&&quiet.reduce((n,z)=>n+z.n,0)>=900){
  const robust=(rows,k)=>{const center=weightedMedian(rows,k,z=>z.n);return {center,mad:F(center)?weightedMedian(rows,z=>Math.abs(z[k]-center),z=>z.n):null};};
  const h=robust(quiet,'hr'),r=robust(quiet,'rr');
  const parts=Object.fromEntries(Object.entries(dayParts).map(([k,v])=>[k,{...v,hours:v.seconds>=32400?12*v.rest/v.seconds:null}]));
- const contextCenters=Object.fromEntries(['night','day'].map(period=>{const z=quiet.filter(x=>x.period===period);return [period,z.reduce((n,x)=>n+x.n,0)>=1800?{hr:weightedMedian(z,'hr',x=>x.n),rr:weightedMedian(z,'rr',x=>x.n)}:null];}));
- result={hr:h.center,rr:r.center,hrMad:h.mad,rrMad:r.mad,contextCenters,calibration:calibrationEvidence(a,g),seconds,parts,activity:seconds>=64800&&Object.values(parts).every(x=>x.seconds>=32400)?activity/seconds:null,quiet:seconds>=64800&&Object.values(parts).every(x=>x.seconds>=32400)?quiet.reduce((n,z)=>n+z.n,0)/seconds:null};}
+ const contextCenters=Object.fromEntries(['night','day'].map(period=>{const z=quiet.filter(x=>x.period===period);if(z.reduce((n,x)=>n+x.n,0)<1800)return [period,null];const h=robust(z,'hr'),r=robust(z,'rr');return [period,{hr:h.center,rr:r.center,hrMad:h.mad,rrMad:r.mad}];}));
+ result={hr:h.center,rr:r.center,hrMad:h.mad,rrMad:r.mad,contextCenters,calibration:calibrationEvidence(a,g,supported),seconds,parts,activity:seconds>=64800&&Object.values(parts).every(x=>x.seconds>=32400)?activity/seconds:null,quiet:seconds>=64800&&Object.values(parts).every(x=>x.seconds>=32400)?(parts.day.rest+parts.night.rest)/seconds:null};}
  baselineDayCache.set(a,{key,result});return result;
 }
-const anchorPrefix='dp-initial-anchor-v1:';
+const anchorPrefix='dp-initial-anchor-v62:';
 function validDate(d){return typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&F(Date.parse(d+'T12:00:00Z'))&&new Date(Date.parse(d+'T12:00:00Z')).toISOString().slice(0,10)===d;}
 function validAnchor(a){return !!(a&&a.days===14&&F(a.hr)&&a.hr>=25&&a.hr<=350&&F(a.rr)&&a.rr>=1&&a.rr<=120&&validDate(a.firstDate)&&validDate(a.lastDate)&&Date.parse(a.lastDate+'T12:00:00Z')-Date.parse(a.firstDate+'T12:00:00Z')>=13*86400000);}
 function storedAnchor(key){if(typeof key!=='string'||!key)return null;try{const a=JSON.parse(root.localStorage?.getItem(anchorPrefix+key)||'null');return validAnchor(a)?{days:14,hr:a.hr,rr:a.rr,firstDate:a.firstDate,lastDate:a.lastDate}:null;}catch{return null;}}
 function readAnchor(key,date){const a=storedAnchor(key);return a&&a.lastDate<date?a:null;}
 function saveAnchor(key,a){if(typeof key!=='string'||!key||!validAnchor(a))return false;try{if(!root.localStorage)return false;const old=storedAnchor(key);if(old)return JSON.stringify(old)===JSON.stringify({days:14,hr:a.hr,rr:a.rr,firstDate:a.firstDate,lastDate:a.lastDate});root.localStorage.setItem(anchorPrefix+key,JSON.stringify({days:14,hr:a.hr,rr:a.rr,firstDate:a.firstDate,lastDate:a.lastDate}));return true;}catch{return false;}}
 function restoreAnchor(key,a,profile,asOf){const g=group(profile);if(!validAnchor(a)||!validDate(asOf)||a.lastDate>=asOf||a.hr<g.hrLow||a.hr>g.hrHigh||a.rr<g.rrLow||a.rr>g.rrHigh)return false;return saveAnchor(key,a);}
+const usableBaseline=(z,g)=>!!(z&&z.calibration.hr.eligible&&z.calibration.rr.eligible&&z.hr>=g.hrLow&&z.hr<=g.hrHigh&&z.rr>=g.rrLow&&z.rr<=g.rrHigh);
 function reference(p,date,get,priorDates=[],anchorKey=null){p=profileAtDate(p,date);const g=group(p),eligible=[];
- for(const d of [...new Set(priorDates.filter(d=>validDate(d)&&d<date&&d>=dateAdd(date,-45)))].sort().reverse()){const a=get(d);if(!Array.isArray(a))continue;const z=baselineDay(a,g);if(z)eligible.push({date:d,...z});if(eligible.length===14)break;}
+ const birth=validBirthDate(p.birthDate)?p.birthDate:null,dates=[...new Set(priorDates.filter(d=>validDate(d)&&d<date&&(!birth||d>=birth)))].sort(),after=dateAdd(date,-45);
+ const history=new Map(),load=d=>{if(history.has(d))return history.get(d);const a=get(d);
+  const z=Array.isArray(a)&&a.length&&a[0]?.ts?.slice(0,10)===d&&a.at(-1)?.ts?.slice(0,10)===d?baselineDay(a,g):null;
+  const row=usableBaseline(z,g)?{date:d,...z}:null;history.set(d,row);return row;};
+ let excluded=0;
+ for(let i=dates.length-1;i>=0&&eligible.length<14&&dates[i]>=after;i--){const row=load(dates[i]);if(row)eligible.push(row);else excluded++;}
  const ready=eligible.length===14,ph=ready?median(eligible.map(x=>x.hr)):null,pr=ready?median(eligible.map(x=>x.rr)):null;
- const heartDays=eligible.filter(x=>x.hr>=g.hrLow&&x.hr<=g.hrHigh&&x.calibration.hr.eligible),breathDays=eligible.filter(x=>x.rr>=g.rrLow&&x.rr<=g.rrHigh&&x.calibration.rr.eligible);
- // Up to 60% individual influence after 14 valid days; do not widen group safety envelopes.
- // Require 10 clean days per metric, shrink uncertain observations toward the group prior.
- const hw=ready&&heartDays.length>=10&&ph>=g.hrLow&&ph<=g.hrHigh?.60*heartDays.length/14:0,bw=ready&&breathDays.length>=10&&pr>=g.rrLow&&pr<=g.rrHigh?.60*breathDays.length/14:0;
  const blend=(base,obs,w,limit=.25)=>F(obs)&&w>0?base+w*(clamp(obs,base*(1-limit),base*(1+limit))-base):base;
- const savedCandidate=readAnchor(anchorKey,date),savedAnchor=savedCandidate&&savedCandidate.hr>=g.hrLow&&savedCandidate.hr<=g.hrHigh&&savedCandidate.rr>=g.rrLow&&savedCandidate.rr<=g.rrHigh?savedCandidate:null,anchor=[];for(const d of (savedAnchor?[]:[...new Set(priorDates.filter(d=>validDate(d)&&d<date))].sort())){const a=get(d);if(!Array.isArray(a))continue;const z=baselineDay(a,g);if(z&&z.calibration.hr.eligible&&z.calibration.rr.eligible&&z.hr>=g.hrLow&&z.hr<=g.hrHigh&&z.rr>=g.rrLow&&z.rr<=g.rrHigh)anchor.push({date:d,...z});if(anchor.length===14)break;}
+ const savedCandidate=readAnchor(anchorKey,date),savedAnchor=savedCandidate&&(!birth||savedCandidate.firstDate>=birth)&&savedCandidate.hr>=g.hrLow&&savedCandidate.hr<=g.hrHigh&&savedCandidate.rr>=g.rrLow&&savedCandidate.rr<=g.rrHigh?savedCandidate:null,anchor=[];
+ if(!savedAnchor)for(const d of dates){const z=load(d);if(z)anchor.push(z);if(anchor.length===14)break;}
  const computedAnchor={days:anchor.length,hr:anchor.length===14?median(anchor.map(x=>x.hr)):null,rr:anchor.length===14?median(anchor.map(x=>x.rr)):null,firstDate:anchor[0]?.date??null,lastDate:anchor.at(-1)?.date??null};const initialAnchor=savedAnchor??computedAnchor;if(initialAnchor===computedAnchor)saveAnchor(anchorKey,computedAnchor);const anchorHr=initialAnchor.hr,anchorRr=initialAnchor.rr;
  const anchored=(v,center,limit)=>F(center)&&F(v)?clamp(v,center*(1-limit),center*(1+limit)):v;
- const hr=blend(g.hr,anchored(median(heartDays.map(x=>x.hr)),anchorHr,.12),hw),rr=blend(g.rr,anchored(median(breathDays.map(x=>x.rr)),anchorRr,.15),bw);
- // Learn normal variability from robust within-day and between-day spread, not from extreme events.
- const tolerance=(rows,key,base,w)=>{if(!w)return 0;const m=median(rows.map(z=>z[key])),within=median(rows.map(z=>z[key+'Mad'])),between=median(rows.map(z=>Math.abs(z[key]-m)));return w*clamp(1.4826*Math.max(within??0,between??0)/base,0,.10);};
- const contextPersonal=Object.fromEntries(['night','day'].map(k=>{const hs=heartDays.map(z=>z.contextCenters[k]?.hr).filter(F),rs=breathDays.map(z=>z.contextCenters[k]?.rr).filter(F);return [k,{hr:ready&&hs.length>=10?blend(g.hr,anchored(median(hs),anchorHr,.12),hw,.25):hr,rr:ready&&rs.length>=10?blend(g.rr,anchored(median(rs),anchorRr,.15),bw,.25):rr,heartDays:hs.length,breathDays:rs.length}];}));
- const clean=eligible.filter(x=>x.calibration.hr.eligible&&x.calibration.rr.eligible&&x.hr>=g.hrLow&&x.hr<=g.hrHigh&&x.rr>=g.rrLow&&x.rr<=g.rrHigh);
+ // One vote per eligible day. The long-term anchor limits adaptation to
+ // persistent change. MAD reflects typical within- and between-day noise.
+ // As dispersion grows, retain more group prior and cap the free tolerance.
+ const estimate=(rows,k,anchor,limit,fallback)=>{
+  const use=rows.filter(z=>z&&F(z[k])&&z[k]>=g[k+'Low']&&z[k]<=g[k+'High']);
+  if(!ready||use.length<10)return {...(fallback??{center:g[k],weight:0,tolerance:0,safety:g[k]}),days:use.length};
+  const m=median(use.map(z=>z[k])),within=median(use.map(z=>z[k+'Mad'])),between=median(use.map(z=>Math.abs(z[k]-m)));
+  const center=anchored(m,anchor,limit),spread=1.4826*Math.max(within??0,between??0)/center;
+  return {center,weight:.60*(use.length/14)/(1+spread),tolerance:clamp(spread,0,.10),safety:blend(g[k],center,.60),days:use.length};};
+ const h=estimate(eligible,'hr',anchorHr,.12),r=estimate(eligible,'rr',anchorRr,.15),hr=h.center,rr=r.center,hw=h.weight,bw=r.weight;
+ const contextPersonal=Object.fromEntries(['night','day'].map(k=>{const rows=eligible.map(z=>z.contextCenters[k]);
+  const hc=estimate(rows,'hr',anchorHr,.12,h),rc=estimate(rows,'rr',anchorRr,.15,r);
+  return [k,{hr:hc.center,rr:rc.center,hrTolerance:hc.tolerance,rrTolerance:rc.tolerance,personalHeartWeight:hc.weight,personalBreathWeight:rc.weight,hrSafety:hc.safety,rrSafety:rc.safety,heartDays:hc.days,breathDays:rc.days}];}));
+ const clean=eligible;
  const behavior=clean.filter(x=>F(x.activity)&&F(x.quiet)&&F(x.parts.night.hours)&&F(x.parts.day.hours));
  // A chronically immobile or excessively active pet must not redefine that behavior as healthy.
  const sane=behavior.filter(x=>x.activity>=.5*g.activityTarget&&x.activity<=2*g.activityTarget&&x.parts.night.hours+x.parts.day.hours>=.65*(g.night+g.day)&&x.parts.night.hours+x.parts.day.hours<=1.35*(g.night+g.day));
  const aw=ready&&sane.length>=10?.45*sane.length/14:0;
  const personal={night:median(sane.map(z=>z.parts.night.hours)),day:median(sane.map(z=>z.parts.day.hours)),activityTarget:median(sane.map(z=>z.activity)),quietTarget:median(sane.map(z=>z.quiet))};
- return {...g,hr,rr,initialAnchor,contextPersonal,night:blend(g.night,personal.night,aw,.20),day:blend(g.day,personal.day,aw,.20),activityTarget:blend(g.activityTarget,personal.activityTarget,aw,.20),quietTarget:blend(g.quietTarget,personal.quietTarget,aw,.20),hrTolerance:tolerance(heartDays,'hr',hr,hw),rrTolerance:tolerance(breathDays,'rr',rr,bw),ready,validPriorDays:eligible.length,requiredDays:14,priorDates:eligible.map(x=>x.date).reverse(),groupWeight:1-(hw+bw)/2,personalWeight:(hw+bw)/2,personalHeartWeight:hw,personalBreathWeight:bw,personalBehaviorWeight:aw,personalBehaviorEligibleDays:sane.length,personalBehavior:personal,personalOutsideReference:ready&&(heartDays.length<14||breathDays.length<14),personalObservedHr:ph,personalObservedRr:pr,personalHeartEligibleDays:heartDays.length,personalBreathEligibleDays:breathDays.length,personalCalibrationDays:eligible.map(x=>({date:x.date,heartMedian:x.hr,breathMedian:x.rr,heart:x.calibration.hr,breath:x.calibration.rr}))};}
+ return {...g,hr,rr,initialAnchor,contextPersonal,night:blend(g.night,personal.night,aw,.20),day:blend(g.day,personal.day,aw,.20),activityTarget:blend(g.activityTarget,personal.activityTarget,aw,.20),quietTarget:blend(g.quietTarget,personal.quietTarget,aw,.20),groupHr:g.hr,groupRr:g.rr,hrTolerance:h.tolerance,rrTolerance:r.tolerance,hrSafety:h.safety,rrSafety:r.safety,excludedPriorDays:excluded,ready,validPriorDays:eligible.length,requiredDays:14,priorDates:eligible.map(x=>x.date).reverse(),groupWeight:1-(hw+bw)/2,personalWeight:(hw+bw)/2,personalHeartWeight:hw,personalBreathWeight:bw,personalBehaviorWeight:aw,personalBehaviorEligibleDays:sane.length,personalBehavior:personal,personalOutsideReference:ready&&(ph!==hr||pr!==rr),personalObservedHr:ph,personalObservedRr:pr,personalHeartEligibleDays:h.days,personalBreathEligibleDays:r.days,personalCalibrationDays:eligible.map(x=>({date:x.date,heartMedian:x.hr,breathMedian:x.rr,heart:x.calibration.hr,breath:x.calibration.rr}))};}
 const waveRowsCache=new WeakMap(),sharedRunOffsets=new Map(),fullMinuteOffsets=Object.freeze(Array.from({length:60},(_,i)=>i));
 function compactRunOffsets(a){const key=a[0]+":"+a.length;let v=sharedRunOffsets.get(key);if(!v){v=Object.freeze(a);sharedRunOffsets.set(key,v);}return v;}
 function fromSeries(date,s){const cache=s?.rateWindows&&waveRowsCache.get(s);if(cache?.date===date)return cache.rows;const rows=Array.from({length:1440},(_,i)=>({ts:stamp(date,i),hr:validRate(s?.heart?.[i])?s.heart[i]:null,rr:validRate(s?.breath?.[i],120)?s.breath[i]:null,motion:usableMotion({motion:s?.activity?.[i]})?s.activity[i]:null,seconds:validRate(s?.heart?.[i])&&validRate(s?.breath?.[i],120)?boundedSeconds(s?.validSeconds===undefined?60:s.validSeconds?.[i]):0,motionSeconds:validRate(s?.heart?.[i])&&validRate(s?.breath?.[i],120)&&usableMotion({motion:s?.activity?.[i]})?boundedSeconds(s?.validSeconds===undefined?60:s.validSeconds?.[i]):0}));
@@ -394,7 +408,15 @@ function hrvBoundToObservation(a,h,date,e=hrvEvidence(h,date)){
  return true;
 }
 function quietHrv(a,h,date,ref){const e=hrvEvidence(h,date);if(!e.accepted||!hrvBoundToObservation(a,h,date,e))return null;const start=(e.begin-Date.parse(date+'T00:00:00+08:00'))/1000,end=(e.end-Date.parse(date+'T00:00:00+08:00'))/1000;let observed=0,quiet=0;for(const z of preciseRuns(a,start,end)){const m=Number(z.ts.slice(11,13))*3600+Number(z.ts.slice(14,16))*60;const n=Array.isArray(z.validOffsets)?z.validOffsets.reduce((v,k)=>v+Math.max(0,Math.min(m+k+1,end)-Math.max(m+k,start)),0):z.seconds>=59.999?Math.max(0,Math.min(m+60,end)-Math.max(m,start)):0;observed+=n;if(z.motion<=25&&z.hr>=ref.hrLow&&z.hr<=ref.hrHigh&&z.rr>=ref.rrLow&&z.rr<=ref.rrHigh)quiet+=n;}if(observed<.85*(end-start)||quiet<.90*observed||!F(h.regularity)||h.regularity<80||!h.source||((Number(h.start.slice(11,13))<8||Number(h.start.slice(11,13))>=20)!==(Number(h.end.slice(11,13))<8||Number(h.end.slice(11,13))>=20)))return null;return {...e,rmRatio:e.rm*e.bpm/60000,sdRatio:e.sdn*e.bpm/60000,context:Number(h.end.slice(11,13))<8||Number(h.end.slice(11,13))>=20?'night':'day'};}
-function personalHrv(ref,date,get,getHrv,current){const now=quietHrv(get(date),current,date,ref);if(!ref.ready||!now||typeof getHrv!=='function')return {weight:0,days:0};const clean=new Set(ref.personalCalibrationDays.filter(x=>x.heart.eligible&&x.breath.eligible).map(x=>x.date));const rows=ref.priorDates.filter(d=>clean.has(d)).map(d=>{const h=getHrv(d);return h&&h.source===current.source?quietHrv(get(d),h,d,ref):null;}).filter(z=>z&&z.n===now.n&&z.context===now.context&&Math.abs(z.bpm-now.bpm)<=.25*now.bpm&&z.rmRatio>0&&z.sdRatio>0);const weight=rows.length>=10?.40*rows.length/14:0,rm=median(rows.map(x=>x.rmRatio)),sd=median(rows.map(x=>x.sdRatio));return {weight,days:rows.length,rmRatio:rm,sdRatio:sd,drop:weight?Math.max(0,1-now.rmRatio/rm,1-now.sdRatio/sd):0};}
+function personalHrv(ref,date,get,getHrv,current){
+ if(!ref.ready||typeof getHrv!=='function')return {weight:0,days:0,historyDays:0};
+ const now=quietHrv(get(date),current,date,ref),clean=new Set(ref.personalCalibrationDays.filter(x=>x.heart.eligible&&x.breath.eligible).map(x=>x.date)),counts=new Map(),rows=[];
+ for(const d of ref.priorDates){if(!clean.has(d))continue;const h=getHrv(d),z=h&&quietHrv(get(d),h,d,ref);
+  if(!z||!(z.rmRatio>0&&z.sdRatio>0))continue;
+  const k=JSON.stringify([h.source,z.n,z.context]);counts.set(k,(counts.get(k)||0)+1);
+  if(now&&h.source===current.source&&z.n===now.n&&z.context===now.context&&Math.abs(z.bpm-now.bpm)<=.25*now.bpm)rows.push(z);}
+ const weight=rows.length>=10?.40*rows.length/14:0,rm=median(rows.map(x=>x.rmRatio)),sd=median(rows.map(x=>x.sdRatio));
+ return {weight,days:rows.length,historyDays:Math.max(0,...counts.values()),rmRatio:rm,sdRatio:sd,drop:weight?Math.max(0,1-now.rmRatio/rm,1-now.sdRatio/sd):0};}
 const recHistoryCache=new WeakMap();
 function recoveryReference(ref,get){const buckets={};if(!ref.ready)return buckets;for(const d of ref.priorDates){const clean=ref.personalCalibrationDays.find(x=>x.date===d);if(!clean?.heart.eligible||!clean?.breath.eligible)continue;const a=get(d);if(!Array.isArray(a))continue;const key=JSON.stringify([ref.hr,ref.rr,ref.hrLow,ref.hrHigh,ref.rrLow,ref.rrHigh,ref.contextPersonal]);let entry=recHistoryCache.get(a);if(!entry||entry.key!==key){entry={key,result:recovery(a,ref)};recHistoryCache.set(a,entry);}const daily={};for(const e of entry.result.events){if(e.mode!=='post-activity'||!F(e.score)||e.score<60)continue;const k=(e.estimated?'estimated':'exact')+'|'+(e.intensity>=70?'high':'moderate');(daily[k]??=[]).push(e.score);}for(const [k,v] of Object.entries(daily))(buckets[k]??=[]).push(median(v));}return Object.fromEntries(Object.entries(buckets).map(([k,v])=>[k,{days:v.length,center:median(v),weight:v.length>=10?.30*v.length/14:0}]));}
 // V10.216: one-way wellness guard. Engineering policy, not a clinical diagnosis.
@@ -419,7 +441,7 @@ function refreshHome(m){
  if(m.details)m.details.rhythm={load:loadFit===null?null:100-loadFit,loadFit,method:'rest-context-heart-and-breath-level-fit'};
  if(m.weights)m.weights.rhythm={...rhythm,score:s.rhythm};
  const rs=steps.find(x=>x.metric==='rhythm'),rstep={metric:'rhythm',inputs:rp,weights:W.rhythm,used:rhythm.used,score:s.rhythm,method:'calm-beat-regularity-and-low-physiological-load'};if(rs)Object.assign(rs,rstep);else steps.push(rstep);
- if(m.linkAudit)m.linkAudit.homeVersion='10.232-audit';
+ if(m.linkAudit)m.linkAudit.homeVersion='10.232-audit-r62';
  return m;
 }
 // Rebuild directional derivatives from independent rest evidence, not from already capped scores.
@@ -476,8 +498,15 @@ function scoreDay({date,profile,get,priorDates,hrv,getHrv,anchorKey=null}){if(va
  if(fullDay)for(let k=2;k<=3;k++){const prior=get(dateAdd(date,-k));if(!Array.isArray(prior)||!prior.some(motionGood))continue;const r=rest(dateAdd(date,-k),prior,[],ref);if(!r.partial&&F(r.score))priorSleepValues.push(r.score);}
  const fatigueRest=priorSleepValues.length>=2?mean(priorSleepValues):priorSleep;
  const sleepForEnergy=F(sleep.score)&&F(fatigueRest)?round(.80*sleep.score+.20*Math.min(sleep.score,fatigueRest)):sleep.score;
- const e=weight({motion:fullDay?distributedMotion:null,cardio:c.score,sleep:sleepForEnergy},W.energy,['motion','cardio','sleep'],true);const rec=recovery(a,ref,typeof anchorKey==='string'&&anchorKey.startsWith('synthetic:')&&root.DeepPetPresentationMode299?.eligible?.(Number(anchorKey.slice(10)))===true);const recPersonal=rec.primary?.mode==='post-activity'&&ref.ready?recoveryReference(ref,get):{};ref.recoveryPersonal=recPersonal;
- if(rec.primary){const key=(rec.primary.estimated?'estimated':'exact')+'|'+(rec.primary.intensity>=70?'high':'moderate'),b=recPersonal[key];if(b?.weight&&F(rec.score)){rec.groupScore=rec.score;rec.score=round(rec.score-b.weight*Math.max(0,b.center-rec.score-5));rec.primary={...rec.primary,groupScore:rec.primary.score,score:rec.score};}}
+ const e=weight({motion:fullDay?distributedMotion:null,cardio:c.score,sleep:sleepForEnergy},W.energy,['motion','cardio','sleep'],true);const rec=recovery(a,ref,typeof anchorKey==='string'&&anchorKey.startsWith('synthetic:')&&root.DeepPetPresentationMode299?.eligible?.(Number(anchorKey.slice(10)))===true);const recPersonal=ref.ready?recoveryReference(ref,get):{};ref.recoveryPersonal=recPersonal;
+ // Aggregate support is strictly historical. The best-populated comparable
+ // bucket measures prior availability, not today's value or event class.
+ // Individual penalties below still require a match to today's actual event.
+ const support=(w,max)=>ref.ready&&F(w)?clamp(w/max,0,1):0;
+ const historySupport=n=>n>=10?support(n,14):0;
+ ref.personalSupportDays={heart:ref.personalHeartEligibleDays,breath:ref.personalBreathEligibleDays,sleep:ref.personalBehaviorEligibleDays,energy:ref.personalBehaviorEligibleDays,hrv:hrvPersonal.historyDays,recovery:Math.max(0,...Object.values(recPersonal).map(b=>b.days))};
+ ref.personalSupport={heart:support(ref.personalHeartWeight,.60),breath:support(ref.personalBreathWeight,.60),sleep:support(ref.personalBehaviorWeight,.45),energy:support(ref.personalBehaviorWeight,.45),hrv:historySupport(ref.personalSupportDays.hrv),recovery:historySupport(ref.personalSupportDays.recovery)};
+ if(rec.primary?.mode==='post-activity'){const key=(rec.primary.estimated?'estimated':'exact')+'|'+(rec.primary.intensity>=70?'high':'moderate'),b=recPersonal[key];if(b?.weight&&F(rec.score)){rec.groupScore=rec.score;rec.score=round(rec.score-b.weight*Math.max(0,b.center-rec.score-5));rec.primary={...rec.primary,groupScore:rec.primary.score,score:rec.score};}}
  const calm=weight({hrv:accepted?hrvScore:null,heart,breath,rest:fullDay?restFraction:null},W.calm,['heart','breath'],true);calm.observedScore=calm.score;if(!calm.complete||!fullDay)calm.score=null;const ar=weight({energy:e.score,recovery:round(rec.score),calm:calm.score},W.activityRecovery,['energy','calm'],true);ar.observedScore=ar.score;if(!ar.complete)ar.score=null;
  const s={heart,breath,hrv:accepted?hrvScore:null,stable,cardio:c.score,sleep:sleep.score,energy:e.score,recovery:round(rec.score),calm:calm.score,activityRecovery:ar.score};const pureMotion=weight({activity,rest:F(quietFraction)?round(100*Math.min(1,quietFraction/ref.quietTarget)*Math.exp(-4*Math.max(0,quietFraction-ref.quietTarget-.30)**2)):null},{activity:.7,rest:.3},['activity','rest']).score;
  const restDomain=z=>weight({duration:z.durationScore,continuity:z.continuityScore},{duration:.85,continuity:.15},['duration','continuity'],true).score;const restDomains=[restDomain(sleep.all),restDomain(sleep.night),restDomain(sleep.day)];const sleepDomain=fullDay&&F(s.sleep)&&restDomains.every(F)?round(.60*restDomains[0]+.40*(.60*restDomains[1]+.40*restDomains[2])):null;
@@ -527,5 +556,5 @@ function period(days,n,key,asOf=null){
  const sourceDays={real:0,synthetic:0};for(const k of ['real','synthetic'])sourceDays[k]=new Set(clean.filter(x=>!ownerConflict&&source(x)===k).map(x=>x.date)).size;
  result.sourceDays=sourceDays;return result;
 }
-root.DeepPetUnifiedDeep=Object.freeze({get version(){return root.DeepPetPresentationMode299?.eligible?.()===true?'10.232-audit':'10.232-audit-recovery-gate';},ageOnDate,profileAtDate,anniversary,validBirthDate,refreshHome,enforceLinked,storedAnchor,restoreAnchor,sourceKind,periodOwner,breedProfile,hrvEvidence,personalHrv,recoveryReference,weights:W,scoreDay,waveformAlerts,hrvBoundToObservation,group,lifeStage,reference,baselineEligible:(a,p)=>Array.isArray(a)&&!!baselineDay(a,group(p)),bandScore,vitalFit,vitalScore,contextVitals,fromSeries,fromRows,rest,recovery,period,dateAdd});
+root.DeepPetUnifiedDeep=Object.freeze({get version(){return root.DeepPetPresentationMode299?.eligible?.()===true?'10.232-audit-r62':'10.232-audit-r62-recovery-gate';},ageOnDate,profileAtDate,anniversary,validBirthDate,refreshHome,enforceLinked,storedAnchor,restoreAnchor,sourceKind,periodOwner,breedProfile,hrvEvidence,personalHrv,recoveryReference,weights:W,scoreDay,waveformAlerts,hrvBoundToObservation,group,lifeStage,reference,baselineEligible:(a,p)=>{if(!Array.isArray(a))return false;const g=group(p);return usableBaseline(baselineDay(a,g),g);},bandScore,vitalFit,vitalScore,contextVitals,fromSeries,fromRows,rest,recovery,period,dateAdd});
 })(typeof window==='undefined'?globalThis:window);

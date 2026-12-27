@@ -117,7 +117,14 @@ function summaryHTML(){
  'The six scores below carry different weights in your pet’s health score. Tap any one to see the day’s details.',
  '健康状態は、下の6項目のスコアにそれぞれ重みをつけて算出します。各項目をタップすると、その日の詳しい記録を確認できます。',
  '아래 여섯 항목의 점수에 각각 다른 비중을 두어 건강 상태를 계산해요. 항목을 누르면 그날의 자세한 기록을 볼 수 있어요.');
- const desc=L(
+ const stage=m.personalized?L(
+ '今天的比重還會依牠過去 14 個有效日的紀錄調整。能和過去比較的項目，會參考牠平常的表現。',
+ '今天的比重还会依它过去 14 个有效日的记录调整。能和过去比较的项目，会参考它平常的表现。',
+ 'Today’s weights use 14 prior days of reliable readings. Where the records are comparable, the score takes your pet’s usual patterns into account.',
+ 'これまでの有効な14日分の記録から、各項目の重みを調整します。条件がそろう項目は、この子の普段の様子と比べます。',
+ '이전 14일의 유효한 기록에 따라 비중을 조정해요. 같은 조건에서 측정한 기록이 충분하면 평소 모습과 비교해요.'):
+ L('目前採用基礎比重。累積 14 天清楚的心跳和呼吸紀錄後，從隔天起自動調整。','目前采用基础比重。累积 14 天清晰的心跳和呼吸记录后，从次日起自动调整。','For now, standard weights apply. They adjust automatically the day after 14 days of reliable heart and breathing records are available.','今は基本の重みを使います。心拍と呼吸の有効な記録が14日分そろった翌日から自動で調整します。','지금은 기본 비중을 사용해요. 심박과 호흡 기록이 14일분 모인 다음 날부터 비중을 자동으로 조정해요.');
+ const desc=stage+' '+L(
  '心跳和呼吸對總分的影響最大。單項分數偏低時，總分會有上限，以免其他高分掩蓋需要留意的變化。',
  '心跳和呼吸对总分的影响最大。单项分数偏低时，总分会有上限，以免其他高分掩盖需要留意的变化。',
  'Heart rate and breathing carry the most weight. Low scores can limit the total so a drop in one area is easier to notice.',

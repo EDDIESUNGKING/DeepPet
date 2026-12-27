@@ -7,8 +7,8 @@ let db=null, loading=null;
 const fp=p=>JSON.stringify(Object.entries(p||{}).filter(([k])=>!['name','nameEn','photo','dpPhotoConfirmed','chestCm','neckCm','agePrecision'].includes(k)).sort(([a],[b])=>a.localeCompare(b)));
 const validDate=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d+'T12:00:00Z'))&&new Date(Date.parse(d+'T12:00:00Z')).toISOString().slice(0,10)===d;
 function today(){return typeof iso==='function'&&typeof localDate==='function'?iso(localDate()):new Date(Date.now()+8*3600000).toISOString().slice(0,10);}
-function key(d,p,prior){try{const U=root.DeepPetUnifiedDeep,C=root.DeepPetMiloAdaptiveScores;if(!validDate(d)||d>today()||!Array.isArray(prior)||!prior.every(x=>validDate(x)&&x<d&&C?.usesFixture(x))||!C?.usesFixture(d)||!(root.DeepPetShowroomMode===true&&root.DeepPetPresentationMode299?.eligible?.(0)===true||root.DeepPetLafaPrecomputed?.matchesSource?.()===true)||root.DeepPetLafaWave23?.source!=='synthetic-waveform-lafa'||U?.version!=='10.232-audit')return null;
- let anchor=root.localStorage.getItem('dp-initial-anchor-v1:synthetic:0');const a=U.storedAnchor('synthetic:0');
+function key(d,p,prior){try{const U=root.DeepPetUnifiedDeep,C=root.DeepPetMiloAdaptiveScores;if(!validDate(d)||d>today()||!Array.isArray(prior)||!prior.every(x=>validDate(x)&&x<d&&C?.usesFixture(x))||!C?.usesFixture(d)||!(root.DeepPetShowroomMode===true&&root.DeepPetPresentationMode299?.eligible?.(0)===true||root.DeepPetLafaPrecomputed?.matchesSource?.()===true)||root.DeepPetLafaWave23?.source!=='synthetic-waveform-lafa'||U?.version!=='10.232-audit-r62')return null;
+ let anchor=root.localStorage.getItem('dp-initial-anchor-v62:synthetic:0');const a=U.storedAnchor('synthetic:0');
  // An anchor established on/after a historical day cannot affect that day;
  // The engine ignores any stored anchor dated on or after the requested day.
  if(!a||a.lastDate>=d)anchor=null;
@@ -54,7 +54,7 @@ function rejectAcceptance(reason){acceptanceError=reason;return false;}
 // Decode and validate it once, rather than encoding and decoding it again at startup.
 const preparedValues=new WeakMap();
 function unpackStartup(e,d){try{if(root.DeepPetInternalPartner313!==true||root.DeepPetShowroomMode!==true||typeof state==='undefined'||state.emptyPreview||state.dpExternalPublic||Number(state.dog)!==0||root.DeepPetPresentationMode299?.eligible?.(0)!==true||!e||e.date!==d||e.viewVersion!==259||!Array.isArray(e.offsets))return null;const v=decodeAdapter(e,decode(e,d));if(!v||!validView(v.fixtureView,d))return null;preparedValues.set(v,e);return v;}catch{return null;}}
-function accept(d,p,prior,m,before,after,v){acceptanceError=null;try{const anchorKey='dp-initial-anchor-v1:synthetic:0';
+function accept(d,p,prior,m,before,after,v){acceptanceError=null;try{const anchorKey='dp-initial-anchor-v62:synthetic:0';
  if(root.localStorage.getItem(anchorKey)!==before)return rejectAcceptance('anchor-before-mismatch');
  if(!key(d,p,prior))return rejectAcceptance('cache-input-ineligible');
  if(m?.date!==d||m.petId!=='0'||!Array.isArray(m.rest?.timeline))return rejectAcceptance('model-identity');

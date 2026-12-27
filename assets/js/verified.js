@@ -4415,25 +4415,28 @@ function dp59LafaReferenceView(){
  if(!ref||!Array.isArray(ref.priorDates)||!ref.priorDates.length||ref.priorDates.length>14||ref.validPriorDays!==ref.priorDates.length)return null;
  const history=window.DP47.healthHistory(0);
  if(history.some(h=>h.source==='real'))return null;
- const scores=new Map(history.filter(h=>h.source==='synthetic'&&Number.isFinite(h.score)).map(h=>[h.date,h.score]));
+ const scores=new Map(history.filter(h=>h.source==='synthetic').map(h=>[h.date,h.score]));
  const dates=[...new Set(ref.priorDates)].sort(),earliest=window.DeepPetUnifiedDeep.dateAdd(today,-45);
- if(!scores.has(today)||dates.length!==ref.validPriorDays||dates.some(d=>d>=today||d<earliest||!calc.usesFixture(d)||!scores.has(d)))return null;
- const records=dates.map(date=>({date,score:scores.get(date)}));
+ if(!scores.has(today)||dates.length!==ref.validPriorDays||dates.some(d=>d>=today||d<earliest||!calc.usesFixture(d)))return null;
+ // Valid vital-sign days may lack HRV or a comparable recovery episode.
+ // Do not invent a daily health value or discard the whole reference.
+ const records=dates.map(date=>({date,score:scores.get(date)??null}));
+ const values=records.map(r=>r.score).filter(Number.isFinite);
  const ready=ref.ready===true&&dates.length===14;
  return {sample59:true,ready,todayPersonalizationReady:ready,days:records.length,window:records,
-   updatedOn:dates.at(-1),windowStart:dates[0],average:Math.round(records.reduce((n,row)=>n+row.score,0)/records.length)};
+   updatedOn:dates.at(-1),windowStart:dates[0],scoredDays:values.length,average:values.length?Math.round(values.reduce((n,v)=>n+v,0)/values.length):null};
 }
 function dp59BaselineView(){return dp59LafaReferenceView()||baselineProfile();}
 function dp59SampleLabel(){return dp48BL('LAFA 範例','LAFA 示例','LAFA example','LAFA の例','LAFA 예시');}
 function dp59SampleTrendCaption(b){
- const n=b.days;
- return dp48BL(`${n} 天平均健康分數`,`${n} 天平均健康分数`,`${n}-day average score`,`${n}日間の平均スコア`,`${n}일 평균 점수`)+' · '+b.average+'/100';
+ const n=b.scoredDays;
+ return n?dp48BL(`${n} 天平均健康分數`,`${n} 天平均健康分数`,`${n}-day average score`,`${n}日間の平均スコア`,`${n}일 평균 점수`)+' · '+b.average+'/100':dp62MissingMean();
 }
-function dp59SampleMean(b){
- const n=b.days;
- return dp48BL(`這是計入基準的 ${n} 天健康狀態平均分數。`,`这是计入基准的 ${n} 天健康状态平均分数。`,
-  `Average health score across the ${n} days used for this baseline.`,
-  `基準に使った${n}日分の健康状態の平均スコアです。`,`기준에 포함된 ${n}일의 평균 건강 점수예요.`);
+function dp62MissingMean(){return dp48BL('有六項完整分數後才會顯示平均。','有六项完整分数后才会显示平均。','The average needs days with all six scores.','6項目がそろった日から平均を表示します。','여섯 항목의 점수가 모두 있는 날부터 평균을 표시해요.');}
+function dp62MeanNote(n){
+ return n?dp48BL(`基準紀錄中有 ${n} 天具備全部六項分數。這裡顯示這些日子的平均健康分數。`,`基准记录中有 ${n} 天具备全部六项分数。这里显示这些日子的平均健康分数。`,
+  `This average uses the ${n} baseline days with all six scores.`,
+  `基準に使った日のうち6項目がそろった${n}日分の平均スコアです。`,`기준 기록 중 여섯 항목이 모두 있는 ${n}일의 평균 건강 점수예요.`):dp62MissingMean();
 }
 function dp58BaselineDayStatus(counted){
  return counted?dp48BL('已計入基準','已计入基准','Included in baseline','基準に使用','기준에 포함'):dp48BL('未計入基準','未计入基准','Not included in baseline','基準の対象外','기준에 미포함');
@@ -4589,6 +4592,10 @@ function legacyBaselineProfile(){
    sd:blend('sd'),rm:blend('rm'),rr:blend('rr')};
 }
 // One baseline presentation for the same model used in daily scoring. Preserve existing UI markup.
+// The measured bundle replaces its days array on a revision, owner, age,
+// mass, birth date, device history or evidence change. Keep only the
+// lightweight references for repeated reads in one calendar day.
+const dp62MeasuredReferences=new WeakMap();
 function baselineProfile(){
  const U=window.DeepPetUnifiedDeep,pet=state.dog,profile=currentDog(),today=iso(localDate());
  if(!U||typeof U.baselineEligible!=='function')return legacyBaselineProfile();
@@ -4599,8 +4606,17 @@ function baselineProfile(){
   const rows=demoRecords(pet),get=d=>unifiedGalleryInput(pet,d),dates=rows.map(x=>x.date),cached=dpGalleryPreparedBaseline.get(pet+"|"+dpGalleryRevision(pet)),ref=cached?.ref??U.reference(profile,today,get,dates,"synthetic:"+pet),progress=cached?.progress??U.reference(profile,U.dateAdd(today,1),get,dates,"synthetic:"+pet);
   return dpCanonicalBaselineView(ref,progress,profile,progress.priorDates.map(date=>rows.find(r=>r.date===date)||{date}));}
  // For measured profiles, use the exact de-duplicated dates returned by the canonical engine.
- const daily=window.DeepPetSignalScoring?.getDaily?.(pet)||[],features=window.DeepPetSignalScoring?.getFeatures?.(pet)||[],allowed=new Set(daily.filter(x=>x?.unified).map(x=>x.date)),by=new Map(features.filter(x=>allowed.has(x?.date)&&Array.isArray(x.unifiedRows)).map(x=>[x.date,x]));
- const inputs=new Map(),get=d=>{if(!inputs.has(d))inputs.set(d,U.fromRows(d,by.get(d)?.unifiedRows||[]));return inputs.get(d);};const dates=[...by.keys()],ref=U.reference(profile,today,get,dates,"sdk:"+String(profile.publicId??pet)),progress=U.reference(profile,U.dateAdd(today,1),get,dates,"sdk:"+String(profile.publicId??pet));
+ const daily=window.DeepPetSignalScoring?.getDaily?.(pet)||[],features=window.DeepPetSignalScoring?.getFeatures?.(pet)||[],allowed=new Set(daily.filter(x=>x?.unified).map(x=>x.date)),by=new Map(features.filter(x=>allowed.has(x?.date)&&(x.sdkPayload||Array.isArray(x.unifiedRows))).map(x=>[x.date,x]));
+ const dates=[...by.keys()],key="sdk:"+String(dpPetId(pet)),stamp=today+'|'+key;
+ let refs=dp62MeasuredReferences.get(features);
+ if(!refs||refs.stamp!==stamp){
+  const inputs=new Map(),get=d=>{if(!inputs.has(d))inputs.set(d,U.fromRows(d,by.get(d)?.unifiedRows||[]));return inputs.get(d);};
+  const current=daily.find(x=>x?.date===today&&x.unified?.date===today&&by.has(today));
+  const ref=current?.unified?.ref??U.reference(profile,today,get,dates,key);
+  const progress=U.reference(profile,U.dateAdd(today,1),get,dates,key);
+  refs={ref,progress,stamp};dp62MeasuredReferences.set(features,refs);
+ }
+ const {ref,progress}=refs;
  const result=dpCanonicalBaselineView(ref,progress,profile,progress.priorDates.map(date=>({date})));if(!dates.length){for(const k of ['hr','heart','breath','rr','sleep']){result[k]=null;result.referenceSources[k]='none';}}return result;}
 function dpCanonicalBaselineView(ref,progress,profile,windowRows){
  const g=window.DeepPetUnifiedDeep.group(profile),group={hr:g.hr,heart:g.hr,breath:g.rr,rr:g.rr,sleep:g.night+g.day,recovery:null,rm:null,sd:null},personal={hr:ref.personalObservedHr,heart:ref.personalObservedHr,breath:ref.personalObservedRr,rr:ref.personalObservedRr,sleep:Number.isFinite(ref.personalBehavior?.night)&&Number.isFinite(ref.personalBehavior?.day)?ref.personalBehavior.night+ref.personalBehavior.day:null,recovery:null,rm:null,sd:null};
@@ -4634,37 +4650,29 @@ function baselineDetail(){const b=dp59BaselineView(),days=Math.min(14,b.days),ph
  ${dp48Guide(b)}
  ${b.updatedOn?'<p class="dp48-baseline-dates">'+dp48BL('最近收集日期','最近收集日期','Latest day recorded','最終記録日','최근 기록일')+' · '+(dpUsesRealMeasurements()?b.updatedOn:window.DP54Date.display(b.updatedOn))+'</p>':''}
  ${!b.sample59&&(days||dpUsesRealMeasurements())?qualityAuditCard():''}<h4>${b.sample59?dp48BL('基準紀錄','基准记录','Baseline records','基準に使う記録','기준 기록'):dp48BL('本月基準紀錄','本月基准记录','This month’s baseline records','今月の基準の記録','이번 달 기준 기록')}</h4>${qualityDayGrid(b)}
- ${days>0?`<div class="baseline-summary-grid dp-baseline-mean-cards"><div class="dp-baseline-mean-card"><small>${dp48BL('近期紀錄','近期记录','Recent records','最近の記録','최근 기록')}</small>${dpDotScore(b.sample59?b.average:dpBaselineAverageScore(),'health')}<b>${dp48BL('近期平均分數','近期平均分数','Average score','平均スコア','평균 점수')}</b></div><div class="dp-baseline-stage-card"><small>${dp48BaselineTitle()}</small><strong>${b.ready?dp48BL('已建立','已建立','Ready','作成済み','완료'):dp48BL('自動收集中','自动收集中','Learning','自動集計中','자동 수집 중')}</strong><span class="dp-baseline-stage-count">${dp48Collected(days)}</span></div></div>
- <p class="baseline-mean-explain">${b.sample59?dp59SampleMean(b):dpBaselineAverageExplanation()}</p>`:''}</div>`}
-// The baseline uses the same last 14 VALID// The baseline uses the same last 14 VALID recording dates for both score families.
-// Read the actual post-fusion/alert daily scoring engine; do not recompute a
-// competing mean of three cards or a legacy rhythm score on this page.
-function dpBaselineAverageStats(){
- const validRecords=baselineProfile().window,all=demoRecords(state.dog),daily=globalThis.DeepPetSignalScoring?.getDaily?.(state.dog)||[];
- // Daily scores may be sparse or returned in a different order after genuine
- // sensor uploads. Join on an ISO date, never on a fixture array index.
- const byDate=new Map(daily.filter(x=>x&&typeof x.date==='string').map(x=>[x.date,x.scores]));
- const pairs=validRecords.map(r=>{
-   const idx=all.findIndex(x=>x.date===r.date);
-   if(idx<0)return null;
-   const phys=byDate.get(r.date)?.physiol;
-   const rhythm=byDate.get(r.date)?.rhythm;
-   return Number.isFinite(phys)&&Number.isFinite(rhythm)?{phys,rhythm}:null;
- }).filter(Boolean);
- if(!pairs.length)return {days:0,phys:null,rhythm:null,combined:null};
- const mean=key=>pairs.reduce((a,v)=>a+v[key],0)/pairs.length;
- const phys=mean('phys'),rhythm=mean('rhythm');
- return {days:pairs.length,phys,rhythm,combined:.70*phys+.30*rhythm};
+ ${days>0?`<div class="baseline-summary-grid dp-baseline-mean-cards"><div class="dp-baseline-mean-card"><small>${dp48BL('近期紀錄','近期记录','Recent records','最近の記録','최근 기록')}</small>${dpDotScore(b.sample59?b.average:dpBaselineAverageStats(b).combined,'health')}<b>${dp48BL('近期平均分數','近期平均分数','Average score','平均スコア','평균 점수')}</b></div><div class="dp-baseline-stage-card"><small>${dp48BaselineTitle()}</small><strong>${b.ready?dp48BL('已建立','已建立','Ready','作成済み','완료'):dp48BL('自動收集中','自动收集中','Learning','自動集計中','자동 수집 중')}</strong><span class="dp-baseline-stage-count">${dp48Collected(days)}</span></div></div>
+ <p class="baseline-mean-explain">${dp62MeanNote(b.sample59?b.scoredDays:dpBaselineAverageStats(b).days)}</p>`:''}</div>`}
+// A qualifying monitoring day is distinct from a day with all six scores.
+// All score averages and points use the date-specific weights and safety cap.
+function dp62ScoresForWindow(b){
+ const history=window.DP47?.healthHistory?.(state.dog)||[];
+ const byDate=new Map(history.map(x=>[x.date,x]));
+ const seen=new Set(),out=[];
+ for(const row of b.window||[]){
+  if(!row?.date||seen.has(row.date))continue;
+  seen.add(row.date);
+  const r=byDate.get(row.date);
+  const eligible=!dpUsesRealMeasurements(state.dog)||r?.source==='real';
+  out.push({date:row.date,value:eligible&&Number.isFinite(r?.score)?r.score:null});
+ }
+ return out.slice(-14);
 }
-function dpBaselineAverageScore(){const s=dpBaselineAverageStats();return s.combined===null?null:dpOwnerQualityValue(s.combined);}
-function dpBaselineAverageExplanation(){
- const x=dpBaselineAverageStats();
- if(state.lang==='ja')return x.days?('過去'+x.days+'日分の平均スコアです。ホームではその日のスコアを表示します。'):'平均を表示できる記録がまだありません。';
- if(!x.days)return label3('尚無有效監測日，暫不顯示綜合平均。','No valid monitoring days yet.','아직 유효 측정일이 없습니다.');
- return label3(`本頁為最近 ${x.days} 個有效監測日的綜合平均，不是今天的分數；因此可能與首頁「今日總結」不同。`,`This is the combined average across the latest ${x.days} valid days, not today's score. It may differ from Home's daily summary.`,`최근 유효 측정 ${x.days}일의 종합 평균이며, 오늘 점수와 다를 수 있습니다.`);
+function dpBaselineAverageStats(b=dp59BaselineView()){
+ const a=dp62ScoresForWindow(b).map(x=>x.value).filter(Number.isFinite);
+ return {days:a.length,combined:a.length?Math.round(a.reduce((n,v)=>n+v,0)/a.length):null};
 }
 function dpBaselineStandalonePage(){
- const empty=selectedBlank()||((dp58FreshPet()||isFreePet()||Number(state.dog)>=15)&&!(globalThis.DeepPetSignalScoring?.getDaily?.(state.dog)||[]).some(x=>Number.isFinite(x?.scores?.physiol)));
+ const empty=selectedBlank()||((dp58FreshPet()||isFreePet()||Number(state.dog)>=15)&&!baselineProfile().days&&!(globalThis.DeepPetSignalScoring?.getDaily?.(state.dog)||[]).some(x=>x?.unified?.ref));
  if(empty){
   const txt=dp48Collected(0);
   return `<div class="app-pad dp-independent-page dp-baseline-standalone dp938-empty-baseline"><header class="dp-independent-head"><button data-action="baseline-page-back" aria-label="Back">←</button><b>${dp48BaselineTitle()}</b></header><section class="card"><h3>${dp48BaselineTitle()}</h3>${dp48AutoLine(false)}<div class="dp938-empty-baseline-score">${dpDotScore(null,'health')}<div><b>${txt}</b><small></small></div></div><h4>${dp48BL("本月基準紀錄","本月基准记录","This month’s baseline records","今月の基準の記録","이번 달 기준 기록")}</h4><div class="quality-days-grid">${Array.from({length:14},(_,i)=>{const date=iso(dateAdd(localDate(),i-13));return `<span class="dp938-no-day"><small>${date.slice(5)}</small><strong>—</strong></span>`}).join('')}</div><section class="quality-audit dp938-empty-quality"><h4>${label3('本次量測品質','Current recording quality','현재 측정 품질')}</h4><div class="quality-audit-grid">${[['有效量測時長','Duration'],['波形貼合估計','Contact'],['活動干擾比例','Motion'],['有效心搏間期','Clean beats']].map(([zh,en])=>`<div class="quality-audit-item"><small>${label3(zh,en,en)}</small><strong>N/A</strong></div>`).join('')}</div><p>${txt} · ${label3('未測量不視為零分或失敗','Unmeasured is not a failed or zero score','미측정은 실패나 0점이 아닙니다')}</p></section></section><div class="footer-space"></div></div>`;
@@ -5680,16 +5688,16 @@ function dpOwnerGpsHome(){
 function dp48BL(tw,cn,en,ja,ko){return ({zht:tw,zh:cn,en,ja,ko})[state.lang]||en;}
 function dp48BaselineTitle(){return dp48BL('14 天個體健康基準','14 天个体健康基准','14-day personal baseline','この子の14日間の健康基準','우리 아이의 14일 건강 기준');}
 function dp48Auto(done=false){
- return done?dp48BL('DeepPet 已自動建立牠的日常基準。照常佩戴項圈，基準會隨紀錄更新，不用手動設定。','DeepPet 已自动建立它的日常基准。照常佩戴项圈，基准会随记录更新，不用手动设置。','DeepPet has learned your pet’s usual patterns. As your pet wears the collar, the baseline updates automatically. No manual setup is needed.','この子の普段の状態がわかりました。いつも通り首輪を着けていれば、基準は自動で更新されます。手動の設定は不要です。','평소 상태를 바탕으로 기준을 만들었어요. 평소처럼 목걸이를 착용하면 자동으로 갱신돼요. 직접 설정할 필요가 없어요.'):
- dp48BL('連接項圈並照常佩戴，DeepPet 會自動記錄心跳和呼吸。累積 14 天的紀錄就能自動建立基準，不用手動設定或填寫。','连接项圈并照常佩戴，DeepPet 会自动记录心跳和呼吸。累计 14 天的记录就能自动建立基准，不用手动设置或填写。','As your pet wears the paired collar, DeepPet automatically learns their usual heart rate and breathing over 14 recorded days. No manual setup or logging needed.','首輪を接続していつも通り着けるだけで、DeepPet が心拍と呼吸を自動で記録します。14日分の記録からこの子の普段の状態を学びます。手動の設定や入力は不要です。','목걸이를 연결해 평소처럼 착용하면 DeepPet이 심박과 호흡을 자동으로 기록해요. 14일치 기록을 모아 평소 상태를 파악해요. 직접 설정하거나 입력할 필요가 없어요.');
+ return done?dp48BL('已累積 14 天可用紀錄。從隔天起，DeepPet 會自動和牠平常的心跳、呼吸比較，並持續更新基準。','已累积 14 天可用记录。从次日起，DeepPet 会自动和它平常的心跳、呼吸比较，并持续更新基准。','After 14 valid days, DeepPet starts comparing your pet’s heart rate and breathing with their usual patterns the next day. The baseline updates automatically.','有効な記録が14日分そろいました。翌日から普段の心拍や呼吸と比べ、基準を自動で更新します。','유효한 기록 14일분이 모였어요. 다음 날부터 평소 심박과 호흡을 비교하고 기준을 자동으로 갱신해요.'):
+ dp48BL('照常佩戴項圈，DeepPet 會自動收集心跳和呼吸紀錄。累積 14 個有效日後，從隔天起和牠自己的紀錄比較，不用手動設定。','照常佩戴项圈，DeepPet 会自动收集心跳和呼吸记录。累积 14 个有效日后，从次日起和它自己的记录比较，不用手动设置。','Keep the collar on as usual. DeepPet records heart rate and breathing automatically. Comparisons with your pet’s own readings begin the day after 14 valid days.','普段通り首輪を着けるだけで、心拍と呼吸を自動記録します。14日分そろった翌日から、この子の普段の記録と比べます。','목걸이를 평소처럼 착용하면 심박과 호흡을 자동으로 기록해요. 유효한 기록이 14일분 모인 다음 날부터 평소 기록과 비교해요.');
 }
 function dp48AutoLine(done){return '<span class="dp48-baseline-auto" data-user-text="true">'+dp48Auto(done)+'</span>';}
 function dp48Collected(n){return dp48BL('已收集 '+n+'/14 天','已收集 '+n+'/14 天',n+'/14 days recorded',n+'/14日分を記録',n+'/14일 기록 완료');}
 function dp48Guide(b){
  const days=Math.min(14,b.days),ready=b.ready&&days>=14;
  const title=ready?dp48BL('已掌握平常的狀態','已掌握平常的状态','Usual patterns learned','普段の状態を把握しました','평소 상태를 파악했어요'):dp48BL('正在了解牠的日常','正在了解它的日常','Learning your pet’s routine','普段の状態を学習中','평소 상태를 배우고 있어요');
- const how=dp48BL('近 45 天內，當天有足夠清楚的項圈紀錄就算一天。這 14 天可以不連續。','近 45 天内，当天有足够清晰的项圈记录就算一天。这 14 天可以不连续。','Each day with enough clear collar readings in the last 45 days counts. The 14 days can be spread out.','直近45日間のうち、首輪できちんと記録できた日を数えます。14日間は連続していなくても大丈夫です。','최근 45일 중 목걸이로 충분히 측정된 날을 세요. 14일이 연속일 필요는 없어요.');
- const use=dp48BL('基準記下牠平常的心跳和呼吸，幫你看出哪裡和平常不同。','基准记录它平常的心跳和呼吸，帮你看出哪里和平常不同。','The baseline helps you spot changes in your pet’s usual heart rate and breathing.','普段の心拍や呼吸を基準にすると、いつもと違う変化に気づきやすくなります。','평소 심박과 호흡을 기준으로 달라진 점을 살펴볼 수 있어요.');
+ const how=dp48BL('取近 45 天內最近 14 個有效日，可以不連續。每天要錄到足夠的安靜時段。佩戴太短、訊號不清或心跳與呼吸明顯異常的日子會略過。','取近 45 天内最近 14 个有效日，可以不连续。每天要录到足够的安静时段。佩戴太短、信号不清或心跳与呼吸明显异常的日子会跳过。','DeepPet uses the latest 14 reliable days in the last 45. They can be spread out. Days without enough rest readings, with poor signals or with marked changes in heart rate or breathing may be skipped.','直近45日間で安静時の記録が十分な14日分を使います。連続していなくても大丈夫です。装着時間が短い日や信号が弱い日、心拍・呼吸に大きな異常がある日は除きます。','최근 45일 중 안정 시 기록이 충분한 최근 14일을 사용해요. 연속일 필요는 없어요. 착용 시간이 짧거나 신호가 약한 날, 심박이나 호흡에 큰 이상이 있는 날은 제외해요.');
+ const use=dp48BL('先依年齡、體重和可用的品種資料估算。之後會參考牠平常的表現調整分數和比重。睡眠、精力、HRV 和恢復各自需要足夠的同類紀錄。','先依年龄、体重和可用的品种资料估算。之后会参考它平常的表现调整分数和比重。睡眠、精力、HRV 和恢复各自需要足够的同类记录。','Starting estimates use age, weight and available breed information. Your pet’s patterns then help adjust scores and weights. Sleep, energy, HRV and recovery each need enough comparable records.','最初は年齢・体重と利用できる品種情報を参考にします。その後、普段の様子に合わせて点数と重みを調整します。睡眠・活力・HRV・回復には、それぞれ比較できる記録が必要です。','처음에는 나이, 체중, 이용 가능한 품종 정보를 참고해요. 이후 평소 기록에 따라 점수와 비중을 조절해요. 수면, 활력, HRV, 회복은 각각 비교할 기록이 충분해야 해요.');
  return `<div class="baseline-stage-head"><div><div class="${b.sample59?'dp59-sample-label':'eyebrow'}"${b.sample59?' data-user-text="true" style="font-size:12px;font-weight:650;color:#327168;margin-bottom:3px"':''}>${b.sample59?dp59SampleLabel():dp48BL('自動建立','自动建立','Automatic setup','自動作成','자동 설정')}</div><h3>${title}</h3></div><div class="baseline-days-large">${days}<small>/14</small></div></div>
  <div class="baseline-progress-track" role="progressbar" aria-label="${dp48BaselineTitle()}" aria-valuemin="0" aria-valuemax="14" aria-valuenow="${days}"><i style="width:${Math.round(days/14*100)}%"></i></div>
  <div class="baseline-phase-status">${dp48AutoLine(ready)}</div>
@@ -5859,6 +5867,19 @@ function chart(values,label,unit,color='#725fe2',kind='',observedDates=null){
 // V10.74: gallery and real readings have mutually exclusive provenance.
 // An owner/SDK record must NEVER fall back to a generated gallery minute.
 const DP_L=t=>label3(...t);
+// Only cache the minute projection. The identity comes from the canonical
+// measured bundle, whose candidates are replaced on evidence/profile edits.
+const dpSdkMinuteCache62=new WeakMap();
+function dpSdkMinuteView62(row,date){
+ if(!row||row.date!==date)return null;
+ let view=dpSdkMinuteCache62.get(row);
+ if(!view){
+  const rows=row.unifiedRows;if(!Array.isArray(rows))return null;
+  view=window.DeepPetUnifiedDeep.fromRows(date,rows).map(({hr,rr,motion})=>({hr,rr,motion}));
+  dpSdkMinuteCache62.set(row,view);
+ }
+ return view;
+}
 function dpSignals(date,wanted=null){
  if(state.dog===0&&window.DeepPetLafaBackground258?.pendingRead?.()===true)return Object.fromEntries((wanted||["heart","breath","activity","rest"]).map(k=>[k,[]]));
  // LAFA Deep charts use exactly the same date-scoped source as scoreDay.
@@ -5874,7 +5895,7 @@ function dpSignals(date,wanted=null){
   return out;
  }
  // New SDK profiles render the same persisted timestamped evidence used by scoreDay.
- if(dpUsesRealMeasurements()&&state.dog!==0){const row=(window.DeepPetSignalScoring?.getFeatures(state.dog)||[]).find(x=>x?.date===date&&window.DeepPetSignalScoring?.isVerifiedWear?.(x));if(Array.isArray(row?.unifiedRows)){const a=window.DeepPetUnifiedDeep.fromRows(date,row.unifiedRows),keys=wanted||['heart','breath','activity','rest'],out={};if(keys.includes('heart'))out.heart=a.map(x=>x.hr);if(keys.includes('breath'))out.breath=a.map(x=>x.rr);if(keys.includes('activity'))out.activity=a.map(x=>x.motion);if(keys.includes('rest')){const v=window.DeepPetSignalScoring.getDaily(state.dog).find(x=>x?.date===date)?.unified?.rest;out.rest=v?Array.from({length:1440},(_,i)=>v.timeline.find(x=>x.minute===i)?.resting===true?100:v.timeline.some(x=>x.minute===i)?0:null):[];}return out;}}
+ if(dpUsesRealMeasurements()&&state.dog!==0){const row=(window.DeepPetSignalScoring?.getFeatures(state.dog)||[]).find(x=>x?.date===date&&window.DeepPetSignalScoring?.isVerifiedWear?.(x));const a=dpSdkMinuteView62(row,date);if(a){const keys=wanted||['heart','breath','activity','rest'],out={};if(keys.includes('heart'))out.heart=a.map(x=>x.hr);if(keys.includes('breath'))out.breath=a.map(x=>x.rr);if(keys.includes('activity'))out.activity=a.map(x=>x.motion);if(keys.includes('rest')){const v=window.DeepPetSignalScoring.getDaily(state.dog).find(x=>x?.date===date)?.unified?.rest;out.rest=v?Array.from({length:1440},(_,i)=>v.timeline.find(x=>x.minute===i)?.resting===true?100:v.timeline.some(x=>x.minute===i)?0:null):[];}return out;}}
  if(state.tab==='deep'&&dpUsesRealMeasurements())return Object.fromEntries((wanted||['heart','breath','activity','rest']).map(k=>[k,[]]));
  const bridge=window.DeepPetSignalBridge;
  const realPet=dpUsesRealMeasurements();
@@ -6481,17 +6502,28 @@ function dpOwnerRecoveryComparison(row){
  if(!row||typeof row.date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(row.date)||!Number.isFinite(Date.parse(row.date+'T12:00:00Z'))||new Date(row.date+'T12:00:00Z').toISOString().slice(0,10)!==row.date)return null;
  const daily=window.DeepPetSignalScoring.getDaily(state.dog),record=daily.find(x=>x?.date===row.date),e=record?.unified?.details?.recovery;
  if(!e?.primary||!Number.isFinite(record.scores?.recovery))return null;
- const curr={...e.primary,count:e.events.length,average:e.drop};
- // Date-based, same-pet, prior seven calendar days only. Never infer an
- // earlier day from a positional UI index or compare future observations.
- const earliest=window.DeepPetUnifiedDeep.dateAdd(row.date,-7),byDate=new Map();
- for(const x of daily){if(!x?.date||x.date<earliest||x.date>=row.date||!Number.isFinite(x.scores?.recovery))continue;const p=x.unified?.details?.recovery?.primary;
-  if(p&&Number.isFinite(p.drop)&&Number.isFinite(p.intensity)&&Number.isFinite(curr.intensity)&&Math.abs(p.intensity-curr.intensity)<=30)byDate.set(x.date,p.drop);}
- const previous=[...byDate.values()],reference=previous.length>=3?previous.reduce((a,b)=>a+b,0)/previous.length:null;
- const diff=reference===null?null:curr.average-reference;
- // Historical comparison is descriptive; the score is the actual selected
- // 120-second event score, not a deviation from the historical average.
- return {...curr,score:record.scores.recovery,reference,diff,comparisonDays:previous.length};
+ // The scored event is representative, not necessarily the daily mean.
+ // Compare like-for-like post-activity episodes on the accepted prior dates.
+ const m=record.unified,base=m.ref,selected=e.primary;
+ if(m.evidence?.complete?.recovery!==true||selected.mode!=='post-activity')return null;
+ const matches=x=>x?.mode==='post-activity'&&!!x.estimated===!!selected.estimated&&
+  Number.isFinite(x.drop)&&Number.isFinite(x.intensity)&&(x.intensity>=70)===(selected.intensity>=70);
+ const events=e.events.filter(matches);
+ if(!events.length)return null;
+ const mean=a=>a.reduce((n,v)=>n+v,0)/a.length;
+ const curr={...selected,count:events.length,average:mean(events.map(x=>x.drop))};
+ const prior=new Set(base?.ready?base.priorDates:[]),byDate=new Map(),U=window.DeepPetUnifiedDeep;
+ for(const x of daily){
+  if(!prior.has(x?.date)||x.date>=row.date||U.sourceKind(x)!==U.sourceKind(record)||
+     U.periodOwner(x)!==String(state.dog)||!x.unified?.evidence?.complete?.recovery)continue;
+  if(byDate.has(x.date)){byDate.set(x.date,null);continue;}
+  const a=x.unified.details.recovery.events.filter(r=>matches(r)&&Number.isFinite(r.score)&&r.score>=60);
+  byDate.set(x.date,a.length?mean(a.map(r=>r.drop)):null);
+ }
+ const values=[...byDate.values()].filter(Number.isFinite);
+ const applied=Number.isFinite(e.groupScore);
+ const reference=applied&&values.length>=10?mean(values):null;
+ return {...curr,score:record.scores.recovery,reference,diff:reference===null?null:curr.average-reference,comparisonDays:values.length,personalized:applied};
 }
 function dpOwnerRecoveryCurve(row,recovery){
  if(!recovery||state.range!==1)return '';
@@ -10977,12 +11009,18 @@ function fixSummaryAndPeriod(){
  // Every daily recovery score needs an explicit baseline and sample count.
  for(const el of root.querySelectorAll('.dp901-metric-card,.dp903-metric-card')){
   const title=(el.querySelector('h3')?.textContent||'').toLowerCase();
-  if(!/恢復情況|恢复情况|recovery status/.test(title)||el.querySelector('.dp911-recovery-label'))continue;
+  if(!/恢復情況|恢复情况|^recovery(?: status)?$|回復状態|회복 상태/.test(title.trim())||el.querySelector('.dp911-recovery-label'))continue;
   if(state.range!==1||state.detail)continue;
-  const row=demoRecords(state.dog).find(r=>r.date===deepChosenDate());if(!row)continue;
-  const idx=demoRecords(state.dog).indexOf(row);const rec=dpOwnerRecoveryComparison({...row,idx});
+  const rec=dpOwnerRecoveryComparison({date:deepChosenDate()});
+  if(!rec)continue;
   const info=document.createElement('p');info.className='dp911-recovery-label';
-  info.textContent=rec?L(`當天共記錄 ${rec.count} 次活動。休息兩分鐘後，心率平均下降 ${fmt(rec.average,1)} bpm；這一次下降 ${fmt(rec.drop,1)} bpm。${rec.reference===null?'尚未建立同強度的過往比較基準，暫不評分。':`相近活動歷史平均 ${fmt(rec.reference,1)} bpm。`}`,`当天共记录 ${rec.count} 次活动。休息两分钟后，心率平均下降 ${fmt(rec.average,1)} bpm；这一次下降 ${fmt(rec.drop,1)} bpm。${rec.reference===null?'尚未有足够相近活动的历史基准，暂不评分。':`相近活动历史平均 ${fmt(rec.reference,1)} bpm。`}`,`After ${rec.count} recorded activities, the average two-minute drop in heart rate was ${fmt(rec.average,1)} bpm; drop this time ${fmt(rec.drop,1)} bpm. ${rec.reference===null?'No comparable baseline yet—score withheld.':`Comparable historical mean ${fmt(rec.reference,1)} bpm.`}`,`기록된 활동 ${rec.count}회, 평균 ${fmt(rec.average,1)} bpm.`,`記録した活動 ${rec.count} 回、平均 ${fmt(rec.average,1)} bpm。`):L('今天沒有足夠的兩分鐘恢復紀錄。','今天没有足够的两分钟恢复记录。','No valid 2-minute recovery record today.','유효 회복 데이터 부족','有効な回復データが不足しています。');
+  const diff=fmt(Math.abs(rec.drop),1)+' bpm';
+  const change=rec.drop>0?L('下降 '+diff,'下降 '+diff,'fell by '+diff,diff+' 낮아졌어요',diff+' 下がりました'):
+   rec.drop<0?L('上升 '+diff,'上升 '+diff,'rose by '+diff,diff+' 높아졌어요',diff+' 上がりました'):
+    L('沒有變化','没有变化','was unchanged','그대로예요','変わりませんでした');
+  const note=rec.personalized?L('已參考牠過去類似活動後的恢復情況。','已参考它过去类似活动后的恢复情况。','This score includes recovery after similar past activities.','이전에 비슷한 활동을 한 뒤의 회복 기록을 반영했어요.','過去の似た運動後の回復も参考にしています。'):
+   L('目前用基礎標準評分，累積足夠的同類紀錄後會自動調整。','目前用基础标准评分，累积足够的同类记录后会自动调整。','The score uses a starting reference until there are enough similar records.','비슷한 기록이 충분히 모일 때까지 기본 기준으로 평가해요.','同じ条件の記録がそろうまでは基本の目安で評価します。');
+  info.textContent=L('這次活動結束兩分鐘後，心率'+change+'。','这次活动结束两分钟后，心率'+change+'。','Two minutes after this activity, heart rate '+change+'. ','활동을 마친 지 2분 뒤 심박수가 '+change+'. ','この運動を終えて2分後、心拍数は'+change+'。')+note;
   el.append(info);
  }
 }
@@ -11322,7 +11360,7 @@ function fromWaveformChunks(chunks,{date=null,profile={},hoursObserved=null,plan
    const hb=intervals(ht,hs,.195,3),rb=intervals(rt,rs,.495,20),seconds=Math.floor(elapsed),coverage=new Float64Array(seconds),hSum=new Float64Array(seconds),rSum=new Float64Array(seconds),motion=new Float64Array(seconds),available=new Float64Array(seconds);motion.fill(NaN);
    for(let t=0;t<seconds;t++){let q=0,ok=true;for(let k=t*20;k<(t+1)*20;k++){if(!finite(hs[k])||!finite(rs[k])||!finite(ms[k])){ok=false;break;}q+=ms[k]*ms[k];}if(ok)motion[t]=Math.sqrt(q/20)*scale;}
    let i=0,j=0;while(i<hb.length&&j<rb.length){const h=hb[i],r=rb[j],lo=Math.max(h[0],r[0]),hi=Math.min(h[1],r[1]);for(let k=Math.max(0,Math.floor(lo));k<Math.min(seconds,Math.ceil(hi));k++){if(!finite(motion[k])||motion[k]>=119)continue;const n=Math.max(0,Math.min(hi,k+1)-Math.max(lo,k));coverage[k]+=n;if(n>0)available[k]=Math.max(available[k],start+elapsed); /* retrospective whole-block QC and gap checking; do not backdate live evidence */hSum[k]+=n*h[2];rSum[k]+=n*r[2];}if(h[1]<=r[1])i++;else j++;}
-   for(let t=0;t<seconds;){const span=1,ok=[];for(let k=t;k<t+span;k++)if(coverage[k]>=.9995)ok.push(k);if(ok.length){const h=mean(ok.map(k=>hSum[k]/coverage[k])),r=mean(ok.map(k=>rSum[k]/coverage[k])),m=mean(ok.map(k=>motion[k]));const at=start+ok[0],clock=String(Math.floor(at/3600)).padStart(2,'0')+':'+String(Math.floor(at/60)%60).padStart(2,'0')+':'+String(at%60).padStart(2,'0');unifiedRows.push({ts:date+'T'+clock,hr:h,rr:r,motion:m,seconds:ok.length,secondOffsets:ok.map(k=>(start+k)%60),source:'sdk',rateWindowSeconds:1,availableSecond:available[ok[0]],peakProvenance:allVerified?'verified-beat-timestamps':'engineering-peak-detector'});}t+=span;}
+   for(let t=0;t<seconds;){const span=1,ok=[];for(let k=t;k<t+span;k++)if(coverage[k]>=.9995)ok.push(k);if(ok.length){const h=mean(ok.map(k=>hSum[k]/coverage[k])),r=mean(ok.map(k=>rSum[k]/coverage[k])),m=mean(ok.map(k=>motion[k]));const at=start+ok[0],clock=String(Math.floor(at/3600)).padStart(2,'0')+':'+String(Math.floor(at/60)%60).padStart(2,'0')+':'+String(at%60).padStart(2,'0');unifiedRows.push({ts:date+'T'+clock,hr:h,rr:r,motion:m,seconds:ok.length,secondOffsets:ok.map(k=>(start+k)%60),source:'sdk',rateWindowSeconds:1,contactGood:true,qualityConfirmed:true,availableSecond:available[ok[0]],peakProvenance:allVerified?'verified-beat-timestamps':'engineering-peak-detector'});}t+=span;}
   };
   for(const w of all){const c=chunks[w.windowIndex],accepted=w.valid&&(c.wearConfirmed??wearConfirmed)===true&&(c.signalConfirmed??signalConfirmed)===true&&finite(c.motionScaleTo120)&&c.motionScaleTo120>0;
    if(!accepted){flush();continue;}const prev=block.at(-1);if(prev&&(Math.abs(w.startLocalMinute*60-(prev.startLocalMinute*60+prev.quality.durationSec))>.001||chunks[prev.windowIndex].motionScaleTo120!==c.motionScaleTo120||block.reduce((n,z)=>n+z.quality.durationSec,0)+w.quality.durationSec>600))flush();block.push(w);}
@@ -11671,7 +11709,7 @@ function periodScores(results,range,asOfDate=null){
  return {days:n,validDays:xs.filter(x=>safeScore(x?.scores?.physiol)).length,observedDays:xs.length,
   minQualifiedDays:required,metricValidDays,rangeStart:last?new Date(anchor-(n-1)*86400000).toISOString().slice(0,10):null,
   rangeEnd:last||null,scores:out,reason:ownerConflict?'mixed_pet_identity':null};}
-return {version:'research-2.4',weights,scoreDay,periodScores,calendarWindow,personalBaseline,biologicalAge,fromRaw,fromWaveformChunks,windowFeatures,fromMinuteDemo,intervalMetrics,peakTimes:seriesPeaks,weighted,grade,robustDeviation:robust,deviation:(x,ref,tol=.15)=>finite(x)&&finite(ref)&&ref>0?score(gauss((x-ref)/(Math.abs(ref)*tol))):null,valid:finite};
+return {version:'research-2.4',validBaselineWear,weights,scoreDay,periodScores,calendarWindow,personalBaseline,biologicalAge,fromRaw,fromWaveformChunks,windowFeatures,fromMinuteDemo,intervalMetrics,peakTimes:seriesPeaks,weighted,grade,robustDeviation:robust,deviation:(x,ref,tol=.15)=>finite(x)&&finite(ref)&&ref>0?score(gauss((x-ref)/(Math.abs(ref)*tol))):null,valid:finite};
 });
 
 
@@ -11683,6 +11721,21 @@ return {version:'research-2.4',weights,scoreDay,periodScores,calendarWindow,pers
  */
 (function(root,factory){const api=factory(root.DeepPetBCG);if(typeof module==='object'&&module.exports)module.exports=api;if(root)root.DeepPetSDK20Hz=api;})(typeof globalThis!=='undefined'?globalThis:this,function(A){
 'use strict';
+// The same daily engine serves an attached session and the recorded-day UI.
+// Historical heart interval metrics must come from the day they describe.
+function scoreRecord(d,owner,profile,by,get,priorDates,anchorKey){
+ const U=globalThis.DeepPetUnifiedDeep;
+ if(!U)throw Error('unified_score_engine_required');
+ const getHrv=date=>{
+  const row=by.get(date),h=row?.hrvWindow;
+  return row?.quality?.hrvValid===true&&h?.qualified===true&&h.measurementDate===date?
+   {...h,regularity:h.regularity??h.m?.regularity??null}:null;
+ };
+ const model=U.scoreDay({date:d.date,profile,get,priorDates,anchorKey,hrv:getHrv(d.date),getHrv});
+ model.petId=String(owner);model.dataProvenance='sdk-waveform-unified';
+ return {date:d.date,petId:String(owner),source:d.source,quality:{...d.quality},integrity:{realEvidenceValid:true},
+  scores:model.scores,unified:model,dataProvenance:'sdk-waveform-unified',requiresReingest:!d.sdkPayload&&!Array.isArray(d.unifiedRows)};
+}
 function createSession(profile={},opt={}){
  let date=null,chunks=[],days=[],closed=false,timelineVerified=true,gapSeconds=0,timeBasis=null;
  let wearWindows=[];const WINDOW=40;
@@ -11694,25 +11747,65 @@ function createSession(profile={},opt={}){
  // identifier: that would make two newly paired pets indistinguishable.
  const id=profile.petId??profile.id;
  if(id===undefined||id===null||String(id).trim()==='')throw Error('pet_identity_required');
- const identityClaims=[profile.petId,profile.ownerPetId,profile.profile?.petId].filter(x=>x!==null&&x!==undefined&&String(x).trim()!=='').map(String);
+ const uid=String(id),device=profile.deviceId;
+ const identityClaims=[profile.id,profile.petId,profile.ownerPetId,profile.petUid,profile.ownerPetUid,profile.profile?.petId].filter(x=>x!==null&&x!==undefined&&String(x).trim()!=='').map(String);
  if(new Set(identityClaims).size>1)throw Error('conflicting_session_pet_identity');
- // A live adapter can derive the 14-day baseline directly from persisted,
- // source-verified per-day SDK summaries. The native bridge may alternatively
- // supply its own provider; owner/source/quality checks are still mandatory.
- const verifiedHistory=Array.isArray(opt.verifiedHistory)?opt.verifiedHistory:
-  Array.isArray(profile.verifiedHistory)?profile.verifiedHistory:[];
- const referenceProvider=typeof opt.referenceProvider==='function'?opt.referenceProvider:
-  ({petId,context,at,date})=>globalThis.DeepPetSecondStream1045?.buildContextReference?.({
-   petId,context,at,date,history:verifiedHistory,profile})||null;
+ const supplied=Array.isArray(opt.verifiedHistory)?opt.verifiedHistory:Array.isArray(profile.verifiedHistory)?profile.verifiedHistory:[];
+ const bridge=globalThis.DeepPetSignalScoring;
+ const checkOwner=()=>{
+  if(typeof bridge?.resolveSdkOwner!=='function')return null;
+  const binding=bridge.resolveSdkOwner(uid,device);
+  if(!binding)throw Error('no_live_paired_session');
+  return binding;
+ };
+ const binding=checkOwner();
+ // The app's paired profile takes precedence over any adapter defaults. Never
+ // embed the supplied history in the next day's profile or copy it recursively.
+ profile={...profile,...binding?.profile,id,petId:id,deviceId:device};
+ delete profile.verifiedHistory;
+ const ownerDays=binding?.days??[];
+ const eligible=d=>d?.source==='20hz-waveform'&&A.validBaselineWear(d)&&
+  (d.sdkPayload?.count>0||Array.isArray(d.unifiedRows)&&d.unifiedRows.length>0)&&(!profile.birthDate||d.date>=profile.birthDate);
+ const indexed=new Map(ownerDays.filter(d=>String(d.petUid)===uid&&eligible(d)).map(d=>[d.date,d]));
+ const priorContexts=[...indexed.values()].flatMap(d=>Array.isArray(d.contextHistory)?d.contextHistory.filter(r=>r&&
+  r.date===d.date&&String(r.petId)===uid&&r.verifiedMinutes*60<=d.quality.observedSeconds+.001&&
+  (!r.deviceId||r.deviceId===d.deviceId)):[]);
+ let contexts={},lastActiveAt=-Infinity;
+ function referenceProvider(req){
+  const {date,context,at,petId}=req;
+  if(String(petId)!==uid||!['rest','sleep'].includes(context))return null;
+  if(typeof opt.referenceProvider==='function'){
+   const x=opt.referenceProvider(req);
+   const validDate=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d;
+   if(x?.source==='computed_14day'&&x.verified===true&&String(x.petId)===uid&&x.context===context&&
+      x.validDays===14&&validDate(date)&&validDate(x.firstDate)&&validDate(x.lastDate)&&x.lastDate<date&&
+      Date.parse(x.lastDate)-Date.parse(x.firstDate)>=13*86400000&&Date.parse(date)-Date.parse(x.firstDate)<=45*86400000&&
+      Number.isFinite(x.heart)&&Number.isFinite(x.breath)&&x.heart>10&&x.heart<=320&&x.breath>1&&x.breath<=120)return x;
+  }
+  return globalThis.DeepPetSecondStream1045?.buildContextReference?.({
+   petId,context,at,date,history:[...supplied,...priorContexts,...days.flatMap(d=>d.contextHistory||[])],profile})||null;
+ }
+ const score=d=>{
+  if(!eligible(d))return null;
+  const by=new Map([...indexed].filter(([date])=>date<d.date));
+  for(const x of days)if(x.date<=d.date&&eligible(x)&&(x.date===d.date||!indexed.has(x.date)))by.set(x.date,x);
+  const U=globalThis.DeepPetUnifiedDeep,inputs=new Map();
+  const get=date=>{if(!inputs.has(date))inputs.set(date,U.fromRows(date,by.get(date)?.unifiedRows||[]));return inputs.get(date);};
+  // Never modify the persistent initial anchor for a provisional uncommitted session.
+  const anchorKey=binding?.anchorKey&&U.storedAnchor?.(binding.anchorKey)?binding.anchorKey:null;
+  return scoreRecord(d,uid,profile,by,get,[...by.keys()].sort(),anchorKey);
+ };
  const secondStream=typeof globalThis!=='undefined'?globalThis.DeepPetSecondStream1045?.create?.({petId:id,referenceProvider}):null;
  const rapidStream=typeof globalThis!=='undefined'?globalThis.DeepPetRapidEvents1062?.create?.({petId:id,profile,referenceProvider}):null;
  let pendingSeconds=[],lastAcuteKey=null,lastAcuteAt=-Infinity;
  const finiteTimestamp=n=>typeof n==='number'&&Number.isFinite(n);
- const append=({heartWave,breathWave,motionWave,fs=20,heartHz=null,breathHz=null,motionHz=null,petId:chunkPetId=null,ownerPetId:chunkOwnerPetId=null,date:nextDate,startLocalMinute=null,startLocalSecond=null,startEpochMs=null,timezoneOffsetMinutes=null,verifiedBeatTimes=null,sdkMetrics=null,motionScaleTo120=null,connected=false})=>{
+ const append=({heartWave,breathWave,motionWave,fs=20,heartHz=null,breathHz=null,motionHz=null,petId:chunkPetId=null,ownerPetId:chunkOwnerPetId=null,petUid:chunkUid=null,ownerPetUid:chunkOwnerUid=null,deviceId:chunkDevice=null,date:nextDate,startLocalMinute=null,startLocalSecond=null,startEpochMs=null,timezoneOffsetMinutes=null,verifiedBeatTimes=null,sdkMetrics=null,motionScaleTo120=null,connected=false})=>{
   if(closed)throw Error('session_closed');
   // If transport metadata names an owner, it cannot silently contradict the
   // session's paired pet. Check before finalizing a prior day or storing bytes.
-  const chunkOwners=[chunkPetId,chunkOwnerPetId].filter(x=>x!==null&&x!==undefined&&String(x).trim()!=='').map(String);
+  if(chunkDevice!=null&&profile.deviceId!==chunkDevice)throw Error('chunk_device_mismatch');
+  checkOwner();
+  const chunkOwners=[chunkPetId,chunkOwnerPetId,chunkUid,chunkOwnerUid].filter(x=>x!==null&&x!==undefined&&String(x).trim()!=='').map(String);
   if(chunkOwners.some(owner=>owner!==String(id)))throw Error('chunk_pet_identity_mismatch');
   if(fs!==20)throw Error('sdk_requires_exact_20hz');
   if([heartHz,breathHz,motionHz].some(rate=>rate!==null&&rate!==undefined&&rate!==20))throw Error('sdk_requires_exact_20hz_channels');
@@ -11754,6 +11847,7 @@ function createSession(profile={},opt={}){
    if(start!==null&&prevStart!==null){delta=start-(prevStart+last.heartWave.length/last.fs);
     if(delta<-.05)throw Error('duplicate_or_overlapping_waveform_chunk');}
   }
+  if((date&&nextDate<date)||(!date&&days.at(-1)?.date>=nextDate))throw Error('non_increasing_measurement_date');
   if(date&&!sameDay)finalizeDay();
   date=nextDate;
   timeBasis=nextBasis;
@@ -11800,6 +11894,8 @@ function createSession(profile={},opt={}){
   // rolling channel. Inputs from other pets or devices cannot evict this view.
   if(String(frame?.petId)!==String(id)||(frame?.ownerPetId!=null&&String(frame.ownerPetId)!==String(id)))throw Error('second_frame_pet_identity_mismatch');
   if(profile.deviceId!=null&&frame.deviceId!=null&&profile.deviceId!==frame.deviceId)throw Error('second_frame_device_mismatch');
+  if([frame.petUid,frame.ownerPetUid].some(v=>v!=null&&String(v)!==uid))throw Error('second_frame_pet_identity_mismatch');
+  checkOwner();
   const offset=frame.timezoneOffsetMinutes??profile.timezoneOffsetMinutes;
   const display=live=>{
    // Rendering cannot suppress a sensor callback or change the day model.
@@ -11830,6 +11926,13 @@ function createSession(profile={},opt={}){
     for(const k of channels)if(ArrayBuffer.isView(frame[k])&&frame[k].length===20)frame[k]=Array.from(frame[k]);
   }
   const live=secondStream.update(frame);
+  // Freeze the trusted pair before invoking any host callbacks. Simultaneous
+  // observations only, no context guessed from raw movement or missing time.
+  if(frame.activityContext==='active'||frame.activityContext==='recovery')lastActiveAt=live.at;
+  const observedPair=frame.contextVerified===true&&live.signalSettled===true&&live.contextEvidence==='verified'&&
+   ['rest','sleep'].includes(live.context)&&frame.activityContext===live.context&&live.at-lastActiveAt>=180000&&
+   Number.isFinite(live.metrics?.heart)&&Number.isFinite(live.metrics?.breath)?
+   {context:live.context,heart:live.metrics.heart,breath:live.metrics.breath}:null;
   display(live);
   if(typeof opt.onSecondUpdate==='function')opt.onSecondUpdate(live);
   const rapid=rapidStream?.update(frame,live)||null;
@@ -11872,7 +11975,7 @@ function createSession(profile={},opt={}){
   // fragments can be discarded at every minute boundary by the 30s decoder.
   // A first short fragment stays unscored; live alerts still see every second.
   if(!pendingSeconds.length&&sec%30!==0)return {...live,rapidEvent:rapid,historyChunkSaved:false};
-  pendingSeconds.push({date:d,startLocalSecond:sec,startEpochMs:frame.startEpochMs,timezoneOffsetMinutes:offset,
+  pendingSeconds.push({pair:observedPair,date:d,startLocalSecond:sec,startEpochMs:frame.startEpochMs,timezoneOffsetMinutes:offset,
    heartWave:frame.heartWave.slice(),breathWave:frame.breathWave.slice(),motionWave:frame.motionWave.slice()});
   if(pendingSeconds.length<30)return {...live,rapidEvent:rapid,historyChunkSaved:false};
   const rows=pendingSeconds.splice(0,30),start=rows[0],raw={petId:id,date:start.date,
@@ -11880,22 +11983,43 @@ function createSession(profile={},opt={}){
    ...(Number.isFinite(start.timezoneOffsetMinutes)&&Number.isFinite(start.startEpochMs)?{startEpochMs:start.startEpochMs,timezoneOffsetMinutes:start.timezoneOffsetMinutes}:{}),
    heartWave:rows.flatMap(x=>x.heartWave),breathWave:rows.flatMap(x=>x.breathWave),motionWave:rows.flatMap(x=>x.motionWave)};
   append(raw);
+  for(const {pair} of rows)if(pair){
+   const acc=contexts[pair.context]??={heart:0,breath:0,count:0};
+   acc.heart+=pair.heart;acc.breath+=pair.breath;acc.count++;
+  }
   return {...live,rapidEvent:rapid,historyChunkSaved:true};
  };
  const finalizeDay=()=>{
   if(!date)return null;
+  checkOwner();
   const d=A.fromWaveformChunks(chunks,{date,profile,
    plannedSamplingSeconds:opt.plannedSamplingSeconds??null,
    wearConfirmed:opt.wearConfirmed===true,signalConfirmed:opt.signalConfirmed===true});
   if(d){d.quality={...(d.quality||{}),timeContinuityValid:timelineVerified&&d.quality?.timeContinuityValid===true,gapSeconds};
    if(!d.quality.timeContinuityValid){d.quality.timeCoverage=0;d.quality.restQuality=false;d.nightBreathRate=null;d.recoveryEvents=[];d.recoveryDrop=null;d.recoveryCount=0;}
-   if(d.quality.timeContinuityValid){days.push(d);days.sort((a,b)=>a.date.localeCompare(b.date));}}
-  const result=d?.quality?.timeContinuityValid?A.scoreDay(days,days.findIndex(x=>x===d),opt):null;
-  date=null;chunks=[];wearWindows=[];timelineVerified=true;gapSeconds=0;timeBasis=null;
-  if(readiness)latestReadiness=readiness.reset(); // release raw buffers and require re-settling on next session/day
-  return {features:d,scoring:result};
+   if(d.quality.timeContinuityValid){
+    d.petId=uid;d.petUid=uid;d.deviceId=device;
+    if(eligible(d)){
+     d.contextHistory=Object.entries(contexts)
+      .filter(([,v])=>v.count>=1800&&v.count<=d.quality.observedSeconds)
+      .map(([context,v])=>({petId:uid,date:d.date,deviceId:device,context,verified:true,source:'verified_sdk',
+       verifiedMinutes:v.count/60,heart:v.heart/v.count,breath:v.breath/v.count}));
+    }
+    days.push(d);
+   }}
+  const result=d?.quality?.timeContinuityValid?score(d):null;
+  date=null;chunks=[];contexts={};pendingSeconds=[];wearWindows=[];timelineVerified=true;gapSeconds=0;timeBasis=null;
+  if(readiness)latestReadiness=readiness.reset();
+  // An incoming midnight block may close the previous day implicitly. Expose
+  // that record to the adapter just like an explicit finish() call.
+  const completed={features:d,scoring:result};
+  if(typeof opt.onFinalizedDay==='function'){
+   const warn=e=>{try{if(typeof opt.onDayError==='function')opt.onDayError(e);else console.error('DeepPet day delivery',e);}catch{}};
+   try{Promise.resolve(opt.onFinalizedDay(completed)).catch(warn);}catch(e){warn(e);}
+  }
+  return completed;
  };
- const lastResults=()=>days.map((d,i)=>A.scoreDay(days,i,opt));
+ const lastResults=()=>days.map(score);
  const period=range=>A.periodScores(lastResults(),range);
  const finish=()=>{
   const result=finalizeDay();closed=true;
@@ -11905,7 +12029,7 @@ function createSession(profile={},opt={}){
  return {append,pushSecond,finalizeDay,lastResults,period,finish,profile:Object.freeze({...profile}),get status(){return {petId:id,date,pendingChunks:chunks.length,days:days.length,timeVerified:timelineVerified,gapSeconds,signalReadiness:latestReadiness,
   perSecondStream:secondStream?.snapshot()||null,pendingVerifiedSeconds:pendingSeconds.length}}};
 }
-return {version:'20hz-local-adapter-1.3',createSession};
+return {version:'20hz-local-adapter-1.4',createSession,scoreRecord};
 });
 
 
@@ -12415,6 +12539,10 @@ function trueWear(x){const gate=typeof window==='object'?window.DeepPetScoreInte
  const q=x?.quality,d=/^\d{4}-\d{2}-\d{2}$/.test(x?.date||'')?new Date(x.date+'T12:00:00Z'):null;return x?.source==='20hz-waveform'&&[undefined,null,'','continuous','scheduled'].includes(q?.samplingMode)&&q?.motionInterference!==true&&q?.heartValid===true&&q?.respValid===true&&q?.timeContinuityValid===true&&q?.wearValid===true&&q?.signalValid===true&&Number(q?.timeCoverage)>=.5&&Number.isFinite(q?.observedSeconds)&&q.observedSeconds>=900&&q.observedSeconds<=86400&&Number.isFinite(q?.observedDayFraction)&&Math.abs(q.observedDayFraction-q.observedSeconds/86400)<1e-5&&(q.samplingMode!=='scheduled'||Number.isFinite(q.scheduledSeconds)&&q.scheduledSeconds>=1800&&q.scheduledSeconds<=86400&&q.observedSeconds<=q.scheduledSeconds)&&Math.abs(q.timeCoverage-Math.min(1,q.observedSeconds/(q.samplingMode==='scheduled'?q.scheduledSeconds:86400)))<1e-5&&d!==null&&Number.isFinite(d.getTime())&&d.toISOString().slice(0,10)===x.date;}
 function measuredBundle(index){
  const saved=state.dpVerifiedDaysByPet?.[String(index)];
+ if(index>=dogs.length&&sdkPending(index).length){
+  void ready(index);
+  return {days:[],scores:[],wearValid:[],source:'verified-storage-not-ready'};
+ }
  const animal=currentDogForIndex(index),reports=typeof window.dp914ReportRecords==='function'?window.dp914ReportRecords(index):[];
  const groupReferenceByKey=window.DeepPetVerifiedReferenceForPet?.(animal)||{};
  const today=typeof iso==='function'&&typeof localDate==='function'?iso(localDate()):new Date().toLocaleDateString('sv-SE');
@@ -12422,10 +12550,10 @@ function measuredBundle(index){
  // card/row read. Use a content-keyed cache: a new SDK day, lab report, pet
  // profile or reference invalidates the result even if storage was edited.
  const stablePetId=typeof dpPetId==='function'?dpPetId(index):String(index);
- const U=window.DeepPetUnifiedDeep,anchorKey="sdk:"+String(animal.publicId??index);
+ const U=window.DeepPetUnifiedDeep,anchorKey="sdk:"+stablePetId;
  // The day boundary does not change an already accepted record. Exact input
  // signatures include the accepted date cutoff, pet identity and score context.
- const context=JSON.stringify({petIndex:index,stablePetId,reports,groupReferenceByKey,group:U.group(animal),engine:U.version,anchorKey});
+ const context=JSON.stringify({petIndex:index,stablePetId,reports,groupReferenceByKey,birthDate:animal.birthDate,group:U.group(animal),engine:U.version,anchorKey});
  const currentAnchor=()=>U.storedAnchor(anchorKey);
  const effectiveAnchor=(a,date)=>a&&a.lastDate<date?JSON.stringify(a):"none";
  const eligibleSaved=(Array.isArray(saved)?saved:[]).filter(r=>r?.date<=today);
@@ -12440,13 +12568,13 @@ function measuredBundle(index){
  const stable=v=>Array.isArray(v)?v.map(stable):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,stable(v[k])])):v??null;
  const fingerprint=r=>JSON.stringify({measurements:['heartRate','breathRate','quietHeartRate','quietBreathRate','heartSpread','breathSpread',
   'quietRhythm','rmssd','sdnn','nnvgr','restHours','restFraction','motionMean','motionVariation',
-  'motionRegularity','recoveryDrop','nightBreathRate','scores','unifiedRows','hrvWindow'].map(k=>stable(r[k])),
+  'motionRegularity','recoveryDrop','nightBreathRate','scores','unifiedRows','hrvWindow','contextHistory','sdkPayload'].map(k=>stable(r[k])),
   events:['recoveryEvents','verifiedEvents'].map(k=>(Array.isArray(r[k])?r[k]:[]).map(stable).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b)))),
   evidence:['restQuality','fullDayRestSupported','fullDayActivitySupported','hrvValid','hrvProvenance','nightObservedSeconds','dayObservedSeconds'].map(k=>stable(r.quality?.[k]))});
  const rank=r=>[r.quality?.observedSeconds??0,r.quality?.timeCoverage??0];
  const compare=(a,b)=>{const x=rank(a),y=rank(b);return x[0]-y[0]||x[1]-y[1];};
  for(const row of Array.isArray(saved)?saved:[]){
-  if(!trueWear(row)||row.date>today)continue;
+  if(!trueWear(row)||row.date>today||animal.birthDate&&row.date<animal.birthDate)continue;
   // New SDK records carry a stable identity in addition to their historic
   // numeric bucket. A later pet occupying this bucket cannot inherit them.
   const stableClaims=[row.petUid,row.ownerPetUid,row.profile?.petUid].filter(v=>v!==undefined&&v!==null&&String(v).trim()!=='').map(String);
@@ -12463,6 +12591,10 @@ function measuredBundle(index){
    .filter(v=>v!==null&&v!==undefined&&String(v).trim()!=='').map(String);
   if(ownerClaims.some(v=>v!==String(index)))continue;
   const candidate={...row,petId:String(index),profile:{...(row.profile||{}),petId:String(index)}};
+  if(row.sdkPayload){
+   if(!localSdkPayloads.has(packedKey(row)))continue;
+   Object.defineProperty(candidate,'unifiedRows',{enumerable:false,get:()=>unpackSdkRows(row)});
+  }
   const prev=byDate.get(row.date);
   if(!prev){byDate.set(row.date,candidate);continue;}
   const precedence=compare(candidate,prev);
@@ -12483,10 +12615,8 @@ function measuredBundle(index){
  const results=days.map((d,i)=>{samePrefix=!!(samePrefix&&previous.daySignatures?.[i]===daySignatures[i]&&previous.result.days[i]?.date===d.date);
  const anchorBefore=effectiveAnchor(currentAnchor(),d.date);
  if(samePrefix&&previous.anchors?.[i]===anchorBefore){anchors.push(anchorBefore);reused++;return previous.result.scores[i];}
- const h=d.hrvWindow;const hrv=h?.qualified===true&&h.measurementDate===d.date?{...h,regularity:h.regularity??h.m?.regularity??null}:null;
- const model=U.scoreDay({date:d.date,profile:animal,get,priorDates,anchorKey,hrv,getHrv:date=>{const h=by.get(date)?.hrvWindow;return h?.qualified===true&&h.measurementDate===date?{...h,regularity:h.regularity??h.m?.regularity??null}:null;}});
- anchors.push(effectiveAnchor(currentAnchor(),d.date));computed++;model.petId=String(index);model.dataProvenance='sdk-waveform-unified';
- return {date:d.date,petId:String(index),source:d.source,quality:{...d.quality},integrity:{realEvidenceValid:trueWear(d)},scores:model.scores,unified:model,dataProvenance:'sdk-waveform-unified',requiresReingest:!Array.isArray(d.unifiedRows)};});
+ const record=window.DeepPetSDK20Hz.scoreRecord(d,String(index),animal,by,get,priorDates,anchorKey);
+ anchors.push(effectiveAnchor(currentAnchor(),d.date));computed++;return record;});
  const result={days,scores:results,wearValid:days.map(()=>true),excludedAmbiguousDays:[...disputed].sort(),source:'verified-20hz-daily-summary'};
  verifiedCache.delete(index);verifiedCache.set(index,{signature:signatureFor(),context,daySignatures,anchors,result,computed,reused});while(verifiedCache.size>2)verifiedCache.delete(verifiedCache.keys().next().value);
  return result;
@@ -12581,7 +12711,123 @@ function computeBundle(petIndex=state.dog){
  return result;
 }
 function forRow(row){if(!row)return null;return bundle().scores.find(x=>x?.date===row.date)||null;}
-function ingestVerifiedDay(index,day,deviceId){
+// Opt-in large-day path. Existing local records and the synchronous API stay
+// intact. An immutable, owner-bound IndexedDB payload holds only the decoder's
+// exact derived observations. No waveform, missing seconds, or interpolations.
+const localSdkPayloads=new Map(),pendingSdkPayloads=new Map(),privateCommit=Symbol();
+const packedKey=(r)=>JSON.stringify([r.petUid,r.deviceId,r.date,r.sdkPayload?.digest]);
+function unpackSdkRows(day){
+ const v=localSdkPayloads.get(packedKey(day));if(!v)return null;
+ const out=[];
+ for(let i=0;i<v.length;i+=6){
+  const sec=v[i],clock=[Math.floor(sec/3600),Math.floor(sec/60)%60,sec%60].map(x=>String(x).padStart(2,'0')).join(':');
+  out.push({ts:day.date+'T'+clock,hr:v[i+1],rr:v[i+2],motion:v[i+3],seconds:1,secondOffsets:[sec%60],
+   source:'sdk',rateWindowSeconds:1,contactGood:true,qualityConfirmed:true,availableSecond:v[i+4],
+   peakProvenance:v[i+5]===1?'verified-beat-timestamps':'engineering-peak-detector'});
+ }
+ return out;
+}
+function packSdkRows(date,rows){
+ if(!Array.isArray(rows)||!rows.length||rows.length>86400)return null;
+ const v=new Float64Array(rows.length*6);let prev=-1,i=0;
+ for(const r of rows){
+  if(!r||typeof r.ts!=='string'||r.ts.slice(0,11)!==date+'T'||!/^\d{4}-\d{2}-\d{2}T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d$/.test(r.ts))return null;
+  const sec=Number(r.ts.slice(11,13))*3600+Number(r.ts.slice(14,16))*60+Number(r.ts.slice(17));
+  if(sec<=prev||r.source!=='sdk'||r.seconds!==1||r.rateWindowSeconds!==1||
+    !Array.isArray(r.secondOffsets)||r.secondOffsets.length!==1||r.secondOffsets[0]!==sec%60||
+    r.contactGood!==true||r.qualityConfirmed!==true||Object.keys(r).length!==12||
+    !['verified-beat-timestamps','engineering-peak-detector'].includes(r.peakProvenance)||
+    ![r.hr,r.rr,r.motion,r.availableSecond].every(Number.isFinite)||r.availableSecond<sec+1||r.availableSecond>86400)return null;
+  v.set([sec,r.hr,r.rr,r.motion,r.availableSecond,r.peakProvenance==='verified-beat-timestamps'?1:0],i);
+  i+=6;prev=sec;
+ }
+ return v;
+}
+async function digestSdk(v){
+ const a=await globalThis.crypto.subtle.digest('SHA-256',v);
+ return Array.from(new Uint8Array(a),b=>b.toString(16).padStart(2,'0')).join('');
+}
+function sdkPayload(key,data){
+ return new Promise((resolve,reject)=>{
+  const open=indexedDB.open('DeepPet-verified-seconds-v1',1);
+  open.onupgradeneeded=()=>open.result.createObjectStore('checked');
+  open.onblocked=()=>reject(Error('verified_database_blocked'));
+  open.onerror=()=>reject(open.error);
+  open.onsuccess=()=>{
+   const db=open.result;
+   try{
+    const tx=db.transaction('checked',data?'readwrite':'readonly');
+    const store=tx.objectStore('checked'),req=data?store.put(data,key):store.get(key);
+    tx.oncomplete=()=>resolve(req.result);
+    tx.onabort=()=>reject(tx.error||Error('verified_database_aborted'));
+   }catch(e){reject(e);}finally{db.close();}
+  };
+ });
+}
+function loadSdkPayload(r){
+ const key=packedKey(r);
+ if(localSdkPayloads.has(key))return Promise.resolve();
+ if(!pendingSdkPayloads.has(key)){
+  const task=(async()=>{
+   const v=await sdkPayload(key);
+   if(!(v instanceof Float64Array)||v.length!==r.sdkPayload.count*6||await digestSdk(v)!==r.sdkPayload.digest)
+    throw Error('verified_payload_missing_or_damaged');
+   localSdkPayloads.set(key,v);
+  })();
+  pendingSdkPayloads.set(key,task.finally(()=>pendingSdkPayloads.delete(key)));
+ }
+ return pendingSdkPayloads.get(key);
+}
+function sdkPending(index){
+ const uid=dpPetId(index),rows=state.dpVerifiedDaysByPet?.[String(index)];
+ return Array.isArray(rows)?rows.filter(r=>r?.sdkPayload&&r.petUid===uid&&r.ownerPetUid===uid&&
+   String(r.petId)===String(index)&&!localSdkPayloads.has(packedKey(r))):[];
+}
+const loadingOwners=new Map();
+function ready(index=state.dog){
+ if(!Number.isInteger(index)||index<dogs.length||index>=allPets().length)return Promise.resolve(false);
+ const owner=dpPetId(index),key=JSON.stringify([index,owner]);
+ if(loadingOwners.has(key))return loadingOwners.get(key);
+ const pending=sdkPending(index);
+ if(!pending.length)return Promise.resolve(true);
+ const task=Promise.all(pending.map(loadSdkPayload)).then(()=>{
+  if(dpPetId(index)!==owner||sdkPending(index).length)return false;
+  dpFrameBundles?.delete(index);verifiedCache.delete(index);
+  if(index===state.dog&&!state.emptyPreview&&typeof render==='function')try{render(true);}catch(e){console.error(e);}
+  return true;
+ }).catch(e=>{console.error('DeepPet verified observations unavailable. Restore the local database before scoring.',e);return false;});
+ // A transient read error must not poison subsequent reconnect attempts.
+ const result=task.finally(()=>loadingOwners.delete(key));
+ loadingOwners.set(key,result);return result;
+}
+async function ingestVerifiedDayAsync(index,day,deviceId){
+ try{
+  if(!Number.isInteger(index)||index<dogs.length||index>=allPets().length||!day||day.sdkPayload)return {accepted:false,reason:'invalid_record'};
+  const uid=dpPetId(index);
+  if(!resolveSdkOwner(uid,deviceId))return {accepted:false,reason:'no_live_paired_session'};
+  const {unifiedRows,...details}=day,row=JSON.parse(JSON.stringify(details));
+  if(!trueWear(row))return {accepted:false,reason:'insufficient_verified_signal'};
+  if(!Array.isArray(unifiedRows)||unifiedRows.length<512||!globalThis.indexedDB||!globalThis.crypto?.subtle)
+   return ingestVerifiedDay(index,day,deviceId);
+  // Fail closed for unsupported row shapes. A caller may use the synchronous
+  // legacy path for other formats, but this codec never drops extra fields.
+  const data=packSdkRows(row.date,unifiedRows);
+  if(!data||data.length/6>row.quality.observedSeconds)return {accepted:false,reason:'invalid_sdk_rows'};
+  if(!await ready(index))return {accepted:false,reason:'verified_storage_not_ready'};
+  row.sdkPayload={digest:await digestSdk(data),count:data.length/6};
+  const key=packedKey({...row,deviceId,petUid:uid});
+  const preflight=ingestVerifiedDay(index,row,deviceId,privateCommit,true);
+  if(!preflight?.prepared)return preflight;
+  await sdkPayload(key,data);
+  // Do not acknowledge a write before both storage transactions succeed.
+  // Revalidate pairing/identity in case the user switched pets during I/O.
+  if(dpPetId(index)!==uid||!resolveSdkOwner(uid,deviceId))return {accepted:false,reason:'no_live_paired_session'};
+  localSdkPayloads.set(key,data);
+  return ingestVerifiedDay(index,row,deviceId,privateCommit);
+ }catch(e){console.error('DeepPet verified save',e);return {accepted:false,reason:'storage_failed'};}
+}
+function ingestVerifiedDay(index,day,deviceId,token=null,preflight=false){
+ if(day?.sdkPayload&&token!==privateCommit)return {accepted:false,reason:'invalid_sdk_reference'};
  if(!day||typeof day!=='object'||Array.isArray(day))return {accepted:false,reason:'invalid_record'};
  // LAFA currently has a separate authoritative A2/B0 journal adapter. Do not
  // acknowledge a write to the generic bucket that LAFA's reader cannot see.
@@ -12598,12 +12844,20 @@ function ingestVerifiedDay(index,day,deviceId){
  const stableClaims=[day.petUid,day.ownerPetUid,day.profile?.petUid].filter(v=>v!==undefined&&v!==null&&String(v).trim()!=='').map(String);
  if(stableClaims.some(v=>v!==stablePetId))return {accepted:false,reason:'pet_stable_identity_mismatch'};
  if(!trueWear(day))return {accepted:false,reason:'insufficient_verified_signal'};
+ if(pet.birthDate&&day.date<pet.birthDate)return {accepted:false,reason:'recording_before_birth'};
+ if(!day.sdkPayload&&Array.isArray(day.unifiedRows)&&day.unifiedRows.some(r=>!r||typeof r.ts!=='string'||
+  r.ts.slice(0,10)!==day.date||r.source!=='sdk'||(r.deviceId!=null&&r.deviceId!==deviceId)||
+  [r.petUid,r.ownerPetUid].some(v=>v!=null&&String(v)!==stablePetId)||
+  [r.petId,r.ownerPetId].some(v=>v!=null&&String(v)!==stablePetId&&String(v)!==String(index))))
+  return {accepted:false,reason:'invalid_sdk_row_identity_or_date'};
  // Device records are dated in the pet's selected local day. UTC can still
  // be yesterday just after midnight in Asia-Pacific time zones.
  const localToday=typeof iso==='function'&&typeof localDate==='function'?iso(localDate()):new Date().toISOString().slice(0,10);
  if(day.date>localToday)return {accepted:false,reason:'future_recording_date'};
- const admissibleIds=new Set([String(index),pet.id,pet.petId].filter(x=>x!==null&&x!==undefined).map(String));
- const incomingClaims=[day.petId,day.ownerPetId,day.profile?.petId,day.profile?.id].filter(v=>v!==null&&v!==undefined&&String(v).trim()!=='');
+ if([day.deviceId,day.profile?.deviceId].some(v=>v!=null&&v!==deviceId))return {accepted:false,reason:'device_identity_mismatch'};
+ const admissibleIds=new Set([String(index),stablePetId,pet.id,pet.petId].filter(x=>x!==null&&x!==undefined).map(String));
+ const incomingClaims=[day.petId,day.ownerPetId,day.profile?.petId,day.profile?.id,day.profile?.ownerPetId].filter(v=>v!==null&&v!==undefined&&String(v).trim()!=='');
+ if(!incomingClaims.length&&!stableClaims.length)return {accepted:false,reason:'missing_pet_identity'};
  if(incomingClaims.some(v=>!admissibleIds.has(String(v))))
   return {accepted:false,reason:'pet_identity_mismatch'};
  // Bind the verified session to the current pet. Preserve only events from
@@ -12613,16 +12867,22 @@ function ingestVerifiedDay(index,day,deviceId){
   const stable=[e?.petUid,e?.ownerPetUid,e?.profile?.petUid].filter(v=>v!==null&&v!==undefined&&String(v).trim()!=='');
   return e&&claims.every(v=>admissibleIds.has(String(v)))&&stable.every(v=>String(v)===stablePetId);
  }).map(e=>({...e,petId:String(index),petUid:stablePetId,ownerPetUid:stablePetId})):[];
- const accepted={...day,petId:String(index),ownerPetId:String(index),petUid:stablePetId,ownerPetUid:stablePetId,deviceId,
+ const contextHistory=Array.isArray(day.contextHistory)?day.contextHistory.filter(r=>r&&r.date===day.date&&
+  String(r.petId)===stablePetId&&r.source==='verified_sdk'&&r.verified===true&&['sleep','rest'].includes(r.context)&&
+  Number.isFinite(r.verifiedMinutes)&&r.verifiedMinutes>=30&&r.verifiedMinutes*60<=day.quality.observedSeconds+.001&&
+  Number.isFinite(r.heart)&&Number.isFinite(r.breath)&&(!r.deviceId||r.deviceId===deviceId)
+ ).map(({date,context,heart,breath,verifiedMinutes})=>({petId:stablePetId,date,deviceId,context,heart,breath,verifiedMinutes,source:'verified_sdk',verified:true})):[];
+ const accepted={...day,...(contextHistory.length?{contextHistory}:{}),petId:String(index),ownerPetId:String(index),petUid:stablePetId,ownerPetUid:stablePetId,deviceId,
   verifiedEvents,quality:{...day.quality},
   profile:{petId:String(index),petUid:stablePetId,species:pet.species,ageYears:pet.age,weightKg:pet.weight,breed:pet.breed?.en||pet.breed}};
+ if(!contextHistory.length)delete accepted.contextHistory;
  // Do not persist a 20 Hz raw waveform in Web localStorage. Persist quality
  // controlled daily summaries only; historical days survive a 30-day gap.
  state.dpVerifiedDaysByPet??={};const saved=state.dpVerifiedDaysByPet[String(index)];
  const stable=v=>Array.isArray(v)?v.map(stable):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().map(k=>[k,stable(v[k])])):v??null;
  const fingerprint=r=>JSON.stringify({measurements:['heartRate','breathRate','quietHeartRate','quietBreathRate','heartSpread','breathSpread',
   'quietRhythm','rmssd','sdnn','nnvgr','restHours','restFraction','motionMean','motionVariation',
-  'motionRegularity','recoveryDrop','nightBreathRate','scores','unifiedRows','hrvWindow'].map(k=>stable(r[k])),
+  'motionRegularity','recoveryDrop','nightBreathRate','scores','unifiedRows','hrvWindow','contextHistory','sdkPayload'].map(k=>stable(r[k])),
   events:['recoveryEvents','verifiedEvents'].map(k=>(Array.isArray(r[k])?r[k]:[]).map(stable).sort((a,b)=>JSON.stringify(a).localeCompare(JSON.stringify(b)))),
   evidence:['restQuality','fullDayRestSupported','fullDayActivitySupported','hrvValid','hrvProvenance','nightObservedSeconds','dayObservedSeconds'].map(k=>stable(r.quality?.[k]))});
  const compare=(a,b)=>Number(a.quality.observedSeconds)-Number(b.quality.observedSeconds)||Number(a.quality.timeCoverage)-Number(b.quality.timeCoverage);
@@ -12648,6 +12908,7 @@ function ingestVerifiedDay(index,day,deviceId){
    return {accepted:false,reason:'conflicting_equal_quality_day'};
   }
  }
+ if(preflight&&token===privateCommit)return {prepared:true};
  map.set(day.date,accepted);
  const previousRows=Array.isArray(saved)?saved.slice():null;
  const ownerExtra=state.petExtras?.[index-dogs.length];
@@ -12671,6 +12932,7 @@ function ingestVerifiedDay(index,day,deviceId){
   perPet.clear();
   return {accepted:false,reason:'storage_failed'};
  }
+ dpFrameBundles?.delete(index);
  // Successful device ingestion changes the selected owner from N/A to the
  // measured presentation immediately. A refresh or pet re-selection is not
  // required, and updating another pet never steals the active identity.
@@ -12679,7 +12941,21 @@ function ingestVerifiedDay(index,day,deviceId){
  }
  return {accepted:true,validDays:[...map.keys()].filter(d=>d===day.date||!disputed.has(d)).length};
 }
-window.DeepPetSignalScoring={version:'10.199-unified-20hz',getDaily:(petIndex=state.dog)=>{if(state.emptyPreview===true||(petIndex===0&&window.DeepPetLafaBackground258?.pendingRead?.()===true))return [];if(petIndex===0&&dpFrameBundles&&dpFrameLafaDaily)return dpFrameLafaDaily;const result=petIndex===0&&window.DeepPetMiloAdaptiveScores?window.DeepPetMiloAdaptiveScores.dates.map(date=>{const x=window.DeepPetMiloAdaptiveScores.dayScores(date);return {date,petId:'0',source:window.DeepPetMiloAdaptiveScores.usesFixture(date)?'sdk-demo-fixture':'owner-A2-B0-SDK',scores:x.unified.scores,unified:x.unified,dataProvenance:window.DeepPetMiloAdaptiveScores.usesFixture(date)?'synthetic-demo-fixture':x.dataProvenance};}):bundle(petIndex).scores;if(petIndex===0&&dpFrameBundles)dpFrameLafaDaily=result;return result;},getFeatures:(petIndex=state.dog)=>bundle(petIndex).days,isVerifiedWear:trueWear,incrementalStats:(index)=>{const c=verifiedCache.get(index);return c?{computed:c.computed,reused:c.reused,days:c.result.days.length}:null;},ingestVerifiedDay,scoreFromRaw:A.fromRaw,engine:A,invalidate:(petIndex=null)=>{if(petIndex===null){dpFrameBundles?.clear();dpFrameLafaDaily=null;}else{dpFrameBundles?.delete(petIndex);if(petIndex===0)dpFrameLafaDaily=null;}for(const k of perPet.keys())if(petIndex===null||k.startsWith(String(petIndex)+'|'))perPet.delete(k);if(petIndex===null)verifiedCache.clear();else verifiedCache.delete(petIndex);unifiedGalleryCache.clear();window.DeepPetDemoHrv921?.invalidate?.(petIndex);window.DeepPet24hRestAudit?.invalidate?.(petIndex);window.dp911ClearEventCache?.(petIndex);}};
+// The live API only accepts the stable identity and the actual radio binding.
+// A gallery profile may show a live waveform but cannot supply demo history.
+function resolveSdkOwner(uid,device){
+ const i=state.dog;
+ if(state.emptyPreview||state.dpExternalPublic||!Number.isInteger(i)||i<0||i>=allPets().length||
+  window.DeepPetPrivacy375?.restricted?.()||window.DeepPetLiveRadioSession?.bound?.(i,device)!==true||
+  window.DeepPetLiveRadioSession?.matches?.(i,device)!==true||dpPetId(i)!==uid)return null;
+ return {profile:currentDogForIndex(i),get days(){
+   if(i<dogs.length)return [];
+   if(sdkPending(i).length){void ready(i);throw Error('await_verified_storage_ready');}
+   return measuredBundle(i).days;
+  },
+  anchorKey:i>=dogs.length?'sdk:'+uid:null};
+}
+window.DeepPetSignalScoring={resolveSdkOwner,ingestVerifiedDayAsync,ready,version:'10.199-unified-20hz',getDaily:(petIndex=state.dog)=>{if(state.emptyPreview===true||(petIndex===0&&window.DeepPetLafaBackground258?.pendingRead?.()===true))return [];if(petIndex===0&&dpFrameBundles&&dpFrameLafaDaily)return dpFrameLafaDaily;const result=petIndex===0&&window.DeepPetMiloAdaptiveScores?window.DeepPetMiloAdaptiveScores.dates.map(date=>{const x=window.DeepPetMiloAdaptiveScores.dayScores(date);return {date,petId:'0',source:window.DeepPetMiloAdaptiveScores.usesFixture(date)?'sdk-demo-fixture':'owner-A2-B0-SDK',scores:x.unified.scores,unified:x.unified,dataProvenance:window.DeepPetMiloAdaptiveScores.usesFixture(date)?'synthetic-demo-fixture':x.dataProvenance};}):bundle(petIndex).scores;if(petIndex===0&&dpFrameBundles)dpFrameLafaDaily=result;return result;},getFeatures:(petIndex=state.dog)=>bundle(petIndex).days,isVerifiedWear:r=>trueWear(r)&&(!r.sdkPayload||localSdkPayloads.has(packedKey(r))),incrementalStats:(index)=>{const c=verifiedCache.get(index);return c?{computed:c.computed,reused:c.reused,days:c.result.days.length}:null;},ingestVerifiedDay,scoreFromRaw:A.fromRaw,engine:A,invalidate:(petIndex=null)=>{if(petIndex===null){dpFrameBundles?.clear();dpFrameLafaDaily=null;}else{dpFrameBundles?.delete(petIndex);if(petIndex===0)dpFrameLafaDaily=null;}for(const k of perPet.keys())if(petIndex===null||k.startsWith(String(petIndex)+'|'))perPet.delete(k);if(petIndex===null)verifiedCache.clear();else verifiedCache.delete(petIndex);unifiedGalleryCache.clear();window.DeepPetDemoHrv921?.invalidate?.(petIndex);window.DeepPet24hRestAudit?.invalidate?.(petIndex);window.dp911ClearEventCache?.(petIndex);}};
 const originalDay=dpOwnerDayScores;
 dpOwnerDayScores=function(row,withRecovery=false){
  const record=forRow(row),v=record?.scores,read=k=>Number.isFinite(v?.[k])?v[k]:null;
@@ -12754,21 +13030,6 @@ dpAgeFullPage=function(){
  let html=oldAgeFull();const val=A.biologicalAge(currentDog().age,bundle().days,bundle().scores);
  const tip=window.DeepPetSleep49.words('這是健康年齡的估計值，尚未經臨床驗證，不能當作實際年齡。','这是健康年龄的估计值，尚未经过临床验证，不能当作实际年龄。','This estimate has not been clinically validated and does not tell you your pet’s actual age.','健康年齢は推定値です。臨床的に検証されておらず、実年齢を示すものではありません。','건강 나이는 아직 임상 검증을 거치지 않은 추정치이며 실제 나이와 다를 수 있어요.');
  return html.replace('</header>',`</header><p class="dp912-model-label">${tip}</p>`);
-};
-// Keep one objective source for the 14-day health baseline and weekly/monthly score family.
-const priorBaseline=dpBaselineAverageStats;
-dpBaselineAverageStats=function(){
- // Fourteen VALID observation days, not the final fourteen array entries:
- // sparse/worn-off dates must not push earlier accepted dates out of baseline.
- // For real readings, average only recent eligible days. Showroom rows stay
- // intact and are evaluated under their existing 30-day demonstration window.
- const owner=state.dog>=dogs.length||currentDog().dpFixtureInvalidated;
- const earliest=owner?iso(dateAdd(localDate(),-45)):null;
- const scores=bundle().scores.filter(x=>x&&(!owner||x.date>=earliest&&x.date<=iso(localDate()))&&Number.isFinite(x.scores?.physiol)&&Number.isFinite(x.scores?.rhythm))
-  .slice(-14).map(x=>x.scores);
- if(!scores.length)return {days:0,phys:null,rhythm:null,combined:null};
- const mean=k=>scores.reduce((a,s)=>a+s[k],0)/scores.length;
- return {days:scores.length,phys:mean('physiol'),rhythm:mean('rhythm'),combined:A.weighted({physiol:mean('physiol'),rhythm:mean('rhythm')},{physiol:.7,rhythm:.3},['physiol','rhythm'])};
 };
 // An observation episode is NEVER auto-created. The existing care-plan-start flow remains the only start action.
 const originalCare=dpCareTimeline;
@@ -15906,9 +16167,11 @@ render=function(reset=false){if(inRenderer)return priorRender(reset);inRenderer=
  // Invalidate a formerly selected identity before rendering the new one.
  if(lastProfile!==petKey&&!isEmpty)root.DeepPetSignalScoring?.invalidate?.(state.dog);
  try{
-  // The original 30-day gallery renderer always synthesizes minute data.
-  // Actual owner pets must use the safe, measured-day shell even after pairing.
-  if(isEmpty||actual)normalForEmpty(()=>priorRender(reset));else priorRender(reset);
+  // A measured owner has a dedicated, provenance-checked series path.
+  // The legacy empty renderer forces all of its minute traces to [].
+  const recordedDeep=measured&&state.tab==='deep'&&state.dog>=dogs.length&&
+   realEvidence().some(r=>r.unified&&r.integrity?.realEvidenceValid===true&&r.requiresReingest===false);
+  if(isEmpty||actual&&!recordedDeep)normalForEmpty(()=>priorRender(reset));else priorRender(reset);
  }catch(err){console.error('render V9.36',err);throw err;}
  finally{inRenderer=false;}
  const app=document.getElementById('app');if(!app)return;
@@ -20441,13 +20704,20 @@ return Object.freeze({version:'10.44',create,waveformPresent});
   if(petId===null||petId===undefined||!['rest','sleep'].includes(context)||!finite(at)||!Array.isArray(history))return null;
   // Native events carry a verified local date; midnight in the owner's
   // timezone need not be midnight UTC. Earlier-day eligibility is local.
-  const today=/^\d{4}-\d{2}-\d{2}$/.test(date||'')?date:new Date(at).toISOString().slice(0,10);
+  if(!Number.isFinite(new Date(at).getTime())||!String(petId).trim())return null;
+  const isDate=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&Number.isFinite(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s;
+  if(date!=null&&!isDate(date))return null;
+  const today=date??new Date(at).toISOString().slice(0,10);
+  // All real-world local clock offsets fit within this window.
+  if(at<Date.parse(today)-14*3600000||at>=Date.parse(today)+36*3600000)return null;
   const id=String(petId),earliest=new Date(Date.parse(today+'T12:00:00Z')-45*86400000).toISOString().slice(0,10);
   const chosen=new Map(),disputed=new Set(),group=profile?globalThis.DeepPetUnifiedDeep?.group(profile):null;
   for(const r of history){
    if(!r||String(r.petId)!==id||r.context!==context||r.source!=='verified_sdk'||r.verified!==true||
     typeof r.date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(r.date)||r.date>=today||r.date<earliest||
-    !finite(r.verifiedMinutes)||r.verifiedMinutes<30||!finite(r.heart)||!finite(r.breath)||
+    !isDate(r.date)||isDate(profile?.birthDate)&&r.date<profile.birthDate||
+    [r.ownerPetId,r.petUid,r.ownerPetUid,r.profile?.petId].some(v=>v!=null&&String(v)!==id)||
+    !finite(r.verifiedMinutes)||r.verifiedMinutes<30||r.verifiedMinutes>1440||!finite(r.heart)||!finite(r.breath)||
     r.heart<=10||r.breath<=1||r.heart>320||r.breath>120||(group&&(r.heart<group.hrLow||r.heart>group.hrHigh||r.breath<group.rrLow||r.breath>group.rrHigh)))continue;
    // Reject contradictory copies of one date, rather than selecting the
    // convenient one and inflating apparent reference confidence.
@@ -20847,13 +21117,8 @@ return Object.freeze({version:'10.44',create,waveformPresent});
    if(sample)points=sample.window.map(row=>({date:row.date,value:row.score}));
    else {
    const U=root.DeepPetUnifiedDeep,progress=state.dog===0&&U?root.DeepPetMiloAdaptiveScores?.baselineProgressForUI359?.(U.dateAdd(iso(localDate()),1)):null;
-   const baseline=progress?{window:progress.priorDates.map(date=>({date}))}:baselineProfile(),daily=root.DeepPetSignalScoring?.getDaily?.(state.dog)||[];
-   const byDate=new Map(daily.filter(x=>x&&typeof x.date==='string').map(x=>[x.date,x.scores]));
-   points=(baseline.window||[]).slice(-14).map(r=>{
-     const s=byDate.get(r.date),v=finite(s?.physiol)&&finite(s?.rhythm) ?
-       .75*s.physiol+.25*s.rhythm:null;
-     return {date:r.date,value:v};
-   });
+   const baseline=progress?{window:progress.priorDates.map(date=>({date}))}:baselineProfile();
+   points=dp62ScoresForWindow(baseline);
    }
    if(points.filter(x=>finite(x.value)).length<2)return '';
    const s=trend.shape(points,points.length,{mode:'score'});
@@ -22803,6 +23068,7 @@ return Object.freeze({version:'10.44',create,waveformPresent});
  'use strict';
  const med=a=>{const s=a.filter(Number.isFinite).sort((x,y)=>x-y);if(!s.length)return null;const i=s.length>>1;return s.length%2?s[i]:(s[i-1]+s[i])/2;};
  const finite=(x,min,max)=>Number.isFinite(x)&&x>=min&&x<=max;
+ const validDate=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d+'T12:00:00Z'))&&new Date(d+'T12:00:00Z').toISOString().slice(0,10)===d;
  const valuesValid=(s)=>s&&['heart','breath','activity'].every(k=>Array.isArray(s[k])&&s[k].length===1440);
  const bounds={heart:[1,350],breath:[1,120]};
  const jointGood=(series,m)=>finite(series.heart[m],...bounds.heart)&&finite(series.breath[m],...bounds.breath)&&finite(series.activity[m],0,118);
@@ -22820,12 +23086,12 @@ return Object.freeze({version:'10.44',create,waveformPresent});
  function baseline(history,date,kind,context){
   const selected=new Map();
   for(const x of history||[]){
-   if(!x||x.valid!==true||typeof x.date!=='string'||x.date>=date||
+   if(!x||x.valid!==true||!validDate(x.date)||x.date>=date||
     (Date.parse(date+'T12:00:00Z')-Date.parse(x.date+'T12:00:00Z'))>45*86400000)continue;
    if(!selected.has(x.date))selected.set(x.date,x);
   }
-  const prior=[...selected.values()].sort((a,b)=>a.date.localeCompare(b.date)).slice(-14);
-  const values=prior.map(x=>dayRepresentative(x.series,kind,context)).filter(Number.isFinite);
+  const prior=[...selected.values()].sort((a,b)=>a.date.localeCompare(b.date));
+  const values=prior.map(x=>dayRepresentative(x.series,kind,context)).filter(Number.isFinite).slice(-14);
   if(values.length<3)return {ready:false,eligibleDays:values.length,center:null,spread:null};
   const center=med(values),mad=med(values.map(v=>Math.abs(v-center)))||0;
   return {ready:values.length>=14,eligibleDays:values.length,center,
@@ -22844,13 +23110,13 @@ return Object.freeze({version:'10.44',create,waveformPresent});
    center*(kind==='heart'?.08:.10),kind==='heart'?5:1.5),sameDayOnly:true};
  }
  function detect({date,series,history=[],maxPerMetric=1440,reference=null}={}){
-  if(!/^\d{4}-\d{2}-\d{2}$/.test(date||'')||!valuesValid(series))return [];
+  if(!validDate(date)||!valuesValid(series))return [];
   const out=[];
   for(const kind of ['heart','breath']){
    // Inspect the whole signal before choosing what to display. The old
    // 90-minute first-hit cooldown picked a mild 111.8 bpm rise and hid the
    // 242 bpm peak occurring minutes later in the SAME cluster.
-   const clusters=[];const historyByContext=Object.fromEntries(['night-rest','day-rest']
+   const clusters=[],settled=[];const historyByContext=reference?{}:Object.fromEntries(['night-rest','day-rest']
     .map(k=>[k,baseline(history,date,kind,k)]));
    let residual=0;
    for(let minute=0;minute<1440;minute++){
@@ -22865,27 +23131,33 @@ return Object.freeze({version:'10.44',create,waveformPresent});
      const threshold=extreme==='high'?extremeHigh:extremeLow,event={source:'minute-summary-extreme-review',date,kind,minute,type:extreme,value:Number(v.toFixed(1)),reference:threshold,relative:Math.abs(v-threshold)/threshold,level:'high',durationClass:'sustained',context:'minute-summary',baselinePhase:reference?.ready?'personalized':'provisional',baselineDays:reference?.validPriorDays??0};
      const last=clusters.at(-1);if(last&&last.best.type===event.type&&minute-last.last<=1){last.last=minute;if(last.best.source!=='minute-summary-extreme-review')last.best=event;}else clusters.push({start:minute,last:minute,best:event});continue;
     }
-    if(motion>25||residual>.20)continue;
+    if(motion>25||residual>.20)continue;settled[minute]=true;
     const context=clockContext(minute,motion),previous=context&&historyByContext[context];
-    const shared=reference?.contextPersonal?.[context==='night-rest'?'night':'day'],sharedCenter=shared?.[kind==='heart'?'hr':'rr']??reference?.[kind==='heart'?'hr':'rr'];
-    const base=Number.isFinite(sharedCenter)?{center:sharedCenter,spread:Math.max(kind==='heart'?3:1,sharedCenter*(kind==='heart'?.055:.07)),ready:(kind==='heart'?reference.personalHeartWeight:reference.personalBreathWeight)>0,eligibleDays:reference.validPriorDays??0}:previous&&Number.isFinite(previous.center)?previous:context&&provisionalFromEarlierToday(series,kind,context,minute);
+    const key=kind==='heart'?'hr':'rr',shared=reference?.contextPersonal?.[context==='night-rest'?'night':'day'],sharedCenter=shared?.[key]??reference?.[key];
+    const noise=shared?.[key+'Tolerance']??reference?.[key+'Tolerance']??0;
+    const base=Number.isFinite(sharedCenter)?{center:sharedCenter,spread:Math.max(kind==='heart'?3:1,sharedCenter*Math.max(kind==='heart'?.055:.07,noise)),ready:(kind==='heart'?reference.personalHeartWeight:reference.personalBreathWeight)>0,eligibleDays:reference.validPriorDays??0}:previous&&Number.isFinite(previous.center)?previous:context&&provisionalFromEarlierToday(series,kind,context,minute);
     const five=Array.from({length:Math.min(5,minute+1)},(_,k)=>Math.max(0,minute-4)+k);
-    const valid=five.filter(m=>clockContext(m,series.activity[m])===context&&
+    const valid=five.filter(m=>settled[m]&&clockContext(m,series.activity[m])===context&&
      jointGood(series,m));
     // A single extreme sample or sensor dropout cannot trigger an event.
     const reading=med(valid.map(m=>series[kind][m])),center=base?.center;
     const quietValid=five.filter(m=>jointGood(series,m)&&series.activity[m]<=25),lastTwo=quietValid.slice(-2),respAttention=reference?.breed?.respiratoryAttention===true,need=respAttention?3:5,tail=quietValid.slice(-need),consecutive=(a,n)=>a.length===n&&a.at(-1)===minute&&a.every((m,i)=>i===0||m===a[i-1]+1),absoluteHigh=kind==='breath'&&((consecutive(tail,need)&&tail.every(m=>series.breath[m]>30))||(consecutive(lastTwo,2)&&lastTwo.every(m=>series.breath[m]>=40)));
-    if(absoluteHigh){const event={source:'resting-respiratory-review',date,kind,minute,type:'high',value:Number(series.breath[minute].toFixed(1)),reference:30,relative:Math.max(0,(series.breath[minute]-30)/30),level:'high',context,baselinePhase:base?.ready?'personalized':'provisional',baselineDays:base?.eligibleDays??0};const last=clusters.at(-1);if(last&&last.best.type===event.type&&minute-last.last<=5){last.last=minute;if(last.best.source!=='resting-respiratory-review'||event.value>last.best.value)last.best=event;}else clusters.push({start:minute,last:minute,best:event});continue;}
+    if(absoluteHigh){const event={source:'resting-respiratory-review',date,kind,minute,type:'high',value:Number(series.breath[minute].toFixed(1)),reference:30,relative:Math.max(0,(series.breath[minute]-30)/30),level:'high',context,baselinePhase:base?.ready?'personalized':'provisional',baselineDays:base?.eligibleDays??0};const last=clusters.at(-1);if(last&&last.best.type===event.type&&minute-last.last<=5){last.last=minute;if(last.best.source!=='minute-summary-extreme-review'&&(last.best.source!=='resting-respiratory-review'||event.value>last.best.value))last.best=event;}else clusters.push({start:minute,last:minute,best:event});continue;}
     if(valid.length<5||!base||!Number.isFinite(center))continue;
     const highDelta=Math.max(kind==='heart'?18:6,center*(kind==='heart'?.36:.43),base.spread*3.5);
     const lowDelta=Math.max(kind==='heart'?18:5,center*(kind==='heart'?.34:.40),base.spread*3.5);
     const multiplier=base.ready?1:base.sameDayOnly?1.85:1.45;
-    const direction=reading-center>=highDelta*multiplier?'high':
-     center-reading>=lowDelta*multiplier?'low':null;
+    // A sustained personal departure OR the independent severity screen
+    // can qualify. Match waveform limits, retain minute evidence timing.
+    const safety=shared?.[key+'Safety']??reference?.[key+'Safety'],lo=reference?.[key+'Low'],hi=reference?.[key+'High'];
+    const guarded=Number.isFinite(safety)&&Number.isFinite(lo)&&Number.isFinite(hi)&&lo>0&&lo<hi;
+    const guardDelta=(base.ready?1:1.25)*Math.max(kind==='heart'?24:9,safety*(kind==='heart'?.45:.70));
+    const upper=guarded?Math.max(hi,Math.min(hi*1.30,safety+guardDelta)):Infinity;
+    const lower=guarded?Math.min(lo,Math.max(lo*.70,safety-guardDelta)):-Infinity;
+    const high=v=>v-center>=highDelta*multiplier||v>upper,low=v=>center-v>=lowDelta*multiplier||v<lower;
+    const direction=high(reading)?'high':low(reading)?'low':null;
     if(!direction)continue;
-    const threshold=(direction==='high'?highDelta:lowDelta)*multiplier;
-    const crossing=valid.filter(m=>direction==='high'?series[kind][m]-center>=threshold:
-     center-series[kind][m]>=threshold);
+    const crossing=valid.filter(m=>(direction==='high'?high:low)(series[kind][m]));
     if(crossing.length<4||!crossing.includes(minute))continue;
     // No strong alert in the middle of a physiologically implausible 5-minute
     // movement-independent jump. The original signal-quality gate still runs.
@@ -22898,7 +23170,7 @@ return Object.freeze({version:'10.44',create,waveformPresent});
     if(last&&last.best.type===event.type&&minute-last.last<=5){
      // The strongest sustained, quality-gated change represents the cluster.
      // Do not shift the 90-minute boundary whenever a peak is replaced.
-     last.last=minute;if(last.best.source!=='resting-respiratory-review'&&event.relative>last.best.relative)last.best=event;
+     last.last=minute;if(last.best.source!=='minute-summary-extreme-review'&&last.best.source!=='resting-respiratory-review'&&event.relative>last.best.relative)last.best=event;
     }else clusters.push({start:minute,last:minute,best:event});
    }
    // If the day has many independent incidents, retain the most important
@@ -23046,6 +23318,24 @@ return Object.freeze({version:'10.44',create,waveformPresent});
  function currentSeries(date){
   try{return dpSignals(date,['heart','breath','activity']);}catch{return null;}
  }
+ function measuredEvents(date,a,U,ref){
+  const precise=U.waveformAlerts(date,a,ref);
+  const series={heart:Array(1440).fill(null),breath:Array(1440).fill(null),activity:Array(1440).fill(null)};
+  let any=false;
+  for(let i=0;i<1440;i++){
+   const x=a[i];if(!(x?.motionSeconds>=45))continue;
+   const rows=x.jointRuns||[];
+   if(!rows.some(r=>r.rateWindowSeconds===1)){
+    series.heart[i]=x.contextHr??x.hr;series.breath[i]=x.contextRr??x.rr;series.activity[i]=x.motion;any=true;continue;}
+   const summaries=rows.filter(r=>r.rateWindowSeconds!==1);
+   if(summaries.reduce((s,r)=>s+r.seconds,0)<45)continue;
+   const median=k=>{const a=summaries.flatMap(r=>Array(r.seconds).fill(r[k])).sort((p,q)=>p-q);return (a[(a.length-1)>>1]+a[a.length>>1])/2;};
+   series.heart[i]=median('hr');series.breath[i]=median('rr');series.activity[i]=median('motion');any=true;
+  }
+  if(!any)return precise;
+  const summaries=detector.detect({date,series,reference:ref}).filter(e=>!precise.some(q=>q.kind===e.kind&&q.type===e.type&&Math.abs(q.minute-e.minute)<=5));
+  return [...precise,...summaries].sort((x,y)=>x.minute-y.minute||(x.second??0)-(y.second??0));
+ }
  function realCandidates(date,scored){
   // Real pets never use the gallery baseline. A complete, verified owner-owned
   // minute series is required for this detector. Until then, retain the older
@@ -23055,13 +23345,9 @@ return Object.freeze({version:'10.44',create,waveformPresent});
   const records=scoring?.getFeatures?.(state.dog)||[];
   const verified=records.filter(r=>r?.source==='20hz-waveform'&&
    scoring?.isVerifiedWear?.(r)===true&&r.date<=date);
-  if(!verified.some(r=>r.date===date))return [];
-  const today=currentSeries(date);
-  if(!today||!['heart','breath','activity'].every(k=>Array.isArray(today[k])&&today[k].length===1440))return null;
-  const history=verified.filter(r=>r.date<date).map(r=>({date:r.date,valid:true,series:currentSeries(r.date)}));
-  // Without three eligible context-matched days, the previous explicit,
-  // quality-checked real collar event feed is the only authorized fallback.
-  const U=root.DeepPetUnifiedDeep,ref=scored.unified?.ref??U.group(currentDog()),row=verified.find(r=>r.date===date);const events=row?.unifiedRows?.some(x=>x.rateWindowSeconds===1)?U.waveformAlerts(date,U.fromRows(date,row.unifiedRows),ref):detector.detect({date,series:today,history,reference:ref});
+  const row=verified.find(r=>r.date===date);if(!row)return [];
+  const U=root.DeepPetUnifiedDeep,ref=scored.unified?.ref??U.group(U.profileAtDate(currentDog(),date));
+  const rows=row.unifiedRows,events=Array.isArray(rows)?measuredEvents(date,U.fromRows(date,rows),U,ref):detector.detect({date,series:currentSeries(date),reference:ref});
   return root.DeepPetUX1059?.combineCoincident?.(events)||events;
  }
  const ownerAlertCache=new WeakMap();
@@ -23072,9 +23358,9 @@ return Object.freeze({version:'10.44',create,waveformPresent});
    const view=c.viewFor?.(model,date);if(view)return root.DeepPetUX1059?.combineCoincident?.(view.alerts)||view.alerts;
    const extra=root.DeepPetLafaPrecomputed?.extraFor(model,date);if(extra)return extra.alerts;
    if(model&&ownerAlertCache.has(model))return ownerAlertCache.get(model);
-   const series=d=>{const a=U.fromRows(d,c.dayRows(d));const z=synthetic&&c.usesFixture(d)?U.fromSeries(d,root.DeepPetLafaWave23.capture(d)):a;const eligible=x=>x.motionSeconds>=45&&!x.jointRuns?.some(r=>r.rateWindowSeconds===1);return {heart:z.map(x=>eligible(x)?x.hr:null),breath:z.map(x=>eligible(x)?x.rr:null),activity:z.map(x=>eligible(x)?x.motion:null)};};
-   const history=synthetic?[]:c.dates.filter(d=>d<date&&c.usesFixture(d)===synthetic).map(d=>({date:d,valid:true,series:series(d)}));
-   const ref=scored.unified?.ref??U.group(currentDog()),a=synthetic?U.fromSeries(date,root.DeepPetLafaWave23.capture(date)):U.fromRows(date,c.dayRows(date));const precise=U.waveformAlerts(date,a,ref);const summaries=synthetic?[]:detector.detect({date,series:series(date),history,reference:ref}).filter(e=>!precise.some(q=>q.kind===e.kind&&q.type===e.type&&Math.abs(q.minute-e.minute)<=5));const events=[...precise,...summaries].sort((x,y)=>x.minute-y.minute||(x.second??0)-(y.second??0));const combined=root.DeepPetUX1059?.combineCoincident?.(events)||events;if(model)ownerAlertCache.set(model,combined);return combined;
+   const ref=model?.ref??U.group(U.profileAtDate(currentDog(),date));
+   const events=synthetic?U.waveformAlerts(date,U.fromSeries(date,root.DeepPetLafaWave23.capture(date)),ref):measuredEvents(date,U.fromRows(date,c.dayRows(date)),U,ref);
+   const combined=root.DeepPetUX1059?.combineCoincident?.(events)||events;if(model)ownerAlertCache.set(model,combined);return combined;
   }
   if(typeof dpUsesRealMeasurements==='function'&&dpUsesRealMeasurements())return realCandidates(date,scored);
   if(!eligible())return [];

@@ -18,7 +18,7 @@ function waveDigest(d){
 }
  // Reject incomplete evidence and malformed inputs before recomputing derivatives.
  // The score engine is unchanged; this gate checks cached summaries, not raw-signal authenticity.
- function validFormula(m){try{const U=root.DeepPetUnifiedDeep;if(!U||m?.linkAudit?.directionalVersion!=='10.232'||m.linkAudit?.homeVersion!=='10.232-audit')return false;
+ function validFormula(m){try{const U=root.DeepPetUnifiedDeep;if(!U||m?.linkAudit?.directionalVersion!=='10.232'||m.linkAudit?.homeVersion!=='10.232-audit-r62')return false;
   const before=m.scores,c=m.evidence?.complete,details=m.details,steps=m.linkAudit.steps;
   if(!before||!c||!details||!Array.isArray(steps)||!scoreKeys.every(k=>Object.hasOwn(before,k)&&validScore(before[k])&&typeof c[k]==='boolean'&&(!c[k]||Number.isFinite(before[k]))))return false;
   if(!scoreKeys.filter(k=>!['heart','breath'].includes(k)).every(k=>c[k]||before[k]===null))return false;
@@ -43,7 +43,7 @@ function waveDigest(d){
   return true;
  }catch{return false;}}
  function validDated(a,pet,asOf){
-  if(!dateOK(asOf)||a?.scoreVersion!=='10.232'||a?.pet!==pet||a.asOf!==asOf||!fields.every(k=>Array.isArray(a[k])&&a[k].length===30)||!Array.isArray(a.ref?.priorDates)||!Array.isArray(a.progress?.priorDates))return false;
+  if(!dateOK(asOf)||a?.scoreVersion!=='10.232-r62'||a?.pet!==pet||a.asOf!==asOf||!fields.every(k=>Array.isArray(a[k])&&a[k].length===30)||!Array.isArray(a.ref?.priorDates)||!Array.isArray(a.progress?.priorDates))return false;
   return a.rows.every((r,i)=>{const date=add(asOf,i-29),m=a.models[i],s=a.scores[i],d=a.days[i],q=a.quality[i],alerts=a.alerts[i];
    if(r?.date!==date||a.signature[i]?.[0]!==date||typeof q?.valid!=='boolean'||!Array.isArray(alerts))return false;
    // An incomplete or corrupted snapshot must never generate a mixed day's health score.

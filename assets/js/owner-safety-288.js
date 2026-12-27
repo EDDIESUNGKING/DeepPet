@@ -101,7 +101,10 @@ function compareDay(day,k,event){
  const row=days.get(day),source=sourceFor(row);
  if(!source)return {};
  if(event?.source==='rapid'&&source!=='real')return {};
- const earlier=[...days.values()].filter(r=>r&&r.date<day&&midnight(r.date)>=midnight(day)-45*86400000&&sourceFor(r)===source)
+ // Same eligible dates as this pet's score. Display the arithmetic mean
+ // of comparable hours only, distinct from the robust scoring center.
+ const prior=(row.unified||row).ref?.priorDates,valid=Array.isArray(prior)?new Set(prior):null;
+ const earlier=[...days.values()].filter(r=>r&&(!valid||valid.has(r.date))&&r.date<day&&midnight(r.date)>=midnight(day)-45*86400000&&sourceFor(r)===source)
   .sort((a,b)=>b.date.localeCompare(a.date)).slice(0,14);
  const hour=event?Math.floor(event.minute/60):null;
  const mode=!event?'day':event.source==='activity-context-review'?'active':
