@@ -211,46 +211,27 @@
  }
  function homeBrief(){
   if(state.tab!=='home'||(state.detail&&state.detail!=='today-all'))return;
-  const today=(typeof iso==='function'&&typeof localDate==='function')?iso(localDate()):new Date().toISOString().slice(0,10);
-  const row=all().find(x=>x?.date===today);
+  const preview=!state.detail;
   for(const card of document.querySelectorAll('#app .dp-today-action')){
-   const index=Number(card.dataset.index),heading=card.querySelector('.ai-suggestion-title')?.textContent||'';
-   let key=card.dataset.dp54Metric?card.dataset.dp54Metric:card.classList.contains('dp-today-deep')&&[0,1,2].includes(index)?['cardio','sleep','activityRecovery'][index]:null;
-   const match=heading.match(/HRV|心搏節奏|heartbeat stability|呼吸|Breath|心跳|Heart rate|睡眠|Sleep|精力|Energy/i);
-   // A domain card has an explicit index; never replace it with a child metric inferred from its title.
-   if(match&&!key){if(/HRV/i.test(match[0]))key='hrv';else if(/心搏節奏|heartbeat stability/i.test(match[0]))key='stable';else if(/呼吸|Breath/i.test(match[0]))key='breath';else if(/心跳|Heart rate/i.test(match[0]))key='heart';}
-   const body=card.querySelector('.ai-suggestion-body');
    const sub=card.querySelector('.ai-suggestion-sub');
-   if(row&&key&&body){
-    const s=card.dataset.dp54Metric?{lines:['',body.querySelector('p')?.textContent||'']}:summary(key,1,today);const f=s.lines.slice(1).filter(x=>!/(立即停止|立即送|Stop extra exercise|今すぐ運動)/.test(x));
-    body.replaceChildren();const p=document.createElement('p');p.className='dp127-home-reason';
-    p.textContent=(f.find(x=>/%|比參考|比参考|vs \d+|보다 약|より約/.test(x))||f[0]||'').slice(0,140);
-    body.append(p);
-    // V10.139: users already know the entire task card is clickable.
-    // Retain severity; remove "tap / click for causes" in all locales.
-    if(sub){
-     const taskScore=card.hasAttribute('data-task-score')?Number(card.dataset.taskScore):s.score;
-     sub.textContent=window.DeepPetGuidance216?.labelFor(taskScore)||lang('今日提醒','Today’s reminder','오늘 알림','今日の通知');
-     if(Number.isFinite(taskScore)&&taskScore>=0&&taskScore<=100)card.dataset.taskTier=taskScore>=90?'healthy':taskScore>=80?'mild':taskScore>=60?'moderate':'high';
+   if(sub&&card.hasAttribute('data-task-score')){
+    const n=Number(card.dataset.taskScore);
+    if(Number.isFinite(n)&&n>=0&&n<=100){
+     const label=window.DeepPetGuidance216?.labelFor(n);
+     if(label&&sub.textContent!==label)sub.textContent=label;
     }
-   }else if(body){
-    const first=body.querySelector('p')?.textContent||'';
-    body.replaceChildren();const p=document.createElement('p');p.className='dp127-home-reason';p.textContent=first.slice(0,120);body.append(p);
    }
-   card.querySelector('.dp1030-score-context')?.remove();
-   card.classList.add('dp127-home-card');
+   if(preview){
+    // CSS limits the preview to two lines without cutting Unicode or dates.
+    card.querySelectorAll('.ai-suggestion-body p:not(:first-child),.dp1030-score-context').forEach(e=>e.remove());
+    card.classList.add('dp127-home-card');
+   }
   }
   // Fix legacy mixed-English labels in the same owner-facing Home area.
   // This does not alter scores, translations stored in data, or any links.
   const counter=document.querySelector('#app .focus-count');
   if(counter){const m=counter.textContent.match(/(\d+)/);if(m)counter.textContent=lang(`${m[1]} 項`,`${m[1]} ${m[1]==='1'?'item':'items'}`,`총 ${m[1]}개`,`全${m[1]}件`).trim();}
-  const digest=document.querySelectorAll('#app .dp1029-today-digest > span');
-  const bases=[
-   [ '最高優先', 'Top priority', '최우선', '最優先' ],
-   [ '持續低分', 'Persistently low', '지속 저점', '低得点が継続' ],
-   [ '逾期待確認', 'Overdue to confirm', '기한 초과 확인', '期限切れ・要確認' ]
-  ];
-  digest.forEach((el,i)=>{const m=el.textContent.match(/(\d+)/);if(m&&bases[i])el.textContent=`${lang(...bases[i])}：${m[1]}`;});
+  // Optional groups can be absent. The source already labels each in the active language.
   document.querySelectorAll('#app .dp-lane-copy').forEach((lane,i)=>{
    const main=lane.querySelector('strong'),sub=lane.querySelector('small');
    if(main&&i===0)main.textContent=lang('身體狀態評分','Body condition score','몸 상태 점수','身体の状態スコア');

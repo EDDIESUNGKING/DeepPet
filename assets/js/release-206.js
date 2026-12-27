@@ -23,8 +23,8 @@ function calendar(c){
  const scores=periodScores(c), labels=names();
  const dates=Array.from({length:c.range},(_,i)=>root.DeepPetUnifiedDeep.dateAdd(c.anchor,i-c.range+1));
  const weekdays=state.lang==='en'?['Mon','Tue','Wed','Thu','Fri','Sat','Sun']:state.lang==='ja'?['月','火','水','木','金','土','日']:state.lang==='ko'?['월','화','수','목','금','토','일']:['一','二','三','四','五','六','日'];
- const empty='<span class="dp905-cal-empty" aria-hidden="true"></span>'.repeat((new Date(dates[0]+'T12:00:00Z').getUTCDay()+6)%7);
- const cells=dates.map(d=>{const v=scores.get(d),g=grade(v),selected=d===state.dp90WaveDate;return `<button type="button" class="dp905-cal-day dp908-solid-day ${g}${selected?' dp204-selected':''}" data-action="dp204-wave-date" data-kind="${c.kind}" data-date="${d}" data-score="${finite(v)?v:''}" aria-pressed="${selected}" aria-label="${d} · ${labels[g]}${finite(v)?' · '+Math.round(v)+'/100':''}"><small>${d.slice(5,7)}/${d.slice(8)}</small><span class="dp908-day-mark" aria-hidden="true">${finite(v)?Math.round(v):'—'}</span></button>`}).join('');
+ const empty='<span class="dp905-cal-empty" aria-hidden="true"></span>'.repeat((new Date(window.DP54Date.display(dates[0])+'T12:00:00Z').getUTCDay()+6)%7);
+ const cells=dates.map(d=>{const v=scores.get(d),g=grade(v),selected=d===state.dp90WaveDate;return `<button type="button" class="dp905-cal-day dp908-solid-day ${g}${selected?' dp204-selected':''}" data-action="dp204-wave-date" data-kind="${c.kind}" data-date="${d}" data-score="${finite(v)?v:''}" aria-pressed="${selected}" aria-label="${window.DP54Date.display(d)} · ${labels[g]}${finite(v)?' · '+Math.round(v)+'/100':''}"><small>${window.DP54Date.display(d).slice(5,7)}/${window.DP54Date.display(d).slice(8)}</small><span class="dp908-day-mark" aria-hidden="true">${finite(v)?Math.round(v):'—'}</span></button>`}).join('');
  return `<section class="card dp905-calendar-panel dp908-calendar-panel dp204-wave-calendar"><div class="dp905-cal-head"><h3>${L(`最近 ${c.range} 天`,`Last ${c.range} days`,`최근 ${c.range}일`)}</h3></div><p class="dp905-cal-help">${L('選擇日期查看當天波形','Select a date to view its waveform','날짜를 선택해 파형을 확인하세요')}</p><div class="dp905-calendar"><div class="dp905-weekdays">${weekdays.map(x=>`<span>${x}</span>`).join('')}</div><div class="dp905-calendar-grid">${empty}${cells}</div></div><div class="dp905-calendar-legend dp908-four-legend">${['normal','light','medium','high'].map(g=>`<span><i class="${g}"></i>${labels[g]}</span>`).join('')}</div><p class="dp204-calendar-note">${L('灰色：無有效分數','Grey: no valid score','회색: 유효 점수 없음')}</p></section>`;
 }
 function selectDate(c,date){if(!dateOK(date)||date>c.anchor||date<root.DeepPetUnifiedDeep.dateAdd(c.anchor,1-c.range))return;
@@ -73,13 +73,19 @@ function wellness(app){if(state.tab!=='me'||app.querySelector('[data-dp48-model]
 function liveCard(app){if(state.tab!=='deep'||state.detail!=='dp90-waveform')return;
  const date=state.dp90WaveDate||state.dp905ChosenDate||today(),kind=state.dp90WaveKind==='breath'?'breath':'heart';if([7,30].includes(Number(state.range))||state.dp905WaveMode==='day'||date!==today())return;
  const page=$('.app-main>.app-pad',app)||$('.app-main',app);if(!page)return;
- let section=$('.dp932-wave-section',page);const title=L('即時波形','Live waveform','실시간 파형');
+ let section=$('.dp932-wave-section',page);const title=root.DeepPetWaveView61.title(kind);
  // Some N/A templates omit all three cards; add the live status without touching history.
- if(!section||!section.querySelector('.live-stream-card,canvas,[data-live-hr],[data-live-rr]')&&!/即時|即时|實時|实时|Live waveform|실시간/.test(section.querySelector('header b')?.textContent||'')){section=document.createElement('section');section.className='card dp932-wave-section dp204-live-section';const cal=$('.dp204-wave-calendar',page),head=$('.dp-independent-head',page);(cal||head||page.firstElementChild)?.after(section);}
+ if(!section||section.querySelector('.dp932-chart,.dp932-wave-events,.dp932-zoom-stats')||!section.querySelector('.live-stream-card,canvas,[data-live-hr],[data-live-rr],.dp936-chart-na')&&!section.dataset.dp204Live&&!/即時|即时|實時|实时|Live waveform|실시간|リアルタイム/.test(section.querySelector('header b')?.textContent||'')){section=document.createElement('section');section.className='card dp932-wave-section dp204-live-section';const cal=$('.dp204-wave-calendar',page),head=$('.dp-independent-head',page);(cal||head||page.firstElementChild)?.after(section);}
  const isToday=date===today();
- const demo=isToday&&located()&&preview()&&periodScores({kind}).get(date)!=null;
- section.dataset.dp204Live=demo?'preview':isToday&&located()?'awaiting-signal':isToday?'disconnected':'historical';
- if(demo){section.innerHTML=`<header><b>${title}</b><small>${L('非即時量測','Not a live measurement','실시간 측정 아님')}</small></header>${streamingPanel(kind,kind==='heart'?'#d97190':'#498fd8',kind==='heart'?L('心跳','Heart rate','심박'):L('呼吸','Breathing','호흡'),kind==='heart'?currentDog().hr:currentDog().rr)}`;return;}
+ const api=root.DeepPetWaveView61;
+ const demo=isToday&&located()&&preview()&&root.DeepPetPresentationMode299?.eligible?.()===true&&periodScores({kind}).get(date)!=null;
+ const radio=!demo&&isToday&&api.active();
+ section.dataset.dp204Live=demo?'preview':radio?'radio':isToday&&located()?'awaiting-signal':isToday?'disconnected':'historical';
+ if(demo||radio){
+  section.innerHTML=api.panel(kind,!!radio);
+  if(radio)api.mount(section,kind);
+  return;
+ }
  const msg=!isToday?L('歷史日期不顯示即時波形','Live waveform is not shown for a historical date','과거 날짜에는 실시간 파형이 표시되지 않습니다'):located()?L('等待項圈回傳有效即時波形','Waiting for valid live readings from the collar','유효한 실시간 파형 수신 대기'):L('請連接 4G + GPS 穿戴裝置','Connect your 4G + GPS wearable','4G + GPS 착용 기기를 연결하세요');
  section.innerHTML=`<header><b>${title}</b><small>${!isToday?date:located()?L('等待訊號','Waiting for signal','신호 대기'):L('未連線','Not connected','연결 안 됨')}</small></header><div class="dp204-gray-wave" role="img" aria-label="${msg}"><svg viewBox="0 0 320 76" aria-hidden="true"><path d="M12 38H308" stroke="#a0a9b7" stroke-width="2" fill="none"/></svg><strong>—</strong><p>${msg}</p></div>${isToday&&!located()?`<button type="button" class="cta full dp204-pair" data-action="dp204-pair">${L('配對 4G 項圈','Pair 4G collar','4G 목걸이 연결')}</button>`:''}`;
 }

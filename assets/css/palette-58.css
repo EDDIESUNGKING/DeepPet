@@ -124,3 +124,25 @@
 #app#app#app#app#app#app .dp-owner-deep .dp21-period-calendar .dp905-weekdays>span {
  color:#425576!important
 }
+
+/* R61. Full task details retain the Home type scale without preview clamping. */
+#app :is(.dp-today-focus,.dp-today-more-page) .dp-today-list {
+ grid-template-columns:minmax(0,1fr)
+}
+#app .dp-today-list .dp-today-action {
+ min-width:0;overflow-wrap:anywhere
+}
+#app .dp-today-more-page .ai-suggestion-top {align-items:center}
+#app .dp-today-more-page .ai-suggestion-top .grow {min-width:0}
+#app .dp-today-more-page .ai-suggestion-title {font-size:13.5px}
+#app .dp-today-more-page .ai-suggestion-sub {font-size:12px}
+#app .dp-today-more-page .ai-suggestion-body p {font-size:12.5px;line-height:1.48}
+
+/* R61: three quiet reference lines under the two time-aligned collar plots. */
+#app .dp932-wave-section:is([data-dp204-live="preview"],[data-dp204-live="radio"]){padding:15px 13px 12px!important}
+#app .dp932-wave-section:has(.dp61-plot)>header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0!important;margin:0 0 10px;min-height:26px}
+#app .dp932-wave-section:has(.dp61-plot)>header b{min-width:0;line-height:1.35;overflow-wrap:anywhere}
+#app .dp932-wave-section:has(.dp61-plot) .stream-live-pill{flex-shrink:0;white-space:nowrap;font-variant-numeric:tabular-nums}
+#app .dp61-plot{width:100%;min-width:0}
+#app .dp61-plot .stream-canvas{display:block;width:100%;height:auto;aspect-ratio:2.9;min-height:86px;border:none;background:#f7f9fc;border-radius:11px;margin:0}
+#app .dp61-plot footer{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;padding:9px 1px 0;font-size:12px;line-height:1.35;color:#596784;font-variant-numeric:tabular-nums}

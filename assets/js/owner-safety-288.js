@@ -7,7 +7,7 @@ zh:{start:'开始照顾自己的宠物',startText:'建立宠物档案，连接�
 en:{start:'Start caring for your own pet',startText:'Create a pet profile, pair a collar, or start free health records.',create:'Add my pet',baseline:'Personal health baseline',group:'Using group reference',learning:'Collecting valid readings',ready:'Personal reference in use',pending:'14 valid days collected; calibration can apply from the next eligible measurement day',limited:'14 valid days reached; some channels still need eligible data',explain:'Initial references use species, breed information, age and size; eligible readings then personalize the reference.',safety:'Personalization does not remove extreme-value safety checks or rule out disease.',days:'valid days',heart:'Heart rate',breath:'Breathing rate',emergency:'If breathing is difficult or your pet collapses now, seek emergency veterinary care immediately.',red:'Labored breathing, blue or gray/pale gums or tongue, collapse or inability to stand require immediate care. Do not wait for another reading.',action:'Stop activity, keep your pet calm and cool, contact an emergency vet and travel safely. Do not give unprescribed medication.',observe:'If there are no such signs, check whether your pet was recently active or excited. Review readings at rest. Contact your vet if changes persist or your pet seems unwell.',short:'Short-nosed dogs such as pugs and French bulldogs are more prone to airway problems. Habitual noisy breathing does not mean it is safe.',historical:'This is a recorded event, not proof it is still happening. Check your pet’s current condition.',sample:'Demo or unconfirmed-source event, not a live medical alert.',rate:'A rate change alone does not confirm breathing distress or heart disease.',low:'Low',high:'High',setup:'Complete your pet profile first',visit:'Open health management'},
 ko:{start:'내 반려동물 돌봄 시작',startText:'반려동물 프로필을 만들고 목걸이를 연결하거나 무료 건강 기록부터 시작하세요.',create:'내 반려동물 추가',baseline:'개별 건강 기준',group:'집단 참고값 적용 중',learning:'유효 측정 수집 중',ready:'개별 기준 적용 중',pending:'유효 14일 수집, 다음 유효 측정일부터 보정 적용 가능',limited:'유효 14일 달성, 일부 항목은 보정 자료 부족',explain:'종류, 품종 정보, 나이, 체격으로 초기 참고값을 설정한 후 적합한 측정값으로 조정합니다.',safety:'개별 기준은 극단값 경고를 해제하거나 질병을 배제하지 않습니다.',days:'유효 일수',heart:'심박수',breath:'호흡수',emergency:'지금 호흡 곤란이나 실신이 있으면 즉시 응급 동물병원으로 가세요.',red:'힘든 호흡, 파랗거나 회색·창백한 잇몸 또는 혀, 쓰러짐이나 기립 불능은 즉시 진료가 필요합니다. 다음 측정을 기다리지 마세요.',action:'활동을 멈추고 안정되고 시원한 환경을 유지하며 응급 동물병원에 연락해 안전하게 이동하세요. 임의로 약을 투여하지 마세요.',observe:'이러한 증상이 없다면 최근 운동이나 흥분 여부를 확인하고 안정 시 측정값을 비교하세요. 변화가 지속되거나 상태가 나쁘면 수의사에게 문의하세요.',short:'퍼그와 프렌치 불도그 같은 단두종은 기도 문제가 더 흔합니다. 평소 호흡 소음이 있다고 안전한 것은 아닙니다.',historical:'기록된 이벤트이며 현재도 지속됨을 뜻하지 않습니다. 지금 상태를 확인하세요.',sample:'데모 또는 출처 미확인 이벤트로 실시간 의료 경보가 아닙니다.',rate:'심박수나 호흡수 변화만으로 호흡 곤란 또는 심장 질환을 확정할 수 없습니다.',low:'낮음',high:'높음',setup:'반려동물 프로필 먼저 작성',visit:'건강 관리 열기'}};
 function baselineStatus(b){const r=b?.canonicalReference||{},n=Number.isInteger(b?.days)?Math.max(0,Math.min(14,b.days)):0;return {n,phase:n===0?'group':n<14?'learning':!b.todayPersonalizationReady?'pending':(r.personalHeartWeight>0&&r.personalBreathWeight>0)?'ready':'limited',heartWeight:r.personalHeartWeight||0,breathWeight:r.personalBreathWeight||0};}
-function eventModel(f,source,short){if(!f||!['heart','breath'].includes(f.kind)||!['high','low'].includes(f.type)||!Number.isInteger(f.minute)||f.minute<0||f.minute>=1440||!/^\d{4}-\d{2}-\d{2}$/.test(f.date||''))return null;const readings=[f.kind,f.peer].filter(k=>['heart','breath'].includes(k)&&F(f.values?.[k])&&f.values[k]>0).map(k=>({kind:k,value:f.values[k],unit:k==='heart'?'bpm':'/min'}));return {date:f.date,time:`${String(Math.floor(f.minute/60)).padStart(2,'0')}:${String(f.minute%60).padStart(2,'0')}${Number.isInteger(f.second)?':'+String(f.second).padStart(2,'0'):''}`,readings,direction:f.type,source:source==='real'?'real':'unconfirmed',short:short===true};}
+function eventModel(f,source,short){if(!f||!['heart','breath'].includes(f.kind)||!['high','low'].includes(f.type)||!Number.isInteger(f.minute)||f.minute<0||f.minute>=1440||(f.second!=null&&(!Number.isInteger(f.second)||f.second<0||f.second>=60))||!/^\d{4}-\d{2}-\d{2}$/.test(f.date||''))return null;const readings=[f.kind,f.peer].filter(k=>['heart','breath'].includes(k)&&F(f.values?.[k])&&f.values[k]>0).map(k=>({kind:k,value:f.values[k],unit:k==='heart'?'bpm':'/min'}));return {date:f.date,time:`${String(Math.floor(f.minute/60)).padStart(2,'0')}:${String(f.minute%60).padStart(2,'0')}${Number.isInteger(f.second)?':'+String(f.second).padStart(2,'0'):''}`,readings,direction:f.type,source:source==='real'?'real':'unconfirmed',short:short===true};}
 root.DeepPetOwnerSafety288=Object.freeze({version:'10.288',words,baselineStatus,eventModel});
 if(typeof document==='undefined'||typeof state==='undefined'||typeof render!=='function')return;
 function put(host,cls,html,where='afterbegin'){let e=host.querySelector(':scope > .'+cls);if(!e){e=document.createElement('section');e.className=cls+' dp288-card';host.insertAdjacentElement(where,e);}if(e.dataset.markup!==html){e.innerHTML=html;e.dataset.markup=html;}}
@@ -39,11 +39,13 @@ function selectEvent(){
  const kind=state.dp90WaveKind,day=state.dp90WaveDate,rows=dayEvents(day),
   picked=rows.find(e=>e.kind===kind);
  if(!picked)return;
- const other=rows.find(e=>e.kind!==kind&&e.type===picked.type&&e.minute===picked.minute&&
+ const other=rows.find(e=>e.kind!==kind&&
+  (e.type===picked.type||(picked.source==='rapid'&&e.source==='rapid'&&e.localSecond===picked.localSecond))&&
+  e.minute===picked.minute&&
   (e.second??null)===(picked.second??null));
  const values={[kind]:picked.value};if(other)values[other.kind]=other.value;
  state.dp1059AlertFocus={pet:state.dog,date:day,minute:picked.minute,second:picked.second??null,
-   kind,peer:other?.kind||null,values,type:picked.type};
+   kind,peer:other?.kind||null,values,type:picked.type,peerType:other?.type||null};
  state.dp932WaveMinute=picked.minute;
 }
 const average=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
@@ -113,15 +115,36 @@ function compareDay(day,k,event){
 }
 function heading(k,event){
  const name=rate(k);
- if(!event)return name+T(' · 當日平均',' · 当日平均',' · Daily average',' · 当日の平均',' · 당일 평균');
- const up=event.type==='high',sustained=event.durationClass==='sustained',sudden=event.durationClass==='sudden';
- const tw=sustained?(up?'持續偏高':'持續偏低'):sudden?(up?'驟升':'驟降'):(up?'升高':'降低');
- const cn=sustained?(up?'持续偏高':'持续偏低'):sudden?(up?'骤升':'骤降'):(up?'升高':'降低');
- const en=sustained?(up?'stayed high':'stayed low'):sudden?(up?'rose suddenly':'fell suddenly'):(up?'increased':'decreased');
- const ja=sustained?(up?'高い状態が継続':'低い状態が継続'):sudden?(up?'急上昇':'急低下'):(up?'上昇':'低下');
- const ko=sustained?(up?'지속적 상승':'지속적 저하'):sudden?(up?'급상승':'급감'):(up?'상승':'하락');
- return T('異常事件：'+name+tw,'异常事件：'+name+cn,'Alert: '+name.toLowerCase()+' '+en,
-  '異常記録：'+name+'が'+ja,'이상 기록: '+name+' '+ko);
+ if(!event)return esc(name+T(' · 當日平均',' · 当日平均',' · Daily average',' · 当日の平均',' · 당일 평균'));
+ const high=event.type==='high',persistent=event.durationClass==='sustained';
+ const sudden=event.durationClass==='sudden'&&k==='breath';
+ const phrase=persistent?
+  (high?T('持續偏高','持续偏高',' stayed high','が高い状態が継続',' 지속 상승'):T('持續偏低','持续偏低',' stayed low','が低い状態が継続',' 지속 저하')):
+  sudden?
+   (high?T('突然升高','突然升高',' rose suddenly','が急上昇',' 급상승'):T('突然下降','突然下降',' fell suddenly','が急低下',' 급하강')):
+   (high?T('過高','过高',' is high','が高い',' 높음'):T('過低','过低',' is low','が低い',' 낮음'));
+ return esc(T('異常事件：','异常事件：','Alert: ','異常記録：','이상 기록: '))+
+  '<span class="dp54-abnormal">'+esc(name+phrase)+'</span>';
+}
+function eventTime(day,m){
+ const d=root.DP54Date?.display?.(day)??day;
+ const stamp=m?d+'T'+m.time:d;
+ const label=m?T('發生時間','发生时间','Event time','発生時刻','발생 시각'):'';
+ return '<time class="dp51-when" data-dp54-date="'+esc(day)+'" datetime="'+esc(stamp)+'" data-user-text="true">'+
+  (m?esc(label)+' · ':'')+esc(stamp.replace('T',' '))+'</time>';
+}
+function pairedReading(k,m){
+ const peer=m?.readings?.find(x=>x.kind!==k);
+ if(!peer)return '';
+ const label=T('同時的','同时的','At the same time · ','同時刻の','같은 시각 ')+rate(peer.kind);
+ return '<button type="button" data-action="dp1059-alert-peer" class="dp51-peer"><span>'+esc(label)+'</span>'+
+  '<strong>'+esc(pretty(peer.value)+' '+unit(peer.kind))+'</strong><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 4 4 4-4 4"/></svg></button>';
+}
+function careSteps(l,m){
+ const item=(key,label,body,extra='')=>'<div class="dp54-step dp54-'+key+'"><h4>'+esc(label)+'</h4><p>'+esc(body)+'</p>'+(extra?'<p>'+esc(extra)+'</p>':'')+'</div>';
+ return item('danger',T('需要立即就醫的情況','需要立即就医的情况','When to seek emergency care','すぐに受診が必要な症状','즉시 진료가 필요한 증상'),l.red,l.action)+
+  item('watch',T('未出現上述症狀時','未出现上述症状时','If these signs are absent','これらの症状がない場合','위 증상이 없다면'),l.observe,m.short?l.short:'')+
+  '<p class="dp288-muted">'+esc(l.rate)+'</p>';
 }
 function contextText(c){
  const n=c.count,clock=stamp(c.hour)+':00–'+stamp(c.hour)+':59';
@@ -133,10 +156,11 @@ function contextText(c){
 function comparison(k,day,event){
  let c={};try{c=compareDay(day,k,event);}catch{}
  const value=event?.value??c.actual;
- const actual=T('這次','这次','This time','今回','이번'),usual=T('平常平均','平常平均','Usual average','普段の平均','평소 평균');
+ const actual=T('這次'+rate(k),'这次'+rate(k),'Event reading','今回の'+rate(k),'이번 '+rate(k));
+ const usual=T('平常平均','平常平均','Usual average','普段の平均','평소 평균');
  const reading=x=>positive(x)?pretty(x)+' '+unit(k):'—';
  const block=(label,v)=>'<div><span>'+esc(label)+'</span><strong>'+(positive(v)?pretty(v)+' <span class="dp51-unit">'+esc(unit(k))+'</span>':'—')+'</strong></div>';
- let s='<div class="dp51-values">'+block(usual,c.mean)+block(event?actual:T('當日平均','当日平均','Daily average','当日平均','당일 평균'),value)+'</div>';
+ let s='<div class="dp51-values">'+block(event?actual:T('當日平均','当日平均','Daily average','当日平均','당일 평균'),value)+block(usual,c.mean)+'</div>';
  if(!positive(c.mean)||!positive(value)){
   const daily=event&&positive(c.actual)?T('當日平均 ','当日平均 ','Daily average ','当日平均 ','당일 평균 ')+reading(c.actual)+' · ':'';
   const missing=positive(value)?T('平常紀錄還不夠，暫時無法比較。','平常记录还不够，暂时无法比较。','Not enough past readings to compare.','比較できる記録がまだ足りません。','이전 기록이 부족해 비교할 수 없어요.'):
@@ -155,6 +179,34 @@ function comparison(k,day,event){
   '평소보다 '+number+(delta>0?' 높음':' 낮음'))+pct;
  return s+'<div class="dp51-change">'+esc(change)+'</div><small class="dp51-note">'+esc(contextText(c))+'</small>';
 }
+// R61. Use the same confirmed, pet-scoped events as the detail banner.
+// A chart maximum or an alert for the other vital is never enough.
+function explainDailyScore(page,day,k,rows){
+ if(!rows.some(e=>e.kind===k))return;
+ const box=page.querySelector('.dp1068-detail-score');
+ const guide=box?.querySelector('.dp215-guidance');
+ if(!guide||guide.dataset.dp215Metric!==k||guide.dataset.range!=='1'||guide.dataset.date!==day||
+    !guide.dataset.score||!F(Number(guide.dataset.score)))return;
+ const healthy=guide.dataset.risk==='healthy';
+ if(healthy){
+  // A high day score may coexist with an acute episode. Remove routine
+  // reassurance, keeping the numeric score, grade color and event guidance.
+  const title=box.querySelector('.dp1068-detail-score-head h2');
+  if(title)title.textContent=T('全天評分','全天评分','Daily score','1日のスコア','하루 점수');
+  guide.querySelectorAll(':scope > .dp215-reason,:scope > .dp215-advice').forEach(n=>n.remove());
+ }
+ guide.querySelector(':scope > .dp215-risk-label')?.remove();
+ if(guide.querySelector('.dp61-day-event'))return;
+ const note=document.createElement('p');
+ note.className='dp61-day-event';
+ note.textContent=T(
+  '分數反映全天狀況，部分時段曾觸發應急提醒。',
+  '分数反映全天状况，部分时段曾触发应急提醒。',
+  'The score covers the whole day. Changes at specific times triggered alerts.',
+  'スコアは1日全体の評価です。この日は一部の時間帯にアラートが出ました。',
+  '점수는 하루 전체의 상태를 나타내요. 이날은 일부 시간대에 긴급 알림이 있었어요.');
+ guide.prepend(note);
+}
 function sync(){
  const page=document.querySelector('#app #main-scroll .app-pad');
  if(!page||page.querySelector('.dp-gallery-loading,.dp258-pending')||state.dpExternalPublic)return;
@@ -169,26 +221,20 @@ function sync(){
  const event=m?{...selected,type:f.type,minute:f.minute,value:f.values[k],kind:k}:null;
  const host=m&&page.querySelector('.dp1065-evidence-card')||page;
  for(const old of page.querySelectorAll('.dp288-event,.dp46-advice'))if(old.parentElement!==host)old.remove();
- const preset=root.DeepPetPresentationMode299?.eligible?.()===true;
- const source=m?.source==='real'?T('事件紀錄','事件记录','Recorded event','記録されたイベント','기록된 이벤트'):
-  preset?T('預載紀錄','预载记录','Preloaded record','読み込み済みの記録','미리 불러온 기록'):
-  T('來源待確認','来源待确认','Source unconfirmed','記録元未確認','출처 미확인');
- const peer=m?.readings?.find(x=>x.kind!==k);
- const peerLine=peer?'<div class="dp288-value dp51-peer"><span>'+esc(T('同時的','同时的','At the same time · ','同時刻の','같은 시각 ')+rate(peer.kind))+'</span><strong>'+esc(pretty(peer.value)+' '+unit(peer.kind))+'</strong></div>':'';
- const when=m?source+' · '+day+' '+m.time:day;
- put(host,'dp288-event','<b class="dp51-title">'+esc(heading(k,event))+'</b><time class="dp51-when" data-user-text="true">'+esc(when)+'</time>'+
-  comparison(k,day,event)+peerLine+(m?'<strong class="dp288-emergency">'+esc(l.emergency)+'</strong>':''));
+ put(host,'dp288-event','<h3 class="dp51-title">'+heading(k,event)+'</h3>'+eventTime(day,m)+
+  comparison(k,day,event)+pairedReading(k,m)+(m?'<p class="dp288-emergency">'+esc(l.emergency)+'</p>':''));
  const card=host.querySelector(':scope > .dp288-event');
  card.classList.toggle('dp51-neutral',!m);
  const head=page.querySelector(':scope > .dp-independent-head');
  if(head&&head!==page.firstElementChild)page.prepend(head);
  if(host===page&&head&&head.nextElementSibling!==card)head.after(card);
  if(m){
-  put(host,'dp46-advice',`<p>${esc(l.red)}</p><p>${esc(l.action)}</p><p>${esc(l.observe)}</p>${m.short?`<p>${esc(l.short)}</p>`:''}<p class="dp288-muted">${esc(l.rate)}</p>`,'beforeend');
+  put(host,'dp46-advice',careSteps(l,m),'beforeend');
   const steps=host.querySelector(':scope > .dp46-advice');
   if(steps&&host===page&&card.nextElementSibling!==steps)card.after(steps);
  }else page.querySelectorAll('.dp46-advice').forEach(el=>el.remove());
  page.classList.toggle('dp46-alert-view',!!m);
+ explainDailyScore(page,day,k,rows);
 }
 const previous=render;
 render=function(...a){

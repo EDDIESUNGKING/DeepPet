@@ -1671,7 +1671,7 @@ function liveSeries(kind,seed=0){
 }
 
 // BCG-like and respiratory waveforms for UI preview, generated continuously in-browser.
-// This is not ECG or a factory SDK signal. Time is in seconds, 8s sliding window.
+// Static preview art only. The rolling 20 Hz traces use DeepPetWaveView61.
 let activeWaveFrame = null;
 let liveWaveClock = 0;
 let liveWaveOffset = 0;
@@ -1698,6 +1698,7 @@ function motionSample(t,seed){
 function liveActivity(t,seed){return ((t+seed*1.47)%17)<10}
 function drawStreaming(canvas,kind,elapsed,pet){
   if(!canvas)return;
+  if(kind==='heart'||kind==='breath'){window.DeepPetWaveView61.demo(canvas,kind,elapsed,pet);return;}
   const box=canvas.getBoundingClientRect(),w=Math.max(240,box.width||310),h=102;
   const dpr=Math.min(2,window.devicePixelRatio||1);
   if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){
@@ -1710,18 +1711,8 @@ function drawStreaming(canvas,kind,elapsed,pet){
   for(let x=0;x<w;x+=w/7){ctx.beginPath();ctx.moveTo(x,5);ctx.lineTo(x,h-8);ctx.stroke()}
   for(let y=18;y<h;y+=27){ctx.beginPath();ctx.moveTo(2,y);ctx.lineTo(w-2,y);ctx.stroke()}
   const seed=state.dog+1;
-  let color,amplitude,offset,fn;
-  if(kind==='heart'){
-    color='#ed5177'; amplitude=44;offset=h*.61;
-    fn=t=>bcgSample(t,pet.hr,seed);
-  }else if(kind==='breath'){
-    color='#3282eb';amplitude=32;offset=h*.49;
-    fn=t=>breathingSample(t,pet.rr,seed);
-  }else{
-    color=scoreScheme(dpTodayUnifiedScores()?.energyActivity).color;amplitude=31;offset=h*.50;
-    fn=t=>motionSample(t,seed);
-  }
-  const duration=8, samples=160; // 20Hz SDK display grid: 8 seconds x 20 samples
+  const color=scoreScheme(dpTodayUnifiedScores()?.energyActivity).color,amplitude=31,offset=h*.50;
+  const fn=t=>motionSample(t,seed),samples=160;
   const positions=[];
   for(let j=0;j<samples;j++){
     const xpos=j/(samples-1)*w;
@@ -1743,16 +1734,21 @@ function drawStreaming(canvas,kind,elapsed,pet){
 function mountLiveWaves(){
   if(activeWaveFrame!=null){cancelAnimationFrame(activeWaveFrame);activeWaveFrame=null;}
   if(selectedBlank()||isFreePet())return;
+  const owner=state.dog,device=state.connectedId;
   const modalKind=state.modal==='live-heart'?'heart':state.modal==='live-breath'?'breath':null;
   if(state.tab!=='home'&&!modalKind&&!(state.tab==='deep'&&state.detail==='dp90-waveform'))return;
   const pet=currentDog(),epoch=performance.now(),offset=liveWaveClock,seed=state.dog+1;
-  let last=0;
+  let last=-1;
   function frame(now){
     const currentModalKind=state.modal==='live-heart'?'heart':state.modal==='live-breath'?'breath':null;
+    if(state.dog!==owner||state.connectedId!==device||!state.connected||state.dpExternalPublic||
+      !/^DP-VIRTUAL-4G-\d{3}$/.test(device||'')||!window.DeepPetPresentationMode299?.eligible?.()){
+      activeWaveFrame=null;return;
+    }
     if(state.tab!=='home'&&!currentModalKind&&!(state.tab==='deep'&&state.detail==='dp90-waveform')){activeWaveFrame=null;return;}
-    if(now-last>32){
-      last=now;
-      const elapsed=offset+(now-epoch)/1000;liveWaveClock=elapsed;
+    const elapsed=offset+(now-epoch)/1000,tick=Math.floor(elapsed*20);
+    if(tick!==last){
+      last=tick;liveWaveClock=elapsed;
       const heartVal=Math.round(pet.hr+3*Math.sin(elapsed*1.05+seed));
       const breathVal=Math.round(pet.rr+2*Math.sin(elapsed*.72+seed));
       const activity=liveActivity(elapsed,seed);
@@ -1773,7 +1769,7 @@ function mountLiveWaves(){
   }
   activeWaveFrame=requestAnimationFrame(frame);
 }
-function streamingPanel(kind,accent,title,n){return `<div class="mini-live-card live-stream-card"><div class="row spread"><div class="mini-live-title">${title}</div><span class="stream-live-pill"><i></i>${kind==='heart'?`<strong data-live-hr>${n}</strong> bpm`:kind==='breath'?`<strong data-live-rr>${n}</strong> /min`:`<strong data-live-activity>${label3('活動中','Moving','활동 중')}</strong>`}</span></div><canvas class="stream-canvas" data-stream="${kind}" aria-label="${esc(title)}"></canvas><div class="row spread"><span class="subtitle">${label3('最近 8 秒 · 滾動波形','Latest 8 seconds · scrolling waveform','최근 8초 · 이동하는 파형')}</span><span class="stream-wave-key" style="color:${accent}">●</span></div></div>`}
+function streamingPanel(kind,accent,title,n){return `<div class="mini-live-card live-stream-card"><div class="row spread"><div class="mini-live-title">${title}</div><span class="stream-live-pill"><i></i>${kind==='heart'?`<strong data-live-hr>${n}</strong> bpm`:kind==='breath'?`<strong data-live-rr>${n}</strong> /min`:`<strong data-live-activity>${label3('活動中','Moving','활동 중')}</strong>`}</span></div><canvas class="stream-canvas" data-stream="${kind}" aria-label="${esc(title)}"></canvas><div class="row spread"><span class="subtitle">${kind==='motion'?label3('最近 8 秒 · 滾動波形','Latest 8 seconds · scrolling waveform','최근 8초 · 이동하는 파형'):window.DeepPetWaveView61.span()}</span><span class="stream-wave-key" style="color:${accent}">●</span></div></div>`}
 
 function waveSvg(values,color,height=96){const W=320,H=height,pad=12,mn=Math.min(...values)-2,mx=Math.max(...values)+2; const pts=values.map((v,i)=>[pad+i*((W-pad*2)/(values.length-1)), H-pad-((v-mn)/(mx-mn))*(H-pad*2)]); const grid=[0.2,0.4,0.6,0.8].map(r=>`<line x1="${pad}" y1="${r*(H-pad*2)+pad}" x2="${W-pad}" y2="${r*(H-pad*2)+pad}" stroke="#ebedf5"/>`).join(''); const vgrid=[0.2,0.4,0.6,0.8].map(r=>`<line x1="${r*(W-pad*2)+pad}" y1="${pad}" x2="${r*(W-pad*2)+pad}" y2="${H-pad}" stroke="#f1f2f8"/>`).join(''); return `<svg class="live-wave" viewBox="0 0 ${W} ${H}" aria-hidden="true">${grid}${vgrid}<path d="${smoothPath(pts)}" fill="none" stroke="${color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>` }
 function fencePolygonSvg(points){if(!Array.isArray(points)||points.length<3)return '';const clean=points.filter(p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)).slice(0,160);if(clean.length<3)return '';return `<polygon points="${clean.map(p=>`${Math.round(p[0])},${Math.round(p[1])}`).join(' ')}" fill="#7564df26" stroke="#6b50d8" stroke-width="3.2" stroke-linejoin="round"/>`}
@@ -2487,6 +2483,7 @@ for(const [key,record] of Object.entries(state.devicesByPet||{})){
 if(/^DP-VIRTUAL-|^DP-(?:BT|4G)(?:-|$)/i.test(String(state.connectedId||''))){state.connected=false;state.connectedId='';state.gpsEnabled=false;state.geofenceEnabled=false;}
 state.dp1042GallerySeeded=true;state.dp204DeviceMigration=true;
 function dpRememberDevice(){if(!dp335CanWrite())return;state.devicesByPet??={};const key=String(state.dog),id=state.connectedId||'';if(/^DP-VIRTUAL-/i.test(id))return;
+ if(!state.connected||id!==dpLiveConnectedIds.get(key))window.DeepPetWaveView61?.clear();
  if(state.connected===true&&id&&!/^DP-VIRTUAL-/i.test(id))dpLiveConnectedIds.set(key,id);else dpLiveConnectedIds.delete(key);
  state.devicesByPet[key]={...(!id&&!state.connected&&state.devicesByPet[key]?.dp298OptOut===true?{dp298OptOut:true}:{}),connected:!!state.connected,deviceType:state.deviceType||null,connectedName:state.connectedName||'',connectedId:id,gpsEnabled:!!state.gpsEnabled,geofenceEnabled:!!state.geofenceEnabled,
   dpPresentationOnly:/^DP-VIRTUAL-(BT|4G)-\d{3}$/.test(id)};}
@@ -2686,6 +2683,7 @@ function dpDismissTransientLayers(){
  }
 }
 function dpResetPetTransient(){
+ window.DeepPetWaveView61?.clear();
  // Pet selection must finish even when an old dialog, uploader or camera
  // has already been disposed by another feature's event listener.
  for(const cleanup of [dpDismissTransientLayers,dpAbandonImportWorkflow,dpStopFriendCamera,dpStopChatVoice]){
@@ -5080,7 +5078,7 @@ function dpTodayMessageItems(){
   const unread=(Array.isArray(messages)?messages:[]).filter(m=>m&&typeof m==='object'&&m.from==='other'&&!m.read&&m.date===today);
   if(!unread.length)continue;
   const contact=nearbyPets().find(p=>p.id===id)?.name||id;
-  result.push({id:'chat-'+id,type:'chat',title:dp42Words('今日好友訊息','今日好友消息','New message today','오늘의 새 메시지','今日の新着メッセージ')+' · '+contact,
+  result.push({id:'chat-'+id,type:'chat',title:dp42Words('今日好友訊息','今日好友消息','New message today','今日の新着メッセージ','오늘의 새 메시지')+' · '+contact,
    detail:dpChatMessageText(unread.at(-1)).slice(0,110),page:'chat',chatId:id,icon:'message',priority:4,date:today});
  }
  return result;
@@ -5212,7 +5210,7 @@ function dpTodayActionClickAttrs(item){
 }
 function dpTodayActionCard(item){
  const maxReasons=state.tab==='home'&&state.detail==='today-all'?Infinity:Number.isFinite(item.score)?item.score<20?6:item.score<60?5:item.score<80?3:2:3;
- const reason=item.type==='deep'?[...new Set((item.lines||[]).slice(1))].slice(0,maxReasons).map(x=>`<p>${esc(x)}</p>`).join(''):`<p>${esc(item.detail)}</p>`;
+ const reason=item.type==='deep'?[...new Set([item.detail,...(item.lines||[]).slice(1)].filter(x=>x&&x!==item.title))].slice(0,maxReasons).map(x=>`<p>${esc(x)}</p>`).join(''):`<p>${esc(item.detail)}</p>`;
  const isCoreDeep=item.type==='deep'&&(!!item.metric||/^deep-[012]$/.test(String(item.id)));
  return `<button class="ai-suggestion-card dp-today-action dp-today-${item.type}" ${dpTodayActionClickAttrs(item)}${isCoreDeep&&Number.isFinite(item.score)&&item.score>=0&&item.score<=100?' data-task-score="'+item.score+'" data-task-tier="'+(item.score>=90?'healthy':item.score>=80?'mild':item.score>=60?'moderate':'high')+'"':''}><div class="ai-suggestion-top"><div class="ai-suggestion-icon">${vicon(item.icon,18)}</div><div class="grow"><div class="ai-suggestion-title">${esc(item.title)}</div><div class="ai-suggestion-sub">${item.type==='deep'?(isCoreDeep?label3('今天這項分數需要留意','This score needs attention today','오늘 점수 확인 필요'):label3('有一段變化值得回看','Review this change','변화 확인 필요')):item.type==='chat'?label3('今日未讀留言','Unread today','오늘 안 읽은 메시지'):label3('今天需要處理','Action for today','오늘 처리할 일')}</div></div>${vicon('chev',17)}</div><div class="ai-suggestion-body">${reason}</div></button>`;
 }
@@ -5248,19 +5246,21 @@ function dpAllTodayAttentionItems(){
  const items=[...dp54Attention(),...dpHomeTodayCareItems(),...dpTodayMessageItems()];
  return window.DeepPetCareIntelligence1028?.sortAttention(items)||items.sort((a,b)=>(a.priority??5)-(b.priority??5));
 }
-function dpTodayMorePage(){
- const all=dpAllTodayAttentionItems();
- return `<div class="app-pad dp-today-more-page"><div class="dp-independent-head"><button type="button" data-action="today-more-back" aria-label="${label3('返回首頁','Back to Home','홈으로 돌아가기')}">←</button><b>${dp42Words('今日關注','今日关注','Today’s focus','今日のポイント','오늘의 체크포인트')}</b></div><p class="dp-today-all-context">${dp42Words(`今天有 ${all.length} 件事要留意，點一下就能查看詳情。`,`今天有 ${all.length} 件事要留意，点一下就能查看详情。`,`You have ${all.length} items to review today. Tap one for details.`,`今日の確認事項は${all.length}件です。タップして詳細を確認できます。`,`오늘 확인할 항목은 ${all.length}개예요. 눌러서 자세히 보세요.`)}</p><div class="dp-today-list">${all.map(dpTodayActionCard).join('')}</div><div class="footer-space"></div></div>`;
+function dp61FocusEmpty(){
+ return dp42Words('目前沒有需要關注的事項','目前没有需要关注的事项','Nothing needs attention right now','現在、確認が必要な項目はありません','지금은 확인할 항목이 없습니다');
 }
-function focusCard(){
- const all=dpAllTodayAttentionItems();
+function dpTodayMorePage(all=dpAllTodayAttentionItems()){
+ return `<div class="app-pad dp-today-more-page"><div class="dp-independent-head"><button type="button" data-action="today-more-back" aria-label="${dp42Words('返回首頁','返回首页','Back to Home','ホームに戻る','홈으로 돌아가기')}">←</button><b>${dp42Words('今日關注','今日关注','Today’s focus','今日のポイント','오늘의 체크포인트')}</b></div><p class="dp-today-all-context">${!all.length?dp61FocusEmpty():dp42Words(`今天有 ${all.length} 件事要留意，點一下就能查看詳情。`,`今天有 ${all.length} 件事要留意，点一下就能查看详情。`,`You have ${all.length} ${all.length===1?'item':'items'} to review today. Tap for details.`,`今日の確認事項は${all.length}件です。タップして詳細を確認できます。`,`오늘 확인할 항목은 ${all.length}개예요. 눌러서 자세히 보세요.`)}</p><div class="dp-today-list">${all.map(dpTodayActionCard).join('')}</div><div class="footer-space"></div></div>`;
+}
+function focusCard(all=dpAllTodayAttentionItems()){
  const title=dp42Words('今日關注','今日关注','Today’s focus','今日のポイント','오늘의 체크포인트');
  // Every identity, including a measured pet with zero tasks, uses the same
  // brown/spark/0-count card. A zero task count is not proof of good health.
- if(!all.length)return `<section class="focus-feature focus-watch dp-today-focus dp1001-empty-todos"><div class="row spread"><span class="focus-eyebrow">${vicon('spark',17)} ${title}</span><span class="focus-count">0 ${label3('項','items','건')}</span></div><p>${dp42Words('目前沒有需要關注的事項','目前没有需要关注的事项','Nothing needs attention right now','現在、確認が必要な項目はありません','지금은 확인할 항목이 없습니다')}</p></section>`;
- const critical=x=>x?.priority<=2||(x?.type==='deep'&&Number.isFinite(x.score)&&x.score<60);
- const selected=all.filter((x,i)=>i<5||critical(x));const shown=selected.length;
- return `<section class="focus-feature focus-watch dp-today-focus"><div class="row spread"><span class="focus-eyebrow">${vicon('spark',17)} ${title}</span><span class="focus-count">${all.length} ${label3('項',all.length===1?'item':'items','건')}</span></div><div class="dp-today-list">${selected.map(dpTodayActionCard).join('')}</div>${all.length>shown?`<button type="button" class="dp-today-more-button" data-action="today-more-open">${label3('查看全部','View all','모두 보기')} ${vicon('chev',17)}</button>`:''}</section>`;
+ if(!all.length)return `<section class="focus-feature focus-watch dp-today-focus dp1001-empty-todos"><div class="row spread"><span class="focus-eyebrow">${vicon('spark',17)} ${title}</span><span class="focus-count">0 ${label3('項','items','건')}</span></div><p>${dp61FocusEmpty()}</p></section>`;
+ // R61. Rank the entire pet-specific list before taking a strict Home preview.
+ // The dedicated page retains every item. Emergency alerts are independent.
+ const selected=all.slice(0,5);
+ return `<section class="focus-feature focus-watch dp-today-focus"><div class="row spread"><span class="focus-eyebrow">${vicon('spark',17)} ${title}</span><span class="focus-count">${all.length} ${label3('項',all.length===1?'item':'items','건')}</span></div><div class="dp-today-list">${selected.map(dpTodayActionCard).join('')}</div>${all.length>selected.length?`<button type="button" class="dp-today-more-button" data-action="today-more-open" data-pet="${esc(String(state.dog))}" aria-label="${title} · ${dp42More()}">${dp42More()} ${vicon('chev',17)}</button>`:''}</section>`;
 }
 
 // V8.18: one episode per pet, a complete fourteen-day care/medication/physiology timeline.
@@ -7779,9 +7779,20 @@ function closeModal(){dpAvatarCropClose();dpStopFriendCamera();if(['record-impor
 let dp273BrowsePet=null,dp273OwnerIndex=0;
 function dp273IsOwner(i){return Number.isInteger(i)&&(i===0||(i>=dogs.length&&!!state.petExtras?.[i-dogs.length]));}
 function dp273Owner(){return dp273IsOwner(dp273OwnerIndex)?dp273OwnerIndex:0;}
-function dp273RouteOwner(tab){
+function dp273RouteOwner(tab,tabTap=false){
  if(state.dpExternalPublic)return;
  if(tab==='me'){
+  // The Me tab has one stable local identity (LAFA, DP-210001), even if a
+  // gallery pet, a blank slot or another locally owned pet was being viewed.
+  // Keep profile edits and private child routes scoped to their own pet.
+  if(tabTap){
+   dp273OwnerIndex=0;
+   if(state.emptyPreview||state.dog!==0){
+    dp273BrowsePet={index:state.dog,blank:!!state.emptyPreview,id:state.emptyPreview?'':dpPetId(state.dog)};
+    dpActivatePet(0);
+   }
+   return;
+  }
   if(dp273IsOwner(state.dog)&&!state.emptyPreview){dp273OwnerIndex=state.dog;return;}
   if(window.DP47?.fixtureModel?.()&&(state.tab!=='me'||!state.detail||state.detail==='age-detail')){
    dp273BrowsePet=null;
@@ -7789,13 +7800,18 @@ function dp273RouteOwner(tab){
   }
   if(state.tab!=='me')dp273BrowsePet={index:state.dog,blank:!!state.emptyPreview};
   dpActivatePet(dp273Owner());
- }else if(state.tab==='me'&&dp273BrowsePet){
+ }else if(tabTap&&dp273BrowsePet){
+  // Only a bottom-tab switch can resume browsing. Following a link in
+  // LAFA's health model must keep LAFA's readings and navigation history.
   const previous=dp273BrowsePet;dp273BrowsePet=null;
-  if(previous.blank)dpActivateBlank();else if(previous.index!==state.dog||state.emptyPreview)dpActivatePet(previous.index);
+  if(previous.blank)dpActivateBlank();
+  else if((previous.index!==state.dog||state.emptyPreview)&&
+          (!previous.id||dpPetId(previous.index)===previous.id))dpActivatePet(previous.index);
  }
 }
-function navTo(tab,detail=null){
- dp273RouteOwner(tab);
+function navTo(tab,detail=null,tabTap=tab==='me'&&!detail){
+ if(state.dpExternalPublic)return;
+ dp273RouteOwner(tab,tabTap);
  // Independent modal/camera teardown cannot strand Leo, Lucky or an empty pet
  // on the previous page. The destination is always committed before render.
  for(const cleanup of [dpDismissTransientLayers,dpStopFriendCamera,dpStopChatVoice]){
@@ -7868,7 +7884,9 @@ function onAction(target){const action=target.dataset.action;if(!action)return;i
  case 'empty-collar-guide':openModal('empty-collar-guide');break;
  case 'free-add-record':state.freeRecordKind=target.dataset.kind||'notes';openModal('free-record');break;
  case 'free-save-record':{if(!isFreePet())break;const kind=state.freeRecordKind||'notes',date=$('#freeRecordDate')?.value,title=($('#freeRecordTitle')?.value||'').trim(),notes=($('#freeRecordNotes')?.value||'').trim();if(!dpCareDate(date)||!title||!notes){toast(label3('請填寫日期、標題與內容','Fill date, title and details','날짜, 제목, 내용을 입력하세요'));break;}const key=String(state.dog);if(!dpCareCommit([['freeCareRecords',key]],()=>{state.freeCareRecords??={};state.freeCareRecords[key]??=[];state.freeCareRecords[key].push({id:'care-'+(globalThis.crypto?.randomUUID?.()||dpSecureId()),kind,date,title,notes});}))break;closeModal();render();toast(t('saved'));break;}
-  case 'today-more-open':navTo('home','today-all');break;
+  case 'today-more-open':
+   if(state.tab==='home'&&!state.detail&&!state.emptyPreview&&!state.dpExternalPublic&&target.dataset.pet===String(state.dog))navTo('home','today-all');
+   break;
   case 'today-more-back':navTo('home');break;
   case 'today-open':{
    const page=target.dataset.page;
@@ -7901,7 +7919,7 @@ function onAction(target){const action=target.dataset.action;if(!action)return;i
   case 'dp-public-exit':{state.dpExternalPublic=null;history.replaceState(null,'',location.href.split('#')[0]);render(true);break;}
  case 'nav':{
   const next=target.dataset.page;
-  navTo(next);break;
+  navTo(next,null,true);break;
  }
  case 'go-deep':state.deepType=0;navTo('deep');break;
  case 'attention-open':state.deepType=Math.max(0,Math.min(2,Number(target.dataset.deepIndex)||0));navTo('deep');break;
@@ -8381,7 +8399,7 @@ dpSocialSeedShowcase();
   const button=event.target?.closest?.('.bottom-nav [data-action="nav"][data-page]');
   if(!button||!pages.has(button.dataset.page))return;
   event.preventDefault();event.stopImmediatePropagation();
-  navTo(button.dataset.page);
+  navTo(button.dataset.page,null,true);
  };
  root.addEventListener('click',navigate,true);
 })(window);
@@ -11778,19 +11796,41 @@ function createSession(profile={},opt={}){
  const pushSecond=frame=>{
   if(closed)throw Error('session_closed');
   if(!secondStream)throw Error('second_stream_module_required');
-  // When the native bridge supplies timezone metadata, verify that the
-  // owner's displayed calendar time truly corresponds to the same epoch
-  // second. Do this BEFORE mutating either rolling stream.
-  const offset=Number.isFinite(frame?.timezoneOffsetMinutes)?frame.timezoneOffsetMinutes:profile.timezoneOffsetMinutes;
-  if(Number.isFinite(offset)&&Number.isFinite(frame?.startEpochMs)&&
-   Number.isInteger(frame?.startLocalSecond)&&/^\d{4}-\d{2}-\d{2}$/.test(frame?.date||'')){
-   if(offset< -720||offset>840)throw Error('invalid_second_timezone_offset');
-   const localMs=frame.startEpochMs+offset*60000,localDate=new Date(localMs);
-   if(!Number.isFinite(localDate.getTime())||localDate.toISOString().slice(0,10)!==frame.date||
-    Math.floor(((localMs%86400000)+86400000)%86400000/1000)!==frame.startLocalSecond)
-    throw Error('second_event_local_epoch_timestamp_disagreement');
+  // Reject contradictory session or timing metadata BEFORE updating either
+  // rolling channel. Inputs from other pets or devices cannot evict this view.
+  if(String(frame?.petId)!==String(id)||(frame?.ownerPetId!=null&&String(frame.ownerPetId)!==String(id)))throw Error('second_frame_pet_identity_mismatch');
+  if(profile.deviceId!=null&&frame.deviceId!=null&&profile.deviceId!==frame.deviceId)throw Error('second_frame_device_mismatch');
+  const offset=frame.timezoneOffsetMinutes??profile.timezoneOffsetMinutes;
+  const display=live=>{
+   // Rendering cannot suppress a sensor callback or change the day model.
+   try{globalThis.DeepPetWaveView61?.receive(frame,profile,live);}catch(error){
+    if(typeof opt.onDisplayError==='function')try{opt.onDisplayError(error);}catch{}
+   }
+  };
+  const reject=reason=>{display(null);throw Error(reason);};
+  if([frame.fs,frame.sampleRate,frame.heartHz,frame.breathHz,frame.motionHz]
+    .some(hz=>hz!=null&&hz!==20))reject('second_frame_requires_20hz');
+  if(offset!=null&&(!Number.isInteger(offset)||offset< -720||offset>840))reject('invalid_second_timezone_offset');
+  if(frame.connected===true&&frame.qualityVerified===true){
+   const sec=frame.startLocalSecond,d=frame.date;
+   if(!Number.isInteger(sec)||sec<0||sec>=86400||typeof d!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(d)||
+      !Number.isFinite(Date.parse(d))||new Date(d).toISOString().slice(0,10)!==d)reject('second_frame_local_date_and_time_required');
+   if(offset!=null&&Number.isFinite(frame.startEpochMs)){
+    const localMs=frame.startEpochMs+offset*60000,localDate=new Date(localMs);
+    if(!Number.isFinite(localDate.getTime())||localDate.toISOString().slice(0,10)!==d||
+      Math.floor(((localMs%86400000)+86400000)%86400000/1000)!==sec)reject('second_event_local_epoch_timestamp_disagreement');
+   }
+  }
+  // SDKs commonly hand over numeric TypedArray views. Copy each short
+  // view into an independent array before the vendor reuses its buffer.
+  // Do not decode bytes or guess endianness, units or channel order here.
+  const channels=['heartWave','breathWave','motionWave'];
+  if(channels.some(k=>ArrayBuffer.isView(frame[k]))){
+    frame={...frame};
+    for(const k of channels)if(ArrayBuffer.isView(frame[k])&&frame[k].length===20)frame[k]=Array.from(frame[k]);
   }
   const live=secondStream.update(frame);
+  display(live);
   if(typeof opt.onSecondUpdate==='function')opt.onSecondUpdate(live);
   const rapid=rapidStream?.update(frame,live)||null;
   // Minute-level sustained change and seconds-level sudden change are separate
@@ -11819,14 +11859,12 @@ function createSession(profile={},opt={}){
    catch(err){warn(err);}
   }
   const valid=frame.connected===true&&frame.qualityVerified===true&&
-   [frame.heartWave,frame.breathWave,frame.motionWave].every(a=>Array.isArray(a)&&a.length===20&&a.every(finiteTimestamp))&&
+   [frame.heartWave,frame.breathWave,frame.motionWave].every(a=>Array.isArray(a)&&a.length===20&&Array.from(a).every(finiteTimestamp))&&
    globalThis.DeepPetSecondStream1045.signalPresent(frame.heartWave)&&
    globalThis.DeepPetSecondStream1045.signalPresent(frame.breathWave)&&
    live.signalState!=='signal_unavailable'&&live.signalState!=='checking_signal';
   if(!valid){pendingSeconds=[];return {...live,rapidEvent:rapid,historyChunkSaved:false};}
   const d=frame.date,sec=frame.startLocalSecond;
-  if(!/^\d{4}-\d{2}-\d{2}$/.test(d||'')||!finiteTimestamp(sec)||sec<0||sec>86399)
-   throw Error('second_frame_local_date_and_time_required');
   if(pendingSeconds.length){const prev=pendingSeconds[pendingSeconds.length-1];
    if(prev.date!==d||prev.startLocalSecond+1!==sec||prev.startEpochMs+1000!==frame.startEpochMs)pendingSeconds=[];
   }
@@ -11859,7 +11897,11 @@ function createSession(profile={},opt={}){
  };
  const lastResults=()=>days.map((d,i)=>A.scoreDay(days,i,opt));
  const period=range=>A.periodScores(lastResults(),range);
- const finish=()=>{const result=finalizeDay();closed=true;return result;};
+ const finish=()=>{
+  const result=finalizeDay();closed=true;
+  globalThis.DeepPetWaveView61?.end?.(id,profile.deviceId);
+  return result;
+ };
  return {append,pushSecond,finalizeDay,lastResults,period,finish,profile:Object.freeze({...profile}),get status(){return {petId:id,date,pendingChunks:chunks.length,days:days.length,timeVerified:timelineVerified,gapSeconds,signalReadiness:latestReadiness,
   perSecondStream:secondStream?.snapshot()||null,pendingVerifiedSeconds:pendingSeconds.length}}};
 }
@@ -14450,7 +14492,8 @@ return {version:'10.226',evaluate,labCalibration,ageFromScore,triage};
   const result=root.DeepPetWellness925.evaluate(days,exam,petData(pet,index),(age,_,r)=>root.DeepPetBCG?.biologicalAge(age,[],r),asOf,{allowProvisional:index===0});
   // Local showroom only: LAFA's synthetic period is a separate calculation,
   // never pooled with owner recordings or examinations. Prefer a valid actual result.
-  const demonstration=index===0&&dp301LafaWalkthrough(0)&&!state.dpExternalPublic&&!result.available?dp267LafaDemoRows(days):null;
+  const demonstration=index===0&&dp301LafaWalkthrough(0)&&!state.dpExternalPublic&&!result.available&&
+   days.every(d=>root.DeepPetUnifiedDeep.sourceKind(d)==='synthetic')?dp267LafaDemoRows(days):null;
   const demo=demonstration?.length?root.DeepPetWellness925.evaluate(demonstration,null,petData(pet,index),null,asOf,{allowProvisional:true}):null;
   const chosen=demo?.available?demo:result,used=demo?.available?demonstration:days;
   return {...chosen,dp267DemoWellness:!!demo?.available,dp245SourceText:root.DeepPetDepth245?.sourceText(root.DeepPetUnifiedDeep.period(used,30,'physiol',asOf),state.lang)||''};
@@ -14493,67 +14536,71 @@ function dp54MetricIcon(age,detail){
  }
  function modelCard(){return sharedModelCard(model(),false);}
  const dateMs=x=>Date.parse(x+'T12:00:00Z');
- function historyModels(pet,index){
-   const allRaw=root.DeepPetSignalScoring?.getDaily(index)||[];
-   const demoMode=index===0&&model(index).dp267DemoWellness;const all=demoMode?dp267LafaDemoRows(allRaw):allRaw;
-   const today=typeof iso==='function'?iso(localDate()):new Date().toISOString().slice(0,10);
-   const list=all.filter(r=>r&&/^\d{4}-\d{2}-\d{2}$/.test(r.date||'')&&Number.isFinite(r.scores?.physiol)&&(r.unified||Number.isFinite(r.scores?.rhythm))&&r.date<=today).sort((a,b)=>a.date.localeCompare(b.date));
-   const recent=list.filter(r=>dateMs(today)-dateMs(r.date)<30*86400000);
-   const reports=typeof root.dp914ReportRecords==='function'?root.dp914ReportRecords(index):[];
-   const currentAge=Number(root.DeepPetUnifiedDeep.profileAtDate(pet,today).age),todayMs=dateMs(today);
-   const compute=(rows,date)=>{
-     const pastAge=Math.max(0.05,currentAge-(todayMs-dateMs(date))/(365.25*86400000));
-     const samePet={...pet,age:pastAge};
-     const exam=demoMode?null:root.DeepPetLabEvidence?.assess(reports,{...samePet,petId:String(index)},date)||null;
-     // Compare 30-day wellness age at one fixed chronological age so the two
-     // trend curves have exactly inverse directions (no day-to-day age drift).
-     return root.DeepPetWellness925.evaluate(rows,exam,{petId:String(index),age:currentAge,birthDate:pet.birthDate,weight:pet.weight,species:pet.species,breed:pet.breed,adultWeightKg:pet.adultWeightKg},null,date,{allowProvisional:index===0});
-   };
-   // Daily health uses the six current primary measures. A valid health
-   // observation can exist without a legacy age score, and vice versa.
-   const U=root.DeepPetUnifiedDeep,stat=U.period(all,30,'physiol',today),days=new Map();
-   const allowed=(scope,date,kind)=>!scope.ownerConflict&&scope.sourceMode===kind&&
-     !scope.excludedInvalidDates.includes(date)&&!scope.excludedSourceConflictDates.includes(date);
-   for(const r of recent){
-     if(days.has(r.date)||!allowed(stat,r.date,U.sourceKind(r)))continue;
-     const observed=compute(all.filter(x=>x?.date<=r.date),r.date);
-     if(observed?.available&&observed.ageAvailable&&finite(observed.ageYears))
-       days.set(r.date,{date:r.date,score:null,ageYears:observed.ageYears,ageSource:stat.sourceMode});
-   }
-   const source=U.period(allRaw,30,'heart',today);
-   for(const d of root.DP47?.healthHistory?.(index)??[]){
-     if(!finite(d.score)||!d.source||d.date>today||todayMs-dateMs(d.date)>=30*86400000||
-        !allowed(source,d.date,d.source))continue;
-     const point=days.get(d.date)??{date:d.date,ageYears:null};
-     days.set(d.date,{...point,score:d.score,scoreSource:d.source});
-   }
-   return [...days.values()].sort((x,y)=>x.date.localeCompare(y.date));
+ // R61. This pair is a presentation of the same six-score daily history.
+ // The current 30-day estimate remains independent. Never store projected
+ // ages as observations or feed them back into age, health or trend scoring.
+ function historyModels(pet,index,m){
+   const U=root.DeepPetUnifiedDeep, end=iso(localDate()), start=U.dateAdd(end,-29);
+   const raw=root.DeepPetSignalScoring?.getDaily(index)||[];
+   const period=U.period(raw,30,'heart',end);
+   const source=period.sourceMode;
+   const excluded=new Set([...period.excludedSourceConflictDates,...period.excludedInvalidDates]);
+   const rows=(root.DP47?.healthHistory?.(index)??[])
+     .filter(d=>!period.ownerConflict&&source&&d.source===source&&d.date>=start&&d.date<=end&&
+       !excluded.has(d.date)&&Number.isInteger(d.score)&&d.score>=0&&d.score<=100)
+     .map(({date,score})=>({date,score})).sort((a,b)=>a.date.localeCompare(b.date));
+   const chart={rows,source,start,end,ageAt:null};
+   if(rows.length<2)return chart;
+   const scores=rows.map(d=>d.score),min=Math.min(...scores),max=Math.max(...scores);
+   const low=Math.max(0,Math.floor((min-2)/5)*5),high=Math.min(100,Math.ceil((max+2)/5)*5);
+   const width=4*Math.ceil((high-low)/4);
+   chart.hi=Math.min(100,low+width);
+   chart.lo=chart.hi-width;
+   // Require matching evidence for the most recent pair. No crossing pet,
+   // source, date or quality boundaries, even during a device handover.
+   const anchor=rows.at(-1);
+   if(!m?.available||!m.ageAvailable||m.stale||m.date!==end||m.lastObservedDate!==anchor.date||
+      !m.history?.some(d=>d.date===anchor.date)||!finite(m.ageYears)||!finite(m.actualAge)||
+      (m.dp267DemoWellness&&source!=='synthetic'))return chart;
+   const profile=petData(pet,index);
+   const conversion=root.DeepPetWellness925.ageFromScore(m.actualAge,m.score,profile);
+   if(!finite(conversion?.pointsPerYear)||conversion.pointsPerYear<=0)return chart;
+   // Start at the age shown on the card. Keep one linear scale for the
+   // entire view, reducing it only if a young pet would go below zero.
+   const age=Number(ageText(m.ageYears));
+   const slope=Math.min(1/conversion.pointsPerYear,chart.hi>anchor.score?age/(chart.hi-anchor.score):Infinity);
+   if(!finite(age)||age<0||!finite(slope)||slope<.01)return chart;
+   chart.ageAt=score=>Math.max(0,age+(anchor.score-score)*slope);
+   return chart;
  }
 
- function lineChart(points,key,units){
-   const rows=points.filter(x=>finite(x[key]));
+ function lineChart(chart,key,units){
+   const {rows,source:mode,start:first,end:last,ageAt,lo,hi}=chart,age=key==='ageYears';
    if(rows.length<2)return `<div class="dp928-no-chart">${dp42Words("有兩天的結果後，就能看到變化。","有两天的结果后，就能看到变化。","The trend will appear once results are available for two days.","2日分の結果がそろうと変化を確認できます。","이틀치 결과가 모이면 변화를 볼 수 있어요.")}</div>`;
+   if(age&&!ageAt)return `<div class="dp928-no-chart">${dp42Words('暫時沒有足夠的資料換算年齡趨勢。','暂时没有足够的数据换算年龄趋势。','More matching data is needed to show an age trend.','年齢の推移を表示するには、対応する記録がさらに必要です。','나이 추세를 보려면 서로 일치하는 기록이 더 필요해요.')}</div>`;
    const W=360,H=178,L=46,R=11,T=15,B=32;
-   const arr=rows.map(x=>x[key]),mn=Math.min(...arr),mx=Math.max(...arr),agePad=Math.max(.025,(mx-mn)*.18);
-   let lo=key==='score'?Math.max(0,Math.floor((mn-2)/5)*5):Math.floor((mn-agePad)*10)/10;
-   let hi=key==='score'?Math.min(100,Math.max(lo+1,Math.ceil((mx+2)/5)*5)):Math.ceil((mx+agePad)*10)/10;
-   // In age mode five ticks are each shown with one decimal: use a minimum
-   // four-tenths range to avoid visually duplicated labels (4.2, 4.2, 4.3...).
-   if(key!=='score'&&hi-lo<.4){const middle=(lo+hi)/2;lo=Math.floor((middle-.2)*10)/10;hi=Number((lo+.4).toFixed(1));}
-   const span=Math.max(.1,hi-lo),valOf=r=>r[key],xFor=d=>L+(dateMs(d)-dateMs(rows[0].date))/Math.max(1,dateMs(rows.at(-1).date)-dateMs(rows[0].date))*(W-L-R),yFor=v=>T+(hi-v)/span*(H-T-B);
+   const dayStep=(W-L-R)/29,xFor=d=>L+(dateMs(d)-dateMs(first))/86400000*dayStep;
+   const valOf=r=>r.score;
+   // A single linear coordinate system keeps all gridlines, gaps and
+   // observations aligned. Mirror AFTER pixel rounding to avoid 0.1px drift.
+   const yFor=score=>{
+     const y=Math.round((T+(hi-score)/(hi-lo)*(H-T-B))*10)/10;
+     return age?T+H-B-y:y;
+   };
    // Never join observations across unmeasured days, for any pet or source.
    const line=rows.map((p,i)=>`${i&&dateMs(p.date)-dateMs(rows[i-1].date)===86400000?'L':'M'}${xFor(p.date).toFixed(1)} ${yFor(valOf(p)).toFixed(1)}`).join(' ');
-   const displayTick=value=>root.DeepPetMetric1015?.format(key==='score'?'score':'age',value)??(key==='score'?String(Math.round(value)):value.toFixed(1));
-   const ticks=[0,1,2,3,4].map(i=>{const value=lo+(hi-lo)*i/4,y=yFor(value);return `<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="#e8edf5"/><text x="${L-7}" y="${y+3}" font-size="10" text-anchor="end" fill="#8793aa">${displayTick(value)}</text>`}).join('');
-   const mode=key==='score'?rows[0].scoreSource:rows[0].ageSource;
+   // The projection changes by less than a tenth per point. Preserve
+   // distinct tooltip values even when the main age card uses tenths.
+   const displayTick=score=>age?ageAt(score).toFixed(2).replace(/(\.\d)0$/,'$1'):String(score);
+   const ticks=[0,1,2,3,4].map(i=>{const value=lo+(hi-lo)*(age?4-i:i)/4,y=yFor(value);return `<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="#e8edf5"/><text x="${L-7}" y="${y+3}" font-size="10" text-anchor="end" fill="#8793aa">${displayTick(value)}</text>`}).join('');
    const show=d=>root.DP47?.modelDay?.(d,mode)||d;
-   const start=show(rows[0].date).slice(5),end=show(rows.at(-1).date).slice(5);
+   const start=show(first).slice(5),end=show(last).slice(5);
    const dots=rows.map(p=>`<circle class="dp938-trend-point" data-date="${p.date}" data-display-date="${show(p.date)}" data-value="${displayTick(valOf(p))}" data-unit="${h(units)}" cx="${xFor(p.date)}" cy="${yFor(valOf(p))}" r="4" fill="${key==='score'?'#368fc0':'#8b6bd5'}"><title>${show(p.date)} · ${displayTick(valOf(p))} ${units}</title></circle>`).join('');
-   return `<div class="dp928-trend-graphic" data-dp54-mapped><svg data-dp938-chart="${key}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${h(dp42Words(`${start} 至 ${end} 的變化（${units}）`,`${start} 至 ${end} 的变化（${units}）`,`Trend from ${start} to ${end} (${units})`,`${start}から${end}までの推移（${units}）`,`${start}부터 ${end}까지 변화 (${units})`))}"><text x="${L}" y="10" font-size="10" fill="#657590">${units}</text>${ticks}<path d="${line}" fill="none" stroke="${key==='score'?'#368fc0':'#8b6bd5'}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>${dots}<text x="${L}" y="${H-9}" font-size="10" fill="#7b8ba3">${start}</text><text x="${W-R}" y="${H-9}" text-anchor="end" font-size="10" fill="#7b8ba3">${end}</text><text x="${W/2}" y="${H-1}" text-anchor="middle" font-size="10" fill="#7b8ba3">${t('日期','Date','날짜','日付')}</text></svg></div>`;
+   return `<div class="dp928-trend-graphic" data-dp54-mapped><svg data-dp938-chart="${key}" data-dp61-day-step="${dayStep}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${h(dp42Words(`${start} 至 ${end} 的變化（${units}）`,`${start} 至 ${end} 的变化（${units}）`,`Trend from ${start} to ${end} (${units})`,`${start}から${end}までの推移（${units}）`,`${start}부터 ${end}까지 변화 (${units})`))}"><text x="${L}" y="10" font-size="10" fill="#657590">${units}</text>${ticks}<path d="${line}" fill="none" stroke="${key==='score'?'#368fc0':'#8b6bd5'}" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>${dots}<text x="${L}" y="${H-9}" font-size="10" fill="#7b8ba3">${start}</text><text x="${W-R}" y="${H-9}" text-anchor="end" font-size="10" fill="#7b8ba3">${end}</text><text x="${W/2}" y="${H-1}" text-anchor="middle" font-size="10" fill="#7b8ba3">${t('日期','Date','날짜','日付')}</text></svg></div>`;
  }
  const factor=(name,sub,to,icon)=>`<button type="button" class="dp928-factor-button dp938-factor-${to}" data-action="dp928-source" data-target="${to}"><span class="dp938-factor-icon" aria-hidden="true">${icon}</span><span><b>${name}</b><small>${sub}</small></span><span class="dp938-factor-arrow" aria-hidden="true">↗</span></button>`;
  function detail(){
-  const m=model(),pet=currentDog();const chartData=historyModels(pet,state.dog);
+  const m=model(),pet=currentDog();const chartData=historyModels(pet,state.dog,m);
   return `<div class="app-pad dp-independent-page dp928-wellness-page"><header class="dp-independent-head dp928-page-header"><button type="button" data-action="dp928-model-back" aria-label="${t('返回','Back','뒤로','戻る')}">←</button><b>${title()}</b></header>
    ${sharedModelCard(m,true)}
    <section class="dp928-detail-panel"><div class="dp928-panel-heading"><span class="dp928-heading-icon">◉</span><div><h3>${t('近 30 天健康趨勢','30-day wellness trend','30일 건강 추세','30日健康推移')}</h3><p>${t('每日的健康狀態','Daily health scores','일별 건강 상태','毎日の健康状態')}</p></div></div>${lineChart(chartData,'score',t('分','Score','점','点'))}</section>
@@ -15952,11 +15999,25 @@ root.DeepPetQA936={isEmpty:unmeasured,virtualBlank:()=>virtualBlankRender,events
  qualityDayDetail=function(){if(!noReadings())return previousDay();return `<div class="quality-day-detail"><h3>${tx('量測品質','Recording quality','측정 품질','測定品質')}</h3><p>${noDataMsg()}</p></div>`;};
  let tip=null;
  function hide(){if(tip){tip.remove();tip=null;}}
+ function modelTrendPoint(svg,x){
+   const step=Number(svg.dataset.dp61DayStep);
+   if(!Number.isFinite(step)||step<=0)return null;
+   let point=null,best=step/2+.01;
+   for(const node of svg.querySelectorAll('.dp938-trend-point')){
+     const cx=Number(node.getAttribute('cx')),d=Math.abs(cx-x);
+     if(d<=best){point={node,x:cx,y:Number(node.getAttribute('cy'))};best=d;}
+   }
+   return point;
+ }
  function nearestSVGPoint(svg,event){
   const nodes=Array.from(svg.querySelectorAll('.dp938-trend-point,circle:has(>title),g.dp-lab-point'));
   if(!nodes.length)return null;
   let point;
   try{const p=svg.createSVGPoint();p.x=event.clientX;p.y=event.clientY;point=p.matrixTransform(svg.getScreenCTM().inverse());}catch{return null;}
+  if(svg.hasAttribute('data-dp61-day-step')){
+   const d=modelTrendPoint(svg,point.x)?.node.dataset;
+   return d?`${d.displayDate||d.date} · ${d.value} ${d.unit}`:null;
+  }
   let match=null,distance=Infinity;
   for(const node of nodes){const circle=node.tagName.toLowerCase()==='circle'?node:node.querySelector('circle');if(!circle)continue;
    const cx=Number(circle.getAttribute('cx'));if(!Number.isFinite(cx))continue;
@@ -16003,8 +16064,10 @@ root.DeepPetQA936={isEmpty:unmeasured,virtualBlank:()=>virtualBlankRender,events
    !svg.matches('[data-dp938-chart],.dp932-chart,.dp936-energy-svg,.dp-minute-svg,.dp-detail-curve,.dp-signal-svg,.dp-context-svg,.dp-owner-chart,.dp-summary-mini-svg,.dp-lab-trend-svg,.mini-chart,.rhythm-curve,.age-science-chart,.vet-line-chart,.week-chart-svg,.deep-time-svg,.dp-overlay-svg,.live-wave')&&
    !svg.closest('.dp850-curve,.dp-chart-inspector'))return clearHoverPoint();
   let cursor;try{const p=svg.createSVGPoint();p.x=event.clientX;p.y=event.clientY;cursor=p.matrixTransform(svg.getScreenCTM().inverse());}catch{return clearHoverPoint();}
-  let selected=null,priority=Infinity;
-  for(const path of svg.querySelectorAll('path[d],polyline[points]')){
+  const paired=svg.hasAttribute('data-dp61-day-step');
+  let selected=paired?modelTrendPoint(svg,cursor.x):null,priority=Infinity;
+  if(paired&&!selected)return clearHoverPoint();
+  if(!paired)for(const path of svg.querySelectorAll('path[d],polyline[points]')){
    if(path.closest('.dp939-hover-point')||path.getAttribute('stroke')==='none')continue;
    let box;try{box=path.getBBox();}catch{continue;}
    if(box.width<90||box.height<1)continue;
@@ -16037,6 +16100,10 @@ root.DeepPetQA936={isEmpty:unmeasured,virtualBlank:()=>virtualBlankRender,events
   if(svg)inspectHoverPoint(svg,event);else clearHoverPoint();
  },true);
  document.addEventListener('pointercancel',clearHoverPoint,true);
+ document.addEventListener('pointerout',event=>{
+   const svg=event.target.closest?.('svg[data-dp61-day-step]');
+   if(svg&&!svg.contains(event.relatedTarget)){hide();clearHoverPoint();}
+ },true);
  document.addEventListener('touchend',clearHoverPoint,true);
  root.DeepPetUX938={version:'9.39',noReadings,ageMonotonic:true};
  const previousRender=render;
@@ -17267,7 +17334,7 @@ return {version:'9.95',strictDate,ownerValid,realQuality,kindOf,admitted,scoreCh
   const content=empty?
    // Exactly the same focus-watch header, spark icon and color inherited by
    // the measured pet's active Today To-dos. Only its list is empty.
-   `<section class="focus-feature focus-watch dp-today-focus dp1001-empty-todos"><div class="row spread"><span class="focus-eyebrow">${vicon('spark',17)} ${todayTitle()}</span><span class="focus-count">0 ${label('項','items','건','件')}</span></div><p>${dp42Words('目前沒有需要關注的事項','目前没有需要关注的事项','Nothing needs attention right now','現在、確認が必要な項目はありません','지금은 확인할 항목이 없습니다')}</p></section>`:
+   `<section class="focus-feature focus-watch dp-today-focus dp1001-empty-todos"><div class="row spread"><span class="focus-eyebrow">${vicon('spark',17)} ${todayTitle()}</span><span class="focus-count">0 ${label('項','items','건','件')}</span></div><p>${dp61FocusEmpty()}</p></section>`:
    typeof focusCard==='function'?focusCard():'';
   if(!content)return;
   const anchor=main.querySelector('.dp936-urgent,.summary-card,.dp-combined-summary');
@@ -18884,10 +18951,10 @@ return {version:'9.95',strictDate,ownerValid,realQuality,kindOf,admitted,scoreCh
   return `<div class="dp1029-today-digest">${parts.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`;
  }
  const oldFocus=focusCard;
- focusCard=function(){const html=oldFocus();if(!html.includes('dp-today-list'))return html;
-  const line=todayDigest(dpAllTodayAttentionItems());return html.replace('<div class="dp-today-list">',line+'<div class="dp-today-list">');};
+ focusCard=function(){const items=dpAllTodayAttentionItems(),html=oldFocus(items);if(!items.length)return html;
+  const line=todayDigest(items);return html.replace('<div class="dp-today-list">',line+'<div class="dp-today-list">');};
  const oldMore=dpTodayMorePage;
- dpTodayMorePage=function(){const html=oldMore(),line=todayDigest(dpAllTodayAttentionItems());
+ dpTodayMorePage=function(){const items=dpAllTodayAttentionItems(),html=oldMore(items),line=items.length?todayDigest(items):'';
   return html.replace('<div class="dp-today-list">',line+'<div class="dp-today-list">');};
  const labelFor=code=>({
   'low-score-priority':locale('今日分數偏低 · 優先查看','Low daily score · review first','今日の低スコア・優先確認','오늘 낮은 점수·먼저 확인'),
@@ -19388,16 +19455,6 @@ return {version:'9.95',strictDate,ownerValid,realQuality,kindOf,admitted,scoreCh
   // The original connected/disconnected badge is preserved unchanged.
   return html.replace(/(<button\b[^>]*class="grow dp-device-identity"[^>]*>[\s\S]*?<small>[\s\S]*?<\/small>)(<\/button>)/,
    (_all,contents,close)=>contents+batteryMarkup(value,false)+close);
- };
- const previousTodayCard=dpTodayActionCard;
- dpTodayActionCard=function(item){
-  const html=previousTodayCard(item),top=dpAllTodayAttentionItems()[0];
-  const same=!!top&&(item===top||
-   item?.type===top.type&&item?.title===top.title&&item?.id===top.id&&
-   item?.index===top.index&&item?.detail===top.detail);
-  if(!same)return html;
-  const first=say('今日先看','Review first','今日の最優先','오늘 먼저 확인');
-  return html.replace('<div class="ai-suggestion-top">',`<div class="ai-suggestion-top"><span class="dp1035-priority-tag">${first}</span>`);
  };
  const previousFocusCard=focusCard;
  focusCard=function(){
@@ -20434,7 +20491,7 @@ return Object.freeze({version:'10.44',create,waveformPresent});
    lastMs=ms;seconds++;
    if(frame.connected!==true){reset('signal_unavailable');return returnState(ms,'radio_unavailable');}
    const h=frame.heartWave,b=frame.breathWave,m=frame.motionWave;
-   if(![h,b,m].every(x=>Array.isArray(x)&&x.length===20&&x.every(finite))){
+   if(![h,b,m].every(x=>Array.isArray(x)&&x.length===20&&Array.from(x).every(finite))){
     reset('signal_unavailable');return returnState(ms,'incomplete_20hz_frame');
    }
    const waveOK=signalPresent(h)&&signalPresent(b);

@@ -133,7 +133,12 @@ function details(page){
  text(panels[0]?.querySelector('h3'),L('健康狀態趨勢','健康状态趋势','Health status trend','健康状態の推移','건강 상태 추세'));
  text(panels[0]?.querySelector('p'),L('每個點代表當天的分數。','每个点代表当天的分数。','Each point shows the score for one day.','各点はその日の点数を表します。','점 하나가 하루의 점수를 나타내요.'));
  text(panels[1]?.querySelector('h3'),L('AI 健康年齡趨勢','AI 健康年龄趋势','AI health age trend','AI健康年齢の推移','AI 건강 나이 추세'));
- text(panels[1]?.querySelector('p'),L('每個點代表當天的推算年齡，會參考往前 30 天的紀錄。','每个点代表当天的推算年龄，会参考往前 30 天的记录。','Each point shows the estimated age based on the 30 days ending on that date.','各点は、その日を含む過去30日間の記録から推定した年齢です。','각 점은 해당 날짜를 포함한 최근 30일간의 기록으로 추정한 나이예요.'));
+ text(panels[1]?.querySelector('p'),L(
+  '以最新推算年齡為基準，按每天的健康分數換算。分數越高，圖中的年齡越低。',
+  '以最新推算年龄为基准，按每天的健康分数换算。分数越高，图中的年龄越低。',
+  'This chart uses the latest AI age and each day’s health score. A higher score gives a lower projected age.',
+  '最新の推定年齢を基準に、毎日の健康スコアを年齢に換算しています。点数が高いほど、グラフ上の年齢は低くなります。',
+  '최근 추정 나이를 기준으로 매일의 건강 점수를 나이로 환산했어요. 점수가 높을수록 그래프의 나이는 낮아져요.'));
  text(panels[2]?.querySelector('h3'),L('相關紀錄','相关记录','Related records','関連する記録','관련 기록'));
  panels[2]?.querySelector('p')?.remove();
 }

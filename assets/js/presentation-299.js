@@ -50,8 +50,7 @@ function cleanup(app){if(!gallery())return;
  for(const el of qa('[data-dp-investor-disclosure],[data-lafa-source],.dp217-source-chip,.dp223-provenance:not(.dp235-missing-recovery),.dp283-replay-label,.dp268-daily-source,.dp269-data-status',app))el.remove();
  // Exact, stand-alone labels only. Do not remove substantive safety text or user-authored notes.
  for(const el of qa('p,small,span,div,em',app)){if(el.childElementCount)continue;const t=el.textContent.trim();if(!t)continue;if(el.hasAttribute('data-dp43-day'))continue;if(boiler.test(t)||simpleSource.test(t)||/^HRV\s*(?:上午|下午|早上|夜間|夜间)?\s*有效逐[波搏](?:[數数][據据]|[資资][料料])?[.。]?$/i.test(t)||/^(?:HRV\s*(?:上午|下午|早上|夜間|夜间|AM|PM)?[^。\n]{0,32}(?:有效逐波|有效逐搏|逐波數據|逐波数据|valid beat[- ]to[- ]beat)|Including measurement data|Includes measurement data|Major records?)(?:[。.]?)$/i.test(t)){if(!el.dataset.dp298Suppressed&&!el.closest(protectedText)){el.dataset.dp298Suppressed='1';el.hidden=true;}}}
- // Stop presenting an illustrative animated waveform as a live sensor feed.
- for(const sec of qa('[data-dp204-live="preview"]',app)){set(q('header b',sec),L('心肺波形','心肺波形','Heart & breathing waveform','심폐 파형','心拍と呼吸の波形'));set(q('header small',sec),L('預載波形','预载波形','Preset waveform','기본 파형','プリセット波形'));}
+
 }
 
 // The daily reducer owns both the current and unselected scores.
