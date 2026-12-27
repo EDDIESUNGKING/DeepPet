@@ -10,12 +10,12 @@ function desc(key){
  const lines={
   heart:["心跳快慢變化大嗎？","心跳快慢变化大吗？","Did heart rate vary?","心拍数の変化は？","심박 변화가 컸나요?"],
   breath:["呼吸有沒有忽快忽慢？","呼吸有没有忽快忽慢？","Was breathing steady?","呼吸は安定していた？","호흡이 일정했나요?"],
-  hrv:["心跳間隔變化多大？","心跳间隔变化多大？","How beat gaps vary","心拍の間隔の変化","심장 박동 간격의 변화"],
-  energy:["牠活動得多嗎？","它活动得多吗？","How active were they?","よく動いていた？","활발하게 움직였나요?"],
-  recovery:["活動後平復得快嗎？","活动后平复得快吗？","Quick to recover?","運動後すぐ落ち着く？","운동 후 빨리 회복했나요?"],
+  hrv:["心跳的間隔變化多大？","心跳的间隔变化多大？","How do beat gaps vary?","心拍の間隔のゆらぎ","박동 간격의 변화"],
+  energy:["活動和休息均衡嗎？","活动和休息均衡吗？","Activity and rest in balance?","活動と休息のバランス","활동과 휴식의 균형"],
+  recovery:["活動後心跳呼吸回穩嗎？","活动后心跳呼吸平稳吗？","Do heart rate and breathing settle?","運動後の心拍と呼吸","활동 후 심박수와 호흡"],
  };
  return lines[key]?W(...lines[key]):'';}
-function subtitle(host,key){if(q(host,'.dp222-caption'))return;let old=q(host,':scope > .dp217-energy-caption');if(old){old.classList.add('dp222-caption');return;}let h=q(host,'h2,h3');if(h)h.after(el('p','dp222-caption',desc(key)));}
+function subtitle(host,key){if(q(host,'.dp222-caption'))return;let old=q(host,':scope > .dp217-energy-caption');if(old){old.classList.add('dp222-caption');old.textContent=desc(key);return;}let h=q(host,'h2,h3');if(h)h.after(el('p','dp222-caption',desc(key)));}
 function icon(key){let n=el('span','dp222-icon');n.setAttribute('aria-hidden','true');n.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${glyph[key]||glyph.stable}"/></svg>`;return n;}
 function run(){const main=q(document,'#app .app-main');if(!main||state.tab!=='deep')return;
  // Do not expose proprietary calculation block in deep views; keep original explanations and data.
@@ -32,5 +32,5 @@ function run(){const main=q(document,'#app .app-main');if(!main||state.tab!=='de
  for(const card of cards){const isEnergy=card.classList.contains('dp901-metric-card'),key=isEnergy?card.dataset.dp51Energy:card.dataset.dp903Metric;const left=q(card,'.dp903-metric-left,.dp901-card-copy'),rail=q(card,'.dp903-score-col,.dp901-score-col');if(!left||!rail||!key)continue;const g=q(card,'.dp215-guidance');card.classList.add('dp222-child');let head=isEnergy?q(card,'.dp901-card-head'):null;if(!head){head=el('div','dp222-child-head');card.prepend(head);head.append(left,rail);}head.classList.add('dp222-child-head');left.classList.add('dp222-copy');rail.classList.add('dp222-rail');subtitle(left,key);if(!q(head,'.dp222-icon'))head.prepend(icon(key));if(g)head.after(g);
  }
 }
-const prev=render;render=function(...args){const ret=prev.apply(this,args);try{run();window.DeepPetUX1140?.tips?.();window.DeepPetBuildVersion=(window.DeepPetReleaseVersion||'10.281');a(document,'#app .app-build-version').forEach(e=>e.textContent=('DeepPet Version '+(window.DeepPetReleaseVersion||'10.281')));}catch(e){console.error('V10.222 layout',e);}return ret;};if(!window.__dpBooting)render(false);
+const prev=render;render=function(...args){const ret=prev.apply(this,args);try{run();window.DeepPetBuildVersion=(window.DeepPetReleaseVersion||'10.281');a(document,'#app .app-build-version').forEach(e=>e.textContent=('DeepPet Version '+(window.DeepPetReleaseVersion||'10.281')));}catch(e){console.error('V10.222 layout',e);}return ret;};if(!window.__dpBooting)render(false);
 })();

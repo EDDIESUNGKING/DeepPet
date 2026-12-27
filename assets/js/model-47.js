@@ -37,12 +37,7 @@ api.modelStamp=function(r,detail){
  const date=modelDay(r?.date,r?.source);
  return date?'<time data-dp47-scope="1" data-dp54-mapped datetime="'+date+'" data-dp54-date="'+r.date+'">'+(detail?dateLabel(date):date)+'</time>':'<time data-dp47-scope="1"></time>';
 };
-const ageSource=()=>L(
- '以牠的實際年齡為起點，參考這段時間的心跳、呼吸、休息和活動。連續幾天的表現比平常差，推算的年齡就可能變大。',
- '以它的实际年龄为起点，参考这段时间的心跳、呼吸、休息和活动。连续几天的表现比平常差，推算的年龄就可能变大。',
- 'We start with your pet’s actual age and look at heart rate, breathing, rest and activity during this period. Several days of lower scores can raise the estimate.',
- '実年齢をもとに、この期間の心拍、呼吸、休息、活動の様子を見ます。低いスコアが数日続くと、推定年齢が上がることがあります。',
- '실제 나이를 기준으로 이 기간의 심박, 호흡, 휴식과 활동을 살펴봐요. 낮은 점수가 며칠 이어지면 추정 나이가 올라갈 수 있어요.');
+const ageSource=()=>L("以實際年齡為起點，參考近期的心跳、呼吸、睡眠、活動與恢復情況。比實際年齡高，表示這段時間有些分數偏低。比實際年齡低，表示整體分數較好。","以实际年龄为起点，参考近期的心跳、呼吸、睡眠、活动与恢复情况。比实际年龄高，表示这段时间有些分数偏低。比实际年龄低，表示整体分数较好。","We start with your pet’s actual age and look at recent heartbeats, breathing, sleep, activity and recovery. An older estimate reflects lower recent scores. A younger estimate reflects higher scores overall.","実年齢と最近の心拍、呼吸、睡眠、活動、運動後の回復をもとにした目安です。実年齢より高いときは最近のスコアに低い項目があり、低いときは全体のスコアが良好です。","실제 나이와 최근 심장 박동, 호흡, 수면, 활동, 활동 후 회복을 참고해요. 실제 나이보다 높으면 최근 점수가 낮은 항목이 있고, 낮으면 전반적인 점수가 높은 편이에요.");
 // The daily aggregate has no capture timestamp. Show its calendar date
 // and actual recording duration, never a fabricated update time.
 function duration(result){
@@ -115,7 +110,7 @@ function details(page){
  const waitText=missingAge?
    L('到「編輯資料」填寫寵物的實際年齡。項圈收集到足夠的紀錄後，就會自動顯示推算結果。','到「编辑资料」填写宠物的实际年龄。项圈收集到足够的记录后，就会自动显示推算结果。','Enter your pet’s age in Edit profile. The estimate will appear once the collar has enough readings.','プロフィール編集で実年齢を入力してください。首輪の記録が十分に集まると、自動で表示されます。','프로필 수정에서 실제 나이를 입력해 주세요. 목걸이 기록이 충분히 쌓이면 자동으로 표시돼요.'):
    L('配對項圈後，讓牠照常佩戴。近 30 天有至少 15 天的紀錄，其中近 7 天至少有 3 天，就能自動推算。','配对项圈后，让它照常佩戴。近 30 天有至少 15 天的记录，其中近 7 天至少有 3 天，就能自动推算。','Pair the collar and let your pet wear it as usual. The estimate needs at least 15 days of readings in the last 30 days, including 3 in the past week.','首輪をペアリングし、普段どおりに着けてください。直近7日間のうち3日以上を含め、直近30日間に15日以上の記録が集まると自動で表示されます。','목걸이를 연결하고 평소처럼 착용해 주세요. 최근 7일 중 3일 이상을 포함해 지난 30일 중 15일 이상의 기록이 쌓이면 자동으로 표시돼요.');
- text(age.querySelector('h4'),!hasEstimate?waitTitle:L('這個歲數怎麼來的？','这个岁数是怎么来的？','What affects this estimate?','推定年齢はどう決まる？','추정 나이는 어떻게 정하나요?'));
+ text(age.querySelector('h4'),!hasEstimate?waitTitle:L("這個歲數怎麼看？","这个岁数怎么看？","What does this age mean?","この年齢の見方","이 나이는 무슨 뜻인가요?"));
  text(age.querySelector('h4 + p'),hasEstimate?ageSource():waitText);
  // A late legacy explanation builds an unrelated 30-day score. Keep a
  // brief age-specific caveat and the actual observation count in its place.
@@ -123,7 +118,7 @@ function details(page){
  if(note)note.hidden=!hasEstimate;
  if(note&&hasEstimate&&note.dataset.dp47Lang!==state.lang){
    const m=root.DeepPetAudit925?.model?.();
-   const caution=L('這個數字能幫你看出健康變化，不能預測壽命。','这个数字能帮你看出健康变化，不能预测寿命。','Use this estimate to follow changes in health. It cannot tell you how long your pet will live.','健康の変化を見るための目安です。実年齢や寿命を示すものではありません。','건강 변화를 살펴보는 참고값이에요. 실제 나이나 수명을 뜻하지 않아요.');
+   const caution=L('這個數字用來看近期變化，不能判斷老化速度或預測壽命。','这个数字用来看近期变化，不能判断衰老速度或预测寿命。','This helps you follow changes over time. It can’t tell you how fast your pet is aging or how long they’ll live.','最近の変化を見る目安です。老化の速さや寿命は分かりません。','최근 변화를 보는 참고값이에요. 노화 속도나 수명은 알 수 없어요.');
    const d=m?.days;
    const observed=finite(d)&&d>0?L(`這次參考了 ${d} 天的紀錄。`,`这次参考了 ${d} 天的记录。`,`Based on ${d} ${d===1?"day":"days"} of records. `,`${d}日分の記録を使いました。`,`${d}일간의 기록을 참고했어요. `):'';
    const p=document.createElement('p');p.textContent=observed+caution;
@@ -134,11 +129,10 @@ function details(page){
  text(panels[0]?.querySelector('p'),L('每個點代表當天的分數。','每个点代表当天的分数。','Each point shows the score for one day.','各点はその日の点数を表します。','점 하나가 하루의 점수를 나타내요.'));
  text(panels[1]?.querySelector('h3'),L('AI 健康年齡趨勢','AI 健康年龄趋势','AI health age trend','AI健康年齢の推移','AI 건강 나이 추세'));
  text(panels[1]?.querySelector('p'),L(
-  '以最新推算年齡為基準，按每天的健康分數換算。分數越高，圖中的年齡越低。',
-  '以最新推算年龄为基准，按每天的健康分数换算。分数越高，图中的年龄越低。',
-  'This chart uses the latest AI age and each day’s health score. A higher score gives a lower projected age.',
-  '最新の推定年齢を基準に、毎日の健康スコアを年齢に換算しています。点数が高いほど、グラフ上の年齢は低くなります。',
-  '최근 추정 나이를 기준으로 매일의 건강 점수를 나이로 환산했어요. 점수가 높을수록 그래프의 나이는 낮아져요.'));
+  '這張圖用最新的健康年齡，把每天的健康分數換成歲數。當天分數越高，圖上的歲數越低。','这张图用最新的健康年龄，把每天的健康分数换成岁数。当天分数越高，图上的岁数越低。',
+  'This chart shows daily health scores as ages, using the latest estimate as a guide. Higher scores appear as younger ages.',
+  '最新の推定年齢を目安に、毎日の健康スコアを年齢で表しています。点数が高い日ほどグラフ上の年齢は低くなります。',
+  '최근 추정 나이를 기준으로 매일의 건강 점수를 나이로 바꿔 보여 줘요. 점수가 높을수록 그래프 속 나이는 낮아져요.'));
  text(panels[2]?.querySelector('h3'),L('相關紀錄','相关记录','Related records','関連する記録','관련 기록'));
  panels[2]?.querySelector('p')?.remove();
 }

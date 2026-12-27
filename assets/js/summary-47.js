@@ -8,7 +8,7 @@ const L=(tw,cn,en,ja,ko)=>({zht:tw,zh:cn,en,ja,ko})[lang()]||en;
 const valid=n=>Number.isFinite(n)&&n>=0&&n<=100;
 const slot=n=>{if(!valid(n))return 4;const v=Math.round(n);return v>=90?0:v>=80?1:v>=60?2:3;};
 const color=n=>['#24a56c','#2f6fe4','#e68714','#ff0000','#78869b'][slot(n)];
-const grade=n=>L(['健康','輕風險','中風險','高風險','資料不足'],['健康','轻风险','中风险','高风险','数据不足'],['Healthy','Mild','Moderate','High','No score'],['良好','軽度リスク','中リスク','高リスク','データ不足'],['건강','낮은 위험','중간 위험','높은 위험','자료 부족'])[slot(n)];
+const grade=n=>L(['健康','輕風險','中風險','高風險','資料不足'],['健康','轻风险','中风险','高风险','数据不足'],['Healthy','Mild risk','Moderate risk','High risk','No score'],['良好','軽度リスク','中リスク','高リスク','データ不足'],['건강','낮은 위험','중간 위험','높은 위험','자료 부족'])[slot(n)];
 const title=k=>({
  health:L('健康狀態','健康状态','Health Status','健康状態','건강 상태'),
  sleep:L('睡眠情況','睡眠情况','Sleep','睡眠状態','수면 상태'),
@@ -17,7 +17,7 @@ const title=k=>({
  breath:L('呼吸情況','呼吸情况','Breathing','呼吸','호흡'),
  energy:L('精力情況','精力情况','Energy','活力','활력'),
  recovery:L('恢復情況','恢复情况','Recovery','回復','회복'),
- hrv:'HRV'
+ hrv:L('心跳間隔變化 HRV','心跳间隔变化 HRV','Beat gaps · HRV','心拍変動 HRV','심박 변이도 HRV')
 })[k];
 const html=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const dots=Array.from({length:48},(_,i)=>{const a=i*Math.PI/24;return '<circle cx="'+(50+46.5*Math.sin(a)).toFixed(2)+'" cy="'+(50-46.5*Math.cos(a)).toFixed(2)+'" r="2.33"/>';});
@@ -112,24 +112,24 @@ function summaryHTML(){
  const action=api.sections;
  const why=L('哪些因素影響健康狀態？','哪些因素影响健康状态？','What affects this score?','健康状態は何で決まる？','건강 상태는 어떻게 정해지나요?');
  const intro=L(
- '健康狀態由下方六項分數加權計算。<br>點選任一項，查看當天的詳細紀錄。',
- '健康状态由下方六项分数加权计算。<br>点击任一项，查看当天的详细记录。',
- 'The six scores below carry different weights in your pet’s health score. Tap any one to see the day’s details.',
- '健康状態は、下の6項目のスコアにそれぞれ重みをつけて算出します。各項目をタップすると、その日の詳しい記録を確認できます。',
- '아래 여섯 항목의 점수에 각각 다른 비중을 두어 건강 상태를 계산해요. 항목을 누르면 그날의 자세한 기록을 볼 수 있어요.');
+ '健康狀態來自下方六項分數。<br>點選一項，看看分數代表什麼。',
+ '健康状态来自下方六项分数。<br>点击一项，看看分数代表什么。',
+ 'These six scores make up your pet’s health score. Tap one to see what it means.',
+ '下の6項目をもとに健康状態を示します。各項目をタップすると詳しく確認できます。',
+ '아래 여섯 가지 점수를 종합해 건강 상태를 보여 줘요. 각 항목을 눌러 의미를 확인하세요.');
  const stage=m.personalized?L(
- '今天的比重還會依牠過去 14 個有效日的紀錄調整。能和過去比較的項目，會參考牠平常的表現。',
- '今天的比重还会依它过去 14 个有效日的记录调整。能和过去比较的项目，会参考它平常的表现。',
- 'Today’s weights use 14 prior days of reliable readings. Where the records are comparable, the score takes your pet’s usual patterns into account.',
- 'これまでの有効な14日分の記録から、各項目の重みを調整します。条件がそろう項目は、この子の普段の様子と比べます。',
- '이전 14일의 유효한 기록에 따라 비중을 조정해요. 같은 조건에서 측정한 기록이 충분하면 평소 모습과 비교해요.'):
- L('目前採用基礎比重。累積 14 天清楚的心跳和呼吸紀錄後，從隔天起自動調整。','目前采用基础比重。累积 14 天清晰的心跳和呼吸记录后，从次日起自动调整。','For now, standard weights apply. They adjust automatically the day after 14 days of reliable heart and breathing records are available.','今は基本の重みを使います。心拍と呼吸の有効な記録が14日分そろった翌日から自動で調整します。','지금은 기본 비중을 사용해요. 심박과 호흡 기록이 14일분 모인 다음 날부터 비중을 자동으로 조정해요.');
- const desc=stage+' '+L(
- '心跳和呼吸對總分的影響最大。單項分數偏低時，總分會有上限，以免其他高分掩蓋需要留意的變化。',
- '心跳和呼吸对总分的影响最大。单项分数偏低时，总分会有上限，以免其他高分掩盖需要留意的变化。',
- 'Heart rate and breathing carry the most weight. Low scores can limit the total so a drop in one area is easier to notice.',
- '心拍と呼吸を特に重視します。気になる変化を見逃さないよう、低い点数の項目があると総合点に上限が設けられます。',
- '심박수와 호흡의 비중이 가장 커요. 한 항목의 점수가 낮을 때는 다른 높은 점수에 중요한 변화가 가려지지 않도록 총점에 상한을 둬요.');
+ '已累積 14 天的可靠紀錄。條件相近時，會和牠平常的表現比較。',
+ '已积累 14 天的可靠记录。条件相近时，会和它平时的表现比较。',
+ 'We have 14 days of reliable records. We compare with your pet’s usual pattern when conditions match.',
+ '14日分の記録がそろいました。条件が近いときは普段の様子と比べます。',
+ '14일분의 기록이 모였어요. 조건이 비슷할 때는 평소 모습과 비교해요.'):
+ L('有足夠紀錄的日子累積滿 14 天後，會自動開始和牠平常的表現比較。','有足够记录的日子累计满 14 天后，会自动开始和它平时的表现比较。','After 14 days of reliable records, DeepPet starts learning what’s usual for your pet.','記録が14日分そろうと、普段の様子との比較が自動で始まります。','충분한 기록이 14일분 모이면 평소와 자동으로 비교하기 시작해요.');
+ const desc=L(
+ '分數高，代表當天整體表現較平穩。分數低，可以先看哪些項目和平常不同。一天的分數也可能看不出短時間的異常。',
+ '分数高，代表当天整体表现较平稳。分数低，可以先看哪些项目和平时不同。一天的分数也可能看不出短时间的异常。',
+ 'A higher score suggests a steadier day overall. If it’s lower, check which readings changed. Brief events can still occur on a high-scoring day.',
+ '高いほど一日を通しておおむね安定しています。低いときは普段と違う項目を確認しましょう。高得点の日にも一時的な変化は起こります。',
+ '높을수록 하루 전반이 안정적이에요. 낮으면 평소와 달랐던 항목을 살펴보세요. 높아도 짧은 시간 동안 변화가 있을 수 있어요.')+' '+stage;
  const missing=(m.missing||[]).map(k=>title(k)).join(L('、','、',', ','、',', '));
  const waiting=missing&&!valid(m.score)?((m.missing||[]).length===main.length?L(
   '六項紀錄齊全後，這裡就會顯示總分。','六项记录齐全后，这里就会显示总分。',

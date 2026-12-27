@@ -68,6 +68,7 @@
 
   const kids=key==='cardio'?['heart','breath','hrv']:key==='activityRecovery'?['energy','recovery']:[];const severeKids=kids.filter(k=>finite(worst?.scores?.[k])&&worst.scores[k]<40);if(severeKids.length){reason.push(L(`最低分日須另看：${severeKids.map(k=>name(k)+' '+fmt(worst.scores[k])+'分（'+L(...urgencyWords[urgency(worst.scores[k])])+'）').join('、')}。`,`Review individual severe inputs on the lowest-scoring day: ${severeKids.map(k=>name(k)+' '+fmt(worst.scores[k])+' ('+L(...urgencyWords[urgency(worst.scores[k])])+')').join(', ')}.`,`최저일의 심한 개별 항목 확인: ${severeKids.map(k=>name(k)+' '+fmt(worst.scores[k])+'점 ('+L(...urgencyWords[urgency(worst.scores[k])])+')').join(', ')}.`));}
 
+  const ownerCopy=root.DeepPetUX1140?.glossary?.[state.lang]?.[key+'Care'];
   const advice=[], immediate=rows.filter(r=>r.scores[key]<20),prompt=rows.filter(r=>r.scores[key]>=20&&r.scores[key]<40),priority=rows.filter(r=>r.scores[key]>=40&&r.scores[key]<60);
   const latest=rows.find(r=>r.date===end), latestScore=latest?.scores?.[key], currentDate=typeof localDate==='function'&&typeof iso==='function'?iso(localDate()):end, historical=end<currentDate;
   if(historical&&score<60)reason.push(L('此為歷史日期或期間的處理等級，請另確認今日狀態。','This urgency applies to the historical date or period; separately check today’s condition.','과거 날짜 또는 기간의 조치 등급입니다. 오늘 상태를 별도로 확인하세요.'));
@@ -75,12 +76,12 @@
   if(score<60){const i=score<20?0:score<40?1:2;
    // Historical averages do not establish a present emergency; current severe data gets its own action.
    if(days>1)advice.push(window.DeepPetSleep49.words('先看看牠現在的狀況，再回顧這段期間哪些日子分數偏低，有沒有相同的情況。','先看看它现在的状况，再回顾这段期间哪些日子分数偏低，有没有相同的情况。','Check your pet now, then look for anything the low-scoring days had in common.','まず今の様子を確認し、点数が低かった日に共通することがないか振り返りましょう。','먼저 지금 상태를 살펴보고 점수가 낮은 날에 공통점이 있었는지 확인하세요.'));
-   if(!historical&&(days===1||finite(latestScore)&&latestScore<60)){const ix=days===1?i:latestScore<20?0:latestScore<40?1:2;advice.push((key==='sleep'&&state.lang==='ja'?sleepJA49[ix]:L(...urgentActions[key][ix])));}else{advice.push((key==='sleep'&&state.lang==='ja'?sleepJA49[2]:L(...urgentActions[key][2])));advice.push(window.DeepPetSleep49.words('這是過去的紀錄。請先看牠現在的狀況，如果異常反覆出現，請諮詢獸醫。','这是过去的记录。请先看它现在的状况，如果异常反复出现，请咨询兽医。','This is a past record. Check how your pet is doing now. Ask a vet if the changes keep coming back.','過去の記録です。今の様子を確認し、異変を繰り返す場合は獣医師に相談してください。','과거 기록이에요. 지금 상태를 먼저 확인하고 이상이 반복되면 수의사와 상담하세요.'));}
+   if(!historical&&(days===1||finite(latestScore)&&latestScore<60)){const ix=days===1?i:latestScore<20?0:latestScore<40?1:2;advice.push((key==='sleep'&&state.lang==='ja'?sleepJA49[ix]:ownerCopy?.[ix]||L(...urgentActions[key][ix])));}else{advice.push((key==='sleep'&&state.lang==='ja'?sleepJA49[2]:ownerCopy?.[2]||L(...urgentActions[key][2])));advice.push(window.DeepPetSleep49.words('這是過去的紀錄。請先看牠現在的狀況，如果異常反覆出現，請諮詢獸醫。','这是过去的记录。请先看它现在的状况，如果异常反复出现，请咨询兽医。','This is a past record. Check how your pet is doing now. Ask a vet if the changes keep coming back.','過去の記録です。今の様子を確認し、異変を繰り返す場合は獣医師に相談してください。','과거 기록이에요. 지금 상태를 먼저 확인하고 이상이 반복되면 수의사와 상담하세요.'));}
    if(i===0||days===1&&['heart','breath','cardio','stable','recovery'].includes(key))advice.push(emergency());
   }
-  else if(high>0){advice.push((key==='sleep'&&state.lang==='ja'?'静かで落ち着ける場所で休ませましょう。起きた後の元気や、痛み、息苦しさがないか確認してください。':L(...actions[key])));advice.push(L('期間曾出現高風險日，請查看日期及當時波形；如果今天已恢復，不代表當前急症。','Review the high-risk dates and their waveforms; if recovered today, past low scores do not establish a current emergency.','고위험 날짜와 당시 파형을 확인하세요. 오늘 회복했다면 과거 저점은 현재 응급 상황을 뜻하지 않습니다.'));if(!historical&&finite(latestScore)&&latestScore<60)advice.push(L(...urgentActions[key][latestScore<20?0:latestScore<40?1:2]));}
-  else if(score<80||mid>0){advice.push((key==='sleep'&&state.lang==='ja'?'静かで落ち着ける場所で休ませましょう。起きた後の元気や、痛み、息苦しさがないか確認してください。':L(...actions[key])));advice.push(window.DeepPetSleep49.words('如果異常持續或反覆出現，請諮詢獸醫。','如果异常持续或反复出现，请咨询兽医。','If this persists or keeps coming back, contact a vet.','異変が続く場合や繰り返す場合は、獣医師に相談してください。','이런 변화가 계속되거나 반복되면 수의사와 상담하세요.'));}
-  else if(score<90||low>0){advice.push((key==='sleep'&&state.lang==='ja'?'静かで落ち着ける場所で休ませましょう。起きた後の元気や、痛み、息苦しさがないか確認してください。':L(...actions[key])));}
+  else if(high>0){advice.push((key==='sleep'&&state.lang==='ja'?'静かで落ち着ける場所で休ませましょう。起きた後の元気や、痛み、息苦しさがないか確認してください。':ownerCopy?.[3]||L(...actions[key])));advice.push(L('期間曾出現高風險日，請查看日期及當時波形；如果今天已恢復，不代表當前急症。','Review the high-risk dates and their waveforms; if recovered today, past low scores do not establish a current emergency.','고위험 날짜와 당시 파형을 확인하세요. 오늘 회복했다면 과거 저점은 현재 응급 상황을 뜻하지 않습니다.'));if(!historical&&finite(latestScore)&&latestScore<60)advice.push(L(...urgentActions[key][latestScore<20?0:latestScore<40?1:2]));}
+  else if(score<80||mid>0){advice.push((key==='sleep'&&state.lang==='ja'?'静かで落ち着ける場所で休ませましょう。起きた後の元気や、痛み、息苦しさがないか確認してください。':ownerCopy?.[3]||L(...actions[key])));advice.push(window.DeepPetSleep49.words('如果異常持續或反覆出現，請諮詢獸醫。','如果异常持续或反复出现，请咨询兽医。','If this persists or keeps coming back, contact a vet.','異変が続く場合や繰り返す場合は、獣医師に相談してください。','이런 변화가 계속되거나 반복되면 수의사와 상담하세요.'));}
+  else if(score<90||low>0){advice.push((key==='sleep'&&state.lang==='ja'?'静かで落ち着ける場所で休ませましょう。起きた後の元気や、痛み、息苦しさがないか確認してください。':ownerCopy?.[3]||L(...actions[key])));}
   else{advice.push(L('維持作息，持續追蹤。','Keep the usual routine and monitor trends.','평소 생활을 유지하고 추세를 확인하세요.'));}
   return {key,score,risk,reason:root.DeepPetReasons283?.explain?.(worst,key,score,days,rows)||reason,advice,method:null,high,mid,low,days,end,rows,all};
  }
@@ -102,7 +103,7 @@
    if(visible.length>1){const ul=elem('ul','');for(const line of visible)ul.append(elem('li','',line));part.append(ul);}else if(visible.length)part.append(elem('p','',visible[0]));
    if(technical.length){const detail=elem('details','dp282-context');detail.append(elem('summary','',L('評分相關說明','Score context','점수 관련 설명')));for(const line of technical)detail.append(elem('p','',line));part.append(detail);}el.append(part);
   }
-  if(data.method&&(state.detail||Number(state.deepType)===1)){const p=elem('section','dp215-method');p.append(elem('h4','',L('計算依據','Scoring Method','계산 근거')),elem('p','',data.method));el.append(p);}return el;
+  if(data.method&&(state.detail||Number(state.deepType)===1)){const p=elem('section','dp215-method');p.append(elem('h4','',L('計算依據','Scoring Method','계산 근거')),elem('p','',data.method));el.append(p);}root.DeepPetUX1140?.addMeaning(el,data);return el;
  }
  function clearCopy(host,selectors){for(const old of $$(selectors,host)){if(old.closest('.dp215-guidance'))continue;for(const b of $$('button',old))old.before(b);old.remove();}}
  // The secondary renderer can hold a rolling sample. The day view must show

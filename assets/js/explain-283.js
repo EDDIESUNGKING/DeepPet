@@ -1,6 +1,6 @@
 (function(root){'use strict';
 const F=Number.isFinite, L=(tw,cn,en,ko)=>({zht:tw,zh:cn,en,ko})[state.lang]||en, fmt=(v,n=1)=>F(v)?Number(v.toFixed(n)).toString():'—';
-const names={cardio:['心肺','心肺','Heart & breathing','심폐'],heart:['心率','心率','Heart rate','심박수'],breath:['呼吸','呼吸','Breathing','호흡'],hrv:['HRV','HRV','HRV','HRV'],stable:['心搏節奏穩定度','心搏节奏稳定度','Beat regularity','박동 규칙성'],sleep:['睡眠休息','睡眠休息','Sleep & rest','수면·휴식'],energy:['精力','精力','Energy','활력'],recovery:['恢復情況','恢复情况','Recovery','회복'],calm:['放鬆平穩度','放松平稳度','Rest & steadiness','안정도'],activityRecovery:['精力與恢復','精力与恢复','Energy & recovery','활력·회복'],motion:['活動','活动','Movement','활동'],rest:['安靜休息','安静休息','Quiet rest','휴식']};
+const names={cardio:['心肺','心肺','Heart & breathing','심폐'],heart:['心率','心率','Heart rate','심박수'],breath:['呼吸','呼吸','Breathing','호흡'],hrv:['HRV','HRV','HRV','HRV'],stable:['心跳規律度','心跳规律度','Beat regularity','박동 규칙성'],sleep:['睡眠休息','睡眠休息','Sleep & rest','수면·휴식'],energy:['精力','精力','Energy','활력'],recovery:['恢復情況','恢复情况','Recovery','회복'],calm:['休息時的表現','休息时的表现','Rest & steadiness','안정도'],activityRecovery:['精力與恢復','精力与恢复','Energy & recovery','활력·회복'],motion:['活動','活动','Movement','활동'],rest:['安靜休息','安静休息','Quiet rest','휴식']};
 const name=k=>names[k]?L(...names[k]):k;
 const model=r=>r?.unified||r||{}, score=(r,k)=>r?.scores?.[k]??model(r).scores?.[k];
 function pair(v,b,unit){return F(v)&&F(b)?`${fmt(v)} ${unit} / ${fmt(b)} ${unit}`:null;}
@@ -52,33 +52,17 @@ function leaf(r,k){const m=model(r),d=m.details||{},s=m.scores||r.scores||{},rt=
   return out;
  }
  if(k==='hrv'){
-  const h=m.hrv||{},pr=m.ref?.hrvPersonal;
-  const rec='RMSSD '+fmt(h.rmssd)+' ms · SDNN '+fmt(h.sdnn)+' ms';
-  const drop=pr?.weight>0&&F(pr.drop)?fmt(Math.max(0,pr.drop)*100,1):null;
-  const context=drop!==null&&pr.drop<=0?{
-   zht:'這次的紀錄沒有比牠平常休息時低。',zh:'这次的记录没有比它平时休息时低。',
-   en:'Neither reading fell below your pet’s usual resting value.',
-   ja:'どちらも普段の安静時の値を下回っていません。',ko:'두 수치 모두 평소 쉴 때보다 낮지 않아요.'
-  }:drop===null?{
-   zht:'還在收集休息時的紀錄，暫時無法和平常比較。',
-   zh:'还在收集休息时的记录，暂时无法和平时比较。',
-   en:'More resting records are needed to compare with your pet’s usual readings.',
-   ja:'普段の値と比べるために、休息中の記録を集めています。',
-   ko:'평소와 비교할 수 있도록 쉬는 동안의 기록을 모으고 있어요.'
-  }:Number(drop)===0?{
-   zht:'和平常休息時相比，這兩項都沒有明顯下降。',
-   zh:'和平时休息时相比，这两项都没有明显下降。',
-   en:'Neither reading fell noticeably below your pet’s usual resting level.',
-   ja:'いつもの休息時と比べて、どちらの値も目立った低下はありません。',
-   ko:'평소 쉴 때와 비교해 두 수치 모두 눈에 띄게 낮아지지 않았어요.'
-  }:{
-   zht:'和牠平常休息時相比，這兩項最多下降了約 '+drop+'%。',
-   zh:'和它平时休息时相比，这两项最多下降了约 '+drop+'%。',
-   en:'The larger drop from your pet’s usual resting values was about '+drop+'%.',
-   ja:'いつもの休息時に比べて、低下幅の大きいほうは約'+drop+'%下がりました。',
-   ko:'평소 쉴 때와 비교해 두 값 중 더 많이 낮아진 쪽은 약 '+drop+'% 떨어졌어요.'
-  };
-  return [rec+' · '+(context[state.lang]||context.en)];
+  // A relative change here is adjusted for beat duration. It must never
+  // be expressed as a percentage drop in either millisecond reading.
+  const ref=m.ref?.hrvPersonal;
+  if(!(ref?.weight>0&&F(ref.drop)))return [plain49(
+   '還沒有足夠的相似休息紀錄，暫時無法和牠平常的情況比較。',
+   '相似的休息记录还不够，暂时无法和它平时的情况比较。',
+   'We need more similar rest periods to compare this with your pet’s usual pattern.',
+   '同じような休息時の記録がまだ少ないため、普段との比較はできません。',
+   '비슷하게 쉰 기록이 아직 부족해 평소와 비교하기 어려워요.')];
+  return [ref.drop>0?plain49('和過去相似的休息時段相比，這次有些心跳間隔的變化較小。','和过去相似的休息时段相比，这次有些心跳间隔的变化较小。','Some gaps between beats varied less than in similar rest periods.','同じように休んでいたときと比べて、心拍間隔の変化が小さい部分がありました。','비슷하게 쉬었을 때보다 박동 간격의 변화가 작게 나타난 부분이 있어요.'):
+   plain49('這次的心跳間隔變化沒有比平常休息時小。','这次的心跳间隔变化没有比平时休息时小。','The time between beats varied at least as much as it usually does at rest.','休息時の心拍間隔の変化は普段より小さくなっていません。','쉴 때 박동 간격의 변화 폭이 평소보다 작아지지 않았어요.')];
  }
  if(k==='stable')return F(m.hrv?.regularity)?[plain49(
   '這段時間的心跳節奏有些變化。是否有心臟疾病，仍需獸醫檢查。','这段时间的心跳节奏有些变化。是否有心脏疾病，仍需兽医检查。',
@@ -95,6 +79,7 @@ function leaf(r,k){const m=model(r),d=m.details||{},s=m.scores||r.scores||{},rt=
 }
 const children={cardio:['heart','breath','hrv','stable'],activityRecovery:['energy','recovery','calm'],energy:['motion','cardio','sleep'],calm:['hrv','heart','breath','rest']};
 function explain(r,k,n,days,rows){if(!r||!F(n))return null;let out=[];
+ if(+days===1&&k==='hrv')return leaf(r,k);
  if(+days===1&&k==='energy'){
   const activity=leaf(r,'motion');
   return activity.length?activity:[plain49(
@@ -140,6 +125,6 @@ const oldData=vetReportData;vetReportData=function(...args){const d=oldData.appl
 function age(){if(state.tab!=='me'||state.detail!=='age-detail')return;const page=document.querySelector('#app .dp928-wellness-page');if(!page)return;page.querySelectorAll('.dp1015-evidence-card').forEach(x=>x.remove());const host=page.querySelector('.dp215-model-age,.dp928-age-metric');if(!host)return;const a=root.DeepPetAudit925?.model?.(state.dog);if(!F(a?.ageYears)||!F(a?.score)||!F(a?.actualAge))return;const old=host.querySelector('.dp283-age-reasons');if(old)return;const all=root.DeepPetSignalScoring.getDaily(state.dog)||[],eligible=all.filter(r=>a.history?.some(h=>h.date===r.date)&&F(score(r,'physiol')));const avg=k=>{const v=eligible.map(r=>score(r,k)).filter(F);return v.length?v.reduce((x,y)=>x+y,0)/v.length:null;};const vals=['cardio','sleep','activityRecovery'].map(k=>[k,avg(k)]).filter(x=>F(x[1])).sort((x,y)=>x[1]-y[1]);const delta=a.ageYears-a.actualAge;const div=document.createElement('section');div.className='dp283-age-reasons';const h=document.createElement('h4');h.textContent=L('為什麼推算年齡會變化？','为什么推算年龄会变化？','Why did estimated age change?','추정 나이가 달라진 이유');div.append(h);const add=x=>{const p=document.createElement('p');p.textContent=x;div.append(p);};add(L(`近30天整體健康 ${a.score} 分，模型參考分為85。${delta>0?'低於參考，因此推算年齡增加':delta<0?'高於參考，因此推算年齡減少':'接近參考，因此推算年齡基本不變'} ${fmt(Math.abs(delta))} 歲。`,`近30天整体健康 ${a.score} 分，模型参考分为85。${delta>0?'低于参考，因此推算年龄增加':delta<0?'高于参考，因此推算年龄减少':'接近参考，因此推算年龄基本不变'} ${fmt(Math.abs(delta))} 岁。`,`30-day wellness: ${a.score}/100, against the model reference of 85. Estimated age is ${delta>0?'older':delta<0?'younger':'unchanged'} by ${fmt(Math.abs(delta))} years.`,`30일 건강 점수 ${a.score}점, 모델 기준 85점. 추정 나이 차이 ${fmt(delta)}세.`));if(vals.length){add(L(`同期主要指標平均：${vals.map(([k,v])=>`${name(k)} ${fmt(v)}分`).join('、')}。`, `同期主要指标平均：${vals.map(([k,v])=>`${name(k)} ${fmt(v)}分`).join('、')}。`,`Period domain means: ${vals.map(([k,v])=>`${name(k)} ${fmt(v)}/100`).join(', ')}.`,`기간별 평균: ${vals.map(([k,v])=>`${name(k)} ${fmt(v)}점`).join(', ')}.`));const key=delta>=0?vals[0][0]:vals.at(-1)[0];const pick=eligible.slice().sort((x,y)=>delta>=0?score(x,key)-score(y,key):score(y,key)-score(x,key))[0];if(pick&&delta>0&&vals[0][1]<85){const ch=children[key]||[],weak=ch.filter(k=>F(score(pick,k))).sort((x,y)=>score(pick,x)-score(pick,y))[0];if(weak)add(L(`較弱的是${name(key)}；例如 ${pick.date} 的${name(weak)}只有 ${score(pick,weak)} 分。`,`较弱的是${name(key)}；例如 ${pick.date} 的${name(weak)}只有 ${score(pick,weak)} 分。`,`Weakest domain: ${name(key)}; for example, ${name(weak)} was ${score(pick,weak)}/100 on ${pick.date}.`,`가장 낮은 항목 ${name(key)}: ${pick.date} ${name(weak)} ${score(pick,weak)}점.`));}else if(delta<0)add(L(`較好的${name(key)}表現有助於維持較高健康分數。`,`较好的${name(key)}表现有助于维持较高健康分数。`,`Stronger ${name(key)} supports the higher wellness score.`,`높은 ${name(key)} 점수가 건강 점수를 뒷받침합니다.`));}if(F(a.longMean)&&F(a.recentMean)){add(L(`有效紀錄 ${a.days}/30 天；近30天平均 ${fmt(a.longMean)} 分，近7天平均 ${fmt(a.recentMean)} 分${F(a.recentWorst)?`，近7天最低 ${fmt(a.recentWorst)} 分`:''}。${Number(fmt(a.recentMean))<Number(fmt(a.longMean))?'近期表現較弱，使推算結果受到影響。':'近期平均與30天平均接近或較高。'}`,`有效记录 ${a.days}/30 天；近30天平均 ${fmt(a.longMean)} 分，近7天平均 ${fmt(a.recentMean)} 分${F(a.recentWorst)?`，近7天最低 ${fmt(a.recentWorst)} 分`:''}。${Number(fmt(a.recentMean))<Number(fmt(a.longMean))?'近期表现较弱，使推算结果受到影响。':'近期平均与30天平均接近或较高。'}`,`${a.days}/30 valid days; 30-day mean ${fmt(a.longMean)}, recent 7-day mean ${fmt(a.recentMean)}${F(a.recentWorst)?`, recent minimum ${fmt(a.recentWorst)}`:''}. ${Number(fmt(a.recentMean))<Number(fmt(a.longMean))?'Weaker recent results affect the estimate.':'The recent mean is similar to or above the 30-day mean.'}`,`유효 기록 ${a.days}/30일, 30일 평균 ${fmt(a.longMean)}점, 최근 7일 평균 ${fmt(a.recentMean)}점${F(a.recentWorst)?`, 최근 최저 ${fmt(a.recentWorst)}점`:''}. ${Number(fmt(a.recentMean))<Number(fmt(a.longMean))?'최근 평균이 더 낮아 추정 결과에 영향을 줍니다.':'최근 평균은 30일 평균과 비슷하거나 높습니다.'}`));if(a.lowDays>0)add(L(`期間有 ${a.lowDays} 天低於60分${a.lowStreak>1?`，最近連續 ${a.lowStreak} 天低分`:''}；反覆低分會進一步降低健康趨勢評分。`,`期间有 ${a.lowDays} 天低于60分${a.lowStreak>1?`，最近连续 ${a.lowStreak} 天低分`:''}；反复低分会进一步降低健康趋势评分。`,`${a.lowDays} days below 60${a.lowStreak>1?`, including a recent ${a.lowStreak}-day streak`:''}; repeated low scores reduce the longitudinal wellness score.`,`60점 미만 ${a.lowDays}일${a.lowStreak>1?`, 최근 ${a.lowStreak}일 연속 낮은 점수`:''}; 반복적으로 낮은 점수는 건강 추세 점수를 낮춥니다.`));}if(F(a.reportWeight)&&a.reportWeight===0)add(L('本次體檢未直接參與年齡推算。','本次体检未直接参与年龄推算。','Laboratory results did not directly contribute to this estimate.','이번 검사 결과는 나이 추정에 직접 반영되지 않았습니다.'));add(L('這是健康趨勢估計，不是實際生物年齡或壽命預測。','这是健康趋势估计，不是实际生物年龄或寿命预测。','A wellness trend estimate, not actual biological age or lifespan.','건강 추세 추정이며 실제 생물학적 나이나 수명이 아닙니다.'));host.append(div);}
 // Prevent native+CSS and explicit+CSS chevrons on other disclosure widgets as well.
 function arrows(){for(const s of document.querySelectorAll('#app details>summary,#overlay-root details>summary')){if(s.closest('.dp1052-lab-detail,.dp1057-shop-conditions,.dp1057-plan-math'))continue;const explicit=[...s.children].some(x=>/^[›‹⌄⌃▾▸⌵▼▲▶◀]$/.test(x.textContent.trim()));const after=getComputedStyle(s,'::after').content,before=getComputedStyle(s,'::before').content;const has=x=>x&&x!=='none'&&x!=='normal'&&x!=='""';if(explicit){s.classList.add('dp283-one-arrow','dp283-explicit');}else if(has(after)||has(before)){s.classList.add('dp283-one-arrow');}}}
-function careRecovery(){if(state.tab!=='health'||state.detail!=='recovery-care')return;const host=document.querySelector('#app .care-action-modal');if(!host||host.querySelector('.dp283-recovery-evidence'))return;const rows=(root.DeepPetSignalScoring?.getDaily?.(state.dog)||[]),end=iso(localDate()),period=root.DeepPetUnifiedDeep.period(rows,30,'recovery',end),row=period.qualifiedRecords?.at(-1),n=score(row,'recovery'),m=model(row);const target=host.querySelector('.focus-stat,.care-warning');if(!target)return;const box=document.createElement('div');box.className='dp283-recovery-evidence';const b=document.createElement('b');b.textContent=({"zht":"最近一次恢復紀錄","zh":"最近一次恢复记录","en":"Latest recovery record","ja":"直近の回復記録","ko":"최근 회복 기록"}[state.lang]||"Latest recovery record");box.append(b);const lines=F(n)&&m.details?.recovery?.primary?[`${state.lang==='ja'?'回復':name('recovery')} ${n}/100 · ${row.date}`,...recoverySummary(row)]:[({"zht":"恢復紀錄還不夠。可以先記下牠的精神、食慾和休息情形。","zh":"恢复记录还不够。可以先记下它的精神、食欲和休息情况。","en":"There are too few records to compare yet. Start by noting energy, appetite and rest.","ja":"まだ比較できる記録が足りません。元気や食欲、休み方から記録してみましょう。","ko":"비교할 기록이 아직 부족해요. 활력과 식욕, 쉬는 모습을 먼저 기록해 보세요."}[state.lang]||"There are too few records to compare yet. Start by noting energy, appetite and rest.")];for(const line of lines){const p=document.createElement('p');p.textContent=line;box.append(p);}target.replaceWith(box);}
+function careRecovery(){if(state.tab!=='health'||state.detail!=='recovery-care')return;const host=document.querySelector('#app .care-action-modal');if(!host||host.querySelector('.dp283-recovery-evidence'))return;const rows=(root.DeepPetSignalScoring?.getDaily?.(state.dog)||[]),end=iso(localDate()),period=root.DeepPetUnifiedDeep.period(rows,30,'recovery',end),row=period.qualifiedRecords?.at(-1),n=score(row,'recovery'),m=model(row);const target=host.querySelector('.focus-stat,.care-warning');if(!target)return;const box=document.createElement('div');box.className='dp283-recovery-evidence';const b=document.createElement('b');b.textContent=dp48BL("項圈紀錄 · 活動後恢復","项圈记录 · 活动后恢复","Collar readings after activity","首輪の記録・運動後の回復","목걸이 기록 · 활동 후 회복");box.append(b);const lines=F(n)&&m.details?.recovery?.primary?[`${state.lang==='ja'?'回復':name('recovery')} ${n}/100 · ${row.date}`,...recoverySummary(row)]:[dp48BL("活動後的心跳和呼吸紀錄還不夠，暫時沒有分數。你仍可在下方記下觀察。","活动后的心跳和呼吸记录还不够，暂时没有分数。你仍可在下方记下观察。","There aren’t enough heart and breathing readings after activity to show a score yet. You can still add your observations below.","運動後の心拍と呼吸の記録がまだ少ないため、点数は出ていません。下に様子を記録できます。","활동 후 심박수와 호흡 기록이 부족해 아직 점수가 없어요. 아래에 관찰 내용을 기록할 수 있어요.")];for(const line of lines){const p=document.createElement('p');p.textContent=line;box.append(p);}target.replaceWith(box);}
 function run(){try{age();careRecovery();arrows();}catch(e){console.warn('DeepPet presentation 283',e);}}const prior=render;render=function(...args){const r=prior.apply(this,args);run();return r;};let queued=false;new MutationObserver(records=>{if(queued||!records.some(r=>r.type==='childList'))return;queued=true;requestAnimationFrame(()=>{queued=false;run();});}).observe(document.body,{childList:true,subtree:true});run();
 })(window);
